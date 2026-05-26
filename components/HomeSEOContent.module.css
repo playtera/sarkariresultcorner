@@ -1,0 +1,53 @@
+.seoContentWrapper {
+  margin-top: 4rem;
+  padding: 3rem 2rem;
+  background: var(--card);
+  border-radius: 2rem;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.seoInner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.seoInner h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--foreground);
+  margin-bottom: 2rem;
+  line-height: 1.3;
+}
+
+.seoInner h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 3rem;
+  margin-bottom: 1.25rem;
+}
+
+.seoInner h4 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.seoInner p {
+  margin-bottom: 1.5rem;
+  color: var(--foreground-muted);
+}
+
+@media (max-width: 768px) {
+  .seoContentWrapper {
+    padding: 2rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .seoInner h2 { font-size: 1.75rem; }
+  .seoInner h3 { font-size: 1.5rem; }
+}
