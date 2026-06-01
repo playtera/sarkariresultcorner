@@ -99,9 +99,29 @@ export async function GET(request) {
 
     if (filteredLinks.length > 0) {
       // Format Summary Message
-      let summaryMessage = `📊 <b>New JOBS (${filteredLinks.length})</b>\n\n`;
+      let summaryMessage = `📊 <b>New Updates & Jobs (${filteredLinks.length})</b>\n\n`;
       for (const post of filteredLinks) {
-        summaryMessage += `${post.title}\nhttps://sarkariresultcorner.com/${post.slug}\n\n`;
+        const lowerSlug = post.slug.toLowerCase();
+        let targetLink = `https://sarkariresultcorner.com/${post.slug}`; // Default fallback for jobs
+
+        // Dynamic category routing with smart keyword pre-filtering to prevent 404s!
+        const searchKeyword = post.title
+          .replace(/Admit Card|Answer Key|Result|Admission|Online Form|Recruitment/gi, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const encodedQuery = encodeURIComponent(searchKeyword);
+
+        if (lowerSlug.includes('admit') || lowerSlug.includes('card') || lowerSlug.includes('hall') || lowerSlug.includes('ticket')) {
+          targetLink = `https://sarkariresultcorner.com/admit-cards?search=${encodedQuery}`;
+        } else if (lowerSlug.includes('answer') || lowerSlug.includes('key')) {
+          targetLink = `https://sarkariresultcorner.com/answer-key?search=${encodedQuery}`;
+        } else if (lowerSlug.includes('result')) {
+          targetLink = `https://sarkariresultcorner.com/result?search=${encodedQuery}`;
+        } else if (lowerSlug.includes('admission') || lowerSlug.includes('counseling') || lowerSlug.includes('josaa') || lowerSlug.includes('cuet')) {
+          targetLink = `https://sarkariresultcorner.com/admission?search=${encodedQuery}`;
+        }
+
+        summaryMessage += `${post.title}\n🔗 ${targetLink}\n\n`;
         notifiedSlugs.push(post.slug);
       }
 

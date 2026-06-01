@@ -8,6 +8,17 @@ import JobCard from '@/components/JobCard';
 export default function CategoryPageClientUI({ pageTitle, subtitle, items, seoContent }) {
   const [searchTerm, setSearchTerm] = useState('');
 
+  // Auto-initialize search query on mount if ?search= or ?q= is in the URL (Pure JS - prevents SSR de-opt)
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const query = params.get('search') || params.get('q');
+      if (query) {
+        setSearchTerm(decodeURIComponent(query).trim());
+      }
+    }
+  }, []);
+
   // Filter logic: match title roughly against searchTerm
   const filteredItems = items.filter(job => 
     job.title.toLowerCase().includes(searchTerm.toLowerCase())
