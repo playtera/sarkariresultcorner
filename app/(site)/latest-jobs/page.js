@@ -141,6 +141,14 @@ export default async function LatestJobsPage() {
       displayLastDate = "Active Application";
     }
 
+    const createdAt = job._createdAt ? new Date(job._createdAt) : null;
+    let calculatedIsNew = false;
+    if (createdAt) {
+      const diffTime = Math.abs(new Date() - createdAt);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      calculatedIsNew = diffDays <= 7;
+    }
+
     mergedItems.push({
       title: job.title,
       link: `/${job.slug}`,
@@ -151,7 +159,7 @@ export default async function LatestJobsPage() {
       isPending: isPending,
       states: toolkit.states || [],
       qualifications: toolkit.qualifications || [],
-      isNew: true
+      isNew: calculatedIsNew && !isClosed
     });
   });
 

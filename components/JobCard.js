@@ -133,7 +133,7 @@ const JobCard = ({ title, date, lastDate, link, isNew, isImportant, isClosed, is
     <>
       {/* Badges Row */}
       <div className="job-card-header" style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center', fontSize: '0.75rem' }}>
-        {isNew && <span className="badge badge-new" style={{ background: '#3b82f6', color: 'white', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>New</span>}
+        {isNew && !isReallyClosed && <span className="badge badge-new" style={{ background: '#3b82f6', color: 'white', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>New</span>}
         {isImportant && <span className="badge badge-hot" style={{ background: '#ef4444', color: 'white', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>Hot</span>}
         {isPending ? (
           <span className="badge badge-pending" style={{ background: 'rgba(234, 179, 8, 0.1)', color: '#eab308', border: '1px solid rgba(234, 179, 8, 0.2)', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>Coming Soon</span>
