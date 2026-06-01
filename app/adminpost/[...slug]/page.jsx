@@ -59,6 +59,7 @@ export default function AdminPostDetail() {
   const [isSocialEnabled, setIsSocialEnabled] = useState(false);
   const [socialPublishStatus, setSocialPublishStatus] = useState('idle'); // 'idle', 'uploading', 'success', 'error'
   const [socialProgress, setSocialProgress] = useState(0);
+  const [activePromptTab, setActivePromptTab] = useState('json'); // 'json' or 'combo'
 
   useEffect(() => {
     if (!postTitle) return;
@@ -1246,15 +1247,55 @@ Note for States and Qualifications:
                     </h4>
                   </div>
                   <p style={{ color: '#94a3b8', fontSize: '0.8rem', margin: 0, lineHeight: 1.4 }}>
-                    Niche diye gaye prompt ko copy karein aur Gemini me paste kar dein. Ye direct is post title aur metadata ke sath YouTube/Facebook auto-post JSON structure generate karega:
+                    Apni requirements ke according prompt choose karein aur Gemini me paste karein. Gemini standard guidelines ke according exact values dynamically compute karega:
                   </p>
+
+                  {/* Tab Selector */}
+                  <div style={{ display: 'flex', background: 'rgba(0, 0, 0, 0.2)', padding: '4px', borderRadius: '0.75rem', gap: '4px' }}>
+                    <button
+                      type="button"
+                      onClick={() => setActivePromptTab('json')}
+                      style={{
+                        flex: 1,
+                        background: activePromptTab === 'json' ? '#eab308' : 'transparent',
+                        color: activePromptTab === 'json' ? '#0f172a' : '#94a3b8',
+                        border: 'none',
+                        borderRadius: '0.5rem',
+                        padding: '0.5rem',
+                        fontSize: '0.75rem',
+                        fontWeight: '700',
+                        cursor: 'pointer',
+                        transition: 'all 0.2s'
+                      }}
+                    >
+                      Social JSON Metadata Only
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActivePromptTab('combo')}
+                      style={{
+                        flex: 1,
+                        background: activePromptTab === 'combo' ? '#eab308' : 'transparent',
+                        color: activePromptTab === 'combo' ? '#0f172a' : '#94a3b8',
+                        border: 'none',
+                        borderRadius: '0.5rem',
+                        padding: '0.5rem',
+                        fontSize: '0.75rem',
+                        fontWeight: '700',
+                        cursor: 'pointer',
+                        transition: 'all 0.2s'
+                      }}
+                    >
+                      Video Script + JSON Combo
+                    </button>
+                  </div>
                   
                   <div style={{
                     background: 'rgba(0, 0, 0, 0.3)',
                     border: '1px solid rgba(255, 255, 255, 0.05)',
                     borderRadius: '0.75rem',
                     padding: '1rem',
-                    maxHeight: '150px',
+                    maxHeight: '180px',
                     overflowY: 'auto',
                     fontSize: '0.75rem',
                     fontFamily: 'monospace',
@@ -1263,14 +1304,103 @@ Note for States and Qualifications:
                     wordBreak: 'break-all',
                     lineHeight: '1.4'
                   }}>
-                    {("Write a recruitment video script and social metadata for the job post: \"" + (postTitle || 'Job Post Update') + "\". Output strictly in this JSON format:\n{\n  \"youtube\": {\n    \"title\": \"" + (postTitle || 'Job Post Update') + " Status, Syllabus & How to Apply online details!\",\n    \"description\": \"Nayi updates live ho chuki hain! Complete check checklist, apply steps and official direct details check krne ke liye humare official link ko check karein:\\n🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\\n\\nLike and follow our channel for direct alerts!\",\n    \"tags\": [\"sarkarijob\", \"recruitment2026\", \"onlineform\", \"" + ((postTitle || '').toLowerCase().includes('ssc') ? 'ssc' : (postTitle || '').toLowerCase().includes('rrb') ? 'rrb' : 'sarkariupdate') + "\"]\n  },\n  \"facebook\": {\n    \"title\": \"" + (postTitle || 'Job Post Update') + " Full vacancy process live!\",\n    \"description\": \"🚨 NEW UPDATE IS LIVE! 🚨\\n\\n📌 Post Name: " + (postTitle || 'Job Update') + "\\n👉 Direct details link: https://sarkariresultcorner.com/" + (slugPath || '') + "\\n\\nSabhi updates sabse pehle paane ke liye follow karein! 👍\"\n  }\n}")}
+                    {activePromptTab === 'json' ? (
+                      "Write the perfect social media metadata JSON for the job post: \"" + (postTitle || 'Job Post Update') + "\".\n" +
+                      "We have a video update about this post and want to publish it to our YouTube channel and Facebook Page.\n" +
+                      "Analyze the recruiting body (like SSC, Railway, UPSC, Banking, State Police, etc.) and generate 5+ highly relevant, trending hashtags/tags (e.g. #sscjobs, #ssccgl, #mts, #rrb, #railwayjobs, #policebharti, etc.) that will maximize the video's reach.\n\n" +
+                      "Write two completely unique, separate descriptions for YouTube and Facebook so they do not look generic or repetitive:\n" +
+                      "- YouTube: Write a highly engaging Hinglish description (using Devanagari script for Hindi words and English letters for technical terms). It must highlight key details (eligibility, last date, etc.) and include the official direct link:\n" +
+                      "  🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
+                      "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct link:\n" +
+                      "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n\n" +
+                      "Output strictly in the following JSON format so I can copy-paste it directly into my JSON editor:\n" +
+                      "{\n" +
+                      "  \"youtube\": {\n" +
+                      "    \"title\": \"[Insert an eye-catching YouTube Video Title, e.g., '" + (postTitle || 'Job') + " Recruitment 2026 Live Updates! Form Kaise Bharein?']\",\n" +
+                      "    \"description\": \"[Highly engaging Hinglish description using Devanagari script for Hindi words, including direct link]\",\n" +
+                      "    \"tags\": [\"sarkarijob\", \"jobupdate\", \"recruitment2026\", \"[trendingTag1]\", \"[trendingTag2]\", \"[customTag3]\"]\n" +
+                      "  },\n" +
+                      "  \"facebook\": {\n" +
+                      "    \"title\": \"[High-converting Facebook Video Title, e.g., '" + (postTitle || 'Job') + " Recruitment 2026: Online Form Out now!']\",\n" +
+                      "    \"description\": \"[Short punchy Hinglish post with emojis and direct link]\"\n" +
+                      "  }\n" +
+                      "}\n\n" +
+                      "Return ONLY this valid JSON object. Do not wrap it in markdown block, do not write any additional explanation before or after."
+                    ) : (
+                      "Write a highly engaging YouTube Short/Video recruitment script AND the social media metadata JSON for the job post: \"" + (postTitle || 'Job Post Update') + "\".\n\n" +
+                      "PART 1: VIDEO SCRIPT\n" +
+                      "Write an energetic, fast-paced video script in Hinglish (using Devanagari script for Hindi words and English letters for technical terms). Use an interactive style suitable for voiceover (under 60 seconds). Detail the post name, vacancy count, application starting & last dates, application fee, and eligibility checklist clearly.\n\n" +
+                      "PART 2: SOCIAL METADATA JSON\n" +
+                      "Analyze the recruiting body (like SSC, Railway, UPSC, State Police, etc.) and generate 5+ highly relevant, trending hashtags/tags that will maximize the video's reach.\n" +
+                      "Write two completely unique, separate descriptions for YouTube and Facebook so they do not look generic or repetitive:\n" +
+                      "- YouTube: Write a highly engaging Hinglish description (using Devanagari script for Hindi words and English letters for technical terms). It must highlight key details (eligibility, last date, etc.) and include the official direct link:\n" +
+                      "  🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
+                      "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct link:\n" +
+                      "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n\n" +
+                      "Output the JSON strictly in the following format at the end of your response, wrapped inside a JSON code block:\n" +
+                      "{\n" +
+                      "  \"youtube\": {\n" +
+                      "    \"title\": \"[Eye-catching YouTube Title]\",\n" +
+                      "    \"description\": \"[Engaging Hinglish description with link]\",\n" +
+                      "    \"tags\": [\"sarkarijob\", \"jobupdate\", \"recruitment2026\", \"[trendingTag1]\", \"[trendingTag2]\"]\n" +
+                      "  },\n" +
+                      "  \"facebook\": {\n" +
+                      "    \"title\": \"[High-converting Facebook Title]\",\n" +
+                      "    \"description\": \"[Short punchy Hinglish post with emojis and link]\"\n" +
+                      "  }\n" +
+                      "}"
+                    )}
                   </div>
                   
                   <button
+                    type="button"
                     onClick={() => {
-                      const promptText = "Write a recruitment video script and social metadata for the job post: \"" + (postTitle || 'Job Post Update') + "\". Output strictly in this JSON format:\n{\n  \"youtube\": {\n    \"title\": \"" + (postTitle || 'Job Post Update') + " Status, Syllabus & How to Apply online details!\",\n    \"description\": \"Nayi updates live ho chuki hain! Complete check checklist, apply steps and official direct details check krne ke liye humare official link ko check karein:\\n🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\\n\\nLike and follow our channel for direct alerts!\",\n    \"tags\": [\"sarkarijob\", \"recruitment2026\", \"onlineform\", \"" + ((postTitle || '').toLowerCase().includes('ssc') ? 'ssc' : (postTitle || '').toLowerCase().includes('rrb') ? 'rrb' : 'sarkariupdate') + "\"]\n  },\n  \"facebook\": {\n    \"title\": \"" + (postTitle || 'Job Post Update') + " Full vacancy process live!\",\n    \"description\": \"🚨 NEW UPDATE IS LIVE! 🚨\\n\\n📌 Post Name: " + (postTitle || 'Job Update') + "\\n👉 Direct details link: https://sarkariresultcorner.com/" + (slugPath || '') + "\\n\\nSabhi updates sabse pehle paane ke liye follow karein! 👍\"\n  }\n}";
+                      const promptText = activePromptTab === 'json' 
+                        ? ("Write the perfect social media metadata JSON for the job post: \"" + (postTitle || 'Job Post Update') + "\".\n" +
+                           "We have a video update about this post and want to publish it to our YouTube channel and Facebook Page.\n" +
+                           "Analyze the recruiting body (like SSC, Railway, UPSC, Banking, State Police, etc.) and generate 5+ highly relevant, trending hashtags/tags (e.g. #sscjobs, #ssccgl, #mts, #rrb, #railwayjobs, #policebharti, etc.) that will maximize the video's reach.\n\n" +
+                           "Write two completely unique, separate descriptions for YouTube and Facebook so they do not look generic or repetitive:\n" +
+                           "- YouTube: Write a highly engaging Hinglish description (using Devanagari script for Hindi words and English letters for technical terms). It must highlight key details (eligibility, last date, etc.) and include the official direct link:\n" +
+                           "  🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
+                           "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct link:\n" +
+                           "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n\n" +
+                           "Output strictly in the following JSON format so I can copy-paste it directly into my JSON editor:\n" +
+                           "{\n" +
+                           "  \"youtube\": {\n" +
+                           "    \"title\": \"[Insert an eye-catching YouTube Video Title, e.g., '" + (postTitle || 'Job') + " Recruitment 2026 Live Updates! Form Kaise Bharein?']\",\n" +
+                           "    \"description\": \"[Highly engaging Hinglish description using Devanagari script for Hindi words, including direct link]\",\n" +
+                           "    \"tags\": [\"sarkarijob\", \"jobupdate\", \"recruitment2026\", \"[trendingTag1]\", \"[trendingTag2]\", \"[customTag3]\"]\n" +
+                           "  },\n" +
+                           "  \"facebook\": {\n" +
+                           "    \"title\": \"[High-converting Facebook Video Title, e.g., '" + (postTitle || 'Job') + " Recruitment 2026: Online Form Out now!']\",\n" +
+                           "    \"description\": \"[Short punchy Hinglish post with emojis and direct link]\"\n" +
+                           "  }\n" +
+                           "}\n\n" +
+                           "Return ONLY this valid JSON object. Do not wrap it in markdown block, do not write any additional explanation before or after.")
+                        : ("Write a highly engaging YouTube Short/Video recruitment script AND the social media metadata JSON for the job post: \"" + (postTitle || 'Job Post Update') + "\".\n\n" +
+                           "PART 1: VIDEO SCRIPT\n" +
+                           "Write an energetic, fast-paced video script in Hinglish (using Devanagari script for Hindi words and English letters for technical terms). Use an interactive style suitable for voiceover (under 60 seconds). Detail the post name, vacancy count, application starting & last dates, application fee, and eligibility checklist clearly.\n\n" +
+                           "PART 2: SOCIAL METADATA JSON\n" +
+                           "Analyze the recruiting body (like SSC, Railway, UPSC, State Police, etc.) and generate 5+ highly relevant, trending hashtags/tags that will maximize the video's reach.\n" +
+                           "Write two completely unique, separate descriptions for YouTube and Facebook so they do not look generic or repetitive:\n" +
+                           "- YouTube: Write a highly engaging Hinglish description (using Devanagari script for Hindi words and English letters for technical terms). It must highlight key details (eligibility, last date, etc.) and include the official direct link:\n" +
+                           "  🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
+                           "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct link:\n" +
+                           "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n\n" +
+                           "Output the JSON strictly in the following format at the end of your response, wrapped inside a JSON code block:\n" +
+                           "{\n" +
+                           "  \"youtube\": {\n" +
+                           "    \"title\": \"[Eye-catching YouTube Title]\",\n" +
+                           "    \"description\": \"[Engaging Hinglish description with link]\",\n" +
+                           "    \"tags\": [\"sarkarijob\", \"jobupdate\", \"recruitment2026\", \"[trendingTag1]\", \"[trendingTag2]\"]\n" +
+                           "  },\n" +
+                           "  \"facebook\": {\n" +
+                           "    \"title\": \"[High-converting Facebook Title]\",\n" +
+                           "    \"description\": \"[Short punchy Hinglish post with emojis and link]\"\n" +
+                           "  }\n" +
+                           "}");
                       navigator.clipboard.writeText(promptText);
-                      alert("Gemini Prompt copied to clipboard!");
+                      alert(activePromptTab === 'json' ? "Gemini Social JSON Prompt copied!" : "Gemini Video Script + JSON Prompt copied!");
                     }}
                     style={{
                       background: 'rgba(234, 179, 8, 0.1)',
@@ -1288,11 +1418,11 @@ Note for States and Qualifications:
                       transition: 'all 0.2s'
                     }}
                   >
-                    <Copy size={14} /> Copy Gemini Prompt
+                    <Copy size={14} /> Copy Selected Prompt
                   </button>
                 </div>
-
-                {/* 📱 Social Video Auto-Post Dashboard Card */}
+                
+{/* 📱 Social Video Auto-Post Dashboard Card */}
                 <div style={{
                   background: 'rgba(15, 23, 42, 0.4)',
                   border: '1px solid rgba(255, 255, 255, 0.08)',
