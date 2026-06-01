@@ -618,13 +618,78 @@ button {
   text-align: left !important;
   justify-content: flex-start !important;
 }
+/* =======================================================
+   SARKARI ARTICLE BODY LAYOUT & SPACING (AdSense Compliant)
+   ======================================================= */
+.sarkari-content-area p {
+  margin-top: 0 !important;
+  margin-bottom: 1.75rem !important; /* Perfect spacing between paragraphs */
+  line-height: 1.85 !important; /* Extremely readable line-height */
+  font-size: 1.05rem !important;
+  color: var(--foreground-muted) !important;
+}
+
+.sarkari-content-area h2 {
+  display: block !important;
+  width: 100% !important;
+  margin-top: 4.5rem !important; /* Visually distinct breathing room above H2 subheadings */
+  margin-bottom: 2.25rem !important; /* Space before heading content / custom underline */
+  clear: both !important;
+  position: relative !important;
+  font-size: 1.9rem !important;
+  font-weight: 850 !important;
+  color: var(--foreground) !important;
+}
+
+/* Force block-level positioning and spacing for H2 accent line */
+.sarkari-content-area h2::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: -0.65rem !important;
+  left: 0 !important;
+  width: 80px !important;
+  height: 4px !important;
+  background: linear-gradient(90deg, var(--primary), transparent) !important;
+  border-radius: 99px !important;
+}
+
+.sarkari-content-area h3 {
+  display: block !important;
+  width: 100% !important;
+  margin-top: 3.25rem !important; /* Breathing room above H3 subheadings */
+  margin-bottom: 1.25rem !important;
+  clear: both !important;
+  position: relative !important;
+  font-size: 1.45rem !important;
+  font-weight: 800 !important;
+  color: var(--primary) !important;
+}
+
+.sarkari-content-area ul,
+.sarkari-content-area ol {
+  margin-top: 0 !important;
+  margin-bottom: 2rem !important;
+  padding-left: 1.75rem !important;
+  width: 100% !important;
+}
 
 .sarkari-content-area li {
-  font-size: 0.95rem;
-  margin-bottom: 0.5rem;
-  padding-left: 2rem;
-  /* Adjusted for better bullet spacing */
-  list-style-position: inside;
+  font-size: 1.05rem !important;
+  line-height: 1.75 !important;
+  margin-bottom: 0.75rem !important; /* Spaced neatly */
+  color: var(--foreground-muted) !important;
+  padding-left: 0.5rem !important;
+  list-style-position: outside !important; /* Correct, readable bullet alignments */
+}
+
+/* Spacing between Last Updated metadata block and the first H2 heading */
+.sarkari-content-area p.updated {
+  margin-bottom: 3.5rem !important;
+}
+
+/* Make strong paragraph items visually distinct */
+.sarkari-content-area p strong {
+  color: var(--foreground) !important;
 }
 
 /* THEME OVERRIDE: Strip legacy colors from scraping */
