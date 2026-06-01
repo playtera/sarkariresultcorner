@@ -119,6 +119,7 @@ postName (H1): 60–80 chars | Format: [Post Name] Recruitment {year}: Online Fo
 seo.title: 55–60 chars | Format: [Post Name] {year} Apply Online – Vacancy Details
 seo.slug: lowercase, hyphenated, max 75 chars, include recruitment-{year}
 seo.metaDescription: 145–160 chars, only verified info, no clickbait
+Long-Tail Keywords: Convert at least 50% of the FAQ questions and 2 main subheadings into high-intent long-tail Hinglish search queries that real users voice-search or type (e.g. "Notification kab aayega?", "Eligibility criteria kya hai?", "Form online apply kaise karein?"). Write these queries strictly using Devanagari script for the Hindi words.
 
 ---
 ANTI-PLAGIARISM RULES
@@ -143,7 +144,13 @@ Never estimate dates, fee, eligibility, vacancies
 
 ---
 HTML ALLOWED
-<p>, <br>, <h1>, <h3>, <h4>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <ul>, <ol>, <li>, <div>, <a>, <span>, <strong>
+<p>, <br>, <h1>, <h2>, <h3>, <h4>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <ul>, <ol>, <li>, <div>, <a>, <span>, <strong>
+
+---
+HEADING HIERARCHY RULE (CRITICAL FOR SEO & ADSENSE):
+1. <h1> is strictly reserved ONLY for the main title (postName). Never generate another <h1> inside contentHtml.
+2. Use <h2> for all major section headings (e.g. <h2>📅 Important Dates & Recruitment Timeline</h2>, <h2>💵 Application Fee Details</h2>, <h2>👥 Vacancy and Eligibility Criteria</h2>, <h2>📝 How to Apply Online</h2>, <h2>❓ Frequently Asked Questions (FAQs)</h2>).
+3. Use <h3> ONLY for nested sub-components inside those sections (e.g. <h3>🔥 Competition Reality Meter</h3>, <h3>💵 Kitna Kharcha Aayega?</h3>, <h3>🚨 Galti Se Bacho Checklist</h3>). Do not jump from H1 directly to H3.
 
 ---
 HTML TEMPLATES - USE EXACTLY
