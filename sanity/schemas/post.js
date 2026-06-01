@@ -77,6 +77,18 @@ export default {
           title: 'Last Scraped Links (System Reference)',
           type: 'text',
           readOnly: true,
+        },
+        {
+          name: 'telegramNotified',
+          title: 'Telegram Alert Sent',
+          type: 'boolean',
+          initialValue: false,
+        },
+        {
+          name: 'facebookPosted',
+          title: 'Facebook Page Posted',
+          type: 'boolean',
+          initialValue: false,
         }
       ]
     },

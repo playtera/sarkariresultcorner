@@ -122,15 +122,26 @@ export async function POST(req) {
       }
     }
 
-    // ⛔ SILENCE RULE: If automation is already active, don't send the "New Post" alert again
-    if (tracking?.enabled && tracking?.lastScrapedLinks) {
-       return Response.json({ success: true, message: 'Already active' });
+    // ⛔ SILENCE RULE: If already notified or automation is active, don't send notifications again
+    if (tracking?.telegramNotified || tracking?.facebookPosted || (tracking?.enabled && tracking?.lastScrapedLinks)) {
+       return Response.json({ success: true, message: 'Already notified / active' });
     }
 
     await sendNotification(`🚀 <b>New Post Live!</b>\n\n<b>Title:</b> ${title || 'Untitled'}\n<b>Status:</b> ${status}`);
 
     // Auto-post to Facebook Page
     await postToFacebook(title, slug, _id);
+
+    // Mark as notified in Sanity to prevent duplicate alerts on future edits
+    try {
+      await writeClient.patch(_id).set({
+        'tracking.telegramNotified': true,
+        'tracking.facebookPosted': true
+      }).commit();
+      console.log(`[Sanity Webhook] Successfully marked post ${_id} as notified in Sanity.`);
+    } catch (patchErr) {
+      console.error(`[Sanity Webhook] Failed to patch notified status in Sanity:`, patchErr.message);
+    }
     
     // Clean source slug for automation
     const cleanSourceSlug = rawSource ? rawSource.replace('https://sarkariresult.com.cm/', '').replace(/^\//, '').trim() : '';
