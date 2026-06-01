@@ -180,10 +180,79 @@ export function RawPostJsonEditor(props) {
           {parsedData.success && parsedData.data ? (
             activeTab === 'preview' ? (
               <div>
+                <style>{`
+                  .live-html-preview-editor h1,
+                  .live-html-preview-editor h2,
+                  .live-html-preview-editor h3,
+                  .live-html-preview-editor h4,
+                  .live-html-preview-editor h5,
+                  .live-html-preview-editor h6 {
+                    color: #1e3a8a !important; /* Premium high-contrast dark navy blue */
+                    font-weight: 800 !important;
+                    margin-top: 25px !important;
+                    margin-bottom: 15px !important;
+                    background-color: transparent !important;
+                    text-shadow: none !important;
+                    display: block !important;
+                    border-bottom: 1.5px dashed #bfdbfe !important;
+                    padding-bottom: 5px !important;
+                  }
+                  
+                  .live-html-preview-editor h1 *,
+                  .live-html-preview-editor h2 *,
+                  .live-html-preview-editor h3 *,
+                  .live-html-preview-editor h4 *,
+                  .live-html-preview-editor h5 *,
+                  .live-html-preview-editor h6 * {
+                    color: #1e3a8a !important; /* Force children strong/span blocks to be dark navy */
+                    background-color: transparent !important;
+                    text-shadow: none !important;
+                  }
+                  
+                  .live-html-preview-editor p,
+                  .live-html-preview-editor li,
+                  .live-html-preview-editor td,
+                  .live-html-preview-editor span {
+                    color: #334155 !important; /* High contrast charcoal dark grey */
+                    font-weight: normal !important;
+                  }
+
+                  .live-html-preview-editor strong {
+                    color: #0f172a !important;
+                    font-weight: bold !important;
+                  }
+
+                  .live-html-preview-editor a {
+                    color: #2563eb !important;
+                    text-decoration: underline !important;
+                  }
+
+                  .live-html-preview-editor table {
+                    border-collapse: collapse !important;
+                    width: 100% !important;
+                    margin: 15px 0 !important;
+                    background-color: #f8fafc !important;
+                    border: 1px solid #cbd5e1 !important;
+                  }
+
+                  .live-html-preview-editor th,
+                  .live-html-preview-editor td {
+                    border: 1px solid #cbd5e1 !important;
+                    padding: 8px 12px !important;
+                    color: #334155 !important;
+                    background-color: transparent !important;
+                  }
+
+                  .live-html-preview-editor th {
+                    background-color: #f1f5f9 !important;
+                    font-weight: bold !important;
+                  }
+                `}</style>
                 <div style={{ padding: '8px 12px', background: '#e7f5ff', border: '1px solid #3b82f6', borderRadius: '4px', fontSize: '11px', color: '#1c7ed6', marginBottom: '15px' }}>
                   💡 <strong>Interconnected Editing:</strong> You can edit directly in this visual box below. Click outside of it to automatically save your changes back into the raw JSON code!
                 </div>
                 <div 
+                  className="live-html-preview-editor"
                   contentEditable={true}
                   onBlur={handleVisualBlur}
                   suppressContentEditableWarning={true}
