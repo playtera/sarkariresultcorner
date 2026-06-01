@@ -212,12 +212,7 @@ HEADING HIERARCHY & HYBRID LONG-TAIL RULE (CRITICAL FOR SEO & ADSENSE):
      - Instead of "Eligibility Criteria" 👉 <h2>🎓 ITBP AC (Engineer) Eligibility Criteria क्या है?</h2>
      - Instead of "How to Apply" 👉 <h2>📝 ITBP AC Engineer Online Form कैसे भरें?</h2>
      - Instead of "Important Dates" 👉 <h2>📅 ITBP Assistant Commandant Important Dates & Timeline</h2>
-3. Use <h3> ONLY for nested sub-components inside those sections (e.g. <h3>🔥 Competition Reality Meter</h3>, <h3>💵 Kitna Kharcha Aayega?</h3>, <h3>🚨 Galti Se Bacho Checklist</h3>). Do not jump from H1 directly to H3.
-
----
-HTML TEMPLATES - USE EXACTLY
-
-TIMELINE:
+3. Use <h3> ONLY for nested sub-components inside those sections (e.g. <h3>🔥 Competition Reality Meter</h3>, <h3>� TIMELINE:
 <div class="sarkari-timeline-container">
   <h3 class="sarkari-timeline-title">📅 Recruitment Timeline</h3>
   <div class="sarkari-timeline-scroll">
@@ -292,6 +287,28 @@ FAQS COLLAPSIBLE ACCORDION:
   </details>
   <details class="faq-item">
     <summary class="faq-question">[Long-tail Hinglish question 3 written strictly in Devanagari script]?</summary>
+    <p class="faq-answer">[Helpful answer 3 in natural Hinglish written strictly in Devanagari script]</p>
+  </details>
+</div>
+
+---
+SOCIAL MEDIA AUTO-POST JSON RULE (CRITICAL ADDITION):
+Create an additional root property named "socialAutoPost" inside your output JSON. This should contain highly engaging, custom structured metadata ready for social video publishing APIs.
+Use the following format strictly:
+"socialAutoPost": {
+  "youtube": {
+    "title": "[Insert an eye-catching YouTube Video Title, e.g., 'SSC MTS Recruitment 2026 Live Updates! Form Kaise Bharein?']",
+    "description": "Nayi Sarkari Naukri ka details complete analysis video me dekhein. \n\n📌 Check Direct Apply Links, Eligibility, Age Limit, Qualification Details here:\nhttps://sarkariresultcorner.com/[slug]\n\nLike, Share and Subscribe for instant job updates!",
+    "tags": ["sarkarijob", "jobrecruitment", "recruitment2026", "onlineform", "[customJobTag]"]
+  },
+  "facebook": {
+    "title": "[High-converting Facebook Video Title, e.g., 'SSC MTS Recruitment 2026: Online Form Out now!']",
+    "description": "🔥 NEW RECRUITMENT LIVE! 🔥\n\n📌 Title: [Title]\n👉 Complete Apply Details Link:\nhttps://sarkariresultcorner.com/[slug]\n\nSabhi updates sabse pehle paane ke liye humare page ko follow zaroor karein! 👍"
+  }
+}
+
+---
+TABLE WRAPPER RULE script]?</summary>
     <p class="faq-answer">[Helpful answer 3 in natural Hinglish written strictly in Devanagari script]</p>
   </details>
 </div>
@@ -678,6 +695,56 @@ Note for States and Qualifications:
     return 'Other / Central / State Department';
   };
 
+  const publishSocialOnly = async () => {
+    if (!videoFile) {
+      alert("Please select a video file first.");
+      return;
+    }
+    if (socialJsonError) {
+      alert("Please fix the JSON format errors before publishing.");
+      return;
+    }
+
+    setSocialPublishStatus('uploading');
+    setSocialProgress(15);
+
+    const formData = new FormData();
+    formData.append('video', videoFile);
+    formData.append('metadata', socialJson);
+
+    try {
+      setSocialProgress(40);
+      const res = await fetch('/api/social-publish', {
+        method: 'POST',
+        body: formData
+      });
+
+      setSocialProgress(80);
+      const resData = await res.json();
+
+      if (res.ok && resData.success) {
+        setSocialPublishStatus('success');
+        setSocialProgress(100);
+
+        const platforms = [];
+        if (resData.youtube?.success) platforms.push(`YouTube (Watch: ${resData.youtube.link})`);
+        if (resData.facebook?.success) platforms.push('Facebook Video');
+
+        alert(platforms.length > 0
+          ? `✓ Video successfully published to: ${platforms.join(', ')}!`
+          : '⚠️ Video processed, but no platforms were fully configured.'
+        );
+      } else {
+        setSocialPublishStatus('error');
+        alert(`Social Auto-Post Error: ${resData.error || 'Unknown error occurred.'}`);
+      }
+    } catch (err) {
+      setSocialPublishStatus('error');
+      console.error('[Social Auto-Post] Error:', err);
+      alert(`Social Auto-Post Network Error: ${err.message}`);
+    }
+  };
+
   const publishToSupabase = async () => {
     if (!postTitle) {
       alert("Please provide a title before publishing.");
@@ -686,50 +753,6 @@ Note for States and Qualifications:
 
     setPublishing(true);
     setPublishStatus(null);
-
-    // If social posting is enabled and a video file is present, trigger social upload first!
-    let socialResponseText = "";
-    if (isSocialEnabled && videoFile) {
-      setSocialPublishStatus('uploading');
-      setSocialProgress(10);
-      
-      const formData = new FormData();
-      formData.append('video', videoFile);
-      formData.append('metadata', socialJson);
-      
-      try {
-        setSocialProgress(30);
-        const res = await fetch('/api/social-publish', {
-          method: 'POST',
-          body: formData
-        });
-        
-        setSocialProgress(80);
-        const resData = await res.json();
-        
-        if (res.ok && resData.success) {
-          setSocialPublishStatus('success');
-          setSocialProgress(100);
-          console.log('[Social Auto-Post] Video posted successfully:', resData);
-          
-          const platforms = [];
-          if (resData.youtube?.success) platforms.push(`YouTube (Watch: ${resData.youtube.link})`);
-          if (resData.facebook?.success) platforms.push('Facebook Video');
-          
-          if (platforms.length > 0) {
-            socialResponseText = `\n\n📱 Video successfully auto-posted to: ${platforms.join(', ')}!`;
-          }
-        } else {
-          setSocialPublishStatus('error');
-          console.error('[Social Auto-Post] Failed to post video:', resData.error);
-          alert(`Social Auto-Post Error: ${resData.error || 'Unknown error occurred during video upload.'}`);
-        }
-      } catch (err) {
-        setSocialPublishStatus('error');
-        console.error('[Social Auto-Post] Network error:', err);
-        alert(`Social Auto-Post Network Error: ${err.message}`);
-      }
-    }
 
     const selectedLinks = extractedLinks.filter(l => l.selected).map(l => ({
       text: l.text,
@@ -760,8 +783,8 @@ Note for States and Qualifications:
         
         const catLabel = isAdmitCardPost ? 'Admit Card' : isAnswerKeyPost ? 'Answer Key' : isAdmissionPost ? 'Admission' : 'Result';
         alert(selectedLinks.length > 0 
-          ? `${catLabel} post with ${selectedLinks.length} direct link(s) successfully published to Supabase!${socialResponseText}` 
-          : `${catLabel} successfully published to Supabase!${socialResponseText}`
+          ? `${catLabel} post with ${selectedLinks.length} direct link(s) successfully published to Supabase!` 
+          : `${catLabel} successfully published to Supabase!`
         );
       } else {
         setPublishStatus('error');
@@ -1398,6 +1421,46 @@ Note for States and Qualifications:
                       </div>
                     </div>
                   )}
+
+                  {/* Publish Social Media Button */}
+                  <button
+                    onClick={publishSocialOnly}
+                    disabled={!videoFile || socialJsonError || socialPublishStatus === 'uploading'}
+                    style={{
+                      background: socialPublishStatus === 'success' ? '#10b981' : '#3b82f6',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '0.75rem',
+                      padding: '0.75rem 1.25rem',
+                      fontWeight: '700',
+                      fontSize: '0.9rem',
+                      cursor: (!videoFile || socialJsonError || socialPublishStatus === 'uploading') ? 'not-allowed' : 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '8px',
+                      transition: 'all 0.2s',
+                      width: '100%',
+                      boxShadow: '0 4px 12px rgba(59, 130, 246, 0.2)',
+                      marginTop: '0.5rem',
+                      opacity: (!videoFile || socialJsonError) ? 0.6 : 1,
+                      height: '42px'
+                    }}
+                  >
+                    {socialPublishStatus === 'uploading' ? (
+                      <>
+                        <Loader2 size={16} className="spin" /> Publishing Video...
+                      </>
+                    ) : socialPublishStatus === 'success' ? (
+                      <>
+                        <Check size={16} /> Posted Successfully!
+                      </>
+                    ) : (
+                      <>
+                        <Send size={16} /> Publish to Social Media (Manual)
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
             </div>
