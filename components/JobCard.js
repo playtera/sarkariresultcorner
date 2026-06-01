@@ -7,6 +7,7 @@ import { Calendar, ChevronRight, MapPin, GraduationCap, Clock, ChevronDown, Chev
 const JobCard = ({ title, date, lastDate, link, isNew, isImportant, isClosed, isPending, states, qualifications, links = [], department, hideMeta = false, sanityExists }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const hasLinks = links && links.length > 0;
+  const isReallyClosed = isClosed || (lastDate && (lastDate.toLowerCase().includes('closed') || lastDate.toLowerCase().includes('khatam') || lastDate.toLowerCase().includes('over')));
 
   // 1. Dynamic Department Inference from Title if not provided
   let inferredDepartment = department;
@@ -136,8 +137,8 @@ const JobCard = ({ title, date, lastDate, link, isNew, isImportant, isClosed, is
         {isImportant && <span className="badge badge-hot" style={{ background: '#ef4444', color: 'white', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>Hot</span>}
         {isPending ? (
           <span className="badge badge-pending" style={{ background: 'rgba(234, 179, 8, 0.1)', color: '#eab308', border: '1px solid rgba(234, 179, 8, 0.2)', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>Coming Soon</span>
-        ) : isClosed ? (
-          <span className="badge badge-closed" style={{ background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.2)', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>Closed</span>
+        ) : isReallyClosed ? (
+          <span className="badge badge-closed" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.3)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>Closed</span>
         ) : (
           <span className="badge badge-active" style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>Active</span>
         )}
@@ -243,8 +244,8 @@ const JobCard = ({ title, date, lastDate, link, isNew, isImportant, isClosed, is
               display: 'inline-flex', 
               alignItems: 'center', 
               gap: '4px', 
-              color: isClosed ? '#ef4444' : '#10b981', 
-              fontWeight: isClosed ? 700 : 500 
+              color: isReallyClosed ? '#f87171' : '#10b981', 
+              fontWeight: isReallyClosed ? 700 : 500 
             }}>
               <Clock size={12} />
               <span>Last Date: {lastDate}</span>
@@ -280,11 +281,17 @@ const JobCard = ({ title, date, lastDate, link, isNew, isImportant, isClosed, is
   if (hasLinks) {
     return (
       <div 
-        className={`job-card-item ${isImportant ? 'important' : ''} ${isClosed ? 'closed' : ''} ${isPending ? 'pending' : ''}`} 
+        className={`job-card-item ${isImportant ? 'important' : ''} ${isReallyClosed ? 'closed' : ''} ${isPending ? 'pending' : ''}`} 
         onClick={() => setIsExpanded(!isExpanded)}
         style={{
-          background: 'rgba(30, 41, 59, 0.45)',
-          border: isExpanded ? '1px solid rgba(59, 130, 246, 0.25)' : '1px solid rgba(255, 255, 255, 0.05)',
+          background: isReallyClosed 
+            ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(30, 41, 59, 0.55) 100%)' 
+            : 'rgba(30, 41, 59, 0.45)',
+          border: isExpanded 
+            ? '1px solid rgba(59, 130, 246, 0.25)' 
+            : isReallyClosed 
+              ? '1px solid rgba(239, 68, 68, 0.22)' 
+              : '1px solid rgba(255, 255, 255, 0.05)',
           borderRadius: '12px',
           padding: '16px',
           marginBottom: '12px',
@@ -294,6 +301,17 @@ const JobCard = ({ title, date, lastDate, link, isNew, isImportant, isClosed, is
           cursor: 'pointer'
         }}
       >
+        {isReallyClosed && (
+          <div style={{
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            bottom: 0,
+            width: '4px',
+            background: '#ef4444',
+            boxShadow: '0 0 8px rgba(239, 68, 68, 0.6)'
+          }} />
+        )}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {cardContent}
         </div>
@@ -302,9 +320,13 @@ const JobCard = ({ title, date, lastDate, link, isNew, isImportant, isClosed, is
   }
 
   return (
-    <div className={`job-card-item ${isImportant ? 'important' : ''} ${isClosed ? 'closed' : ''} ${isPending ? 'pending' : ''}`} style={{
-      background: 'rgba(30, 41, 59, 0.45)',
-      border: '1px solid rgba(255, 255, 255, 0.05)',
+    <div className={`job-card-item ${isImportant ? 'important' : ''} ${isReallyClosed ? 'closed' : ''} ${isPending ? 'pending' : ''}`} style={{
+      background: isReallyClosed 
+        ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(30, 41, 59, 0.55) 100%)' 
+        : 'rgba(30, 41, 59, 0.45)',
+      border: isReallyClosed 
+        ? '1px solid rgba(239, 68, 68, 0.22)' 
+        : '1px solid rgba(255, 255, 255, 0.05)',
       borderRadius: '12px',
       padding: '16px',
       marginBottom: '12px',
@@ -312,6 +334,17 @@ const JobCard = ({ title, date, lastDate, link, isNew, isImportant, isClosed, is
       position: 'relative',
       overflow: 'hidden'
     }}>
+      {isReallyClosed && (
+        <div style={{
+          position: 'absolute',
+          left: 0,
+          top: 0,
+          bottom: 0,
+          width: '4px',
+          background: '#ef4444',
+          boxShadow: '0 0 8px rgba(239, 68, 68, 0.6)'
+        }} />
+      )}
       <Link href={link} className="job-card-link" style={{ display: 'flex', flexDirection: 'column', gap: '8px', textDecoration: 'none' }}>
         {cardContent}
       </Link>
