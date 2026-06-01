@@ -98,9 +98,9 @@ const SearchOverlay = ({ isOpen, onClose, searchQuery, setSearchQuery, onSearch 
         <div className="search-quick-links">
           <span>Quick Links:</span>
           <Link href="/latest-jobs" onClick={onClose}>Latest Jobs</Link>
-          <Link href="/result" onClick={onClose}>Results</Link>
+          <Link href="/sarkari-result-2026" onClick={onClose}>Results</Link>
           <Link href="/admit-cards" onClick={onClose}>Admit Cards</Link>
-          <Link href="/predictor" onClick={onClose} style={{ color: 'var(--success)', fontWeight: 'bold' }}>Safe Score Predictor 🔮</Link>
+          <Link href="/sarkari-rank-predictor" onClick={onClose} style={{ color: 'var(--success)', fontWeight: 'bold' }}>Safe Score Predictor 🔮</Link>
         </div>
       </div>
       

@@ -47,6 +47,9 @@ export default function CategoryPageClientUI({ pageTitle, subtitle, items, seoCo
                          date={job.date}
                          isNew={job.isNew}
                          isImportant={idx < 3 && searchTerm === ''} // Only highlight first 3 if not actively searching
+                         states={job.states}
+                         qualifications={job.qualifications}
+                         department={job.department}
                       />
                   ))}
                </div>

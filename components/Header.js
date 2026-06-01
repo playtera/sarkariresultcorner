@@ -56,10 +56,10 @@ const Header = () => {
   const navLinks = [
     { name: 'Home', href: '/', icon: <Home size={18} /> },
     { name: 'Jobs', href: '/latest-jobs', icon: <Briefcase size={18} /> },
-    { name: 'Results', href: '/result', icon: <CheckCircle size={18} /> },
+    { name: 'Results', href: '/sarkari-result-2026', icon: <CheckCircle size={18} /> },
     { name: 'Admit Card', href: '/admit-cards', icon: <FileText size={18} /> },
     { name: 'Answer Key', href: '/answer-key', icon: <GraduationCap size={18} /> },
-    { name: 'Safe Score 🔮', href: '/predictor', icon: <GraduationCap size={18} /> },
+    { name: 'Safe Score 🔮', href: '/sarkari-rank-predictor', icon: <GraduationCap size={18} /> },
   ];
 
   return (

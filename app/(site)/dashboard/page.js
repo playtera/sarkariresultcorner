@@ -122,7 +122,7 @@ export default function Home() {
             title="Result" 
             icon={<CheckCircle size={20} />} 
             items={currentResults} 
-            viewMoreLink="/result"
+            viewMoreLink="/sarkari-result-2026"
             color="success"
           />
           <CategoryList 

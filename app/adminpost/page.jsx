@@ -3,15 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, FileText, CheckCircle, GraduationCap, RefreshCw, CheckCircle2 } from 'lucide-react';
 import CategoryList from '@/components/CategoryList';
-import { client } from '@/lib/sanity/client';
+import { supabase } from '@/lib/supabase';
 
 export default function AdminPost() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [sanityStatusMap, setSanityStatusMap] = useState({});
-  const [checkingSanity, setCheckingSanity] = useState(false);
-  const [totalSanityPosts, setTotalSanityPosts] = useState(0);
+  const [supabaseStatusMap, setSupabaseStatusMap] = useState({});
+  const [checkingSupabase, setCheckingSupabase] = useState(false);
+  const [countsMap, setCountsMap] = useState({ admitCard: 0, answerKey: 0, result: 0, admission: 0, post: 0, total: 0 });
 
   const fetchData = async (refresh = false) => {
     setLoading(true);
@@ -34,8 +34,10 @@ export default function AdminPost() {
   };
 
   const totalLinks = data.reduce((acc, cat) => acc + cat.items.length, 0);
-  const liveInSanityCount = Object.keys(sanityStatusMap).length;
-  const pendingCount = totalLinks - liveInSanityCount;
+  
+  // A post is considered fully synced if it is tracked in Supabase
+  const totalSyncedCount = Object.keys(supabaseStatusMap).length;
+  const pendingCount = totalLinks - totalSyncedCount;
 
   useEffect(() => {
     fetchData();
@@ -43,41 +45,37 @@ export default function AdminPost() {
 
   useEffect(() => {
     if (data.length > 0) {
-      checkSanityBatch();
+      checkSupabaseBatch();
     }
   }, [data]);
 
-  const checkSanityBatch = async () => {
-    setCheckingSanity(true);
-    const slugs = [];
-    data.forEach(cat => {
-      cat.items.forEach(item => {
-        let slug = item.link;
-        if (slug.startsWith('/')) slug = slug.slice(1);
-        if (slug && slugs.length < 1000) slugs.push(slug);
-      });
-    });
-
+  const checkSupabaseBatch = async () => {
+    setCheckingSupabase(true);
     try {
-      const totalCountQuery = `count(*[_type == "post"])`;
-      const slugsQuery = `*[_type == "post" && slug.current in $slugs].slug.current`;
-
-      const [totalCount, existingSlugs] = await Promise.all([
-        client.fetch(totalCountQuery),
-        slugs.length > 0 ? client.fetch(slugsQuery, { slugs }) : Promise.resolve([])
-      ]);
-
-      setTotalSanityPosts(totalCount);
-
+      const res = await fetch('/api/publish');
+      const json = await res.json();
       const map = {};
-      existingSlugs.forEach(slug => {
-        map[slug] = true;
-      });
-      setSanityStatusMap(map);
+      if (json.success) {
+        if (json.publishedSlugs) {
+          json.publishedSlugs.forEach(slug => {
+            const clean = slug.replace(/^\//, '').trim();
+            if (clean) map[clean] = true;
+          });
+        }
+        setSupabaseStatusMap(map);
+        setCountsMap({
+          admitCard: json.admitCardSlugs ? json.admitCardSlugs.length : 0,
+          answerKey: json.answerKeySlugs ? json.answerKeySlugs.length : 0,
+          result: json.resultSlugs ? json.resultSlugs.length : 0,
+          admission: json.admissionSlugs ? json.admissionSlugs.length : 0,
+          post: json.postSlugs ? json.postSlugs.length : 0,
+          total: json.publishedSlugs ? json.publishedSlugs.length : 0
+        });
+      }
     } catch (err) {
-      console.error("Batch sanity check failed", err);
+      console.error("Batch Supabase checking failed:", err);
     } finally {
-      setCheckingSanity(false);
+      setCheckingSupabase(false);
     }
   };
 
@@ -102,12 +100,14 @@ export default function AdminPost() {
   const getLinkForCategory = (title) => {
     const t = title.toLowerCase().trim();
     if (t === 'latest jobs') return '/latest-jobs';
-    if (t === 'result' || t === 'results') return '/result';
+    if (t === 'result' || t === 'results') return '/sarkari-result-2026';
     if (t === 'admit card' || t === 'admit cards') return '/admit-cards';
     if (t === 'answer key') return '/answer-key';
     if (t === 'admission') return '/admission';
     return "/" + t.replace(/\s+/g, '-');
   };
+
+  const isBusyChecking = checkingSupabase;
 
   return (
     <div className="home-container">
@@ -125,27 +125,60 @@ export default function AdminPost() {
               <span className="stat-value">{totalLinks}</span>
               <span className="stat-label">Sitemap Links</span>
             </div>
-            <div className="stat-card info">
-              <span className="stat-value">{totalSanityPosts}</span>
-              <span className="stat-label">Total in Sanity</span>
-            </div>
-            <div className="stat-card success">
-              <span className="stat-value">{liveInSanityCount}</span>
-              <span className="stat-label">Synced (Sitemap 2)</span>
+             <div className="stat-card success">
+              <span className="stat-value">{totalSyncedCount}</span>
+              <span className="stat-label">Added / Synced</span>
+              <div className="category-breakdown">
+                <div className="breakdown-item">
+                  <div className="breakdown-label-group">
+                    <span className="breakdown-dot admit"></span>
+                    <span className="breakdown-label">Admit Cards:</span>
+                  </div>
+                  <span className="breakdown-val">{countsMap.admitCard}</span>
+                </div>
+                <div className="breakdown-item">
+                  <div className="breakdown-label-group">
+                    <span className="breakdown-dot answer"></span>
+                    <span className="breakdown-label">Answer Keys:</span>
+                  </div>
+                  <span className="breakdown-val">{countsMap.answerKey}</span>
+                </div>
+                <div className="breakdown-item">
+                  <div className="breakdown-label-group">
+                    <span className="breakdown-dot result"></span>
+                    <span className="breakdown-label">Results:</span>
+                  </div>
+                  <span className="breakdown-val">{countsMap.result}</span>
+                </div>
+                <div className="breakdown-item">
+                  <div className="breakdown-label-group">
+                    <span className="breakdown-dot admission"></span>
+                    <span className="breakdown-label">Admissions:</span>
+                  </div>
+                  <span className="breakdown-val">{countsMap.admission}</span>
+                </div>
+                <div className="breakdown-item">
+                  <div className="breakdown-label-group">
+                    <span className="breakdown-dot post"></span>
+                    <span className="breakdown-label">Posts:</span>
+                  </div>
+                  <span className="breakdown-val">{countsMap.post}</span>
+                </div>
+              </div>
             </div>
             <div className="stat-card warning">
               <span className="stat-value">{pendingCount}</span>
-              <span className="stat-label">Pending (Sitemap 2)</span>
+              <span className="stat-label">Pending Updates</span>
             </div>
           </div>
 
           <button 
             className="sync-btn" 
-            onClick={() => fetchData(true)}
-            disabled={loading}
+            onClick={() => { fetchData(true); }}
+            disabled={loading || isBusyChecking}
           >
-            <RefreshCw size={18} className={loading || checkingSanity ? 'spin' : ''} />
-            {loading ? 'Syncing...' : checkingSanity ? 'Checking Sanity...' : 'Sync Latest Data'}
+            <RefreshCw size={18} className={loading || isBusyChecking ? 'spin' : ''} />
+            {loading ? 'Syncing...' : isBusyChecking ? 'Checking Statuses...' : 'Sync Latest Data'}
           </button>
         </div>
 
@@ -174,7 +207,7 @@ export default function AdminPost() {
                     link: item.link.startsWith('/') 
                       ? `/adminpost${item.link}` 
                       : item.link,
-                    sanityExists: !!sanityStatusMap[slug]
+                    sanityExists: !!supabaseStatusMap[slug]
                   };
                 })}
                 viewMoreLink={getLinkForCategory(category.title)}
@@ -233,7 +266,7 @@ export default function AdminPost() {
         
         .stats-grid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(3, 1fr);
           gap: 1rem;
           max-width: 800px;
           margin: 0 auto 2rem;
@@ -280,6 +313,68 @@ export default function AdminPost() {
           background: rgba(245, 158, 11, 0.05);
         }
         .stat-card.warning .stat-value { color: #f59e0b; }
+
+        .category-breakdown {
+          margin-top: 0.75rem;
+          border-top: 1px solid rgba(16, 185, 129, 0.15);
+          padding-top: 0.75rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.4rem;
+        }
+
+        .breakdown-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 0.775rem;
+          color: #94a3b8;
+        }
+
+        .breakdown-label-group {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        .breakdown-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          display: inline-block;
+          box-shadow: 0 0 8px currentColor;
+        }
+
+        .breakdown-dot.admit {
+          background-color: #f59e0b;
+          color: rgba(245, 158, 11, 0.6);
+        }
+
+        .breakdown-dot.answer {
+          background-color: #3b82f6;
+          color: rgba(59, 130, 246, 0.6);
+        }
+
+        .breakdown-dot.result {
+          background-color: #10b981;
+          color: rgba(16, 185, 129, 0.6);
+        }
+
+        .breakdown-dot.admission {
+          background-color: #14b8a6;
+          color: rgba(20, 184, 166, 0.6);
+        }
+
+        .breakdown-dot.post {
+          background-color: #a855f7;
+          color: rgba(168, 85, 247, 0.6);
+        }
+
+        .breakdown-val {
+          font-weight: 700;
+          color: #f8fafc;
+          font-variant-numeric: tabular-nums;
+        }
 
         .dashboard-grid {
           display: grid;

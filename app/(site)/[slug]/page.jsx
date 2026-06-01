@@ -43,7 +43,7 @@ function CutOffCTABanner({ title }) {
         </p>
       </div>
       <a 
-        href={`/predictor?exam=${examKey}`}
+        href={`/sarkari-rank-predictor?exam=${examKey}`}
         className="hover-glow"
         style={{
           padding: '0.85rem 1.75rem',
@@ -101,8 +101,14 @@ export async function generateMetadata({ params }) {
         images: [shareImage],
       },
       robots: {
-        index: false,
-        follow: false,
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+        }
       }
     }
   } catch (e) {
@@ -111,17 +117,47 @@ export async function generateMetadata({ params }) {
 }
 
 // Helper to intelligently analyze and tag table content based on word density
-function enhanceScrapedHtml(html, inlineLink, allLinks) {
+function enhanceScrapedHtml(html, inlineLink, allLinks, trendingLinks, mainImageUrl, title) {
   if (!html) return html;
   try {
     const $ = cheerio.load(html, null, false); // Load as fragment
+
+    // Inject centered main image after the first paragraph (if mainImageUrl is provided)
+    if (mainImageUrl) {
+      const imgHtml = `
+        <div class="in-post-thumbnail" style="text-align: center; margin: 25px auto; width: 100%; max-width: 800px; padding: 0 15px;">
+          <img 
+            src="${mainImageUrl}" 
+            alt="${title || 'Post Image'}" 
+            style="max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: inline-block;"
+          />
+        </div>
+      `;
+      const firstP = $('p').first();
+      if (firstP.length > 0) {
+        firstP.after(imgHtml);
+      } else {
+        $.root().prepend(imgHtml);
+      }
+    }
+
+    // 0. Convert any scraped <h1> tags to <h2> to avoid multiple H1 tags on the page (SEO Best Practice)
+    $('h1').each((_, el) => {
+      const $el = $(el);
+      const attrs = $el.attr() || {};
+      const $h2 = $('<h2></h2>').html($el.html());
+      for (const [key, val] of Object.entries(attrs)) {
+        $h2.attr(key, val);
+      }
+      $el.replaceWith($h2);
+    });
 
     // 1. Dynamic Contextual Keyword Linking (AdSense-Safe)
     const keywordMap = [
       { words: ['sarkari result', 'sarakari result', 'sarkariresult', 'sarakariresult'], link: '/' },
       { words: ['latest jobs'], link: '/latest-jobs' },
       { words: ['admit card'], link: '/admit-cards' },
-      { words: ['result 2026'], link: '/result' }
+      { words: ['result 2026'], link: '/sarkari-result-2026' }
     ];
 
     // Only link the very top recruitment boards to keep it clean
@@ -197,7 +233,7 @@ function enhanceScrapedHtml(html, inlineLink, allLinks) {
     // 1. Remove common WordPress blocks and specific classes for related/latest posts
     $('.wp-block-latest-posts, .related-posts, .wp-block-latest-posts__list, .sharedaddy, .author-box').remove();
 
-    // 2. Remove any headings or sections that contain "Latest Posts", "Related Posts", or social CTAs
+    // 2. Remove any headings or sections that contain "Latest Posts", "Related Posts", or social CTAs (Safe Removal)
     $('h2, h3, h4, p, div, strong, td, th, a').each((_, el) => {
       const text = $(el).text().trim().toLowerCase();
       const unwantedKeywords = [
@@ -210,6 +246,11 @@ function enhanceScrapedHtml(html, inlineLink, allLinks) {
       ];
 
       if (unwantedKeywords.some(keyword => text.includes(keyword))) {
+        // NEVER remove table or elements inside a table cell
+        if ($(el).closest('td, th, table').length > 0) {
+          return; // Skip table cells entirely to preserve important dates, fees, and links
+        }
+        
         const $table = $(el).closest('table');
         if ($table.length > 0) $table.remove();
         else {
@@ -328,6 +369,48 @@ function enhanceScrapedHtml(html, inlineLink, allLinks) {
       });
     });
 
+    // 5. Inject "Plan B Alternatives" right before the FAQ section if trendingLinks is provided
+    if (trendingLinks && trendingLinks.length > 0) {
+      const planBLinks = trendingLinks.slice(0, 4);
+      let planBHtml = `
+        <div class="sarkari-planb-card" style="margin: 30px 0;">
+          <h3 class="sarkari-planb-title"><span style="font-size: 1.2rem; margin-right: 5px;">🚀</span> Agar Select Na Hue toh Plan B?</h3>
+          <p class="sarkari-planb-desc">
+            Sarkari Result ki race me kabhi bhi sirf 1 vacancy ke bharose na baithein! Agar isme targeted score nahi banta, toh niche diye gaye <strong>Alternate Jobs</strong> ka syllabus lagbhag same hai, inki details zaroor check karein:
+          </p>
+          <div class="sarkari-planb-grid">
+      `;
+
+      planBLinks.forEach(item => {
+        const cleanTitle = item.title.split(' - ')[0];
+        planBHtml += `
+          <a href="${item.link}" class="sarkari-planb-item">
+            <span>🚀</span>
+            <span style="overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-align: left;">${cleanTitle}</span>
+          </a>
+        `;
+      });
+
+      planBHtml += `
+          </div>
+        </div>
+      `;
+
+      // Find the FAQ section container (.faq-data, or h3:contains("FAQ"), etc.)
+      const faqSection = $('.faq-data, h3:contains("FAQ"), h3:contains("Frequently Asked Questions"), h2:contains("FAQ"), .visible-faq-section').first();
+      if (faqSection.length > 0) {
+        faqSection.before(planBHtml);
+      } else {
+        // Fallback: Append before the last child or after the last table
+        const lastTable = $('table').last().closest('.table-wrapper');
+        if (lastTable.length > 0) {
+          lastTable.after(planBHtml);
+        } else {
+          $.root().append(planBHtml);
+        }
+      }
+    }
+
     return $.html();
   } catch (e) {
     console.error("Error enhancing HTML:", e);
@@ -372,9 +455,36 @@ export default async function PostPage({ params }) {
     notFound();
   }
 
+  // Parse rawPostJson if present
+  if (post.rawPostJson) {
+    try {
+      const parsed = JSON.parse(post.rawPostJson.trim());
+      if (parsed.postName) {
+        post.title = parsed.postName;
+      }
+      if (parsed.contentHtml) {
+        post.htmlBody = parsed.contentHtml;
+      }
+      if (parsed.toolkit) {
+        post.toolkit = parsed.toolkit;
+      }
+    } catch (e) {
+      console.error("Failed to parse rawPostJson in PostPage:", e);
+    }
+  }
+
+  let mainImageUrl = null;
+  if (post.mainImage) {
+    try {
+      mainImageUrl = urlFor(post.mainImage).width(800).url();
+    } catch (err) {
+      console.error("Failed to generate mainImageUrl:", err);
+    }
+  }
+
   // Transform HTML body to add smart layout classes and inject internal links
   if (post.htmlBody) {
-    post.htmlBody = enhanceScrapedHtml(post.htmlBody, inlineLink, allLinks);
+    post.htmlBody = enhanceScrapedHtml(post.htmlBody, inlineLink, allLinks, trendingLinks, mainImageUrl, post.title);
   }
 
   if (post.isFromScraper) {
@@ -451,24 +561,7 @@ function ScrapedPostUI({ post, slug, inlineLink, trendingLinks }) {
 
 
 
-        {/* Quick Highlights / At a Glance - Enhanced with better data points */}
-        <div className="highlights-card" style={{
-          margin: '20px',
-          padding: '20px',
-          background: 'rgba(59, 130, 246, 0.05)',
-          border: '1px dashed var(--primary)',
-          borderRadius: '12px'
-        }}>
-          <h2 style={{ fontSize: '1.2rem', color: 'var(--primary)', marginBottom: '15px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            ⚡ Quick Summary: {post.title.split(' - ')[0]}
-          </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '15px' }}>
-            <div className="h-item"><strong>📌 Category:</strong> Govt Jobs 2026</div>
-            <div className="h-item"><strong>✅ Post Type:</strong> Verified Notification</div>
-            <div className="h-item"><strong>🔗 Apply Mode:</strong> Online / Official Portal</div>
-            <div className="h-item"><strong>📢 Help:</strong> join Telegram @SarkariResultCorner</div>
-          </div>
-        </div>
+
 
 
         {/* Main Content Area (Scraped Tables) */}
@@ -605,45 +698,8 @@ function SanityPostUI({ post, slug, schemaData, inlineLink, trendingLinks }) {
 
 
 
-        {/* Quick Highlights / At a Glance - Enhanced with better data points */}
-        <div className="highlights-card" style={{
-          margin: '20px',
-          padding: '20px',
-          background: 'rgba(59, 130, 246, 0.05)',
-          border: '1px dashed var(--primary)',
-          borderRadius: '12px'
-        }}>
-          <h2 style={{ fontSize: '1.2rem', color: 'var(--primary)', marginBottom: '15px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            ⚡ Quick Summary: {post.title.split(' - ')[0]}
-          </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '15px' }}>
-            <div className="h-item"><strong>📌 Category:</strong> Govt Jobs 2026</div>
-            <div className="h-item"><strong>✅ Post Type:</strong> Verified Notification</div>
-            <div className="h-item"><strong>🔗 Apply Mode:</strong> Online / Official Portal</div>
-            <div className="h-item"><strong>📢 Help:</strong> join Telegram @SarkariResultCorner</div>
-          </div>
-        </div>
 
 
-        {/* Featured Image - Optimized Full Size */}
-        {post.mainImage && (
-          <div style={{ textAlign: 'center', padding: '15px', borderBottom: '1px solid var(--border)', background: 'var(--card)' }}>
-            <Image
-              src={urlFor(post.mainImage).width(1200).url()}
-              alt={post.title}
-              width={1200}
-              height={675}
-              priority
-              style={{
-                width: '100%',
-                height: 'auto',
-                borderRadius: '12px',
-                border: '1px solid var(--border)',
-                boxShadow: 'var(--shadow-sm)'
-              }}
-            />
-          </div>
-        )}
 
         {/* Short Information Section */}
         {post.body && (

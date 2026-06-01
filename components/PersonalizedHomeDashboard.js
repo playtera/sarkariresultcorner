@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { User, ShieldCheck, MapPin, GraduationCap, Calendar, Sliders, ChevronDown, Check, RefreshCw, Sparkles, Filter, X } from 'lucide-react';
+import { User, ShieldCheck, MapPin, GraduationCap, Calendar, Sliders, ChevronDown, Check, RefreshCw, Sparkles, Filter, X, Briefcase } from 'lucide-react';
 import CategoryList from '@/components/CategoryList';
 import styles from './HomeDashboard.module.css';
 
-const STATES = ['All India', 'Delhi', 'Uttar Pradesh (UP)', 'Bihar', 'Rajasthan', 'Madhya Pradesh (MP)', 'Haryana', 'Punjab', 'Bihar'];
+const STATES = ['All India', 'Delhi', 'Uttar Pradesh (UP)', 'Bihar', 'Rajasthan', 'Madhya Pradesh (MP)', 'Haryana', 'Punjab', 'Jharkhand', 'Uttarakhand', 'Chhattisgarh', 'West Bengal'];
 const QUALIFICATIONS = ['10th Pass', '12th Pass (10+2)', 'Graduate', 'Post Graduate', 'B.E. / B.Tech', 'Diploma', 'ITI'];
 const CATEGORIES = ['General (UR)', 'OBC', 'SC', 'ST', 'EWS'];
+const DEPARTMENTS = ['All Departments', 'SSC', 'Railway (RRB)', 'UPSC', 'Banking (IBPS/SBI)', 'Defense (Navy/Army/Airforce)', 'State Police', 'Teaching / Education', 'Other'];
 
 export default function PersonalizedHomeDashboard({ initialData }) {
   const [profile, setProfile] = useState(null);
@@ -19,6 +20,7 @@ export default function PersonalizedHomeDashboard({ initialData }) {
   const [state, setState] = useState('All India');
   const [qualification, setQualification] = useState('Graduate');
   const [category, setCategory] = useState('General (UR)');
+  const [department, setDepartment] = useState('All Departments');
   const [dob, setDob] = useState('');
   
   const [isLoading, setIsLoading] = useState(false);
@@ -36,6 +38,7 @@ export default function PersonalizedHomeDashboard({ initialData }) {
         setState(parsed.state || 'All India');
         setQualification(parsed.qualification || 'Graduate');
         setCategory(parsed.category || 'General (UR)');
+        setDepartment(parsed.department || 'All Departments');
         setDob(parsed.dob || '');
         setActiveTab('matched'); // Default to personalized if logged in!
       } catch (e) {
@@ -56,6 +59,7 @@ export default function PersonalizedHomeDashboard({ initialData }) {
       state,
       qualification,
       category,
+      department,
       dob
     };
 
@@ -92,54 +96,94 @@ export default function PersonalizedHomeDashboard({ initialData }) {
     setState('All India');
     setQualification('Graduate');
     setCategory('General (UR)');
+    setDepartment('All Departments');
     setDob('');
     setActiveTab('all');
   };
 
   // Helper keyword matcher
-  const isJobMatching = (jobTitle, userProfile) => {
+  const isJobMatching = (item, userProfile) => {
     if (!userProfile) return true;
-    const title = jobTitle.toLowerCase();
-    const q = userProfile.qualification.toLowerCase();
-    const st = userProfile.state.toLowerCase();
-
-    let matchesQual = false;
-    let matchesState = false;
-
-    // 1. Qualification match
-    if (q.includes('10th')) {
-      matchesQual = title.includes('10th') || title.includes('matric') || title.includes('high school') || title.includes('constable') || title.includes('gd');
-    } else if (q.includes('12th') || q.includes('10+2') || q.includes('inter')) {
-      matchesQual = title.includes('12th') || title.includes('10+2') || title.includes('inter') || title.includes('constable') || title.includes('ssc gd') || title.includes('chsl') || title.includes('stenographer') || title.includes('matric') || title.includes('10th');
+    
+    // 1. Domicile State Filter
+    const userState = userProfile.state;
+    let matchesState = true;
+    
+    if (item.states && item.states.length > 0) {
+      matchesState = item.states.includes('All India') || item.states.includes(userState);
     } else {
-      // Graduates & higher are eligible for almost everything!
-      matchesQual = true;
+      // Fallback to title fuzzy match for backward compatibility
+      const title = (item.title || '').toLowerCase();
+      const st = userState.toLowerCase();
+      if (st.includes('all india')) {
+        matchesState = true;
+      } else {
+        const stateKeywords = {
+          'delhi': ['delhi', 'dsssb', 'drdo', 'drtc'],
+          'uttar pradesh (up)': ['up ', 'upsssc', 'uppsc', 'uttar pradesh', 'allahabad'],
+          'bihar': ['bihar', 'bssc', 'bpsc', 'patna'],
+          'rajasthan': ['rajasthan', 'rpsc', 'rsmssb', 'jaipur'],
+          'madhya pradesh (mp)': ['mp ', 'mppsc', 'vyapam', 'bhopal'],
+          'haryana': ['haryana', 'hssc', 'hpsc'],
+          'punjab': ['punjab', 'psssb', 'ppsc']
+        };
+        const cleanStateName = st.replace(/\(up\)|\(mp\)/g, '').trim();
+        const keywords = stateKeywords[st] || [cleanStateName];
+        
+        // Central/National institutions and exams match for everyone
+        const isCentralJob = title.includes('ssc') || title.includes('railway') || title.includes('rrb') || title.includes('upsc') || title.includes('navy') || title.includes('army') || title.includes('airforce') || title.includes('ibps') || title.includes('sbi') || title.includes('lic') || title.includes('cgl') || title.includes('chsl');
+        matchesState = keywords.some(kw => title.includes(kw)) || isCentralJob;
+      }
     }
 
-    // 2. State Domicile match
-    if (st.includes('all india')) {
-      matchesState = true;
+    // 2. Qualification Filter
+    const userQual = userProfile.qualification;
+    let matchesQual = true;
+    
+    if (item.qualifications && item.qualifications.length > 0) {
+      matchesQual = item.qualifications.includes(userQual);
     } else {
-      const stateKeywords = {
-        'delhi': ['delhi', 'dsssb', 'drdo', 'drtc'],
-        'uttar pradesh (up)': ['up ', 'upsssc', 'uppsc', 'uttar pradesh', 'allahabad'],
-        'bihar': ['bihar', 'bssc', 'bpsc', 'patna'],
-        'rajasthan': ['rajasthan', 'rpsc', 'rsmssb', 'jaipur'],
-        'madhya pradesh (mp)': ['mp ', 'mppsc', 'vyapam', 'bhopal'],
-        'haryana': ['haryana', 'hssc', 'hpsc'],
-        'punjab': ['punjab', 'psssb', 'ppsc']
-      };
+      // Fallback to title fuzzy match for backward compatibility
+      const title = (item.title || '').toLowerCase();
+      const q = userQual.toLowerCase();
+      if (q.includes('10th')) {
+        matchesQual = title.includes('10th') || title.includes('matric') || title.includes('high school') || title.includes('constable') || title.includes('gd');
+      } else if (q.includes('12th') || q.includes('10+2') || q.includes('inter')) {
+        matchesQual = title.includes('12th') || title.includes('10+2') || title.includes('inter') || title.includes('constable') || title.includes('ssc gd') || title.includes('chsl') || title.includes('stenographer') || title.includes('matric') || title.includes('10th');
+      } else {
+        // Graduates & higher are eligible for almost everything!
+        matchesQual = true;
+      }
+    }
 
-      const cleanStateName = st.replace(/\(up\)|\(mp\)/g, '').trim();
-      const keywords = stateKeywords[st] || [cleanStateName];
+    // 3. Preferred Department Filter
+    const userDept = userProfile.department || 'All Departments';
+    let matchesDept = true;
+    
+    if (userDept !== 'All Departments') {
+      const title = (item.title || '').toLowerCase();
+      const deptLower = userDept.toLowerCase();
       
-      // Central/National institutions and exams match for everyone
-      const isCentralJob = title.includes('ssc') || title.includes('railway') || title.includes('rrb') || title.includes('upsc') || title.includes('navy') || title.includes('army') || title.includes('airforce') || title.includes('ibps') || title.includes('sbi') || title.includes('lic') || title.includes('cgl') || title.includes('chsl');
-
-      matchesState = keywords.some(kw => title.includes(kw)) || isCentralJob;
+      if (deptLower.includes('ssc')) {
+        matchesDept = title.includes('ssc') || title.includes('staff selection') || item.department === 'ssc';
+      } else if (deptLower.includes('railway') || deptLower.includes('rrb')) {
+        matchesDept = title.includes('railway') || title.includes('rrb') || item.department === 'rrb';
+      } else if (deptLower.includes('upsc')) {
+        matchesDept = title.includes('upsc') || title.includes('union public') || item.department === 'upsc';
+      } else if (deptLower.includes('banking') || deptLower.includes('ibps') || deptLower.includes('sbi')) {
+        matchesDept = title.includes('bank') || title.includes('ibps') || title.includes('sbi') || title.includes('clerk') || title.includes('po ');
+      } else if (deptLower.includes('defense') || deptLower.includes('navy') || deptLower.includes('army')) {
+        matchesDept = title.includes('navy') || title.includes('army') || title.includes('airforce') || title.includes('defence') || title.includes('nda') || title.includes('cds');
+      } else if (deptLower.includes('police')) {
+        matchesDept = title.includes('police') || title.includes('constable') || title.includes(' si ') || title.includes('sub inspector');
+      } else if (deptLower.includes('teaching') || deptLower.includes('education')) {
+        matchesDept = title.includes('teacher') || title.includes('teaching') || title.includes('school') || title.includes('tgt') || title.includes('pgt') || title.includes('b.ed') || title.includes('d.el.ed');
+      } else {
+        matchesDept = true;
+      }
     }
 
-    return matchesQual && matchesState;
+    return matchesState && matchesQual && matchesDept;
   };
 
   // Filter Categories & Items based on match criteria
@@ -148,7 +192,7 @@ export default function PersonalizedHomeDashboard({ initialData }) {
     if (!profile || activeTab === 'all') return initialData;
 
     return initialData.map(category => {
-      const filteredItems = (category.items || []).filter(item => isJobMatching(item.title, profile));
+      const filteredItems = (category.items || []).filter(item => isJobMatching(item, profile));
       return {
         ...category,
         items: filteredItems
@@ -163,7 +207,7 @@ export default function PersonalizedHomeDashboard({ initialData }) {
     initialData.forEach(cat => {
       if (cat.items) {
         cat.items.forEach(item => {
-          if (isJobMatching(item.title, profile)) count++;
+          if (isJobMatching(item, profile)) count++;
         });
       }
     });
@@ -173,12 +217,25 @@ export default function PersonalizedHomeDashboard({ initialData }) {
   const getLinkForCategory = (title) => {
     const t = title.toLowerCase().trim();
     if (t === 'latest jobs') return '/latest-jobs';
-    if (t === 'result' || t === 'results') return '/result';
+    if (t === 'result' || t === 'results') return '/sarkari-result-2026';
     if (t === 'admit card' || t === 'admit cards') return '/admit-cards';
     if (t === 'answer key') return '/answer-key';
     if (t === 'admission') return '/admission';
     return "/" + t.replace(/\s+/g, '-');
   };
+
+  const latestJobs = processedCategories.find(c => c.title === "Latest Jobs");
+  const pendingUpdates = processedCategories.find(c => c.title === "Pending Updates (Link Active Soon)");
+  const results = processedCategories.find(c => c.title === "Result");
+  const admitCards = processedCategories.find(c => c.title === "Admit Card");
+  const answerKeys = processedCategories.find(c => c.title === "Answer Key");
+  const others = processedCategories.filter(c => 
+    c.title !== "Latest Jobs" && 
+    c.title !== "Pending Updates (Link Active Soon)" && 
+    c.title !== "Result" && 
+    c.title !== "Admit Card" && 
+    c.title !== "Answer Key"
+  );
 
   return (
     <div className={styles.dashboardWrapper}>
@@ -198,6 +255,8 @@ export default function PersonalizedHomeDashboard({ initialData }) {
                 <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><GraduationCap size={14} /> {profile.qualification}</span>
                 <span>•</span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><MapPin size={14} /> {profile.state}</span>
+                <span>•</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><Briefcase size={14} /> {profile.department}</span>
                 <span>•</span>
                 <span style={{ color: 'var(--success)', fontWeight: 'bold' }}>{matchedJobsCount} Relevant Job Alerts Matching Profile</span>
               </p>
@@ -278,16 +337,76 @@ export default function PersonalizedHomeDashboard({ initialData }) {
         </div>
       )}
 
-      {/* Main Grid display */}
+      {/* Full-Width Top Section: Latest Jobs */}
+      {latestJobs && (
+        <div style={{ width: '100%', marginBottom: '2.5rem' }}>
+          <CategoryList
+            title={latestJobs.title}
+            icon={<Sliders size={18} />}
+            items={latestJobs.items.slice(0, 8)}
+            viewMoreLink={getLinkForCategory(latestJobs.title)}
+            color="primary"
+            isFullWidth={true}
+          />
+        </div>
+      )}
+
+      {/* Full-Width Top Section: Pending Updates */}
+      {pendingUpdates && (
+        <div style={{ width: '100%', marginBottom: '2rem' }}>
+          <CategoryList
+            title={pendingUpdates.title}
+            icon={<Sparkles size={18} />}
+            items={pendingUpdates.items.slice(0, 8)}
+            viewMoreLink={getLinkForCategory(pendingUpdates.title)}
+            color="warning"
+            isFullWidth={true}
+          />
+        </div>
+      )}
+
+      {/* Bottom Grid display: 3 columns for Admit Card, Answer Key, and Results */}
       <div className={styles.dashboardGrid}>
-        {processedCategories.map((category, index) => (
+        {admitCards && (
+          <CategoryList
+            title={admitCards.title}
+            icon={<Sparkles size={18} />}
+            items={admitCards.items.slice(0, 8)}
+            viewMoreLink={getLinkForCategory(admitCards.title)}
+            color="warning"
+            hideMeta={true}
+          />
+        )}
+        {answerKeys && (
+          <CategoryList
+            title={answerKeys.title}
+            icon={<Sparkles size={18} />}
+            items={answerKeys.items.slice(0, 8)}
+            viewMoreLink={getLinkForCategory(answerKeys.title)}
+            color="info"
+            hideMeta={true}
+          />
+        )}
+        {results && (
+          <CategoryList
+            title={results.title}
+            icon={<Sparkles size={18} />}
+            items={results.items.slice(0, 8)}
+            viewMoreLink={getLinkForCategory(results.title)}
+            color="success"
+            hideMeta={true}
+          />
+        )}
+        
+        {/* Render any other categories inside the bottom grid */}
+        {others.map((category, index) => (
           <CategoryList
             key={index}
             title={category.title}
-            icon={category.title.toLowerCase().includes('job') ? <Sliders size={18} /> : <Sparkles size={18} />}
+            icon={<Sparkles size={18} />}
             items={category.items.slice(0, 8)}
             viewMoreLink={getLinkForCategory(category.title)}
-            color={category.title.toLowerCase().includes('result') ? 'success' : category.title.toLowerCase().includes('admit') ? 'warning' : 'primary'}
+            color="primary"
           />
         ))}
       </div>
@@ -314,7 +433,7 @@ export default function PersonalizedHomeDashboard({ initialData }) {
             <h3 style={{ fontSize: '1.5rem', color: 'white', fontWeight: 800, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
               🎯 Personalize Your Feed
             </h3>
-
+ 
             <form onSubmit={handleSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <div>
                 <label style={{ display: 'block', marginBottom: '0.4rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--foreground-muted)' }}>Enter Name</label>
@@ -327,7 +446,7 @@ export default function PersonalizedHomeDashboard({ initialData }) {
                   style={{ width: '100%', padding: '0.85rem', borderRadius: '0.75rem', background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'white', outline: 'none' }}
                 />
               </div>
-
+ 
               <div>
                 <label style={{ display: 'block', marginBottom: '0.4rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--foreground-muted)' }}>Mobile Number (Optional - for cloud sync)</label>
                 <input 
@@ -363,15 +482,28 @@ export default function PersonalizedHomeDashboard({ initialData }) {
                 </div>
               </div>
 
-              <div>
-                <label style={{ display: 'block', marginBottom: '0.4rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--foreground-muted)' }}>Category</label>
-                <select 
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  style={{ width: '100%', padding: '0.85rem', borderRadius: '0.75rem', background: '#16161d', border: '1px solid var(--border)', color: 'white', outline: 'none' }}
-                >
-                  {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
-                </select>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div>
+                  <label style={{ display: 'block', marginBottom: '0.4rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--foreground-muted)' }}>Category</label>
+                  <select 
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    style={{ width: '100%', padding: '0.85rem', borderRadius: '0.75rem', background: '#16161d', border: '1px solid var(--border)', color: 'white', outline: 'none' }}
+                  >
+                    {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', marginBottom: '0.4rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--foreground-muted)' }}>Preferred Dept</label>
+                  <select 
+                    value={department}
+                    onChange={(e) => setDepartment(e.target.value)}
+                    style={{ width: '100%', padding: '0.85rem', borderRadius: '0.75rem', background: '#16161d', border: '1px solid var(--border)', color: 'white', outline: 'none' }}
+                  >
+                    {DEPARTMENTS.map(d => <option key={d} value={d}>{d}</option>)}
+                  </select>
+                </div>
               </div>
 
               <button 

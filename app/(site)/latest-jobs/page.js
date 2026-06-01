@@ -1,11 +1,7 @@
 import React from 'react';
 import { connection } from 'next/server';
-import * as cheerio from 'cheerio';
-import dbConnect from '@/lib/db';
-import SiteCache from '@/models/SiteCache';
 import LatestJobsSEO from '@/components/LatestJobsSEO';
 import CategoryPageClientUI from '@/components/CategoryPageClientUI';
-
 
 export const metadata = {
   title: 'Latest Government Jobs 2026 - Official Vacancy Notifications | SarkariResultCorner',
@@ -18,141 +14,74 @@ export const metadata = {
 
 export default async function LatestJobsPage() {
   await connection();
-  const sourceUrl = `https://sarkariresult.com.cm/latest-jobs/`;
-  let items = [];
-  let pageTitle = 'Latest Government Jobs';
+  const pageTitle = 'Latest Government Jobs';
 
+  // 1. Query active recruitment jobs from Sanity CMS directly
+  let localJobs = [];
   try {
-    await dbConnect();
-    const cacheKey = 'page_' + sourceUrl.split('/').filter(Boolean).pop(); // e.g. 'latest-jobs'
-    const cachedEntry = await SiteCache.findOne({ key: cacheKey });
-    const sixHoursAgo = new Date(Date.now() - 6 * 60 * 60 * 1000);
-
-    if (cachedEntry && cachedEntry.lastScrapedAt > sixHoursAgo) {
-      console.log(`[PAGE CACHE HIT] ${cacheKey}`);
-      return <CategoryPageClientUI pageTitle={cachedEntry.data.pageTitle || pageTitle} subtitle="Browsing the most recently updated government job applications." items={cachedEntry.data.items} seoContent={<LatestJobsSEO />} />;
-    }
-
-    console.log(`[PAGE CACHE MISS] ${cacheKey} - Syncing...`);
-
-    const res = await fetch(sourceUrl, {
-      headers: { 'User-Agent': 'Mozilla/5.0' },
-      cache: 'no-store'
-    });
-
-    if (res.ok) {
-      const html = await res.text();
-      const $ = cheerio.load(html);
-
-      // Fetch the page header if exists
-      const headText = $('.gb-headline-text').first().text().trim();
-      if (headText && headText.toLowerCase().includes('job')) {
-          pageTitle = headText.replace(/sarkariresult\.com\.cm/gi, 'SarkariResultCorner').replace(/sarkariresult/gi, 'SarkariResultCorner');
-      }
-
-      // We scrape by explicitly iterating through every <li> item under the block lists
-      // User clarified that jobs are actually `li` elements nested inside the `.gb-container` or `.latest-posts-last-date`
-      
-      const listItems = $('.gb-container li, .latest-posts-last-date li, .wp-block-latest-posts__list li, .wp-block-latest-posts li');
-      
-      if (listItems.length > 0) {
-          listItems.each((i, el) => {
-              const $li = $(el);
-              const $link = $li.find('a').first();
-              
-              if ($link.length) {
-                  const href = $link.attr('href');
-                  let title = $link.text().trim();
-                  
-                  // The date is often the remaining text in the <li> after the link.
-                  // E.g. <li> <a href="...">UPTET</a> - Last Date: 26 April </li>
-                  let fullText = $li.text().trim();
-                  let lastDate = $li.find('.latest-posts-last-date').first().text().trim();
-                  
-                  if (!lastDate) {
-                      lastDate = fullText.replace(title, '').trim();
-                  }
-
-                  if (lastDate) {
-                      // Clean up formatting
-                      lastDate = lastDate.replace(/^[\s-â€”]+/, '').replace(/Last Date\s*[:-]?\s*/i, '').trim();
-                      if (lastDate.length > 50) {
-                          lastDate = lastDate.substring(0, 50) + '...';
-                      }
-                  }
-                  
-                  if (title && href && title.length > 5 && !title.includes('View More')) {
-                      let internalLink = href;
-                      try {
-                          const urlObj = new URL(href);
-                          if (urlObj.hostname.includes('sarkariresult')) {
-                              internalLink = urlObj.pathname.replace(/\/$/, '');
-                          }
-                      } catch(e) {}
-
-                      items.push({
-                          title: title.replace(/sarkariresult\.com\.cm/gi, 'SarkariResultCorner').replace(/sarkariresult/gi, 'SarkariResultCorner'),
-                          link: internalLink || href,
-                          lastDate: lastDate || null,
-                          isNew: i < 5,
-                      });
-                  }
-              }
-          });
-      }
-
-      // Fallback if structured cards weren't found using li (e.g., they just stacked standard <a> elements instead)
-      if (items.length === 0) {
-         $('.gb-container a').each((i, el) => {
-              const $link = $(el);
-              const href = $link.attr('href');
-              let title = $link.text().trim();
-              
-              if (title && href && title.length > 5 && !title.includes('View More')) {
-                  let internalLink = href;
-                  try {
-                      const urlObj = new URL(href);
-                      if (urlObj.hostname.includes('sarkariresult')) {
-                          internalLink = urlObj.pathname.replace(/\/$/, '');
-                      }
-                  } catch(e) {}
-                  
-                  items.push({
-                      title: title.replace(/sarkariresult/gi, 'SarkariResultCorner'),
-                      link: internalLink || href,
-                      lastDate: 'Click to view details', 
-                      isNew: i < 5
-                  });
-              }
-         });
-      }
-
-      // CACHE SAVE
-      if (items.length > 0) {
-          await SiteCache.findOneAndUpdate(
-              { key: cacheKey },
-              { key: cacheKey, data: { pageTitle, items }, lastScrapedAt: new Date() },
-              { upsert: true, returnDocument: 'after' }
-          );
-      }
-    } else if (cachedEntry) {
-         console.log(`[PAGE CACHE FALLBACK] ${cacheKey}`);
-         return <CategoryPageClientUI pageTitle={cachedEntry.data.pageTitle || pageTitle} subtitle="Browsing the most recently updated government job applications." items={cachedEntry.data.items} seoContent={<LatestJobsSEO />} />;
-    }
-  } catch (err) {
-    console.error(err);
-    // CRITICAL FALLBACK IF FETCH FAILS BADLY
-    try {
-        const fallbackKey = 'page_' + sourceUrl.split('/').filter(Boolean).pop();
-        const cachedEntry = await SiteCache.findOne({ key: fallbackKey });
-        if (cachedEntry) {
-             console.log(`[PAGE CACHE ERROR FALLBACK] ${fallbackKey}`);
-             return <CategoryPageClientUI pageTitle={cachedEntry.data.pageTitle || pageTitle} subtitle="Browsing the most recently updated government job applications." items={cachedEntry.data.items} seoContent={<LatestJobsSEO />} />;
+    const { client } = await import('@/lib/sanity/client');
+    const { groq } = await import('next-sanity');
+    
+    const query = groq`*[_type == "post" && defined(slug.current) && !(_id in path('drafts.**')) && (publishedAt == null || publishedAt <= now())] {
+      _id,
+      title,
+      "slug": slug.current,
+      _createdAt,
+      publishedAt,
+      category,
+      status
+    }`;
+    const sanityPosts = await client.fetch(query);
+    if (sanityPosts) {
+      // Helper to classify Sanity post category based on slug and title keywords
+      const getSanityPostCategory = (post) => {
+        const cat = (post.category || '').toLowerCase().trim();
+        const slug = (post.slug || '').toLowerCase().trim();
+        const title = (post.title || '').toLowerCase().trim();
+        
+        if (cat.includes('admit') || cat === 'admit_card' ||
+            slug.includes('admit') || slug.includes('card') || slug.includes('hall') || slug.includes('ticket') ||
+            title.includes('admit card') || title.includes('hall ticket') || title.includes('call letter')) {
+          return 'admit-card';
         }
-    } catch(e) {}
+        
+        if (cat.includes('answer') || cat === 'answer_key' ||
+            slug.includes('answer') || slug.includes('key') ||
+            title.includes('answer key') || title.includes('response sheet')) {
+          return 'answer-key';
+        }
+        
+        if (cat.includes('result') || slug.includes('result') || title.includes('result')) {
+          return 'result';
+        }
+        
+        return 'job';
+      };
+
+      // Filter only jobs
+      localJobs = sanityPosts.filter(post => getSanityPostCategory(post) === 'job');
+    }
+  } catch (e) {
+    console.error('[PAGE LATEST JOBS] Sanity fetch error:', e);
   }
 
-  return <CategoryPageClientUI pageTitle={pageTitle} subtitle="Browsing the most recently updated government job applications." items={items} seoContent={<LatestJobsSEO />} />;
+  // 2. Format manual Sanity jobs
+  const mergedItems = [];
+  localJobs.forEach(job => {
+    mergedItems.push({
+      title: job.title,
+      link: `/${job.slug}`,
+      lastDate: 'Active Application',
+      isNew: true
+    });
+  });
+
+  return (
+    <CategoryPageClientUI 
+      pageTitle={pageTitle} 
+      subtitle="SarkariResultCorner par Sanity ke verified jobs aur real-time notifications search karein." 
+      items={mergedItems} 
+      seoContent={<LatestJobsSEO />} 
+    />
+  );
 }
-
-

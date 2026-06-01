@@ -2060,3 +2060,394 @@ a {
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
   transform: translateY(-1px);
 }
+
+/* ==========================================
+   PREMIUM SARKARI RESULT WIDGETS
+   ========================================== */
+
+/* 1. Reality Check / Competition Meter */
+.sarkari-wrapper .sarkari-competition-meter,
+.scraped-tables .sarkari-competition-meter,
+.sarkari-competition-meter {
+  margin: 2rem 0 !important;
+  padding: 1.5rem !important;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(15, 23, 42, 0.5) 100%) !important;
+  border: 1px solid rgba(239, 68, 68, 0.25) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  text-align: left !important;
+}
+.sarkari-wrapper .sarkari-meter-header,
+.scraped-tables .sarkari-meter-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 1rem !important;
+  width: 100% !important;
+}
+.sarkari-wrapper .sarkari-meter-title,
+.scraped-tables .sarkari-meter-title {
+  margin: 0 !important;
+  font-size: 1.15rem !important;
+  color: #f87171 !important;
+  font-weight: 800 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.sarkari-wrapper .sarkari-meter-badge,
+.scraped-tables .sarkari-meter-badge {
+  font-size: 0.8rem !important;
+  background: #ef4444 !important;
+  color: white !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  font-weight: bold !important;
+}
+.sarkari-wrapper .sarkari-meter-desc,
+.scraped-tables .sarkari-meter-desc {
+  margin: 0 0 1.25rem 0 !important;
+  font-size: 0.95rem !important;
+  color: #cbd5e1 !important;
+  line-height: 1.6 !important;
+  text-align: left !important;
+}
+.sarkari-wrapper .sarkari-meter-bar-container,
+.scraped-tables .sarkari-meter-bar-container {
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important;
+  margin-bottom: 0.75rem !important;
+  width: 100% !important;
+}
+.sarkari-wrapper .sarkari-meter-bg-bar,
+.scraped-tables .sarkari-meter-bg-bar {
+  flex: 1 !important;
+  height: 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-radius: 99px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.sarkari-wrapper .sarkari-meter-fill-bar,
+.scraped-tables .sarkari-meter-fill-bar {
+  height: 100% !important;
+  background: linear-gradient(90deg, #f59e0b, #ef4444) !important;
+  border-radius: 99px !important;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5) !important;
+}
+.sarkari-wrapper .sarkari-meter-ratio,
+.scraped-tables .sarkari-meter-ratio {
+  font-size: 0.95rem !important;
+  color: #ef4444 !important;
+  font-weight: bold !important;
+  min-width: 140px !important;
+  text-align: right !important;
+}
+.sarkari-wrapper .sarkari-meter-warning,
+.scraped-tables .sarkari-meter-warning {
+  font-size: 0.8rem !important;
+  color: #94a3b8 !important;
+  text-align: left !important;
+  margin-top: 0.5rem !important;
+}
+
+/* 2. Pehle Din Se Last Din Tak Timeline */
+.sarkari-wrapper .sarkari-timeline-container,
+.scraped-tables .sarkari-timeline-container,
+.sarkari-timeline-container {
+  margin: 2.5rem 0 !important;
+  text-align: left !important;
+  width: 100% !important;
+}
+.sarkari-wrapper .sarkari-timeline-title,
+.scraped-tables .sarkari-timeline-title {
+  font-size: 1.2rem !important;
+  color: white !important;
+  font-weight: 800 !important;
+  margin-bottom: 1.25rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  text-align: left !important;
+}
+.sarkari-wrapper .sarkari-timeline-scroll,
+.scraped-tables .sarkari-timeline-scroll {
+  display: flex !important;
+  overflow-x: auto !important;
+  gap: 15px !important;
+  padding: 10px 5px 15px 5px !important;
+  scroll-snap-type: x mandatory !important;
+  -webkit-overflow-scrolling: touch !important;
+  width: 100% !important;
+}
+.sarkari-wrapper .sarkari-timeline-scroll::-webkit-scrollbar,
+.scraped-tables .sarkari-timeline-scroll::-webkit-scrollbar {
+  height: 6px !important;
+}
+.sarkari-wrapper .sarkari-timeline-scroll::-webkit-scrollbar-track,
+.scraped-tables .sarkari-timeline-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-radius: 99px !important;
+}
+.sarkari-wrapper .sarkari-timeline-scroll::-webkit-scrollbar-thumb,
+.scraped-tables .sarkari-timeline-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-radius: 99px !important;
+}
+.sarkari-wrapper .sarkari-timeline-step,
+.scraped-tables .sarkari-timeline-step {
+  min-width: 180px !important;
+  flex: 1 0 180px !important;
+  padding: 1.25rem !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  text-align: center !important;
+}
+.sarkari-wrapper .sarkari-step-num,
+.scraped-tables .sarkari-step-num {
+  font-weight: 800 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase !important;
+  margin-bottom: 6px !important;
+}
+.sarkari-wrapper .sarkari-step-num.step-1,
+.scraped-tables .sarkari-step-num.step-1 { color: #60a5fa !important; }
+.sarkari-wrapper .sarkari-step-num.step-2,
+.scraped-tables .sarkari-step-num.step-2 { color: #f59e0b !important; }
+.sarkari-wrapper .sarkari-step-num.step-3,
+.scraped-tables .sarkari-step-num.step-3 { color: #10b981 !important; }
+.sarkari-wrapper .sarkari-step-num.step-4,
+.scraped-tables .sarkari-step-num.step-4 { color: #a855f7 !important; }
+
+.sarkari-wrapper .sarkari-step-name,
+.scraped-tables .sarkari-step-name {
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  color: white !important;
+  margin-bottom: 4px !important;
+}
+.sarkari-wrapper .sarkari-step-date,
+.scraped-tables .sarkari-step-date {
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  margin-bottom: 6px !important;
+}
+.sarkari-wrapper .sarkari-step-date.date-1,
+.scraped-tables .sarkari-step-date.date-1 { color: #3b82f6 !important; }
+.sarkari-wrapper .sarkari-step-date.date-2,
+.scraped-tables .sarkari-step-date.date-2 { color: #f59e0b !important; }
+.sarkari-wrapper .sarkari-step-date.date-3,
+.scraped-tables .sarkari-step-date.date-3 { color: #10b981 !important; }
+.sarkari-wrapper .sarkari-step-date.date-4,
+.scraped-tables .sarkari-step-date.date-4 { color: #a855f7 !important; }
+
+.sarkari-wrapper .sarkari-step-desc,
+.scraped-tables .sarkari-step-desc {
+  font-size: 0.78rem !important;
+  color: #94a3b8 !important;
+  line-height: 1.4 !important;
+}
+.sarkari-wrapper .sarkari-timeline-arrow,
+.scraped-tables .sarkari-timeline-arrow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #4b5563 !important;
+  font-size: 1.5rem !important;
+  user-select: none !important;
+}
+
+/* 3. Kitna Kharcha Aayega Card */
+.sarkari-wrapper .sarkari-kharcha-card,
+.scraped-tables .sarkari-kharcha-card,
+.sarkari-kharcha-card {
+  padding: 1.5rem !important;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.6) 100%) !important;
+  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15) !important;
+  text-align: left !important;
+  margin: 2rem 0 !important;
+}
+.sarkari-wrapper .sarkari-kharcha-title,
+.scraped-tables .sarkari-kharcha-title {
+  margin: 0 0 1.25rem 0 !important;
+  font-size: 1.15rem !important;
+  color: #34d399 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-weight: 800 !important;
+}
+.sarkari-wrapper .sarkari-kharcha-list,
+.scraped-tables .sarkari-kharcha-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  font-size: 0.9rem !important;
+  color: #cbd5e1 !important;
+}
+.sarkari-wrapper .sarkari-kharcha-row,
+.scraped-tables .sarkari-kharcha-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding-bottom: 8px !important;
+}
+.sarkari-wrapper .sarkari-kharcha-row span:last-child,
+.scraped-tables .sarkari-kharcha-row span:last-child {
+  font-weight: 800 !important;
+  color: white !important;
+}
+.sarkari-wrapper .sarkari-kharcha-row.faint span:last-child,
+.scraped-tables .sarkari-kharcha-row.faint span:last-child {
+  color: #94a3b8 !important;
+  font-weight: normal !important;
+}
+.sarkari-wrapper .sarkari-kharcha-total,
+.scraped-tables .sarkari-kharcha-total {
+  display: flex !important;
+  justify-content: space-between !important;
+  font-size: 1.1rem !important;
+  color: #34d399 !important;
+  font-weight: 800 !important;
+  margin-top: 8px !important;
+  border-top: 1px solid rgba(16, 185, 129, 0.3) !important;
+  padding-top: 10px !important;
+}
+.sarkari-wrapper .sarkari-kharcha-total span:last-child,
+.scraped-tables .sarkari-kharcha-total span:last-child {
+  text-shadow: 0 0 8px rgba(52, 211, 153, 0.4) !important;
+}
+.sarkari-wrapper .sarkari-kharcha-tip,
+.scraped-tables .sarkari-kharcha-tip {
+  margin-top: 1.25rem !important;
+  padding: 12px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-radius: 8px !important;
+  font-size: 0.82rem !important;
+  color: #a7f3d0 !important;
+  line-height: 1.5 !important;
+  text-align: left !important;
+}
+
+/* 4. Galti Se Bacho Checklist */
+.sarkari-wrapper .sarkari-galti-checklist,
+.scraped-tables .sarkari-galti-checklist,
+.sarkari-wrapper .sarkari-checklist-container,
+.scraped-tables .sarkari-checklist-container,
+.sarkari-galti-checklist,
+.sarkari-checklist-container {
+  margin: 2.5rem 0 !important;
+  padding: 1.5rem !important;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(15, 23, 42, 0.6) 100%) !important;
+  border: 1px solid rgba(239, 68, 68, 0.25) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2) !important;
+  text-align: left !important;
+}
+.sarkari-wrapper .sarkari-checklist-title,
+.scraped-tables .sarkari-checklist-title {
+  margin: 0 0 1rem 0 !important;
+  font-size: 1.15rem !important;
+  color: #f87171 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-weight: 800 !important;
+}
+.sarkari-wrapper .sarkari-checklist-desc,
+.scraped-tables .sarkari-checklist-desc {
+  margin: 0 0 1.25rem 0 !important;
+  font-size: 0.9rem !important;
+  color: #94a3b8 !important;
+  line-height: 1.6 !important;
+}
+.sarkari-wrapper .sarkari-checklist-grid,
+.scraped-tables .sarkari-checklist-grid {
+  display: grid !important;
+  gap: 14px !important;
+  font-size: 0.95rem !important;
+  color: #cbd5e1 !important;
+}
+.sarkari-wrapper .sarkari-checklist-row,
+.scraped-tables .sarkari-checklist-row {
+  display: flex !important;
+  gap: 12px !important;
+  align-items: flex-start !important;
+  line-height: 1.6 !important;
+}
+.sarkari-wrapper .sarkari-checklist-icon,
+.scraped-tables .sarkari-checklist-icon {
+  font-size: 1.15rem !important;
+  flex-shrink: 0 !important;
+}
+.sarkari-wrapper .sarkari-checklist-text strong,
+.scraped-tables .sarkari-checklist-text strong {
+  color: white !important;
+  font-weight: 800 !important;
+}
+
+/* 5. Plan B Alternatives */
+.sarkari-wrapper .sarkari-planb-card,
+.scraped-tables .sarkari-planb-card,
+.sarkari-planb-card {
+  margin: 2.5rem 0 !important;
+  padding: 1.5rem !important;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.6) 100%) !important;
+  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15) !important;
+  text-align: left !important;
+  width: 100% !important;
+}
+.sarkari-wrapper .sarkari-planb-title,
+.scraped-tables .sarkari-planb-title {
+  margin: 0 0 1rem 0 !important;
+  font-size: 1.15rem !important;
+  color: #34d399 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-weight: 800 !important;
+}
+.sarkari-wrapper .sarkari-planb-desc,
+.scraped-tables .sarkari-planb-desc {
+  margin: 0 0 1.25rem 0 !important;
+  font-size: 0.9rem !important;
+  color: #cbd5e1 !important;
+  line-height: 1.6 !important;
+}
+.sarkari-wrapper .sarkari-planb-grid,
+.scraped-tables .sarkari-planb-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 15px !important;
+}
+.sarkari-wrapper .sarkari-planb-item,
+.scraped-tables .sarkari-planb-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 12px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 8px !important;
+  color: white !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  text-decoration: none !important;
+  transition: all 0.2s !important;
+}
+.sarkari-wrapper .sarkari-planb-item:hover,
+.scraped-tables .sarkari-planb-item:hover {
+  transform: translateY(-2px) !important;
+  border-color: #34d399 !important;
+  box-shadow: 0 4px 15px rgba(52, 211, 153, 0.2) !important;
+}
+

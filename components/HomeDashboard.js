@@ -63,7 +63,7 @@ export default async function HomeDashboard() {
   const getLinkForCategory = (title) => {
     const t = title.toLowerCase().trim();
     if (t === 'latest jobs') return '/latest-jobs';
-    if (t === 'result' || t === 'results') return '/result';
+    if (t === 'result' || t === 'results') return '/sarkari-result-2026';
     if (t === 'admit card' || t === 'admit cards') return '/admit-cards';
     if (t === 'answer key') return '/answer-key';
     if (t === 'admission') return '/admission';

@@ -1,9 +1,10 @@
 import { writeClient } from '@/lib/sanity/write-client';
+import { supabaseAdmin } from '@/lib/supabase';
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { title, slug, htmlBody, category } = body;
+    const { title, slug, htmlBody, category, rawPostJson } = body;
 
     if (!title || !slug) {
       return Response.json({ success: false, error: 'Title and slug are required' }, { status: 400 });
@@ -16,14 +17,26 @@ export async function POST(request) {
     const query = `*[_type == "post" && slug.current == $slug][0]`;
     const existing = await writeClient.fetch(query, { slug: cleanSlug });
 
+    let finalTitle = title;
+    if (rawPostJson) {
+      try {
+        const parsed = JSON.parse(rawPostJson.trim());
+        if (parsed.postName) finalTitle = parsed.postName;
+      } catch (e) {
+        console.error('[API create-post] Failed to parse rawPostJson:', e.message);
+      }
+    }
+
     const doc = {
       _type: 'post',
-      title: title,
+      title: finalTitle,
       slug: {
         _type: 'slug',
         current: cleanSlug,
       },
+      sourceSlug: cleanSlug,
       htmlBody: htmlBody,
+      rawPostJson: rawPostJson || undefined,
       status: 'published',
       publishedAt: new Date().toISOString(),
       tracking: {
@@ -39,6 +52,23 @@ export async function POST(request) {
     } else {
       // Create new
       result = await writeClient.create(doc);
+    }
+
+    // Double-layer protection: also upsert into Supabase post_source_links directly from admin panel!
+    try {
+      const { error: dbError } = await supabaseAdmin
+        .from('post_source_links')
+        .upsert({
+          id: cleanSlug,
+          source_link: cleanSlug
+        });
+      if (dbError) {
+        console.error('[API create-post] Supabase source link upsert error:', dbError.message);
+      } else {
+        console.log(`[API create-post] Successfully synced sourceSlug directly to Supabase for ${cleanSlug}.`);
+      }
+    } catch (dbErr) {
+      console.error('[API create-post] Supabase upsert exception:', dbErr.message);
     }
 
     return Response.json({

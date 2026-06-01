@@ -8,7 +8,8 @@ export async function GET() {
       _id,
       title,
       "slug": slug.current,
-      tracking
+      tracking,
+      sourceSlug
     }`;
     const posts = await writeClient.fetch(query);
     const totalPending = posts.length;
@@ -18,8 +19,9 @@ export async function GET() {
     for (const post of posts) {
       if (post.tracking?.lastScrapedLinks) syncReferenceStored++;
 
-      const sourceSlug = post.tracking?.sourceSlug || post.slug;
-      const targetUrl = `https://sarkariresult.com.cm/${sourceSlug}`;
+      const rawSource = post.sourceSlug || post.tracking?.sourceSlug || post.slug || '';
+      const cleanSourceSlug = rawSource.replace('https://sarkariresult.com.cm/', '').replace(/^\//, '').trim();
+      const targetUrl = `https://sarkariresult.com.cm/${cleanSourceSlug}`;
       try {
         const response = await fetch(targetUrl, { headers: { 'User-Agent': 'Mozilla/5.0' } });
         if (!response.ok) continue;
@@ -35,7 +37,7 @@ export async function GET() {
             'tracking.lastScrapedLinks': currentLinks, 
             'tracking.checkCount': 1,
             'tracking.enabled': true,
-            'tracking.sourceSlug': sourceSlug
+            'tracking.sourceSlug': cleanSourceSlug
           }).commit();
           syncReferenceStored++;
         } 

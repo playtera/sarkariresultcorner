@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { LayoutGrid, ListFilter, ArrowRight } from 'lucide-react';
 import JobCard from './JobCard';
 
-const CategoryList = ({ title, icon, items, viewMoreLink, color = 'primary' }) => {
+const CategoryList = ({ title, icon, items, viewMoreLink, color = 'primary', isFullWidth = false, hideMeta = false }) => {
   return (
-    <section className={`category-section ${color}`}>
+    <section className={`category-section ${color}`} style={{ width: '100%', height: 'auto' }}>
       <div className="category-header">
         <div className="category-info">
           <span className="category-icon">{icon}</span>
@@ -16,18 +16,20 @@ const CategoryList = ({ title, icon, items, viewMoreLink, color = 'primary' }) =
         </Link>
       </div>
       
-      <div className="category-items">
+      <div 
+        className="category-items"
+        style={isFullWidth ? {
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+          gap: '0.75rem',
+          minHeight: 'auto'
+        } : {}}
+      >
         {items.map((item, index) => (
           <JobCard 
             key={index}
-            title={item.title}
-            date={item.date}
-            lastDate={item.lastDate}
-            link={item.link}
-            category={item.category}
-            isNew={item.isNew}
-            isImportant={item.isImportant}
-            sanityExists={item.sanityExists}
+            {...item}
+            hideMeta={hideMeta}
           />
         ))}
       </div>

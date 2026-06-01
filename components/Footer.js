@@ -17,9 +17,10 @@ const Footer = () => {
     ],
     quickLinks: [
       { name: 'Latest Jobs', href: '/latest-jobs' },
-      { name: 'Results', href: '/result' },
+      { name: 'Results', href: '/sarkari-result-2026' },
       { name: 'Admit Cards', href: '/admit-cards' },
       { name: 'Answer Key', href: '/answer-key' },
+      { name: 'Admissions', href: '/admission' },
     ],
   };
 

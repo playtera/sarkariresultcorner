@@ -12,44 +12,64 @@ export async function GET(request) {
     const type = searchParams.get('type');
     
     if (type === 'sitemap') {
-      console.log("[Data Feed] Fetching sitemap posts...");
-      const sitemapRes = await fetch('https://sarkariresult.com.cm/post-sitemap2.xml', {
-        headers: { 'User-Agent': 'Mozilla/5.0' }
-      });
-      const xml = await sitemapRes.text();
-      const $ = cheerio.load(xml, { xmlMode: true });
-      
-      const sitemapItems = [];
-      $('url').each((i, el) => {
-        const loc = $(el).find('loc').text();
-        const lastmod = $(el).find('lastmod').text();
-        
-        if (loc) {
-          try {
-            const urlObj = new URL(loc);
-            const path = urlObj.pathname.replace(/\/$/, '');
-            const slug = path.split('/').pop();
-            const title = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+      console.log("[Data Feed] Fetching all sitemap posts...");
+      try {
+        const [sitemap1Res, sitemap2Res] = await Promise.all([
+          fetch('https://sarkariresult.com.cm/post-sitemap.xml', {
+            headers: { 'User-Agent': 'Mozilla/5.0' }
+          }),
+          fetch('https://sarkariresult.com.cm/post-sitemap2.xml', {
+            headers: { 'User-Agent': 'Mozilla/5.0' }
+          })
+        ]);
+
+        const xml1 = await sitemap1Res.text();
+        const xml2 = await sitemap2Res.text();
+
+        const sitemapItems = [];
+        const seenLocs = new Set();
+
+        const parseXml = (xmlContent) => {
+          const $ = cheerio.load(xmlContent, { xmlMode: true });
+          $('url').each((i, el) => {
+            const loc = $(el).find('loc').text();
+            const lastmod = $(el).find('lastmod').text();
             
-            sitemapItems.push({
-              title: title,
-              link: path,
-              date: lastmod ? new Date(lastmod).toLocaleDateString('en-GB', {
-                day: 'numeric', month: 'short', year: 'numeric'
-              }) : '',
-              lastmod: lastmod
-            });
-          } catch (e) {}
-        }
-      });
+            if (loc && !seenLocs.has(loc)) {
+              seenLocs.add(loc);
+              try {
+                const urlObj = new URL(loc);
+                const path = urlObj.pathname.replace(/\/$/, '');
+                const slug = path.split('/').pop();
+                const title = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                
+                sitemapItems.push({
+                  title: title,
+                  link: path,
+                  date: lastmod ? new Date(lastmod).toLocaleDateString('en-GB', {
+                    day: 'numeric', month: 'short', year: 'numeric'
+                  }) : '',
+                  lastmod: lastmod
+                });
+              } catch (e) {}
+            }
+          });
+        };
 
-      // Sort by latest first
-      sitemapItems.sort((a, b) => new Date(b.lastmod) - new Date(a.lastmod));
+        parseXml(xml1);
+        parseXml(xml2);
 
-      return Response.json({ 
-        success: true, 
-        data: [{ title: 'Sitemap Posts (Latest First)', items: sitemapItems }] 
-      });
+        // Sort by latest first
+        sitemapItems.sort((a, b) => new Date(b.lastmod) - new Date(a.lastmod));
+
+        return Response.json({ 
+          success: true, 
+          data: [{ title: 'Sitemap Posts (Latest First)', items: sitemapItems }] 
+        });
+      } catch (sitemapErr) {
+        console.error("Failed to parse both sitemaps:", sitemapErr.message);
+        throw sitemapErr;
+      }
     }
 
     let cachedEntry = null;

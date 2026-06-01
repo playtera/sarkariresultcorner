@@ -1,11 +1,15 @@
 import { FileText } from 'lucide-react'
-import { HtmlBodyEditor } from '../components/HtmlBodyEditor'
+import { RawPostJsonEditor } from '../components/RawPostJsonEditor'
+import { CustomPostInput } from '../components/CustomPostInput'
 
 export default {
   name: 'post',
   title: 'Post',
   type: 'document',
   icon: FileText,
+  components: {
+    input: CustomPostInput,
+  },
   fields: [
     {
       name: 'title',
@@ -32,26 +36,13 @@ export default {
       },
     },
     {
-      name: 'publishedAt',
-      title: 'Published at',
-      type: 'datetime',
-      description: 'Leave blank to publish now, or set a future date to schedule.',
-    },
-    {
-      name: 'author',
-      title: 'Author / Editor',
-      type: 'string',
-      description: 'Name of the person who wrote or last updated this post (used for E-E-A-T schema).',
-      initialValue: 'TeamSRC',
-    },
-    {
       name: 'status',
       title: 'Post Status',
       type: 'string',
       options: {
         list: [
-          { title: 'Live / Complete', value: 'published' },
-          { title: 'Pending / Update Later (Coming Soon)', value: 'pending' },
+          { title: 'Live / Active (Link Active)', value: 'published' },
+          { title: 'Coming Soon / Update Later (Link Inactive)', value: 'pending' },
         ],
         layout: 'radio',
       },
@@ -59,55 +50,95 @@ export default {
     },
     {
       name: 'tracking',
-      title: 'Auto-Sync Monitor',
+      title: 'Auto-Sync Monitor Settings',
       type: 'object',
       fields: [
         {
           name: 'enabled',
           title: 'Enable Auto-Sync Check',
           type: 'boolean',
-          initialValue: false,
+          initialValue: true,
         },
         {
           name: 'sourceSlug',
-          title: 'Source ID',
+          title: 'Source Slug for monitoring (sarkariresult.com.cm/[slug])',
           type: 'string',
-          description: 'The internal ID for monitoring.'
+          description: 'Original post slug. Agar target site par slug alg hai to yahan daalein, verna blank chhod dein (system dynamic post slug use karega).'
+        },
+        {
+          name: 'updateAvailable',
+          title: 'Update Available on Source Site',
+          type: 'boolean',
+          readOnly: true,
+          initialValue: false,
         },
         {
           name: 'lastScrapedLinks',
-          title: 'Sync Reference (System Data)',
+          title: 'Last Scraped Links (System Reference)',
           type: 'text',
           readOnly: true,
-          description: 'The internal fingerprint used for comparison.'
-        },
-        {
-          name: 'checkCount',
-          title: 'Total Checks performed',
-          type: 'number',
-          readOnly: true
         }
       ]
     },
     {
-      name: 'body',
-      title: 'Body (Visual / Rich Text)',
-      type: 'blockContent',
-      description: 'Use this for simple text and basic formatting.',
+      name: 'sourceSlug',
+      title: 'Source Slug',
+      type: 'string',
+      description: 'Original source slug of the post (synced to Supabase on publish)',
     },
     {
-      name: 'htmlBody',
-      title: 'HTML / Code Editor (WordPress-style)',
+      name: 'rawPostJson',
+      title: 'Gemini Raw JSON (Copy-Paste)',
       type: 'text',
-      description: 'Paste your raw HTML tables and links here.',
+      description: 'Gemini se generate kiya hua pura post JSON block yahan direct copy-paste kar dein. System automatically postName, contentHtml, dates, states aur qualifications process kar lega.',
       components: {
-        input: HtmlBodyEditor
+        input: RawPostJsonEditor
       }
     },
     {
-      name: 'seo',
-      title: 'SEO Fields',
-      type: 'seo',
+      name: 'department',
+      title: 'Department',
+      type: 'string',
+      description: 'Department/Recruitment body name (e.g. SSC, RRB, UP Police) parsed from Gemini JSON or entered manually (Optional)',
+    },
+    {
+      name: 'states',
+      title: 'Target States',
+      type: 'array',
+      of: [{type: 'string'}],
+      description: 'Target states for this vacancy. Manually check or let the JSON parse them (Optional)',
+      options: {
+        list: [
+          {title: 'All India', value: 'All India'},
+          {title: 'Delhi', value: 'Delhi'},
+          {title: 'Uttar Pradesh (UP)', value: 'Uttar Pradesh (UP)'},
+          {title: 'Bihar', value: 'Bihar'},
+          {title: 'Rajasthan', value: 'Rajasthan'},
+          {title: 'Madhya Pradesh (MP)', value: 'Madhya Pradesh (MP)'},
+          {title: 'Haryana', value: 'Haryana'},
+          {title: 'Punjab', value: 'Punjab'},
+        ],
+        layout: 'grid'
+      }
+    },
+    {
+      name: 'qualifications',
+      title: 'Required Qualifications',
+      type: 'array',
+      of: [{type: 'string'}],
+      description: 'Required qualifications for this vacancy. Manually check or let the JSON parse them (Optional)',
+      options: {
+        list: [
+          {title: '10th Pass', value: '10th Pass'},
+          {title: '12th Pass (10+2)', value: '12th Pass (10+2)'},
+          {title: 'Graduate', value: 'Graduate'},
+          {title: 'Post Graduate', value: 'Post Graduate'},
+          {title: 'B.E. / B.Tech', value: 'B.E. / B.Tech'},
+          {title: 'Diploma', value: 'Diploma'},
+          {title: 'ITI', value: 'ITI'},
+        ],
+        layout: 'grid'
+      }
     }
   ],
   preview: {
@@ -115,12 +146,19 @@ export default {
       title: 'title',
       media: 'mainImage',
       status: 'status',
+      updateAvailable: 'tracking.updateAvailable',
     },
-    prepare({ title, media, status }) {
+    prepare({ title, media, status, updateAvailable }) {
+      let subtitle = null;
+      if (updateAvailable) {
+        subtitle = '🚨 UPDATE AVAILABLE! (Action required)';
+      } else if (status === 'pending') {
+        subtitle = '⏳ PENDING UPDATE (Coming Soon)';
+      }
       return {
         title: title || 'Untitled',
         media,
-        subtitle: status === 'pending' ? '⚠️ PENDING UPDATE' : null,
+        subtitle,
       };
     },
   },

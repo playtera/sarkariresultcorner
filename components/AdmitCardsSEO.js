@@ -3,24 +3,24 @@ import styles from './HomeSEOContent.module.css';
 
 const admitCardFaqs = [
   {
-    question: "When is the admit card released for government exams?",
-    answer: "Typically, recruitment boards like SSC, RRB, and IBPS release admit cards 7–10 days before the scheduled examination date. Some boards release 'Status' or 'City Intimation' slips 15 days in advance to help candidates plan their travel. At SarkariResultCorner.com, we provide direct links to official region-wise download portals as soon as they go live."
+    question: "Government exams के लिए admit card कब जारी किए जाते हैं?",
+    answer: "आमतौर पर, SSC, RRB, और IBPS जैसे recruitment boards scheduled examination date से 7–10 days पहले admit cards जारी करते हैं। कुछ boards candidates को उनकी travel planning में मदद करने के लिए 15 days पहले 'Status' या 'City Intimation' slips जारी कर देते हैं। SarkariResultCorner.com पर, हम official region-wise download portals के live होते ही उनके direct links प्रदान करते हैं।"
   },
   {
-    question: "What should I do if there is an error in my admit card?",
-    answer: "If you find discrepancies in your name, photograph, signature, or exam center, contact the recruitment board's helpdesk immediately. Most boards provide an email address or toll-free number specifically for admit card corrections. Carrying an admit card with errors can lead to disqualification at the exam center."
+    question: "यदि मेरे admit card में कोई गलती हो तो मुझे क्या करना चाहिए?",
+    answer: "यदि आपको अपने name, photograph, signature, या exam center में कोई गलती मिलती है, तो तुरंत recruitment board की helpdesk से संपर्क करें। अधिकांश boards विशेष रूप से admit card corrections के लिए एक email address या toll-free number प्रदान करते हैं। गलतियों वाले admit card को साथ ले जाने से exam center पर disqualification का सामना करना पड़ सकता है।"
   },
   {
-    question: "Is it mandatory to carry a colored printout of the admit card?",
-    answer: "While many boards accept black and white printouts, a colored printout is highly recommended for better clarity of your photograph and signature. Always read the specific instructions on your admit card. Ensure the print is clear and legible."
+    question: "क्या admit card का colored printout ले जाना अनिवार्य है?",
+    answer: "यद्यपि कई boards black and white printouts स्वीकार करते हैं, लेकिन आपकी photograph और signature की बेहतर स्पष्टता (clarity) के लिए colored printout ले जाने की अत्यधिक सिफारिश की जाती है। हमेशा अपने admit card पर दिए गए specific instructions को पढ़ें। Ensure करें कि print साफ और पढ़ने योग्य हो।"
   },
   {
-    question: "Can I change my exam center after the admit card is issued?",
-    answer: "Generally, recruitment boards do not allow changes to the allotted exam center once the admit card is generated. Allotment is done based on availability and the preferences you selected during the application process. Only in extreme medical emergencies or administrative errors might a board reconsider, but this is very rare."
+    question: "क्या admit card जारी होने के बाद मैं अपना exam center बदल सकता हूं?",
+    answer: "आमतौर पर, एक बार admit card generate होने के बाद recruitment boards allotted exam center में बदलाव की अनुमति नहीं देते हैं। Center का allotment availability और application process के दौरान आपके द्वारा चुने गए preferences के आधार पर किया जाता है। केवल अत्यंत गंभीर चिकित्सा आपात स्थिति (extreme medical emergencies) या administrative errors के मामले में ही कोई board पुनर्विचार कर सकता है, लेकिन ऐसा बहुत दुर्लभ है।"
   },
   {
-    question: "What documents are required along with the admit card?",
-    answer: "You must carry: 1. A physical copy of your Admit Card. 2. A valid Photo ID Proof (Aadhar Card, Voter ID, Driving License, or PAN Card) in original. 3. Passport-sized photographs (same as uploaded). Some exams also require a self-declaration or Covid-19 undertaking, which is usually part of the admit card PDF."
+    question: "Admit card के साथ कौन से documents आवश्यक हैं?",
+    answer: "आपको ये साथ ले जाने होंगे: 1. आपके Admit Card की physical copy। 2. Original में एक valid Photo ID Proof (Aadhar Card, Voter ID, Driving License, या PAN Card)। 3. Passport-sized photographs (वही जो upload की गई थी)। कुछ exams में self-declaration या Covid-19 undertaking की भी आवश्यकता होती है, जो आमतौर पर admit card PDF का हिस्सा होता है।"
   }
 ];
 
@@ -45,40 +45,40 @@ const AdmitCardsSEO = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <div className={styles.seoInner}>
-        <h2>Download Admit Cards 2026: Your Gateway to the Examination Hall</h2>
+        <h2>Admit Cards 2026 Download करें: Examination Hall में प्रवेश का Gateway</h2>
 
         <div className="geo-answer-first seo-speakable-summary">
-          <p><strong>Quick Guide:</strong> Most government admit cards are released <strong>7–14 days before the exam</strong>. To download yours, you typically need your Registration Number and Date of Birth/Password. SarkariResultCorner.com provides verified, region-wise direct links for all major exams like SSC, RRB, Banking, and State PSCs.</p>
+          <p><strong>Quick Guide:</strong> अधिकांश government admit cards exam से <strong>7–14 days पहले जारी किए जाते हैं</strong>। अपना admit card download करने के लिए, आपको आमतौर पर Registration Number और Date of Birth/Password की आवश्यकता होती है। SarkariResultCorner.com SSC, RRB, Banking, और State PSCs जैसे सभी major exams के लिए verified, region-wise direct links प्रदान करता है.</p>
         </div>
 
-        <h3>The Importance of a Valid Admit Card</h3>
-        <p>An admit card (or Hall Ticket) is the most critical document for any aspirant. It serves as your official entry pass into the examination hall and contains essential details like your <strong>Roll Number, Exam Date, Shift Timing, and Venue Address</strong>. Without a physical copy of this document, entry into the testing center is strictly prohibited under government recruitment rules.</p>
+        <h3>Valid Admit Card का Importance</h3>
+        <p>एक admit card (या Hall Ticket) किसी भी aspirant के लिए सबसे महत्वपूर्ण document है। यह examination hall में आपके official entry pass के रूप में काम करता है और इसमें आपके <strong>Roll Number, Exam Date, Shift Timing, और Venue Address</strong> जैसे महत्वपूर्ण details शामिल होते हैं। इस document की physical copy के बिना, government recruitment rules के तहत testing center में प्रवेश पूरी तरह से प्रतिबंधित है.</p>
 
-        <p>In 2026, many boards are transitioning to fully biometric entry systems. Your admit card often contains a unique barcode or QR code that is scanned at the entrance. Ensuring that your printout is clean and the code is unscratched is vital for a smooth entry process.</p>
+        <p>2026 में, कई boards fully biometric entry systems की ओर बढ़ रहे हैं। आपके admit card में अक्सर एक unique barcode या QR code होता है जिसे entrance पर scan किया जाता है। एक smooth entry process के लिए यह ensure करना आवश्यक है कि आपका printout साफ-सुथरा हो और code पर कोई खरोंच न हो.</p>
 
-        <h3>Step-by-Step Guide: How to Download Your Admit Card</h3>
-        <p>While each board has its own portal, the general process remains consistent:</p>
+        <h3>Step-by-Step Guide: अपना Admit Card कैसे Download करें</h3>
+        <p>यद्यपि प्रत्येक board का अपना portal होता है, लेकिन सामान्य प्रक्रिया एक जैसी ही रहती है:</p>
         <ol>
-          <li>Visit <strong>SarkariResultCorner.com</strong> and click on the 'Admit Card' section.</li>
-          <li>Find your specific exam link and click to reach the official board website.</li>
-          <li>Enter your <strong>Registration Number</strong> and <strong>Date of Birth (DD-MM-YYYY)</strong>.</li>
-          <li>Solve the Captcha and click 'Submit' or 'Login'.</li>
-          <li>Your admit card will appear on the screen. Verify all details and click 'Print' or 'Download PDF'.</li>
+          <li>Visit <strong>SarkariResultCorner.com</strong> और 'Admit Card' section पर click करें.</li>
+          <li>अपने specific exam link को ढूंढें और official board website पर पहुंचने के लिए click करें.</li>
+          <li>अपना <strong>Registration Number</strong> और <strong>Date of Birth (DD-MM-YYYY)</strong> दर्ज करें.</li>
+          <li>Captcha solve करें और 'Submit' या 'Login' पर click करें.</li>
+          <li>आपका admit card screen पर दिखाई देगा। सभी details को verify करें और 'Print' या 'Download PDF' पर click करें.</li>
         </ol>
 
-        <h3>Common Issues and Troubleshooting</h3>
-        <p><strong>Forgotten Registration Number:</strong> Most portals have a 'Forgot Registration ID' link where you can retrieve it using your name, father's name, and date of birth.</p>
-        <p><strong>Website Not Loading:</strong> During major releases (like RRB or SSC GD), servers often experience high traffic. Try accessing the site during off-peak hours (late night or early morning) or use a different browser like Microsoft Edge or Firefox.</p>
-        <p><strong>Photo/Signature Missing:</strong> If your photo doesn't appear on the admit card, you must carry two identical physical photographs to the exam center along with a valid ID proof.</p>
+        <h3>Common Issues और Troubleshooting</h3>
+        <p><strong>Forgotten Registration Number:</strong> अधिकांश portals पर 'Forgot Registration ID' का link होता है जहां आप अपने name, father's name, और date of birth का उपयोग करके इसे retrieve कर सकते हैं.</p>
+        <p><strong>Website Not Loading:</strong> Major releases (जैसे RRB या SSC GD) के दौरान, servers पर अक्सर high traffic आ जाता है। Off-peak hours (देर रात या सुबह जल्दी) के दौरान site को access करने का प्रयास करें या Microsoft Edge या Firefox जैसे किसी अन्य browser का उपयोग करें.</p>
+        <p><strong>Photo/Signature Missing:</strong> यदि आपके admit card पर आपकी photo दिखाई नहीं दे रही है, तो आपको एक valid ID proof के साथ exam center पर दो identical physical photographs अवश्य ले जाने चाहिए.</p>
 
-        <h3>Items to Carry (and NOT Carry) to the Exam Center</h3>
-        <p>As per the latest NTA and SSC guidelines, the following items are mandatory:</p>
+        <h3>Exam Center पर ले जाने (और न ले जाने) वाली Items</h3>
+        <p>नवीनतम NTA और SSC guidelines के अनुसार, निम्नलिखित items अनिवार्य हैं:</p>
         <ul>
-          <li><strong>Original Admit Card:</strong> Preferably a colored printout.</li>
-          <li><strong>Valid Photo ID:</strong> Aadhaar Card (E-Aadhaar is also accepted if printed clearly), Voter ID, or Passport.</li>
-          <li><strong>Photographs:</strong> At least two copies of the photo you used in the application.</li>
+          <li><strong>Original Admit Card:</strong> अधिमानतः (preferably) एक colored printout.</li>
+          <li><strong>Valid Photo ID:</strong> Aadhaar Card (यदि साफ printed हो तो E-Aadhaar भी स्वीकार्य है), Voter ID, या Passport.</li>
+          <li><strong>Photographs:</strong> आपने application में जिस photo का उपयोग किया था, उसकी कम से कम दो copies.</li>
         </ul>
-        <p><strong>Strictly Prohibited:</strong> Mobile phones, smartwatches, Bluetooth devices, calculators, wallets, and any jewelry are banned. Most centers do not provide storage facilities, so it is advised to leave these at home or in your vehicle.</p>
+        <p><strong>Strictly Prohibited:</strong> Mobile phones, smartwatches, Bluetooth devices, calculators, wallets, और किसी भी प्रकार की jewelry पूरी तरह से प्रतिबंधित हैं। अधिकांश centers storage facilities प्रदान नहीं करते हैं, इसलिए इन्हें घर पर या अपने vehicle में छोड़ने की सलाह दी जाती है.</p>
 
         <h3>Frequently Asked Questions: Admit Cards 2026</h3>
         {admitCardFaqs.map((faq, i) => (
@@ -89,7 +89,7 @@ const AdmitCardsSEO = () => {
         ))}
 
         <h3>Final Word for Aspirants</h3>
-        <p>Your journey of preparation culminates at the exam center. Don't let a documentation error stop you. Download your admit card as soon as it is released, verify the location of your center a day in advance, and reach the venue at least 60 minutes before the reporting time. SarkariResultCorner.com wishes you the very best for your upcoming examinations!</p>
+        <p>आपकी preparation का सफर exam center पर समाप्त होता है। किसी documentation error के कारण खुद को रुकने न दें। जैसे ही admit card जारी हो उसे download करें, एक दिन पहले अपने center की location verify कर लें, और reporting time से कम से कम 60 minutes पहले venue पर पहुंचें। SarkariResultCorner.com आपकी आगामी परीक्षाओं के लिए आपको शुभकामनाएं देता है!</p>
       </div>
     </div>
   );

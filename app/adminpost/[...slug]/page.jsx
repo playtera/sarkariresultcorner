@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { ArrowLeft, Copy, ExternalLink, Code, Eye, ListFilter, Sparkles, Send, Check, AlertCircle, Loader2, CheckCircle } from 'lucide-react';
+import { ArrowLeft, Copy, ExternalLink, Code, Eye, ListFilter, Sparkles, Send, Check, AlertCircle, Loader2, CheckCircle, Clock, ArrowRight } from 'lucide-react';
 import { client } from '@/lib/sanity/client';
 
 export default function AdminPostDetail() {
@@ -22,185 +22,196 @@ export default function AdminPostDetail() {
   const [existsInSanity, setExistsInSanity] = useState(false);
   const [checkingSanity, setCheckingSanity] = useState(true);
 
-  const GEMINI_PROMPT_TEMPLATE = `You are an expert SEO content rewriter for a Sarkari Result website.
+  const [isUpcomingResult, setIsUpcomingResult] = useState(false);
+  const [resultDate, setResultDate] = useState(() => {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  });
 
-STRICT RULES:
+  const [existsInSupabase, setExistsInSupabase] = useState(false);
+  const [checkingSupabase, setCheckingSupabase] = useState(true);
+  const [extractedLinks, setExtractedLinks] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState('result');
+  const [isCategoryManual, setIsCategoryManual] = useState(false);
+  const [publisherType, setPublisherType] = useState('sanity'); // 'sanity' or 'supabase'
 
----
-SITE BRAND:
-Replace "sarkariresult.com.cm" website domain with "SarkariResultCorner.com" in all href attributes and visible text.
+  const [pastedJson, setPastedJson] = useState('');
+  const [parsedJsonData, setParsedJsonData] = useState(null);
+  const [jsonError, setJsonError] = useState(null);
+  const [subViewMode, setSubViewMode] = useState('preview'); // 'preview' or 'text'
 
----
-KEYWORD STRATEGY (READ CAREFULLY — THIS IS THE MOST IMPORTANT SEO RULE):
+  const handleJsonChange = (e) => {
+    const val = e.target.value;
+    setPastedJson(val);
+    if (!val.trim()) {
+      setParsedJsonData(null);
+      setJsonError(null);
+      return;
+    }
 
-There are 3 tiers of keywords. You MUST follow this priority:
+    try {
+      const parsed = JSON.parse(val.trim());
+      setParsedJsonData(parsed);
+      setJsonError(null);
+      if (parsed.postName) {
+        setPostTitle(parsed.postName);
+      }
+    } catch (err) {
+      setParsedJsonData(null);
+      setJsonError(err.message);
+    }
+  };
 
-TIER 1 — HEAD KEYWORDS (AVOID as primary focus):
-Keywords like "Sarkari Result", "Sarkari Naukri", "Government Jobs" have 80–95 keyword difficulty.
-Do NOT build headings or paragraphs around these alone.
-You may use them naturally 2–3 times in the body, but never as the main anchor.
+  const getPlainTextFromHtml = (html) => {
+    if (!html) return '';
+    // Remove script and style elements
+    let text = html.replace(/<(script|style)\b[^>]*>([\s\S]*?)<\/\1>/gi, '');
+    // Replace block tags with newlines
+    text = text.replace(/<(p|div|tr|h1|h2|h3|h4|h5|h6|li|blockquote|br)\b[^>]*>/gi, '\n');
+    // Remove all remaining HTML tags
+    text = text.replace(/<[^>]+>/g, '');
+    // Decode common HTML entities
+    text = text
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&amp;/gi, '&')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/gi, "'");
+    // Collapse multiple empty lines
+    return text.replace(/\n\s*\n+/g, '\n\n').trim();
+  };
 
-TIER 2 — MID-TIER KEYWORDS (Use only in H2/H3 category headings):
-Keywords like "SSC CGL 2026", "IBPS PO 2026", "RRB NTPC 2026" have 60–75 keyword difficulty.
-Use them in section headings and 1–2 sentences. Do not over-repeat.
+  const GEMINI_PROMPT_TEMPLATE = `You are an expert SEO content rewriter for SarkariResultCorner.com.
 
-TIER 3 — LONG-TAIL KEYWORDS (THIS IS YOUR PRIMARY TARGET — WINNABLE):
-These have keyword difficulty 20–45 and are what Google will actually rank us for.
-Always build your title, first paragraph, H3 headings, and FAQ around long-tail variants like:
-  - "How to download [Exam] admit card 2026 with registration number"
-  - "[Exam] 2026 expected cut off marks category wise"
-  - "[Exam] notification eligibility age limit 2026"
-  - "[Exam] result date 2026 official link"
-  - "How to apply for [Exam] 2026 online form step by step"
-  - "[Exam] selection process syllabus 2026"
-  - "[State] [Exam] result 2026 cut off"
-  - "What is the age limit for [Exam] 2026"
-  - "[Exam] vacancy 2026 details how many posts"
+TASK:
+Rewrite the recruitment article: "{originalTitle}"
+Use ONLY for Recruitment / Vacancy / Apply Online posts.
 
-FOR EVERY POST: Read the original title and automatically generate 3–4 long-tail keyword variations.
-Use those variations naturally in: title, first paragraph, 2–3 H3 headings, FAQ questions.
-
----
-WRITING STYLE:
-Write like a human, not AI.
-Use mixed sentence lengths (short + long).
-Slight conversational tone but still professional.
-Add natural phrases like:
-"Here's what you should know"
-"One important update"
-"Many candidates are asking this"
-Avoid robotic or repetitive structure.
-
----
-STRICT ANTI-PLAGIARISM (VERY IMPORTANT):
-Rewrite completely from scratch.
-DO NOT follow original sentence order.
-Change structure, flow, and wording entirely.
-Break long sentences into smaller ones.
-Merge short sentences where needed.
-Change active ↔ passive voice.
-Add small extra explanations in your own words.
-Each paragraph must feel freshly written.
-NEVER write copied patterns like:
-"Check SSC..."
-"Get details..."
-"Direct link below..."
-
----
-BANNED AI PHRASES (do NOT use any of these):
-"delve into", "comprehensive guide", "unlock opportunities",
-"fantastic chance", "stable and rewarding career",
-"in this article we will explore", "crucial deadlines",
-"significant recruitment opportunity"
-
----
-TITLE:
-Create a highly engaging, SEO-friendly title.
-Must include a LONG-TAIL keyword variation naturally (Tier 3 from above).
-Make it look like a news headline — specific, clear, keyword-first.
-Good example: "SSC CGL 2026 Admit Card: How to Download Hall Ticket with Registration Number"
-Bad example: "SSC CGL 2026 – Everything You Need to Know"
+STRICT EXCLUSIONS:
+Do NOT create sections for Admit Card, Syllabus, Answer Key, Result, Cutoff, Counselling, Exam Analysis
 
 ---
-SEO OPTIMIZATION:
-Use the original topic keyword "{originalTitle}" naturally:
-  - in title
-  - in first paragraph
-  - in 2–3 headings
-Use "Sarkari Result" naturally (max 3–4 times total)
-Generate and use keyword variations (long-tail, Tier 3 only):
-Example for SSC Steno 2026:
-  ✅ "How to check SSC Steno Exam City 2026 online"
-  ✅ "Stenographer Skill Test center allotment 2026 steps"
-  ✅ "SSC Steno exam city status 2026 with roll number"
-  ❌ "SSC Steno 2026" (too short, too competitive — use as supporting term only)
+LENGTH RULE:
+Write a comprehensive, extremely detailed article. The total length of the content (including introductions, detailed sections, step-by-step guides, tables, checklists, and FAQs) MUST be 1200+ words. Do not summarize or skip important details; elaborate fully on each heading with helpful tips, explanations, and advice to guarantee maximum depth.
 
 ---
-HTML STRUCTURE (NO MARKDOWN):
-Use only HTML tags: <p>, <h3>, <table>, <ul>, <ol>, <div>
-No markdown (no ** or ##)
+BRAND RULE:
+Replace "sarkariresult.com" / "sarkariresult.com.cm" with "SarkariResultCorner.com"
+Brand mentions limit: H1 max 1, SEO title max 1, Intro max 1, CTA max 1
 
 ---
-TABLE RULE (VERY STRICT):
-Keep ALL original tables with EXACTLY the same data — do not drop any rows.
-Wrap each table in a div with a descriptive class:
-  <div class="table-fee">...</div>       → for fee tables
-  <div class="table-dates">...</div>     → for important dates
-  <div class="table-vacancy">...</div>   → for vacancy/post details
-  <div class="table-links">...</div>     → for download/apply links [Zero Omission Policy: You must count the total number of links provided in the original "SOME USEFUL IMPORTANT LINKS" section. Your rewritten table MUST contain the exact same number of links.]
-  <div class="table-eligibility">...</div> → for eligibility criteria
+LANGUAGE RULE:
+1. Write the entire article in natural Hinglish but strictly using Devanagari script (देवनागरी लिपि) for ALL Hindi words, helper verbs, and connectors. Do NOT write Hindi words using the English/Latin alphabet (Do not Romanize).
+   - WRONG Examples (English Script for Hindi words): "Eligibility check kar lein", "Apply Online karne se pehle", "Last Date ke paas server slow ho sakta hai"
+   - CORRECT Examples (Devanagari Script for Hindi words): "Eligibility check कर लें", "Apply Online करने से पहले", "Last Date के पास server slow हो सकता है"
+2. Keep technical terms strictly in English script (Latin alphabet): Apply Online, Registration, Login, PDF, Notification, Vacancy, Eligibility, Age Limit, Application Fee, Selection Process, Official Website, Dates, Fee, Direct Link.
+3. Every sentence should be a natural blend of English technical terms (in English script) and Hindi grammar/connectors written strictly in Devanagari script. Ensure 100% that Hindi words are never written in English letters.
 
 ---
-LIST RULE:
-Keep all <ul> and <ol> lists intact.
-Wrap each list in a div with a descriptive class:
-  <div class="list-steps">...</div>      → for step-by-step instructions
-  <div class="list-docs">...</div>       → for document requirements
-  <div class="list-rules">...</div>      → for rules or restrictions
+YEAR RULE:
+1. Use {year} 2. Infer from title/dates 3. Fallback 2026
 
 ---
-CONTENT EXPANSION:
-Minimum 1200+ words total.
-Add helpful explanations for:
-  - Eligibility criteria (age, qualification, category-wise)
-  - Selection process (stages, tests, interview)
-  - How to check/download/apply (step-by-step)
-  - What to do if something goes wrong (forgot registration, wrong center, etc.)
-Add user guidance tips throughout.
+SEO RULES (2026)
+postName (H1): 60–80 chars | Format: [Post Name] Recruitment {year}: Online Form, Vacancy, Last Date
+seo.title: 55–60 chars | Format: [Post Name] {year} Apply Online – Vacancy Details
+seo.slug: lowercase, hyphenated, max 75 chars, include recruitment-{year}
+seo.metaDescription: 145–160 chars, only verified info, no clickbait
 
 ---
-CTA (IMPORTANT — add these lines naturally throughout):
-  - "Apply before the last date to avoid last-minute server issues."
-  - "Always verify all details from the official website before submitting."
-  - "Bookmark SarkariResultCorner.com for instant updates."
+ANTI-PLAGIARISM RULES
+1. Fully rewrite every sentence 2. Do not copy 7+ consecutive words 3. Change voice/order 4. Rearrange paragraphs 5. Use keyword variations naturally 6. Avoid repetitive intros
 
 ---
-FAQ SECTION (MANDATORY):
-Minimum 5 questions.
-FAQ questions MUST be long-tail keyword questions (Tier 3 from keyword strategy).
-Good FAQ question examples:
-  ✅ "How can I download the SSC CGL 2026 admit card if I forgot my registration number?"
-  ✅ "What is the expected cut off for OBC category in RRB NTPC 2026?"
-  ❌ "What is SSC CGL?" (too generic — avoid)
-Wrap entire FAQ section in: <div class="faq-data">...</div>
-Each Q&A pair format:
-  <div class="faq-item">
-    <h4 class="faq-question">Question here?</h4>
-    <p class="faq-answer">Answer here.</p>
+ADSENSE + E-E-A-T RULES
+1. Never promise guaranteed selection, pakka naukri, 100% selection
+2. Always attribute: notification ke mutabik, official PDF ke according
+3. Separate Confirmed Data vs Estimated Analysis
+4. For factual tables always add: <p class="source-note">Source: Publicly available information</p>
+5. For estimates always add: AI-based anumaanit analysis (official data nahi)
+6. Include helpful content: who should apply, common mistakes
+
+---
+MISSING DATA RULE
+If unavailable: "Official Notification me iska mention nahi diya gaya hai." Never invent dates, vacancy, salary, fees
+
+---
+ESTIMATION ALLOWED ONLY FOR: Competition Level, Difficulty, Applicant Range
+Never estimate dates, fee, eligibility, vacancies
+
+---
+HTML ALLOWED
+<p>, <br>, <h1>, <h3>, <h4>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <ul>, <ol>, <li>, <div>, <a>, <span>, <strong>
+
+---
+HTML TEMPLATES - USE EXACTLY
+
+TIMELINE:
+<div class="sarkari-timeline-container">
+  <h3 class="sarkari-timeline-title">📅 Recruitment Timeline</h3>
+  <div class="sarkari-timeline-scroll">
+    <div class="sarkari-timeline-step"><div class="sarkari-step-num step-1">Step 1</div><div class="sarkari-step-name">Notification Released</div><div class="sarkari-step-date date-1">[Date]</div><div class="sarkari-step-desc">Official PDF Out</div></div>
+    <div class="sarkari-timeline-arrow">→</div>
+    <div class="sarkari-timeline-step"><div class="sarkari-step-num step-2">Step 2</div><div class="sarkari-step-name">Apply Online Start</div><div class="sarkari-step-date date-2">[Date]</div><div class="sarkari-step-desc">Registration Link Active</div></div>
+    <div class="sarkari-timeline-arrow">→</div>
+    <div class="sarkari-timeline-step"><div class="sarkari-step-num step-3">Step 3</div><div class="sarkari-step-name">Last Date</div><div class="sarkari-step-date date-3">[Date]</div><div class="sarkari-step-desc">Form Submission Deadline</div></div>
+    <div class="sarkari-timeline-arrow">→</div>
+    <div class="sarkari-timeline-step"><div class="sarkari-step-num step-4">Step 4</div><div class="sarkari-step-name">Correction Date</div><div class="sarkari-step-date date-4">[Date]</div><div class="sarkari-step-desc">Official Notification me correction date ka mention nahi diya gaya hai.</div></div>
   </div>
+</div>
+
+REALITY METER:
+<div class="sarkari-competition-meter">
+  <div class="sarkari-meter-header"><h3 class="sarkari-meter-title">🔥 Competition Reality Meter</h3><span class="sarkari-meter-badge">Competition Level: [High] (AI-based dynamic analysis)</span></div>
+  <p class="sarkari-meter-desc">Estimated Applicants range is <strong>[5,00,000 - 8,00,000]</strong>. Yeh analysis historical trends par based hai (official data nahi):</p>
+  <div class="sarkari-meter-bar-container"><div class="sarkari-meter-bg-bar"><div class="sarkari-meter-fill-bar" style="width: 78%"></div></div><span class="sarkari-meter-ratio">150 me se 1 select</span></div>
+  <div class="sarkari-meter-warning">⚠ Competition analysis estimates are based on previous recruitment trends.</div>
+</div>
+
+KHARCHA:
+<div class="sarkari-kharcha-card">
+  <h3 class="sarkari-kharcha-title">💵 Kitna Kharcha Aayega?</h3>
+  <div class="sarkari-kharcha-list">
+    <div class="sarkari-kharcha-row"><span>Application Fee</span><span>₹[Fee]</span></div>
+    <div class="sarkari-kharcha-row faint"><span>Document Print</span><span>₹30</span></div>
+    <div class="sarkari-kharcha-row faint"><span>Photo Scan</span><span>₹40</span></div>
+    <div class="sarkari-kharcha-row faint"><span>Cyber Cafe</span><span>₹70</span></div>
+    <div class="sarkari-kharcha-total"><span>Total Estimated</span><span>₹[Total]</span></div>
+  </div>
+</div>
+
+CHECKLIST:
+<div class="sarkari-checklist-container"><div class="sarkari-galti-checklist"><h3>Galti Se Bacho Checklist</h3><ul><li>Category galat select karna</li><li>Photo size verify na karna</li><li>Last Date ka wait karna</li><li>Fee receipt save na karna</li><li>Mobile email galat dalna</li></ul></div></div>
 
 ---
-OUTPUT FORMAT (STRICT — follow exactly):
-Return THREE separate blocks in this exact order:
+TABLE WRAPPER RULE
+<div class="table-dates">...</div><p class="source-note">Source: Publicly available information</p>
+<div class="table-fee">...</div><p class="source-note">Source: Publicly available information</p>
+<div class="table-vacancy">...</div><p class="source-note">Source: Publicly available information</p>
+<div class="table-eligibility">...</div><p class="source-note">Source: Publicly available information</p>
 
-BLOCK 1 — Full HTML content (no code fences, no backticks, raw HTML only):
-[Your complete rewritten HTML article here]
+---
+CONTENT ORDER
+1. H1 2. Two intro paras 3. Reality Meter 4. Timeline 5. Important Dates 6. Application Fee 7. Kharcha 8. Vacancy 9. Eligibility 10. Salary 11. Selection Process 12. How To Apply (7 steps) 13. Checklist 14. FAQs 15. Important Links 16. Byline 17. Conclusion + CTA 18. Disclaimer
 
-BLOCK 2 — SEO Title (on its own line, inside quotes):
-"Your rewritten SEO title here"
+---
+BYLINE
+<p class="updated">Last Updated: [Current Date] | By: SarkariResultCorner Team | Source: Publicly available information</p>
 
-BLOCK 3 — Meta Description (150–160 characters, inside quotes):
-"Your meta description here"
+---
+DISCLAIMER
+<p><strong>Disclaimer:</strong> SarkariResultCorner.com official website nahi hai. Jankari keval suchna ke liye hai. Apply karne se pehle Official PDF zaroor padhein. Competition estimates AI-based hain.</p>
 
-BLOCK 4 — Focus Keywords (comma-separated, 4–6 long-tail keywords, inside quotes):
-"keyword phrase 1, keyword phrase 2, keyword phrase 3, keyword phrase 4"
+---
+OUTPUT
+Return ONLY valid JSON. Escape contentHtml properly.
+{"postName":"...","department":"[Determine and extract the exact recruitment department/body, e.g., 'Staff Selection Commission (SSC)', 'Railway Recruitment Board (RRB)', 'UP Police', etc. from the title or content]","seo":{"title":"...","metaDescription":"...","slug":"...","keywords":["..."]},"toolkit":{"startDate":"YYYY-MM-DD","lastDate":"YYYY-MM-DD","states":["..."],"qualifications":["..."]},"thumbnail":{"url":"","alt":"..."},"contentHtml":"..."}
 
-NOTE on keywords block: List ONLY long-tail (Tier 3) keywords — specific 3–6 word phrases.
-Do NOT list generic terms like "sarkari result" or "government jobs" as standalone keywords.
-Good: "SSC CGL 2026 admit card download with roll number"
-Bad: "SSC CGL 2026"
-
--SEQUENTIAL OUTPUT RULE (MANDATORY): > 1. You must output BLOCK 1 (The Full HTML) entirely on its own first.
-
-2. You must finish the HTML with the specific marker: .
-
-3. After the marker, STOP immediately. Do not provide the Title, Description, or Keywords yet.
-
-4. Only after I reply with "Next," provide the remaining Blocks (2, 3, and 4).
-
-5. NEVER summarize the HTML. If it is 1200+ words, you must output all 1200+ words.
-
-= `;
+Note for States and Qualifications:
+- The primary options for States are: 'All India', 'Delhi', 'Uttar Pradesh (UP)', 'Bihar', 'Rajasthan', 'Madhya Pradesh (MP)', 'Haryana', 'Punjab'. If the job is from any of these states, use these exact spellings. If the job is from another state (e.g. 'Uttarakhand', 'Jharkhand', 'Gujarat', 'Maharashtra', 'West Bengal'), you are completely free to output that state name in the array.
+- The primary options for Qualifications are: '10th Pass', '12th Pass (10+2)', 'Graduate', 'Post Graduate', 'B.E. / B.Tech', 'Diploma', 'ITI'. If the job matches any of these, use these exact names. If the job requires another qualification (e.g. 'B.Sc', 'M.Sc', 'B.Com', 'BCA', 'MBA', 'PhD', 'Nursing', 'Law'), you are completely free to output those custom qualifications in the array.`;
 
   const getFullGeminiPrompt = (title, content) => {
     const prompt = GEMINI_PROMPT_TEMPLATE.replace('{originalTitle}', title || 'the job post');
@@ -306,14 +317,183 @@ Bad: "SSC CGL 2026"
     return fragments.join('\n\n');
   };
 
+  const extractLinksFromHtml = (html) => {
+    if (!html) return [];
+    try {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const anchorTags = doc.querySelectorAll('a');
+      const links = [];
+      const seenUrls = new Set();
+
+      anchorTags.forEach(a => {
+        let href = a.getAttribute('href');
+        if (!href) return;
+        
+        if (href.startsWith('/')) {
+          href = `https://sarkariresult.com.cm${href}`;
+        }
+        
+        href = href.trim();
+        if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+        
+        if (seenUrls.has(href)) return;
+        seenUrls.add(href);
+
+        let text = '';
+        
+        // Traverse closest <tr> row to capture zone-wise, cutoff, or other cell details
+        const parentTr = a.closest('tr');
+        if (parentTr) {
+          const cells = parentTr.querySelectorAll('td, th');
+          const cellTexts = [];
+          
+          cells.forEach(cell => {
+            if (cell.contains(a)) {
+              // Use the link text itself for this cell
+              const linkTxt = a.textContent.replace(/\s+/g, ' ').trim();
+              if (linkTxt) cellTexts.push(linkTxt);
+            } else {
+              const cellText = cell.textContent.replace(/\s+/g, ' ').trim();
+              if (cellText) cellTexts.push(cellText);
+            }
+          });
+          
+          let joined = cellTexts.join(' - ');
+          
+          // Clean up repetitive generic trailing link phrases safely
+          joined = joined
+            .replace(/\s*-\s*Click\s*Here/gi, '')
+            .replace(/\s*-\s*Link\s*Active/gi, '')
+            .replace(/\s*-\s*Download/gi, '')
+            .trim();
+
+          text = joined || a.textContent.replace(/\s+/g, ' ').trim() || 'Click Here';
+        } else {
+          // Fallback if not inside a table row
+          text = a.textContent.replace(/\s+/g, ' ').trim() || 'Click Here';
+        }
+
+        const t = text.toLowerCase();
+        const isImportant = t.includes('result') || t.includes('cutoff') || t.includes('score') || t.includes('merit') || t.includes('list') || t.includes('download') || t.includes('click') || t.includes('region') || t.includes('zone');
+
+        links.push({
+          text,
+          url: href,
+          selected: isImportant
+        });
+      });
+
+      return links;
+    } catch (err) {
+      console.error("Error parsing html links", err);
+      return [];
+    }
+  };
+
+  const checkSupabaseAndAutofill = async (scrapedLinksList, fallback, cat) => {
+    if (!slugPath) return;
+    setCheckingSupabase(true);
+    try {
+      const res = await fetch(`/api/results?category=${cat}`);
+      const json = await res.json();
+      
+      if (json.success && json.grouped) {
+        const flatResults = [];
+        
+        if (json.grouped.today) flatResults.push(...json.grouped.today);
+        if (json.grouped.yesterday) flatResults.push(...json.grouped.yesterday);
+        if (json.grouped.older) {
+          Object.values(json.grouped.older).forEach(arr => flatResults.push(...arr));
+        }
+        if (json.upcoming) flatResults.push(...json.upcoming);
+
+        const publishedUrls = new Set(flatResults.map(r => r.link));
+        
+        // Register all sub-link URLs inside published results' links JSON arrays
+        flatResults.forEach(r => {
+          if (Array.isArray(r.links)) {
+            r.links.forEach(sub => publishedUrls.add(sub.url));
+          }
+        });
+        
+        let anyPublished = false;
+        
+        const updatedLinks = scrapedLinksList.map(link => {
+          const isPublished = publishedUrls.has(link.url);
+          if (isPublished) {
+            anyPublished = true;
+          }
+          return {
+            ...link,
+            selected: isPublished || link.selected
+          };
+        });
+
+        setExtractedLinks(updatedLinks);
+
+        const fallbackPublished = publishedUrls.has(fallback);
+        if (fallbackPublished || anyPublished) {
+          setExistsInSupabase(true);
+          
+          // Find specific matching results row (either matches main link or has matching sub-link)
+          const matchedResult = flatResults.find(r => {
+            if (r.link === fallback) return true;
+            if (Array.isArray(r.links) && r.links.some(sub => scrapedLinksList.some(sl => sl.url === sub.url))) return true;
+            return false;
+          });
+
+          if (matchedResult) {
+            setIsUpcomingResult(matchedResult.is_upcoming);
+            if (matchedResult.date) {
+              const d = new Date(matchedResult.date);
+              const pad = (n) => String(n).padStart(2, '0');
+              setResultDate(`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`);
+            }
+          }
+        } else {
+          setExistsInSupabase(false);
+        }
+      }
+    } catch (err) {
+      console.error("Supabase check error", err);
+    } finally {
+      setCheckingSupabase(false);
+    }
+  };
+
   useEffect(() => {
+    let scrapedLinks = [];
+    const fallbackLink = `https://sarkariresult.com.cm/${slugPath}`;
+
+    const isSupabaseTitle = (titleStr) => {
+      const t = (titleStr || '').toLowerCase();
+      return t.includes('result') || 
+             t.includes('admit card') || t.includes('hall ticket') || t.includes('call letter') || 
+             t.includes('answer key') || t.includes('answer-key') || 
+             t.includes('admission') || t.includes('counseling') || t.includes('josaa') || t.includes('cuet');
+    };
+
     async function fetchContent() {
       try {
         const res = await fetch(`/api/get-html?slug=${slugPath}`);
         const json = await res.json();
         if (json.success) {
           setData(json);
-          setPostTitle(json.title || '');
+          const initialTitle = json.title || '';
+          setPostTitle(initialTitle);
+          scrapedLinks = extractLinksFromHtml(json.html);
+          setExtractedLinks(scrapedLinks);
+          
+          const initialCat = getPublishCategoryFromTitle(initialTitle);
+          setSelectedCategory(initialCat);
+          
+          if (isSupabaseTitle(initialTitle)) {
+            setPublisherType('supabase');
+            await checkSupabaseAndAutofill(scrapedLinks, fallbackLink, initialCat);
+          } else {
+            setPublisherType('sanity');
+          }
         } else {
           setError(json.error || 'Failed to fetch content');
         }
@@ -346,6 +526,13 @@ Bad: "SSC CGL 2026"
     }
   }, [slugPath]);
 
+  useEffect(() => {
+    if (data && extractedLinks.length > 0) {
+      const fallbackLink = `https://sarkariresult.com.cm/${slugPath}`;
+      checkSupabaseAndAutofill(extractedLinks, fallbackLink, selectedCategory);
+    }
+  }, [selectedCategory]);
+
   const copyToClipboard = () => {
     let content = data?.html;
     if (viewMode === 'summary') content = getSimplifiedHtml(data?.html);
@@ -357,7 +544,29 @@ Bad: "SSC CGL 2026"
     }
   };
 
-  const publishToSanity = async () => {
+
+  const getPublishCategoryFromTitle = (titleStr) => {
+    const t = (titleStr || '').toLowerCase();
+    if (t.includes('admit card') || t.includes('hall ticket') || t.includes('call letter')) return 'admit-card';
+    if (t.includes('answer key') || t.includes('answer-key')) return 'answer-key';
+    if (t.includes('admission') || t.includes('counseling') || t.includes('josaa') || t.includes('cuet')) return 'admission';
+    return 'result';
+  };
+
+  const isResultPost = selectedCategory === 'result';
+  const isAdmitCardPost = selectedCategory === 'admit-card';
+  const isAnswerKeyPost = selectedCategory === 'answer-key';
+  const isAdmissionPost = selectedCategory === 'admission';
+  const isSupabasePost = publisherType === 'supabase';
+
+  const getAutoDepartment = () => {
+    const t = postTitle.toLowerCase();
+    if (t.includes('ssc') || t.includes('staff selection')) return 'SSC (Staff Selection Commission)';
+    if (t.includes('rrb') || t.includes('railway')) return 'RRB (Railway Recruitment Board)';
+    return 'Other / Central / State Department';
+  };
+
+  const publishToSupabase = async () => {
     if (!postTitle) {
       alert("Please provide a title before publishing.");
       return;
@@ -366,28 +575,44 @@ Bad: "SSC CGL 2026"
     setPublishing(true);
     setPublishStatus(null);
 
+    const selectedLinks = extractedLinks.filter(l => l.selected).map(l => ({
+      text: l.text,
+      url: l.url
+    }));
+
+    const payload = {
+      title: postTitle,
+      link: `https://sarkariresult.com.cm/${slugPath}`,
+      isUpcoming: isUpcomingResult,
+      date: new Date(resultDate).toISOString(),
+      links: selectedLinks, // Storing the list of direct links inside the single post row!
+      category: selectedCategory
+    };
+
     try {
-      const res = await fetch('/api/admin/create-post', {
+      const res = await fetch('/api/results', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: postTitle,
-          slug: slugPath,
-          htmlBody: data.html,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const json = await res.json();
       if (json.success) {
         setPublishStatus('success');
-        setExistsInSanity(true);
+        setExistsInSupabase(true);
         setTimeout(() => setPublishStatus(null), 3000);
+        
+        const catLabel = isAdmitCardPost ? 'Admit Card' : isAnswerKeyPost ? 'Answer Key' : isAdmissionPost ? 'Admission' : 'Result';
+        alert(selectedLinks.length > 0 
+          ? `${catLabel} post with ${selectedLinks.length} direct link(s) successfully published to Supabase!` 
+          : `${catLabel} successfully published to Supabase!`
+        );
       } else {
         setPublishStatus('error');
         alert("Error publishing: " + json.error);
       }
     } catch (err) {
-      console.error("Publishing error", err);
+      console.error("Supabase publishing error", err);
       setPublishStatus('error');
       alert("Failed to connect to the publishing API.");
     } finally {
@@ -402,92 +627,596 @@ Bad: "SSC CGL 2026"
           <ArrowLeft size={20} /> Back to Admin
         </button>
         <div className="actions">
-          <button className={`toggle-btn ${viewMode === 'raw' ? 'active' : ''}`} onClick={() => setViewMode('raw')}>
-            <Code size={18} /> Raw HTML
-          </button>
-          <button className={`toggle-btn ${viewMode === 'gemini' ? 'active' : ''}`} onClick={() => setViewMode('gemini')}>
-            <Sparkles size={18} /> Gemini Ready
-          </button>
-          <button className={`toggle-btn ${viewMode === 'summary' ? 'active' : ''}`} onClick={() => setViewMode('summary')}>
-            <ListFilter size={18} /> Links Only
-          </button>
-          <button className={`toggle-btn ${viewMode === 'preview' ? 'active' : ''}`} onClick={() => setViewMode('preview')}>
-            <Eye size={18} /> Preview
-          </button>
-          <button className="copy-btn" onClick={copyToClipboard}>
-            <Copy size={18} /> Copy Content
-          </button>
+          {isSupabasePost ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <button
+                onClick={() => setPublisherType('sanity')}
+                style={{
+                  background: 'rgba(239, 68, 68, 0.1)',
+                  border: '1px solid rgba(239, 68, 68, 0.3)',
+                  color: '#f87171',
+                  padding: '0.5rem 1rem',
+                  borderRadius: '0.75rem',
+                  fontSize: '0.85rem',
+                  fontWeight: '700',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  transition: 'all 0.2s',
+                  height: '40px'
+                }}
+              >
+                Switch to Job Mode (Sanity)
+              </button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.2)', padding: '0.5rem 1rem', borderRadius: '0.75rem', fontSize: '0.85rem', fontWeight: '700', color: '#60a5fa', height: '40px' }}>
+                <Sparkles size={16} /> {isAdmitCardPost ? 'Admit Card Mode' : isAnswerKeyPost ? 'Answer Key Mode' : isAdmissionPost ? 'Admission Mode' : 'Results Mode'}
+              </div>
+              {existsInSanity && (
+                <div className="status-badge exists" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.8rem', borderRadius: '2rem', fontSize: '0.85rem', fontWeight: '600', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
+                  <CheckCircle size={14} /> Already in Sanity CMS
+                </div>
+              )}
+              <div className="status-container">
+                {checkingSupabase ? (
+                  <div className="status-badge checking" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.8rem', borderRadius: '2rem', fontSize: '0.85rem', fontWeight: '600', background: 'rgba(148, 163, 184, 0.1)', color: '#94a3b8', border: '1px solid rgba(148, 163, 184, 0.2)' }}>
+                    <Loader2 size={14} className="spin" /> Checking...
+                  </div>
+                ) : existsInSupabase ? (
+                  <div className="status-badge exists" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.8rem', borderRadius: '2rem', fontSize: '0.85rem', fontWeight: '600', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
+                    <CheckCircle size={14} /> Already in Supabase
+                  </div>
+                ) : (
+                  <div className="status-badge new" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.8rem', borderRadius: '2rem', fontSize: '0.85rem', fontWeight: '600', background: 'rgba(59, 130, 246, 0.1)', color: '#60a5fa', border: '1px solid rgba(59, 130, 246, 0.2)' }}>
+                    <Sparkles size={14} /> Available to Publish
+                  </div>
+                )}
+              </div>
+              <button
+                onClick={publishToSupabase}
+                disabled={publishing}
+                style={{
+                  background: publishStatus === 'success' ? '#10b981' : '#3b82f6',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '0.75rem',
+                  padding: '0.5rem 1.25rem',
+                  fontWeight: '700',
+                  fontSize: '0.875rem',
+                  cursor: publishing ? 'not-allowed' : 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  transition: 'all 0.2s',
+                  boxShadow: '0 4px 12px rgba(59, 130, 246, 0.2)',
+                  height: '40px'
+                }}
+              >
+                {publishing ? <Loader2 size={16} className="spin" /> : publishStatus === 'success' ? <Check size={16} /> : <Send size={16} />}
+                {publishing ? (existsInSupabase ? 'Updating...' : 'Publishing...') : publishStatus === 'success' ? (existsInSupabase ? 'Updated!' : 'Published!') : existsInSupabase ? 'Update in Supabase' : 'Publish to Supabase'}
+              </button>
+            </div>
+          ) : (
+            <>
+              <button className={`toggle-btn ${viewMode === 'raw' ? 'active' : ''}`} onClick={() => setViewMode('raw')}>
+                <Code size={18} /> Raw HTML
+              </button>
+              <button className={`toggle-btn ${viewMode === 'gemini' ? 'active' : ''}`} onClick={() => setViewMode('gemini')}>
+                <Sparkles size={18} /> Gemini Ready
+              </button>
+              <button className={`toggle-btn ${viewMode === 'summary' ? 'active' : ''}`} onClick={() => setViewMode('summary')}>
+                <ListFilter size={18} /> Links Only
+              </button>
+              <button className={`toggle-btn ${viewMode === 'preview' ? 'active' : ''}`} onClick={() => setViewMode('preview')}>
+                <Eye size={18} /> Preview
+              </button>
+              <button className="copy-btn" onClick={copyToClipboard}>
+                <Copy size={18} /> Copy Content
+              </button>
+            </>
+          )}
         </div>
       </div>
 
       <div className="content-area glass-card">
-        <div className="info-bar">
-          <div className="title-edit">
-            <input
-              type="text"
-              value={postTitle}
-              onChange={(e) => setPostTitle(e.target.value)}
-              className="title-input"
-              placeholder="Post Title..."
-            />
-          </div>
-          <div className="status-container">
-            {checkingSanity ? (
-              <div className="status-badge checking">
-                <Loader2 size={14} className="spin" /> Checking Sanity...
-              </div>
-            ) : existsInSanity ? (
-              <div className="status-badge exists">
-                <CheckCircle size={14} /> Already in Sanity
-              </div>
-            ) : (
-              <div className="status-badge new">
-                <Sparkles size={14} /> Available to Publish
-              </div>
-            )}
-          </div>
-          <div className="right-controls">
-            <button
-              className={`publish-btn ${publishStatus === 'success' ? 'success' : ''}`}
-              onClick={publishToSanity}
-              disabled={publishing}
-            >
-              {publishing ? <Loader2 size={18} className="spin" /> : publishStatus === 'success' ? <Check size={18} /> : <Send size={18} />}
-              {publishing ? 'Publishing...' : publishStatus === 'success' ? 'Published!' : existsInSanity ? 'Update in Sanity' : 'Publish to Sanity'}
-            </button>
-            <a href={`https://sarkariresult.com.cm/${slugPath}`} target="_blank" rel="noopener noreferrer" className="external-link">
-              View original <ExternalLink size={14} />
-            </a>
-          </div>
-        </div>
+        {isSupabasePost ? (
+          <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem', overflowY: 'auto' }}>
+            <div style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '1rem', marginBottom: '0.5rem' }}>
+              <h2 style={{ fontSize: '1.5rem', fontWeight: '800', color: '#60a5fa', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Sparkles size={22} /> {isAdmitCardPost ? 'Sarkari Admit Cards Publisher' : isAnswerKeyPost ? 'Sarkari Answer Keys Publisher' : isAdmissionPost ? 'Sarkari Admissions Publisher' : 'Sarkari Results Publisher'}
+              </h2>
+              <p style={{ color: '#94a3b8', fontSize: '0.9rem', margin: '0.25rem 0 0 0' }}>
+                {isAdmitCardPost 
+                  ? 'Publish hall tickets, exam call letters, and admit cards directly to Supabase Admit Cards Dashboard.' 
+                  : isAnswerKeyPost 
+                    ? 'Publish official exam answer keys, response sheets, and objections directly to Supabase Answer Keys Dashboard.' 
+                    : isAdmissionPost
+                      ? 'Publish college/university admissions, counseling procedures, and merit lists directly to Supabase Admissions Dashboard.'
+                      : 'Publish exam scorecards, results, and merit lists directly to Supabase Results Dashboard.'}
+              </p>
+            </div>
 
-        {loading ? (
-          <div className="state-msg">
-            <div className="spinner"></div>
-            <p>Fetching content...</p>
-          </div>
-        ) : error ? (
-          <div className="state-msg error">
-            <p>Error: {error}</p>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
+              {/* Left Form */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  <label style={{ fontSize: '0.85rem', fontWeight: '600', color: '#cbd5e1' }}>Select Category (Manually Override if needed)</label>
+                  <select
+                    value={selectedCategory}
+                    onChange={(e) => {
+                      setSelectedCategory(e.target.value);
+                      setIsCategoryManual(true);
+                    }}
+                    style={{
+                      background: 'rgba(0, 0, 0, 0.3)',
+                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      borderRadius: '0.5rem',
+                      padding: '0.75rem 1rem',
+                      color: 'white',
+                      fontSize: '0.95rem',
+                      width: '100%',
+                      outline: 'none',
+                      cursor: 'pointer',
+                      marginBottom: '0.5rem'
+                    }}
+                  >
+                    <option value="result" style={{ background: '#1e293b', color: 'white' }}>Sarkari Result</option>
+                    <option value="admit-card" style={{ background: '#1e293b', color: 'white' }}>Admit Card</option>
+                    <option value="answer-key" style={{ background: '#1e293b', color: 'white' }}>Answer Key</option>
+                    <option value="admission" style={{ background: '#1e293b', color: 'white' }}>Admission</option>
+                  </select>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  <label style={{ fontSize: '0.85rem', fontWeight: '600', color: '#cbd5e1' }}>{isAdmitCardPost ? 'Admit Card Title' : isAnswerKeyPost ? 'Answer Key Title' : isAdmissionPost ? 'Admission Title' : 'Result Title'}</label>
+                  <input
+                    type="text"
+                    value={postTitle}
+                    onChange={(e) => {
+                      const newTitle = e.target.value;
+                      setPostTitle(newTitle);
+                      if (!isCategoryManual) {
+                        const inferred = getPublishCategoryFromTitle(newTitle);
+                        setSelectedCategory(inferred);
+                      }
+                    }}
+                    style={{
+                      background: 'rgba(0, 0, 0, 0.3)',
+                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      borderRadius: '0.5rem',
+                      padding: '0.75rem 1rem',
+                      color: 'white',
+                      fontSize: '0.95rem',
+                      width: '100%',
+                      outline: 'none'
+                    }}
+                    placeholder={isAdmitCardPost ? 'Admit Card Title...' : isAnswerKeyPost ? 'Answer Key Title...' : isAdmissionPost ? 'Admission Title...' : 'Result Title...'}
+                  />
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  <label style={{ fontSize: '0.85rem', fontWeight: '600', color: '#cbd5e1' }}>Direct {isAdmitCardPost ? 'Admit Card' : isAnswerKeyPost ? 'Answer Key' : isAdmissionPost ? 'Admission' : 'Result'} / Notification Link</label>
+                  <input
+                    type="text"
+                    value={`https://sarkariresult.com.cm/${slugPath}`}
+                    disabled
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.03)',
+                      border: '1px solid rgba(255, 255, 255, 0.05)',
+                      borderRadius: '0.5rem',
+                      padding: '0.75rem 1rem',
+                      color: '#64748b',
+                      fontSize: '0.95rem',
+                      cursor: 'not-allowed',
+                      width: '100%'
+                    }}
+                  />
+                  <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Scraped source slug link. Pointing to original post page.</span>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                    <label style={{ fontSize: '0.85rem', fontWeight: '600', color: '#cbd5e1' }}>Release Date & Time (IST)</label>
+                    <input
+                      type="datetime-local"
+                      value={resultDate}
+                      onChange={(e) => setResultDate(e.target.value)}
+                      style={{
+                        background: 'rgba(0, 0, 0, 0.3)',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        borderRadius: '0.5rem',
+                        padding: '0.75rem 1rem',
+                        color: 'white',
+                        fontSize: '0.95rem',
+                        width: '100%',
+                        outline: 'none'
+                      }}
+                    />
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                    <label style={{ fontSize: '0.85rem', fontWeight: '600', color: '#cbd5e1' }}>Auto-detected Department</label>
+                    <div style={{
+                      background: 'rgba(59, 130, 246, 0.08)',
+                      border: '1px solid rgba(59, 130, 246, 0.2)',
+                      borderRadius: '0.5rem',
+                      padding: '0.75rem 1rem',
+                      color: '#60a5fa',
+                      fontSize: '0.9rem',
+                      fontWeight: '600',
+                      display: 'flex',
+                      alignItems: 'center',
+                      height: '46px'
+                    }}>
+                      {getAutoDepartment()}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Important Links Extracted Block */}
+                <div style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.75rem',
+                  background: 'rgba(0, 0, 0, 0.2)',
+                  border: '1px solid rgba(255, 255, 255, 0.05)',
+                  borderRadius: '1rem',
+                  padding: '1.25rem'
+                }}>
+                  <h4 style={{ margin: 0, fontSize: '0.9rem', color: '#eab308', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Sparkles size={14} style={{ color: '#eab308' }} /> Select Direct Links to Publish
+                  </h4>
+                  <p style={{ color: '#94a3b8', fontSize: '0.75rem', margin: 0, lineHeight: 1.4 }}>
+                    Scraped post me se important links extract kiye gaye hain. Jin links ko aap check karenge, sirf wahi direct buttons bankar publish honge. Agar koi checked nahi hoga, to fallback scraped post URL hi publish hoga.
+                  </p>
+                  
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '180px', overflowY: 'auto', paddingRight: '0.25rem', marginTop: '0.25rem' }}>
+                    {extractedLinks.length === 0 ? (
+                      <p style={{ color: '#64748b', fontSize: '0.8rem', fontStyle: 'italic', margin: '0.5rem 0' }}>No external links found in HTML.</p>
+                    ) : (
+                      extractedLinks.map((item, index) => (
+                        <div key={index} style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.6rem',
+                          background: item.selected ? 'rgba(59, 130, 246, 0.05)' : 'rgba(255, 255, 255, 0.01)',
+                          border: item.selected ? '1px solid rgba(59, 130, 246, 0.15)' : '1px solid rgba(255, 255, 255, 0.03)',
+                          borderRadius: '0.5rem',
+                          padding: '0.5rem 0.75rem',
+                          transition: 'all 0.2s'
+                        }}>
+                          <input
+                            type="checkbox"
+                            checked={item.selected}
+                            onChange={(e) => {
+                              const updated = [...extractedLinks];
+                              updated[index].selected = e.target.checked;
+                              setExtractedLinks(updated);
+                            }}
+                            style={{ width: '16px', height: '16px', cursor: 'pointer' }}
+                          />
+                          <div style={{ display: 'flex', flexDirection: 'column', width: '100%', overflow: 'hidden' }}>
+                            <input
+                              type="text"
+                              value={item.text}
+                              onChange={(e) => {
+                                const updated = [...extractedLinks];
+                                updated[index].text = e.target.value;
+                                setExtractedLinks(updated);
+                              }}
+                              style={{
+                                background: 'transparent',
+                                border: 'none',
+                                borderBottom: '1px dashed rgba(255,255,255,0.08)',
+                                color: '#cbd5e1',
+                                fontSize: '0.85rem',
+                                fontWeight: '600',
+                                padding: '0 0 1px 0',
+                                width: '100%',
+                                outline: 'none'
+                              }}
+                            />
+                            <span style={{ fontSize: '0.7rem', color: '#64748b', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden', marginTop: '1px' }}>
+                              {item.url}
+                            </span>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', background: 'rgba(249, 115, 22, 0.05)', border: '1px solid rgba(249, 115, 22, 0.15)', borderRadius: '0.75rem', padding: '1rem' }}>
+                  <input
+                    type="checkbox"
+                    id="isUpcomingResult"
+                    checked={isUpcomingResult}
+                    onChange={(e) => setIsUpcomingResult(e.target.checked)}
+                    style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                  />
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    <label htmlFor="isUpcomingResult" style={{ fontSize: '0.9rem', fontWeight: '700', color: '#f97316', cursor: 'pointer' }}>
+                      Mark as Upcoming {isAdmitCardPost ? 'Admit Card' : isAnswerKeyPost ? 'Answer Key' : isAdmissionPost ? 'Admission' : 'Result'} (Coming Soon)
+                    </label>
+                    <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                      Is option ko tick karne par {isAdmitCardPost ? 'admit card' : isAnswerKeyPost ? 'answer key' : isAdmissionPost ? 'admission' : 'result'} "Upcoming Section" me disabled link ke sath show hoga.
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  onClick={publishToSupabase}
+                  disabled={publishing}
+                  style={{
+                    background: publishStatus === 'success' ? '#10b981' : '#3b82f6',
+                    color: 'white',
+                    border: 'none',
+                    borderRadius: '0.75rem',
+                    padding: '1rem',
+                    fontWeight: '700',
+                    fontSize: '1rem',
+                    cursor: publishing ? 'not-allowed' : 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    transition: 'all 0.2s',
+                    boxShadow: '0 4px 12px rgba(59, 130, 246, 0.25)',
+                    width: '100%'
+                  }}
+                >
+                  {publishing ? <Loader2 size={20} className="spin" /> : publishStatus === 'success' ? <Check size={20} /> : <Send size={20} />}
+                  {publishing 
+                    ? (existsInSupabase ? 'Updating in Supabase...' : 'Publishing to Supabase...') 
+                    : publishStatus === 'success' 
+                      ? 'Published Successfully!' 
+                      : existsInSupabase 
+                        ? `Update ${isAdmitCardPost ? 'Admit Card' : isAnswerKeyPost ? 'Answer Key' : isAdmissionPost ? 'Admission' : 'Result'} in Supabase` 
+                        : `Publish to Sarkari ${isAdmitCardPost ? 'Admit Cards' : isAnswerKeyPost ? 'Answer Keys' : isAdmissionPost ? 'Admissions' : 'Results'} Dashboard`}
+                </button>
+              </div>
+
+              {/* Right Preview Card */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <h4 style={{ fontSize: '0.9rem', fontWeight: '700', color: '#94a3b8', margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  Live {isAdmitCardPost ? 'Admit Card' : isAnswerKeyPost ? 'Answer Key' : isAdmissionPost ? 'Admission' : 'Result'} Card Preview
+                </h4>
+
+                <div style={{
+                  background: 'rgba(0, 0, 0, 0.4)',
+                  border: '1px solid rgba(255, 255, 255, 0.05)',
+                  borderRadius: '1rem',
+                  padding: '1.5rem',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.5)'
+                }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', maxWidth: '70%' }}>
+                    <h3 style={{ margin: 0, fontSize: '1.025rem', fontWeight: '600', color: '#cbd5e1', lineHeight: '1.4' }}>
+                      {postTitle || (isAdmitCardPost ? 'Example Admit Card Post Title 2026' : isAnswerKeyPost ? 'Example Answer Key Post Title 2026' : 'Example Result Post Title 2026')}
+                    </h3>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.75rem', color: '#64748b', fontWeight: '600' }}>
+                      <span style={{ background: 'rgba(255, 255, 255, 0.05)', padding: '0.1rem 0.4rem', borderRadius: '0.25rem' }}>
+                        {postTitle.toLowerCase().includes('ssc') ? 'SSC' : postTitle.toLowerCase().includes('rrb') ? 'RRB' : 'OTHER'}
+                      </span>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                        <Clock size={12} /> {new Date(resultDate).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })}
+                      </span>
+                      {isUpcomingResult && (
+                        <span style={{ background: 'rgba(249, 115, 22, 0.1)', color: '#f97316', border: '1px solid rgba(249, 115, 22, 0.2)', padding: '0.1rem 0.4rem', borderRadius: '0.25rem' }}>
+                          {isAdmitCardPost ? 'Release Soon' : isAnswerKeyPost ? 'Expected' : isAdmissionPost ? 'Open Soon' : 'Coming Soon'}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  {isUpcomingResult ? (
+                    <button disabled style={{
+                      background: 'rgba(255,255,255,0.02)',
+                      border: '1px solid rgba(255,255,255,0.05)',
+                      color: '#475569',
+                      padding: '0.5rem 1rem',
+                      borderRadius: '0.5rem',
+                      fontSize: '0.85rem',
+                      fontWeight: '600',
+                      cursor: 'not-allowed'
+                    }}>
+                      Link Inactive
+                    </button>
+                  ) : (
+                    <div style={{
+                      background: 'rgba(59, 130, 246, 0.1)',
+                      border: '1px solid rgba(59, 130, 246, 0.2)',
+                      color: '#60a5fa',
+                      padding: '0.5rem 1rem',
+                      borderRadius: '0.5rem',
+                      fontSize: '0.85rem',
+                      fontWeight: '600',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.4rem'
+                    }}>
+                      Check Now <ArrowRight size={14} />
+                    </div>
+                  )}
+                </div>
+
+                <div style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px dashed rgba(255, 255, 255, 0.08)', borderRadius: '1rem', padding: '1.25rem', color: '#94a3b8', fontSize: '0.85rem', lineHeight: 1.6 }}>
+                  <h5 style={{ margin: '0 0 0.5rem 0', fontWeight: '700', color: '#cbd5e1', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <AlertCircle size={14} style={{ color: '#eab308' }} /> AdSense & Verification Guidelines
+                  </h5>
+                  Apne {isAdmitCardPost ? 'admit cards' : isAnswerKeyPost ? 'answer keys' : isAdmissionPost ? 'admissions' : 'results'} ko direct dynamic page par render karne ke liye <strong>Publish to Sarkari {isAdmitCardPost ? 'Admit Cards' : isAnswerKeyPost ? 'Answer Keys' : isAdmissionPost ? 'Admissions' : 'Results'}</strong> button click karein. Ye database me data inject karega aur sitemap list me index safe configuration update kar dega, jisse AdSense approval rate optimal rahega.
+                </div>
+              </div>
+            </div>
           </div>
         ) : (
-          <div className="viewer-container">
-            {viewMode === 'raw' ? (
-              <pre className="html-display">
-                <code>{data.html}</code>
-              </pre>
-            ) : viewMode === 'gemini' ? (
-              <pre className="html-display gemini">
-                <code>{getFullGeminiPrompt(postTitle, getGeminiReadyHtml(data.html))}</code>
-              </pre>
-            ) : viewMode === 'summary' ? (
-              <pre className="html-display summary">
-                <code>{getSimplifiedHtml(data.html)}</code>
-              </pre>
+          <>
+            <div className="info-bar">
+              <div className="title-edit">
+                <input
+                  type="text"
+                  value={postTitle}
+                  onChange={(e) => setPostTitle(e.target.value)}
+                  className="title-input"
+                  placeholder="Post Title..."
+                />
+              </div>
+              <div className="status-container" style={{ display: 'flex', gap: '0.5rem' }}>
+                {existsInSupabase && (
+                  <div className="status-badge exists" style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
+                    <CheckCircle size={14} /> Already in Supabase
+                  </div>
+                )}
+                {checkingSanity ? (
+                  <div className="status-badge checking">
+                    <Loader2 size={14} className="spin" /> Checking Sanity...
+                  </div>
+                ) : existsInSanity ? (
+                  <div className="status-badge exists">
+                    <CheckCircle size={14} /> Already in Sanity
+                  </div>
+                ) : (
+                  <div className="status-badge new">
+                    <Sparkles size={14} /> Available to Publish
+                  </div>
+                )}
+              </div>
+              <div className="right-controls" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <button
+                  onClick={() => {
+                    setPublisherType('supabase');
+                    const fallbackLink = `https://sarkariresult.com.cm/${slugPath}`;
+                    checkSupabaseAndAutofill(extractedLinks, fallbackLink, selectedCategory);
+                  }}
+                  style={{
+                    background: 'rgba(59, 130, 246, 0.1)',
+                    border: '1px solid rgba(59, 130, 246, 0.3)',
+                    color: '#60a5fa',
+                    padding: '0.6rem 1.2rem',
+                    borderRadius: '0.75rem',
+                    fontWeight: '700',
+                    fontSize: '0.875rem',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    transition: 'all 0.2s',
+                    height: '40px'
+                  }}
+                >
+                  <Sparkles size={14} /> Result/Admit/Admission Mode
+                </button>
+                <a href={`https://sarkariresult.com.cm/${slugPath}`} target="_blank" rel="noopener noreferrer" className="external-link">
+                  View original <ExternalLink size={14} />
+                </a>
+              </div>
+            </div>
+
+            {loading ? (
+              <div className="state-msg">
+                <div className="spinner"></div>
+                <p>Fetching content...</p>
+              </div>
+            ) : error ? (
+              <div className="state-msg error">
+                <p>Error: {error}</p>
+              </div>
             ) : (
-              <div className="preview-display" dangerouslySetInnerHTML={{ __html: data.html }} />
+              <div className="viewer-container">
+                {viewMode === 'raw' ? (
+                  <pre className="html-display">
+                    <code>{data?.html}</code>
+                  </pre>
+                ) : viewMode === 'gemini' ? (
+                  <pre className="html-display gemini">
+                    <code>{getFullGeminiPrompt(postTitle, getGeminiReadyHtml(data?.html))}</code>
+                  </pre>
+                ) : viewMode === 'summary' ? (
+                  <pre className="html-display summary">
+                    <code>{getSimplifiedHtml(data?.html)}</code>
+                  </pre>
+                ) : viewMode === 'paste-json' ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', padding: '1.5rem', height: '100%', overflowY: 'auto' }}>
+                    <div>
+                      <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.1rem', color: '#eab308', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600 }}>
+                        <Sparkles size={16} /> Paste Gemini output JSON:
+                      </h3>
+                      <textarea
+                        value={pastedJson}
+                        onChange={handleJsonChange}
+                        placeholder='{"postName": "...", "seo": {...}, "contentHtml": "..."}'
+                        style={{
+                          width: '100%',
+                          height: '140px',
+                          background: 'rgba(0, 0, 0, 0.3)',
+                          border: '1px solid rgba(255, 255, 255, 0.1)',
+                          borderRadius: '0.75rem',
+                          padding: '1rem',
+                          color: 'white',
+                          fontFamily: 'monospace',
+                          fontSize: '0.85rem',
+                          resize: 'none'
+                        }}
+                      />
+                      {jsonError && (
+                        <p style={{ color: '#ef4444', fontSize: '0.85rem', margin: '0.5rem 0 0 0', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <AlertCircle size={14} /> Invalid JSON: {jsonError}
+                        </p>
+                      )}
+                    </div>
+
+                    {parsedJsonData ? (
+                      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '1rem', minHeight: '300px' }}>
+                        <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '0.5rem' }}>
+                          <button 
+                            className={`toggle-btn ${subViewMode === 'preview' ? 'active' : ''}`} 
+                            onClick={() => setSubViewMode('preview')}
+                            style={{ fontSize: '0.8rem', padding: '0.4rem 0.8rem', height: 'auto' }}
+                          >
+                            <Eye size={14} /> Live HTML Preview
+                          </button>
+                          <button 
+                            className={`toggle-btn ${subViewMode === 'text' ? 'active' : ''}`} 
+                            onClick={() => setSubViewMode('text')}
+                            style={{ fontSize: '0.8rem', padding: '0.4rem 0.8rem', height: 'auto' }}
+                          >
+                            <ListFilter size={14} /> Plain Text Audit
+                          </button>
+                        </div>
+
+                        <div className="preview-container-box" style={{ 
+                          flex: 1, 
+                          background: 'rgba(15, 23, 42, 0.6)', 
+                          border: '1px solid rgba(255, 255, 255, 0.05)', 
+                          borderRadius: '0.75rem', 
+                          padding: '1.5rem',
+                          overflowY: 'auto'
+                        }}>
+                          {subViewMode === 'preview' ? (
+                            <div 
+                              className="preview-display" 
+                              dangerouslySetInnerHTML={{ __html: parsedJsonData.contentHtml || '<p style="color:#666">No contentHtml in JSON.</p>' }} 
+                            />
+                          ) : (
+                            <div style={{ color: '#cbd5e1', lineHeight: 1.7, fontSize: '0.95rem', whiteSpace: 'pre-wrap', fontFamily: 'system-ui, sans-serif' }}>
+                              {getPlainTextFromHtml(parsedJsonData.contentHtml) || 'No text content.'}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px dashed rgba(255,255,255,0.1)', borderRadius: '0.75rem', color: '#64748b', fontSize: '0.9rem', minHeight: '200px' }}>
+                        Paste a valid JSON block to view the live preview or plain text audit.
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="preview-display" dangerouslySetInnerHTML={{ __html: data?.html }} />
+                )}
+              </div>
             )}
-          </div>
+          </>
         )}
       </div>
 

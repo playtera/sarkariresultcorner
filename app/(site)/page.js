@@ -1,8 +1,10 @@
 import { Suspense } from 'react';
 import PersonalizedHomeDashboard from '@/components/PersonalizedHomeDashboard';
 import HomeSEOContent from '@/components/HomeSEOContent';
-import { getScrapedData } from '@/lib/data-fetcher';
 import { CategorySkeleton } from '@/components/Skeleton';
+import { client } from '@/lib/sanity/client';
+import { groq } from 'next-sanity';
+import { supabaseAdmin } from '@/lib/supabase';
 import styles from './page.module.css';
 import dashboardStyles from '@/components/HomeDashboard.module.css';
 
@@ -38,9 +40,297 @@ function DashboardSkeleton() {
   );
 }
 
+function parseToolkitData(post) {
+  let startDate = post.startDate || null;
+  let lastDate = post.lastDate || null;
+  let states = post.states || [];
+  let qualifications = post.qualifications || [];
+  
+  if (post.rawPostJson) {
+    try {
+      const data = JSON.parse(post.rawPostJson.trim());
+      if (data.toolkit) {
+        if (data.toolkit.startDate) startDate = data.toolkit.startDate;
+        if (data.toolkit.lastDate) lastDate = data.toolkit.lastDate;
+        if (data.toolkit.states && Array.isArray(data.toolkit.states)) states = data.toolkit.states;
+        if (data.toolkit.qualifications && Array.isArray(data.toolkit.qualifications)) qualifications = data.toolkit.qualifications;
+      }
+    } catch (e) {
+      console.error("Failed to parse rawPostJson in parseToolkitData on homepage:", e.message);
+    }
+  }
+  
+  if (!startDate && !lastDate && post.toolkitJson) {
+    try {
+      const data = JSON.parse(post.toolkitJson.trim());
+      if (data.startDate) startDate = data.startDate;
+      if (data.lastDate) lastDate = data.lastDate;
+      if (data.states && Array.isArray(data.states)) states = data.states;
+      if (data.qualifications && Array.isArray(data.qualifications)) qualifications = data.qualifications;
+    } catch (e) {
+      const text = post.toolkitJson;
+      const startMatch = text.match(/startDate["'\s:]+(\d{4}-\d{2}-\d{2})/i) || text.match(/start\s*date["'\s:]+(\d{4}-\d{2}-\d{2})/i);
+      if (startMatch) startDate = startMatch[1];
+      
+      const lastMatch = text.match(/lastDate["'\s:]+(\d{4}-\d{2}-\d{2})/i) || text.match(/last\s*date["'\s:]+(\d{4}-\d{2}-\d{2})/i);
+      if (lastMatch) lastDate = lastMatch[1];
+      
+      const stateList = ['All India', 'Delhi', 'Uttar Pradesh (UP)', 'Bihar', 'Rajasthan', 'Madhya Pradesh (MP)', 'Haryana', 'Punjab'];
+      const foundStates = [];
+      stateList.forEach(s => {
+        const regex = new RegExp(s.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'), 'i');
+        if (regex.test(text)) {
+          foundStates.push(s);
+        }
+      });
+      if (foundStates.length > 0) states = foundStates;
+      
+      const qualList = ['10th Pass', '12th Pass (10+2)', 'Graduate', 'Post Graduate', 'B.E. / B.Tech', 'Diploma', 'ITI'];
+      const foundQuals = [];
+      qualList.forEach(q => {
+        const regex = new RegExp(q.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'), 'i');
+        if (regex.test(text)) {
+          foundQuals.push(q);
+        }
+      });
+      if (foundQuals.length > 0) qualifications = foundQuals;
+    }
+  }
+  
+  return { startDate, lastDate, states, qualifications };
+}
+
 async function HomeDashboardWrapper() {
-  const data = await getScrapedData();
-  return <PersonalizedHomeDashboard initialData={data} />;
+  // 1. Fetch active recruitment jobs from Sanity CMS
+  const query = groq`*[_type == "post" && defined(slug.current) && !(_id in path('drafts.**')) && (publishedAt == null || publishedAt <= now())] {
+    title,
+    "link": "/" + slug.current,
+    _createdAt,
+    startDate,
+    lastDate,
+    states,
+    qualifications,
+    toolkitJson,
+    rawPostJson,
+    status
+  }`;
+  
+  let posts = [];
+  try {
+    posts = await client.fetch(query);
+  } catch (e) {
+    console.error("Failed to fetch Sanity posts for homepage:", e.message);
+  }
+
+  // 2. Fetch live updates dynamically from Supabase database
+  let dbResults = [];
+  let dbAdmitCards = [];
+  let dbAnswerKeys = [];
+
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('results')
+      .select('*')
+      .order('date', { ascending: false })
+      .limit(8);
+    if (!error && data) dbResults = data;
+  } catch (err) {
+    console.error("Failed to fetch Supabase results for homepage:", err.message);
+  }
+
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('admit_cards')
+      .select('*')
+      .order('date', { ascending: false })
+      .limit(8);
+    if (!error && data) dbAdmitCards = data;
+  } catch (err) {
+    console.error("Failed to fetch Supabase admit cards for homepage:", err.message);
+  }
+
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('answer_keys')
+      .select('*')
+      .order('date', { ascending: false })
+      .limit(8);
+    if (!error && data) dbAnswerKeys = data;
+  } catch (err) {
+    console.error("Failed to fetch Supabase answer keys for homepage:", err.message);
+  }
+  
+  // Group posts by category
+  const categories = {
+    "Pending Updates (Link Active Soon)": [],
+    "Result": [],
+    "Admit Card": [],
+    "Latest Jobs": [],
+    "Answer Key": [],
+    "Admission": [],
+    "Syllabus": []
+  };
+
+  // Map Supabase results
+  dbResults.forEach(item => {
+    const formattedTime = new Date(item.date).toLocaleTimeString('en-US', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+    const formattedDate = new Date(item.date).toLocaleDateString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: 'numeric',
+      month: 'short'
+    });
+    categories["Result"].push({
+      title: item.title,
+      link: item.link,
+      _createdAt: item.created_at || item.date,
+      date: `${formattedDate} (${formattedTime})`,
+      lastDate: null,
+      isClosed: false,
+      isPending: item.is_upcoming,
+      states: [],
+      qualifications: [],
+      links: item.links || []
+    });
+  });
+
+  // Map Supabase admit cards
+  dbAdmitCards.forEach(item => {
+    const formattedTime = new Date(item.date).toLocaleTimeString('en-US', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+    const formattedDate = new Date(item.date).toLocaleDateString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: 'numeric',
+      month: 'short'
+    });
+    categories["Admit Card"].push({
+      title: item.title,
+      link: item.link,
+      _createdAt: item.created_at || item.date,
+      date: `${formattedDate} (${formattedTime})`,
+      lastDate: null,
+      isClosed: false,
+      isPending: item.is_upcoming,
+      states: [],
+      qualifications: [],
+      links: item.links || []
+    });
+  });
+
+  // Map Supabase answer keys
+  dbAnswerKeys.forEach(item => {
+    const formattedTime = new Date(item.date).toLocaleTimeString('en-US', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+    const formattedDate = new Date(item.date).toLocaleDateString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: 'numeric',
+      month: 'short'
+    });
+    categories["Answer Key"].push({
+      title: item.title,
+      link: item.link,
+      _createdAt: item.created_at || item.date,
+      date: `${formattedDate} (${formattedTime})`,
+      lastDate: null,
+      isClosed: false,
+      isPending: item.is_upcoming,
+      states: [],
+      qualifications: [],
+      links: item.links || []
+    });
+  });
+  
+  posts.forEach(post => {
+    let isPending = post.status === 'pending';
+
+    if (post.rawPostJson) {
+      try {
+        const parsed = JSON.parse(post.rawPostJson.trim());
+        if (parsed.postName) post.title = parsed.postName;
+        if (parsed.status === 'pending' || parsed.status === 'coming_soon' || parsed.status === 'update_later') {
+          isPending = true;
+        }
+      } catch (e) {
+        console.error("Failed to parse rawPostJson postName on homepage:", e.message);
+      }
+    }
+    const titleLower = (post.title || '').toLowerCase();
+    const toolkit = parseToolkitData(post);
+    
+    let displayStartDate = "";
+    if (toolkit.startDate) {
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const start = new Date(toolkit.startDate);
+      start.setHours(0,0,0,0);
+      
+      if (today < start) {
+        const formattedStart = start.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        displayStartDate = `Starts: ${formattedStart}`;
+      } else {
+        displayStartDate = "Start ho chuka hai";
+      }
+    }
+    
+    let displayLastDate = "";
+    let isClosed = false;
+    if (toolkit.lastDate) {
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const limitDate = new Date(toolkit.lastDate);
+      limitDate.setHours(0,0,0,0);
+      
+      if (today > limitDate) {
+        displayLastDate = "Khatam (Closed)";
+        isClosed = true;
+      } else {
+        const diffTime = Math.abs(limitDate - today);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const formattedLimitDate = limitDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        displayLastDate = `${formattedLimitDate} (${diffDays} din baqi)`;
+      }
+    }
+    
+    const mappedItem = {
+      title: post.title,
+      link: post.link,
+      _createdAt: post._createdAt,
+      date: displayStartDate || null,
+      lastDate: displayLastDate || null,
+      isClosed: isClosed,
+      isPending: isPending,
+      states: toolkit.states || [],
+      qualifications: toolkit.qualifications || []
+    };
+
+    if (isPending) {
+      categories["Pending Updates (Link Active Soon)"].push(mappedItem);
+    } else {
+      categories["Latest Jobs"].push(mappedItem);
+    }
+  });
+  
+  // Format categories dynamically and sort items by date
+  const formattedData = Object.entries(categories)
+    .map(([title, items]) => ({
+      title,
+      items: items.sort((a, b) => new Date(b._createdAt) - new Date(a._createdAt))
+    }))
+    .filter(cat => cat.items.length > 0);
+
+  return <PersonalizedHomeDashboard initialData={formattedData} />;
 }
 
 export default function Home() {
@@ -67,5 +357,3 @@ export default function Home() {
     </div>
   );
 }
-
-

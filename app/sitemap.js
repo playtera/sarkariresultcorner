@@ -16,12 +16,48 @@ export default async function sitemap() {
     priority: 0.8,
   }));
 
-  return [
+  const corePages = [
     {
       url: 'https://sarkariresultcorner.com',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1,
+    },
+    {
+      url: 'https://sarkariresultcorner.com/latest-jobs',
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: 'https://sarkariresultcorner.com/sarkari-result-2026',
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: 'https://sarkariresultcorner.com/admit-cards',
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: 'https://sarkariresultcorner.com/answer-key',
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: 'https://sarkariresultcorner.com/admission',
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.8,
+    },
+    {
+      url: 'https://sarkariresultcorner.com/sarkari-rank-predictor',
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
     },
     {
       url: 'https://sarkariresultcorner.com/about',
@@ -53,6 +89,7 @@ export default async function sitemap() {
       changeFrequency: 'monthly',
       priority: 0.5,
     },
-    ...postEntries,
   ];
+
+  return [...corePages, ...postEntries];
 }
