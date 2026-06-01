@@ -147,9 +147,14 @@ HTML ALLOWED
 <p>, <br>, <h1>, <h2>, <h3>, <h4>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <ul>, <ol>, <li>, <div>, <a>, <span>, <strong>
 
 ---
-HEADING HIERARCHY RULE (CRITICAL FOR SEO & ADSENSE):
+HEADING HIERARCHY & HYBRID LONG-TAIL RULE (CRITICAL FOR SEO & ADSENSE):
 1. <h1> is strictly reserved ONLY for the main title (postName). Never generate another <h1> inside contentHtml.
-2. Use <h2> for all major section headings (e.g. <h2>📅 Important Dates & Recruitment Timeline</h2>, <h2>💵 Application Fee Details</h2>, <h2>👥 Vacancy and Eligibility Criteria</h2>, <h2>📝 How to Apply Online</h2>, <h2>❓ Frequently Asked Questions (FAQs)</h2>).
+2. Use <h2> for all major section headings. To rank extremely fast on Google and secure instant AdSense approval, DO NOT use plain/generic headings like "Vacancy Details" or "Eligibility Criteria". Instead, always dynamically generate unique, post-specific hybrid H2 headings that combine: [Icon] + [Target Post Name (or its short form)] + [Long-Tail Hinglish search query written strictly in Devanagari script].
+   - Examples based on "ITBP Assistant Commandant (Engineer)":
+     - Instead of "Vacancy Details" 👉 <h2>👥 ITBP Assistant Commandant Vacancy Details 2026</h2>
+     - Instead of "Eligibility Criteria" 👉 <h2>🎓 ITBP AC (Engineer) Eligibility Criteria क्या है?</h2>
+     - Instead of "How to Apply" 👉 <h2>📝 ITBP AC Engineer Online Form कैसे भरें?</h2>
+     - Instead of "Important Dates" 👉 <h2>📅 ITBP Assistant Commandant Important Dates & Timeline</h2>
 3. Use <h3> ONLY for nested sub-components inside those sections (e.g. <h3>🔥 Competition Reality Meter</h3>, <h3>💵 Kitna Kharcha Aayega?</h3>, <h3>🚨 Galti Se Bacho Checklist</h3>). Do not jump from H1 directly to H3.
 
 ---
