@@ -3,6 +3,97 @@ import { getSimplifiedHtml, sendNotification } from '../../../../lib/scraper-uti
 import { supabaseAdmin } from '../../../../lib/supabase';
 import * as cheerio from 'cheerio';
 
+async function postToFacebook(title, slug, id) {
+  const pageId = process.env.FACEBOOK_PAGE_ID;
+  const accessToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
+
+  if (!pageId || !accessToken) {
+    console.warn('[Facebook Auto-Post] Skipping Facebook post: FACEBOOK_PAGE_ID or FACEBOOK_PAGE_ACCESS_TOKEN not configured.');
+    return;
+  }
+
+  if (id && id.startsWith('drafts.')) {
+    console.log('[Facebook Auto-Post] Skipping Facebook post for draft document.');
+    return;
+  }
+
+  try {
+    // Fetch high-res image URL and fresh status from Sanity using writeClient
+    const post = await writeClient.fetch(
+      `*[_id == $id][0] {
+        title,
+        status,
+        "imageUrl": mainImage.asset->url
+      }`,
+      { id }
+    );
+
+    const postTitle = post?.title || title || 'New Recruitment Update';
+    const postStatus = post?.status || 'published';
+    const cleanSlug = typeof slug === 'string' ? slug : slug?.current;
+    
+    // Construct the direct apply link on our site
+    const liveLink = `https://sarkariresultcorner.com/${cleanSlug || ''}`;
+
+    // Premium Caption with professional Hinglish and emojis
+    const statusEmoji = postStatus === 'pending' ? '⏳' : '🚀';
+    const statusText = postStatus === 'pending' 
+      ? 'Coming Soon / Inactive Link (Update Jald Hi Aayega!)' 
+      : 'Active / Apply Online Link Live! ✓';
+
+    const message = `${statusEmoji} NEW RECRUITMENT UPDATE LIVE! ${statusEmoji}\n\n` +
+      `📌 Title: ${postTitle}\n` +
+      `👉 Status: ${statusText}\n\n` +
+      `🔗 Official Details & Direct Apply Link:\n` +
+      `${liveLink}\n\n` +
+      `Sabhi Govt Job Updates sabse pehle paane ke liye hamare page ko Like aur Follow karein! 👍`;
+
+    const imageUrl = post?.imageUrl;
+
+    if (imageUrl) {
+      console.log(`[Facebook Auto-Post] Attempting to publish Photo Post to Page ${pageId} with image: ${imageUrl}`);
+      // Post image with caption using /photos endpoint
+      const fbPhotoUrl = `https://graph.facebook.com/v19.0/${pageId}/photos`;
+      const response = await fetch(fbPhotoUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          url: imageUrl,
+          caption: message,
+          access_token: accessToken
+        })
+      });
+
+      const resData = await response.json();
+      if (!response.ok) {
+        throw new Error(resData.error?.message || 'Unknown error');
+      }
+      console.log(`[Facebook Auto-Post] Photo post successfully published! ID: ${resData.id || resData.post_id}`);
+    } else {
+      console.log(`[Facebook Auto-Post] No thumbnail/mainImage found, falling back to standard Link Post.`);
+      // Fallback to link post using /feed endpoint
+      const fbFeedUrl = `https://graph.facebook.com/v19.0/${pageId}/feed`;
+      const response = await fetch(fbFeedUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: message,
+          link: liveLink,
+          access_token: accessToken
+        })
+      });
+
+      const resData = await response.json();
+      if (!response.ok) {
+        throw new Error(resData.error?.message || 'Unknown error');
+      }
+      console.log(`[Facebook Auto-Post] Link post successfully published! ID: ${resData.id}`);
+    }
+  } catch (error) {
+    console.error('[Facebook Auto-Post] Error posting to Facebook:', error.message || error);
+  }
+}
+
 export async function POST(req) {
   try {
     const body = await req.json();
@@ -37,6 +128,9 @@ export async function POST(req) {
     }
 
     await sendNotification(`🚀 <b>New Post Live!</b>\n\n<b>Title:</b> ${title || 'Untitled'}\n<b>Status:</b> ${status}`);
+
+    // Auto-post to Facebook Page
+    await postToFacebook(title, slug, _id);
     
     // Clean source slug for automation
     const cleanSourceSlug = rawSource ? rawSource.replace('https://sarkariresult.com.cm/', '').replace(/^\//, '').trim() : '';
