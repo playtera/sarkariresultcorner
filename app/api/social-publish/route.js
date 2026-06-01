@@ -65,7 +65,7 @@ async function uploadToYouTube(videoBuffer, fileName, fileType, ytMetadata) {
   }
 }
 
-async function uploadToFacebookVideo(videoBuffer, fileName, fileType, fbMetadata) {
+async function uploadToFacebookReel(videoBuffer, fileName, fileType, fbMetadata) {
   const pageId = process.env.FACEBOOK_PAGE_ID;
   const accessToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
 
@@ -74,38 +74,77 @@ async function uploadToFacebookVideo(videoBuffer, fileName, fileType, fbMetadata
   }
 
   try {
-    const fbUrl = `https://graph.facebook.com/v19.0/${pageId}/videos`;
-    
-    // Create native form data for Graph API
-    const formData = new FormData();
-    const fileBlob = new Blob([videoBuffer], { type: fileType || 'video/mp4' });
-    
-    formData.append('source', fileBlob, fileName || 'video.mp4');
-    formData.append('title', fbMetadata.title || 'Recruitment Update');
-    formData.append('description', fbMetadata.description || 'Apply online now! Check complete details on our portal.');
-    formData.append('access_token', accessToken);
-    
-    console.log(`[Facebook Uploader] Initiating video upload to Page ${pageId}...`);
-    const res = await fetch(fbUrl, {
+    console.log(`[Facebook Reels Uploader] Step 1: Initializing Reels upload session for Page ${pageId}...`);
+    const initUrl = `https://graph.facebook.com/v19.0/${pageId}/video_reels`;
+    const initRes = await fetch(initUrl, {
       method: 'POST',
-      body: formData
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_token: accessToken,
+        upload_phase: 'start'
+      })
     });
     
-    const resData = await res.json();
+    const initData = await initRes.json();
     
-    if (!res.ok) {
-      throw new Error(resData.error?.message || 'Failed to post video to Facebook.');
+    if (!initRes.ok) {
+      throw new Error(initData.error?.message || 'Failed to initialize Facebook Reel upload session.');
     }
     
-    console.log(`[Facebook Uploader] Video uploaded successfully! Video ID: ${resData.id}`);
+    const videoId = initData.video_id;
+    console.log(`[Facebook Reels Uploader] Session initialized. Video ID: ${videoId}`);
+
+    console.log(`[Facebook Reels Uploader] Step 2: Uploading video binary data (${(videoBuffer.length / (1024 * 1024)).toFixed(2)} MB)...`);
+    const uploadUrl = `https://rupload.facebook.com/video-upload/v19.0/${videoId}`;
+    const uploadRes = await fetch(uploadUrl, {
+      method: 'POST',
+      headers: {
+        'Authorization': `OAuth ${accessToken}`,
+        'Content-Type': 'application/octet-stream',
+        'offset': '0',
+        'file_size': videoBuffer.length.toString()
+      },
+      body: videoBuffer
+    });
+    
+    const uploadData = await uploadRes.json();
+    
+    if (!uploadRes.ok) {
+      throw new Error(uploadData.error?.message || 'Failed to upload video binary to Facebook Reels.');
+    }
+    
+    console.log(`[Facebook Reels Uploader] Binary upload completed successfully.`);
+
+    console.log(`[Facebook Reels Uploader] Step 3: Finalizing and publishing Reel...`);
+    const publishUrl = `https://graph.facebook.com/v19.0/${pageId}/video_reels`;
+    const publishRes = await fetch(publishUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_token: accessToken,
+        upload_phase: 'finish',
+        video_state: 'PUBLISHED',
+        video_id: videoId,
+        title: fbMetadata.title || 'Recruitment Update',
+        description: fbMetadata.description || 'Apply online now! Check complete details on our portal.'
+      })
+    });
+    
+    const publishData = await publishRes.json();
+    
+    if (!publishRes.ok) {
+      throw new Error(publishData.error?.message || 'Failed to finalize Facebook Reel publishing.');
+    }
+    
+    console.log(`[Facebook Reels Uploader] Reel published successfully!`);
     return {
       success: true,
-      id: resData.id,
-      link: `https://facebook.com/${pageId}/videos/${resData.id}`
+      id: videoId,
+      link: `https://facebook.com/watch/?v=${videoId}`
     };
   } catch (err) {
-    console.error(`[Facebook Uploader] Error:`, err.message || err);
-    return { success: false, error: err.message || 'Unknown error occurred during Facebook video upload.' };
+    console.error(`[Facebook Reels Uploader] Error:`, err.message || err);
+    return { success: false, error: err.message || 'Unknown error occurred during Facebook Reels upload.' };
   }
 }
 
@@ -130,7 +169,7 @@ export async function POST(req) {
     // Execute posts in parallel using Promise.allSettled for maximum fault tolerance
     const [ytResult, fbResult] = await Promise.all([
       uploadToYouTube(buffer, video.name, video.type, metadata.youtube || {}),
-      uploadToFacebookVideo(buffer, video.name, video.type, metadata.facebook || {})
+      uploadToFacebookReel(buffer, video.name, video.type, metadata.facebook || {})
     ]);
 
     return Response.json({
