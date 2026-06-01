@@ -29,7 +29,13 @@ export default async function LatestJobsPage() {
       _createdAt,
       publishedAt,
       category,
-      status
+      status,
+      startDate,
+      lastDate,
+      states,
+      qualifications,
+      toolkitJson,
+      rawPostJson
     }`;
     const sanityPosts = await client.fetch(query);
     if (sanityPosts) {
@@ -65,13 +71,79 @@ export default async function LatestJobsPage() {
     console.error('[PAGE LATEST JOBS] Sanity fetch error:', e);
   }
 
+  function parseToolkitData(post) {
+    let startDate = post.startDate || null;
+    let lastDate = post.lastDate || null;
+    let states = post.states || [];
+    let qualifications = post.qualifications || [];
+    
+    if (post.rawPostJson) {
+      try {
+        const data = JSON.parse(post.rawPostJson.trim());
+        if (data.toolkit) {
+          if (data.toolkit.startDate) startDate = data.toolkit.startDate;
+          if (data.toolkit.lastDate) lastDate = data.toolkit.lastDate;
+          if (data.toolkit.states && Array.isArray(data.toolkit.states)) states = data.toolkit.states;
+          if (data.toolkit.qualifications && Array.isArray(data.toolkit.qualifications)) qualifications = data.toolkit.qualifications;
+        }
+      } catch (e) {}
+    }
+    return { startDate, lastDate, states, qualifications };
+  }
+
   // 2. Format manual Sanity jobs
   const mergedItems = [];
   localJobs.forEach(job => {
+    let isPending = job.status === 'pending';
+    if (job.rawPostJson) {
+      try {
+        const parsed = JSON.parse(job.rawPostJson.trim());
+        if (parsed.postName) job.title = parsed.postName;
+        if (parsed.status === 'pending' || parsed.status === 'coming_soon' || parsed.status === 'update_later') {
+          isPending = true;
+        }
+      } catch (e) {}
+    }
+
+    const toolkit = parseToolkitData(job);
+    
+    let displayStartDate = "";
+    if (toolkit.startDate) {
+      const start = new Date(toolkit.startDate);
+      displayStartDate = start.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+    
+    let displayLastDate = "";
+    let isClosed = false;
+    if (toolkit.lastDate) {
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const limitDate = new Date(toolkit.lastDate);
+      limitDate.setHours(0,0,0,0);
+      
+      const formattedLimitDate = limitDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      if (today > limitDate) {
+        displayLastDate = `${formattedLimitDate} (Closed)`;
+        isClosed = true;
+      } else {
+        const diffTime = Math.abs(limitDate - today);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        displayLastDate = `${formattedLimitDate} (${diffDays} din baqi)`;
+      }
+    } else {
+      displayLastDate = "Active Application";
+    }
+
     mergedItems.push({
       title: job.title,
       link: `/${job.slug}`,
-      lastDate: 'Active Application',
+      _createdAt: job._createdAt,
+      date: displayStartDate || null,
+      lastDate: displayLastDate,
+      isClosed: isClosed,
+      isPending: isPending,
+      states: toolkit.states || [],
+      qualifications: toolkit.qualifications || [],
       isNew: true
     });
   });

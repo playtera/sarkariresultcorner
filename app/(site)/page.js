@@ -271,17 +271,9 @@ async function HomeDashboardWrapper() {
     
     let displayStartDate = "";
     if (toolkit.startDate) {
-      const today = new Date();
-      today.setHours(0,0,0,0);
       const start = new Date(toolkit.startDate);
-      start.setHours(0,0,0,0);
-      
-      if (today < start) {
-        const formattedStart = start.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
-        displayStartDate = `Starts: ${formattedStart}`;
-      } else {
-        displayStartDate = "Start ho chuka hai";
-      }
+      const formattedStart = start.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      displayStartDate = formattedStart;
     }
     
     let displayLastDate = "";
@@ -292,13 +284,13 @@ async function HomeDashboardWrapper() {
       const limitDate = new Date(toolkit.lastDate);
       limitDate.setHours(0,0,0,0);
       
+      const formattedLimitDate = limitDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
       if (today > limitDate) {
-        displayLastDate = "Khatam (Closed)";
+        displayLastDate = `${formattedLimitDate} (Closed)`;
         isClosed = true;
       } else {
         const diffTime = Math.abs(limitDate - today);
         const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-        const formattedLimitDate = limitDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
         displayLastDate = `${formattedLimitDate} (${diffDays} din baqi)`;
       }
     }
