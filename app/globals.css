@@ -616,6 +616,15 @@ button {
 .sarkari-content-area h5,
 .sarkari-content-area div:not(.table-wrapper):not(.sarkari-title-box) {
   text-align: left !important;
+}
+
+.sarkari-content-area p,
+.sarkari-content-area li,
+.sarkari-content-area h1:not(.sarkari-title-box h1),
+.sarkari-content-area h2,
+.sarkari-content-area h3,
+.sarkari-content-area h4,
+.sarkari-content-area h5 {
   justify-content: flex-start !important;
 }
 /* =======================================================
@@ -639,6 +648,7 @@ button {
   font-size: 1.9rem !important;
   font-weight: 850 !important;
   color: var(--foreground) !important;
+  line-height: 1.45 !important; /* Premium line-height for wrapped subheadings */
 }
 
 /* Force block-level positioning and spacing for H2 accent line */
@@ -663,6 +673,7 @@ button {
   font-size: 1.45rem !important;
   font-weight: 800 !important;
   color: var(--primary) !important;
+  line-height: 1.4 !important; /* Clean line-height for nested subheadings */
 }
 
 .sarkari-content-area ul,
@@ -2267,12 +2278,26 @@ a {
   text-align: left !important;
 }
 .sarkari-wrapper .sarkari-meter-header,
-.scraped-tables .sarkari-meter-header {
+.scraped-tables .sarkari-meter-header,
+.sarkari-meter-header {
   display: flex !important;
+  flex-direction: row !important;
   justify-content: space-between !important;
   align-items: center !important;
-  margin-bottom: 1rem !important;
+  flex-wrap: wrap !important;
+  gap: 15px !important;
+  margin-bottom: 1.25rem !important;
   width: 100% !important;
+}
+
+@media (max-width: 640px) {
+  .sarkari-wrapper .sarkari-meter-header,
+  .scraped-tables .sarkari-meter-header,
+  .sarkari-meter-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
 }
 .sarkari-wrapper .sarkari-meter-title,
 .scraped-tables .sarkari-meter-title {
@@ -2479,11 +2504,14 @@ a {
   color: #cbd5e1 !important;
 }
 .sarkari-wrapper .sarkari-kharcha-row,
-.scraped-tables .sarkari-kharcha-row {
+.scraped-tables .sarkari-kharcha-row,
+.sarkari-kharcha-row {
   display: flex !important;
   justify-content: space-between !important;
+  gap: 20px !important; /* Visual gap to separate words and pricing */
   border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
   padding-bottom: 8px !important;
+  width: 100% !important;
 }
 .sarkari-wrapper .sarkari-kharcha-row span:last-child,
 .scraped-tables .sarkari-kharcha-row span:last-child {
@@ -2496,9 +2524,11 @@ a {
   font-weight: normal !important;
 }
 .sarkari-wrapper .sarkari-kharcha-total,
-.scraped-tables .sarkari-kharcha-total {
+.scraped-tables .sarkari-kharcha-total,
+.sarkari-kharcha-total {
   display: flex !important;
   justify-content: space-between !important;
+  gap: 20px !important; /* Visual gap to separate words and pricing */
   font-size: 1.1rem !important;
   color: #34d399 !important;
   font-weight: 800 !important;
