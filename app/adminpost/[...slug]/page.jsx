@@ -1227,6 +1227,71 @@ Note for States and Qualifications:
                   Apne {isAdmitCardPost ? 'admit cards' : isAnswerKeyPost ? 'answer keys' : isAdmissionPost ? 'admissions' : 'results'} ko direct dynamic page par render karne ke liye <strong>Publish to Sarkari {isAdmitCardPost ? 'Admit Cards' : isAnswerKeyPost ? 'Answer Keys' : isAdmissionPost ? 'Admissions' : 'Results'}</strong> button click karein. Ye database me data inject karega aur sitemap list me index safe configuration update kar dega, jisse AdSense approval rate optimal rahega.
                 </div>
 
+                {/* 📋 Gemini Social Prompt Generator Card */}
+                <div style={{
+                  background: 'rgba(30, 41, 59, 0.4)',
+                  border: '1px dashed rgba(59, 130, 246, 0.3)',
+                  borderRadius: '1.25rem',
+                  padding: '1.5rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1rem',
+                  backdropFilter: 'blur(16px)',
+                  boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.2)'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '0.5rem' }}>
+                    <Sparkles size={18} style={{ color: '#eab308' }} />
+                    <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: '800', color: '#f8fafc' }}>
+                      Gemini Social Video Prompt
+                    </h4>
+                  </div>
+                  <p style={{ color: '#94a3b8', fontSize: '0.8rem', margin: 0, lineHeight: 1.4 }}>
+                    Niche diye gaye prompt ko copy karein aur Gemini me paste kar dein. Ye direct is post title aur metadata ke sath YouTube/Facebook auto-post JSON structure generate karega:
+                  </p>
+                  
+                  <div style={{
+                    background: 'rgba(0, 0, 0, 0.3)',
+                    border: '1px solid rgba(255, 255, 255, 0.05)',
+                    borderRadius: '0.75rem',
+                    padding: '1rem',
+                    maxHeight: '150px',
+                    overflowY: 'auto',
+                    fontSize: '0.75rem',
+                    fontFamily: 'monospace',
+                    color: '#cbd5e1',
+                    whiteSpace: 'pre-wrap',
+                    wordBreak: 'break-all',
+                    lineHeight: '1.4'
+                  }}>
+                    {("Write a recruitment video script and social metadata for the job post: \"" + (postTitle || 'Job Post Update') + "\". Output strictly in this JSON format:\n{\n  \"youtube\": {\n    \"title\": \"" + (postTitle || 'Job Post Update') + " Status, Syllabus & How to Apply online details!\",\n    \"description\": \"Nayi updates live ho chuki hain! Complete check checklist, apply steps and official direct details check krne ke liye humare official link ko check karein:\\n🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\\n\\nLike and follow our channel for direct alerts!\",\n    \"tags\": [\"sarkarijob\", \"recruitment2026\", \"onlineform\", \"" + ((postTitle || '').toLowerCase().includes('ssc') ? 'ssc' : (postTitle || '').toLowerCase().includes('rrb') ? 'rrb' : 'sarkariupdate') + "\"]\n  },\n  \"facebook\": {\n    \"title\": \"" + (postTitle || 'Job Post Update') + " Full vacancy process live!\",\n    \"description\": \"🚨 NEW UPDATE IS LIVE! 🚨\\n\\n📌 Post Name: " + (postTitle || 'Job Update') + "\\n👉 Direct details link: https://sarkariresultcorner.com/" + (slugPath || '') + "\\n\\nSabhi updates sabse pehle paane ke liye follow karein! 👍\"\n  }\n}")}
+                  </div>
+                  
+                  <button
+                    onClick={() => {
+                      const promptText = "Write a recruitment video script and social metadata for the job post: \"" + (postTitle || 'Job Post Update') + "\". Output strictly in this JSON format:\n{\n  \"youtube\": {\n    \"title\": \"" + (postTitle || 'Job Post Update') + " Status, Syllabus & How to Apply online details!\",\n    \"description\": \"Nayi updates live ho chuki hain! Complete check checklist, apply steps and official direct details check krne ke liye humare official link ko check karein:\\n🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\\n\\nLike and follow our channel for direct alerts!\",\n    \"tags\": [\"sarkarijob\", \"recruitment2026\", \"onlineform\", \"" + ((postTitle || '').toLowerCase().includes('ssc') ? 'ssc' : (postTitle || '').toLowerCase().includes('rrb') ? 'rrb' : 'sarkariupdate') + "\"]\n  },\n  \"facebook\": {\n    \"title\": \"" + (postTitle || 'Job Post Update') + " Full vacancy process live!\",\n    \"description\": \"🚨 NEW UPDATE IS LIVE! 🚨\\n\\n📌 Post Name: " + (postTitle || 'Job Update') + "\\n👉 Direct details link: https://sarkariresultcorner.com/" + (slugPath || '') + "\\n\\nSabhi updates sabse pehle paane ke liye follow karein! 👍\"\n  }\n}";
+                      navigator.clipboard.writeText(promptText);
+                      alert("Gemini Prompt copied to clipboard!");
+                    }}
+                    style={{
+                      background: 'rgba(234, 179, 8, 0.1)',
+                      border: '1px solid rgba(234, 179, 8, 0.25)',
+                      color: '#eab308',
+                      borderRadius: '0.5rem',
+                      padding: '0.5rem',
+                      fontSize: '0.8rem',
+                      fontWeight: '700',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '4px',
+                      transition: 'all 0.2s'
+                    }}
+                  >
+                    <Copy size={14} /> Copy Gemini Prompt
+                  </button>
+                </div>
+
                 {/* 📱 Social Video Auto-Post Dashboard Card */}
                 <div style={{
                   background: 'rgba(15, 23, 42, 0.4)',
