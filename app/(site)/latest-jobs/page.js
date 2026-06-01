@@ -86,7 +86,14 @@ export default async function LatestJobsPage() {
           if (data.toolkit.states && Array.isArray(data.toolkit.states)) states = data.toolkit.states;
           if (data.toolkit.qualifications && Array.isArray(data.toolkit.qualifications)) qualifications = data.toolkit.qualifications;
         }
-      } catch (e) {}
+      } catch (e) {
+        const text = post.rawPostJson || "";
+        const startMatch = text.match(/startDate["'\s:]+["']?(\d{4}-\d{2}-\d{2})["']?/i) || text.match(/start\s*date["'\s:]+["']?(\d{4}-\d{2}-\d{2})["']?/i);
+        if (startMatch) startDate = startMatch[1];
+        
+        const lastMatch = text.match(/lastDate["'\s:]+["']?(\d{4}-\d{2}-\d{2})["']?/i) || text.match(/last\s*date["'\s:]+["']?(\d{4}-\d{2}-\d{2})["']?/i);
+        if (lastMatch) lastDate = lastMatch[1];
+      }
     }
     return { startDate, lastDate, states, qualifications };
   }
