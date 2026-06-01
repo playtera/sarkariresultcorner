@@ -144,7 +144,7 @@ Never estimate dates, fee, eligibility, vacancies
 
 ---
 HTML ALLOWED
-<p>, <br>, <h1>, <h2>, <h3>, <h4>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <ul>, <ol>, <li>, <div>, <a>, <span>, <strong>
+<p>, <br>, <h1>, <h2>, <h3>, <h4>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <ul>, <ol>, <li>, <div>, <a>, <span>, <strong>, <details>, <summary>
 
 ---
 HEADING HIERARCHY & HYBRID LONG-TAIL RULE (CRITICAL FOR SEO & ADSENSE):
@@ -197,16 +197,59 @@ KHARCHA:
 CHECKLIST:
 <div class="sarkari-checklist-container"><div class="sarkari-galti-checklist"><h3>Galti Se Bacho Checklist</h3><ul><li>Category galat select karna</li><li>Photo size verify na karna</li><li>Last Date ka wait karna</li><li>Fee receipt save na karna</li><li>Mobile email galat dalna</li></ul></div></div>
 
+IMPORTANT LINKS TABLE:
+<div class="table-links">
+  <table>
+    <thead>
+      <tr>
+        <th>Important Link Connection</th>
+        <th>Direct Link Action Button</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Apply Online (Direct Link)</strong></td>
+        <td><a href="[Link]" target="_blank" rel="nofollow noopener">Click Here</a></td>
+      </tr>
+      <tr>
+        <td><strong>Download Official Notification PDF</strong></td>
+        <td><a href="[Link]" target="_blank" rel="nofollow noopener">Download PDF</a></td>
+      </tr>
+      <tr>
+        <td><strong>Official Website (Direct Link)</strong></td>
+        <td><a href="[Link]" target="_blank" rel="nofollow noopener">Click Here</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+FAQS COLLAPSIBLE ACCORDION:
+<div class="faq-data">
+  <details class="faq-item">
+    <summary class="faq-question">[Long-tail Hinglish question 1 written strictly in Devanagari script]?</summary>
+    <p class="faq-answer">[Helpful answer 1 in natural Hinglish written strictly in Devanagari script]</p>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-question">[Long-tail Hinglish question 2 written strictly in Devanagari script]?</summary>
+    <p class="faq-answer">[Helpful answer 2 in natural Hinglish written strictly in Devanagari script]</p>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-question">[Long-tail Hinglish question 3 written strictly in Devanagari script]?</summary>
+    <p class="faq-answer">[Helpful answer 3 in natural Hinglish written strictly in Devanagari script]</p>
+  </details>
+</div>
+
 ---
 TABLE WRAPPER RULE
 <div class="table-dates">...</div><p class="source-note">Source: Publicly available information</p>
 <div class="table-fee">...</div><p class="source-note">Source: Publicly available information</p>
 <div class="table-vacancy">...</div><p class="source-note">Source: Publicly available information</p>
 <div class="table-eligibility">...</div><p class="source-note">Source: Publicly available information</p>
+<div class="table-links">...</div><p class="source-note">Source: Publicly available information</p>
 
 ---
 CONTENT ORDER
-1. H1 2. Two intro paras 3. Reality Meter 4. Timeline 5. Important Dates 6. Application Fee 7. Kharcha 8. Vacancy 9. Eligibility 10. Salary 11. Selection Process 12. How To Apply (7 steps) 13. Checklist 14. FAQs 15. Important Links 16. Byline 17. Conclusion + CTA 18. Disclaimer
+1. H1 2. Two intro paras 3. Reality Meter 4. Timeline 5. Important Dates 6. Application Fee 7. Kharcha 8. Vacancy 9. Eligibility 10. Salary 11. Selection Process 12. How To Apply (7 steps) 13. Checklist 14. Important Links 15. FAQs 16. Byline 17. Conclusion + CTA 18. Disclaimer
 
 ---
 BYLINE

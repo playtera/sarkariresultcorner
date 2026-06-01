@@ -264,6 +264,12 @@ function enhanceScrapedHtml(html, inlineLink, allLinks, trendingLinks, mainImage
     // 3. TRANSFORM faq-data to structured format if it's just paragraphs
     $('.faq-data').each((_, faqDiv) => {
       const $faqDiv = $(faqDiv);
+      
+      // If the FAQ section already contains details tags, it is a modern interactive accordion. Skip transformation!
+      if ($faqDiv.find('details').length > 0) {
+        return;
+      }
+
       const paragraphs = $faqDiv.find('p');
       let newHtml = '';
       let currentItem = null;

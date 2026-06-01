@@ -1910,20 +1910,28 @@ a {
   text-align: left !important;
 }
 
-.faq-data .faq-item {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 1.25rem;
-  padding: 2.25rem;
-  margin-bottom: 1.75rem;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: var(--shadow-sm);
-  position: relative;
-  overflow: hidden;
+/* Base style for both standard div items and new interactive HTML5 details items */
+.faq-data .faq-item,
+.faq-data details.faq-item {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 1.25rem !important;
+  padding: 1.75rem 2.25rem !important;
+  margin-bottom: 1.75rem !important;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1) !important;
+  box-shadow: var(--shadow-sm) !important;
+  position: relative !important;
+  overflow: hidden !important;
   text-align: left !important;
+  display: block !important;
 }
 
-.faq-data .faq-item::before {
+.faq-data details.faq-item {
+  cursor: pointer;
+}
+
+.faq-data .faq-item::before,
+.faq-data details.faq-item::before {
   content: '';
   position: absolute;
   top: 0;
@@ -1935,31 +1943,58 @@ a {
   transition: opacity 0.3s ease;
 }
 
-.faq-data .faq-item:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--primary);
-  background: rgba(59, 130, 246, 0.05);
+.faq-data .faq-item:hover,
+.faq-data details.faq-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md) !important;
+  border-color: var(--primary) !important;
+  background: rgba(59, 130, 246, 0.04) !important;
 }
 
-.faq-data .faq-item:hover::before {
+.faq-data details.faq-item[open] {
+  background: rgba(59, 130, 246, 0.05) !important;
+  border-color: var(--primary) !important;
+  padding-bottom: 2.25rem !important;
+}
+
+.faq-data .faq-item:hover::before,
+.faq-data details.faq-item:hover::before,
+.faq-data details.faq-item[open]::before {
   opacity: 1;
 }
 
-.faq-data .faq-question {
+.faq-data .faq-question,
+.faq-data details.faq-item summary.faq-question {
   font-family: var(--font-outfit), sans-serif !important;
-  font-size: 1.3rem !important;
+  font-size: 1.25rem !important;
   font-weight: 800 !important;
   color: var(--foreground) !important;
-  margin-bottom: 1.25rem !important;
+  margin: 0 !important;
   display: flex !important;
-  align-items: flex-start !important;
+  align-items: center !important;
   gap: 15px !important;
   line-height: 1.4 !important;
   text-align: left !important;
+  list-style: none !important; /* Hide default summary arrow */
+  outline: none !important;
+  user-select: none;
+  width: 100%;
 }
 
-.faq-data .faq-question::before {
+.faq-data .faq-question {
+  margin-bottom: 1.25rem !important;
+}
+
+/* Hide default marker on Safari/Chrome/Firefox */
+.faq-data details.faq-item summary::-webkit-details-marker {
+  display: none !important;
+}
+.faq-data details.faq-item summary::marker {
+  display: none !important;
+}
+
+.faq-data .faq-question::before,
+.faq-data details.faq-item summary.faq-question::before {
   content: 'Q';
   color: white;
   font-weight: 900;
@@ -1972,11 +2007,31 @@ a {
   border-radius: 6px;
   font-size: 0.75rem;
   flex-shrink: 0;
-  margin-top: 4px;
   box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
 }
 
-.faq-data .faq-answer {
+/* Custom interactive expand indicator (+) on the right of summary */
+.faq-data details.faq-item summary.faq-question::after {
+  content: '+';
+  font-family: var(--font-outfit), sans-serif !important;
+  font-size: 1.8rem !important;
+  color: var(--primary) !important;
+  margin-left: auto;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-weight: 500;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* Open state indicator (−) and rotation */
+.faq-data details.faq-item[open] summary.faq-question::after {
+  content: '−';
+  transform: rotate(180deg);
+  color: #60a5fa !important;
+}
+
+.faq-data .faq-answer,
+.faq-data details.faq-item .faq-answer {
   font-size: 1.05rem !important;
   color: var(--foreground-muted) !important;
   line-height: 1.8 !important;
@@ -1985,8 +2040,75 @@ a {
   text-align: left !important;
 }
 
-.faq-data .faq-item:hover .faq-answer {
-  color: var(--foreground);
+.faq-data details.faq-item .faq-answer {
+  margin: 1.25rem 0 0 0 !important;
+  animation: faq-slide-down 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-data .faq-item:hover .faq-answer,
+.faq-data details.faq-item[open] .faq-answer {
+  color: var(--foreground) !important;
+}
+
+@keyframes faq-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   MODERN IMPORTANT LINKS TABLE
+   ========================================== */
+.table-links {
+  margin: 2.5rem 0 !important;
+  width: 100%;
+}
+
+.table-links table {
+  width: 100% !important;
+}
+
+.table-links td a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #10b981, #059669) !important; /* Elegant Emerald Green Pill for actions */
+  color: white !important;
+  padding: 10px 22px !important;
+  border-radius: 50px !important;
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  text-decoration: none !important;
+}
+
+.table-links td a:hover {
+  background: linear-gradient(135deg, #059669, #047857) !important;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+  color: white !important;
+}
+
+/* Color differentiate alternate action buttons for outstanding premium aesthetics */
+.table-links tr:nth-child(even) td a {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important; /* Sleek Royal Blue Pill */
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+}
+
+.table-links tr:nth-child(even) td a:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+  color: white !important;
 }
 
 /* Auto-generated FAQ specific wrapper */
