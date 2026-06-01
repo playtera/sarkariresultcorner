@@ -41,6 +41,37 @@ export default function AdminPostDetail() {
   const [jsonError, setJsonError] = useState(null);
   const [subViewMode, setSubViewMode] = useState('preview'); // 'preview' or 'text'
 
+  const [videoFile, setVideoFile] = useState(null);
+  const [socialJson, setSocialJson] = useState(() => {
+    return JSON.stringify({
+      youtube: {
+        title: "",
+        description: "Official update details, vacancy online form checklist, eligibility criteria and direct download link. Check details in video!",
+        tags: ["sarkarijob", "jobupdate", "recruitment2026"]
+      },
+      facebook: {
+        title: "",
+        description: "Sarkari Job Recruitment Online Form Updates! Complete details are live on our portal. Check apply link in the page description!"
+      }
+    }, null, 2);
+  });
+  const [socialJsonError, setSocialJsonError] = useState(null);
+  const [isSocialEnabled, setIsSocialEnabled] = useState(false);
+  const [socialPublishStatus, setSocialPublishStatus] = useState('idle'); // 'idle', 'uploading', 'success', 'error'
+  const [socialProgress, setSocialProgress] = useState(0);
+
+  useEffect(() => {
+    if (!postTitle) return;
+    try {
+      const parsed = JSON.parse(socialJson);
+      if (parsed.youtube) parsed.youtube.title = postTitle;
+      if (parsed.facebook) parsed.facebook.title = postTitle;
+      setSocialJson(JSON.stringify(parsed, null, 2));
+    } catch (e) {
+      // Ignore if currently editing invalid JSON
+    }
+  }, [postTitle]);
+
   const handleJsonChange = (e) => {
     const val = e.target.value;
     setPastedJson(val);
@@ -60,6 +91,32 @@ export default function AdminPostDetail() {
     } catch (err) {
       setParsedJsonData(null);
       setJsonError(err.message);
+    }
+  };
+
+  const handleVideoDragOver = (e) => {
+    e.preventDefault();
+  };
+
+  const handleVideoDrop = (e) => {
+    e.preventDefault();
+    const files = e.dataTransfer.files;
+    if (files && files.length > 0) {
+      const file = files[0];
+      if (file.type.startsWith('video/')) {
+        setVideoFile(file);
+        setIsSocialEnabled(true);
+      } else {
+        alert("Please drop a valid video file (.mp4, .mov, etc.)");
+      }
+    }
+  };
+
+  const handleVideoSelect = (e) => {
+    const files = e.target.files;
+    if (files && files.length > 0) {
+      setVideoFile(files[0]);
+      setIsSocialEnabled(true);
     }
   };
 
@@ -630,6 +687,50 @@ Note for States and Qualifications:
     setPublishing(true);
     setPublishStatus(null);
 
+    // If social posting is enabled and a video file is present, trigger social upload first!
+    let socialResponseText = "";
+    if (isSocialEnabled && videoFile) {
+      setSocialPublishStatus('uploading');
+      setSocialProgress(10);
+      
+      const formData = new FormData();
+      formData.append('video', videoFile);
+      formData.append('metadata', socialJson);
+      
+      try {
+        setSocialProgress(30);
+        const res = await fetch('/api/social-publish', {
+          method: 'POST',
+          body: formData
+        });
+        
+        setSocialProgress(80);
+        const resData = await res.json();
+        
+        if (res.ok && resData.success) {
+          setSocialPublishStatus('success');
+          setSocialProgress(100);
+          console.log('[Social Auto-Post] Video posted successfully:', resData);
+          
+          const platforms = [];
+          if (resData.youtube?.success) platforms.push(`YouTube (Watch: ${resData.youtube.link})`);
+          if (resData.facebook?.success) platforms.push('Facebook Video');
+          
+          if (platforms.length > 0) {
+            socialResponseText = `\n\n📱 Video successfully auto-posted to: ${platforms.join(', ')}!`;
+          }
+        } else {
+          setSocialPublishStatus('error');
+          console.error('[Social Auto-Post] Failed to post video:', resData.error);
+          alert(`Social Auto-Post Error: ${resData.error || 'Unknown error occurred during video upload.'}`);
+        }
+      } catch (err) {
+        setSocialPublishStatus('error');
+        console.error('[Social Auto-Post] Network error:', err);
+        alert(`Social Auto-Post Network Error: ${err.message}`);
+      }
+    }
+
     const selectedLinks = extractedLinks.filter(l => l.selected).map(l => ({
       text: l.text,
       url: l.url
@@ -659,8 +760,8 @@ Note for States and Qualifications:
         
         const catLabel = isAdmitCardPost ? 'Admit Card' : isAnswerKeyPost ? 'Answer Key' : isAdmissionPost ? 'Admission' : 'Result';
         alert(selectedLinks.length > 0 
-          ? `${catLabel} post with ${selectedLinks.length} direct link(s) successfully published to Supabase!` 
-          : `${catLabel} successfully published to Supabase!`
+          ? `${catLabel} post with ${selectedLinks.length} direct link(s) successfully published to Supabase!${socialResponseText}` 
+          : `${catLabel} successfully published to Supabase!${socialResponseText}`
         );
       } else {
         setPublishStatus('error');
@@ -1101,6 +1202,202 @@ Note for States and Qualifications:
                     <AlertCircle size={14} style={{ color: '#eab308' }} /> AdSense & Verification Guidelines
                   </h5>
                   Apne {isAdmitCardPost ? 'admit cards' : isAnswerKeyPost ? 'answer keys' : isAdmissionPost ? 'admissions' : 'results'} ko direct dynamic page par render karne ke liye <strong>Publish to Sarkari {isAdmitCardPost ? 'Admit Cards' : isAnswerKeyPost ? 'Answer Keys' : isAdmissionPost ? 'Admissions' : 'Results'}</strong> button click karein. Ye database me data inject karega aur sitemap list me index safe configuration update kar dega, jisse AdSense approval rate optimal rahega.
+                </div>
+
+                {/* 📱 Social Video Auto-Post Dashboard Card */}
+                <div style={{
+                  background: 'rgba(15, 23, 42, 0.4)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderRadius: '1.25rem',
+                  padding: '1.5rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1.25rem',
+                  backdropFilter: 'blur(16px)',
+                  boxShadow: '0 10px 30px rgba(0, 0, 0, 0.2)'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'between', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '0.75rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <Sparkles size={18} style={{ color: '#3b82f6' }} />
+                      <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: '800', color: '#f8fafc' }}>
+                        Social Video Auto-Post
+                      </h4>
+                    </div>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: '700', color: isSocialEnabled ? '#10b981' : '#64748b', cursor: 'pointer', marginLeft: 'auto' }}>
+                      <input
+                        type="checkbox"
+                        checked={isSocialEnabled}
+                        onChange={(e) => setIsSocialEnabled(e.target.checked)}
+                        style={{ cursor: 'pointer', width: '15px', height: '15px' }}
+                      />
+                      {isSocialEnabled ? 'Enabled' : 'Disabled'}
+                    </label>
+                  </div>
+
+                  {/* Drag and Drop Zone */}
+                  <div
+                    onDragOver={handleVideoDragOver}
+                    onDrop={handleVideoDrop}
+                    onClick={() => document.getElementById('socialVideoInput').click()}
+                    style={{
+                      border: videoFile ? '1px solid rgba(16, 185, 129, 0.3)' : '2px dashed rgba(255, 255, 255, 0.15)',
+                      borderRadius: '0.75rem',
+                      padding: '1.5rem',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.5rem',
+                      background: videoFile ? 'rgba(16, 185, 129, 0.03)' : 'rgba(0, 0, 0, 0.2)',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s ease',
+                      textAlign: 'center'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = '#3b82f6';
+                      e.currentTarget.style.background = 'rgba(59, 130, 246, 0.02)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = videoFile ? 'rgba(16, 185, 129, 0.3)' : 'rgba(255, 255, 255, 0.15)';
+                      e.currentTarget.style.background = videoFile ? 'rgba(16, 185, 129, 0.03)' : 'rgba(0, 0, 0, 0.2)';
+                    }}
+                  >
+                    <input
+                      type="file"
+                      id="socialVideoInput"
+                      accept="video/*"
+                      onChange={handleVideoSelect}
+                      style={{ display: 'none' }}
+                    />
+                    {videoFile ? (
+                      <>
+                        <CheckCircle size={32} style={{ color: '#10b981' }} />
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                          <span style={{ fontSize: '0.85rem', fontWeight: '700', color: '#f1f5f9', wordBreak: 'break-all', padding: '0 0.5rem' }}>
+                            {videoFile.name}
+                          </span>
+                          <span style={{ fontSize: '0.7rem', color: '#64748b' }}>
+                            Size: {(videoFile.size / (1024 * 1024)).toFixed(2)} MB
+                          </span>
+                        </div>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setVideoFile(null);
+                            setIsSocialEnabled(false);
+                          }}
+                          style={{
+                            background: 'rgba(239, 68, 68, 0.1)',
+                            border: '1px solid rgba(239, 68, 68, 0.2)',
+                            color: '#ef4444',
+                            borderRadius: '0.5rem',
+                            padding: '0.25rem 0.75rem',
+                            fontSize: '0.75rem',
+                            fontWeight: '700',
+                            marginTop: '0.5rem',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          Remove Video
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles size={32} style={{ color: '#64748b' }} />
+                        <span style={{ fontSize: '0.85rem', fontWeight: '600', color: '#cbd5e1' }}>
+                          Drag & drop video here, or click to browse
+                        </span>
+                        <span style={{ fontSize: '0.7rem', color: '#64748b' }}>
+                          Supports .mp4, .mov, .m4v up to 100MB
+                        </span>
+                      </>
+                    )}
+                  </div>
+
+                  {/* JSON Metadata Editor */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'between' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: '700', color: '#cbd5e1' }}>
+                        Social Media JSON Input Data
+                      </label>
+                      {socialJsonError && (
+                        <span style={{ fontSize: '0.7rem', color: '#f87171', fontWeight: '600', marginLeft: 'auto' }}>
+                          ⚠️ Invalid JSON format
+                        </span>
+                      )}
+                    </div>
+                    <textarea
+                      value={socialJson}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setSocialJson(val);
+                        try {
+                          JSON.parse(val);
+                          setSocialJsonError(null);
+                        } catch (err) {
+                          setSocialJsonError(err.message);
+                        }
+                      }}
+                      style={{
+                        background: 'rgba(0, 0, 0, 0.4)',
+                        border: socialJsonError ? '1px solid rgba(239, 68, 68, 0.4)' : '1px solid rgba(255, 255, 255, 0.1)',
+                        borderRadius: '0.75rem',
+                        padding: '0.75rem 1rem',
+                        color: '#cbd5e1',
+                        fontSize: '0.8rem',
+                        fontFamily: 'monospace',
+                        width: '100%',
+                        height: '140px',
+                        outline: 'none',
+                        resize: 'none',
+                        lineHeight: '1.4'
+                      }}
+                      placeholder="Enter JSON metadata..."
+                    />
+                  </div>
+
+                  {/* Upload Progress Indicator */}
+                  {socialPublishStatus !== 'idle' && (
+                    <div style={{
+                      background: 'rgba(0, 0, 0, 0.3)',
+                      border: '1px solid rgba(255, 255, 255, 0.05)',
+                      borderRadius: '0.75rem',
+                      padding: '1rem',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.5rem'
+                    }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', fontWeight: '700' }}>
+                        <span style={{
+                          color: socialPublishStatus === 'uploading' 
+                            ? '#60a5fa' 
+                            : socialPublishStatus === 'success' 
+                              ? '#10b981' 
+                              : '#f87171'
+                        }}>
+                          {socialPublishStatus === 'uploading' 
+                            ? '🚀 Uploading Video to Social Channels...' 
+                            : socialPublishStatus === 'success' 
+                              ? '✓ Successfully Posted to Socials!' 
+                              : '❌ Social Video Auto-Post Failed'}
+                        </span>
+                        <span style={{ color: '#94a3b8' }}>{socialProgress}%</span>
+                      </div>
+                      <div style={{ background: 'rgba(255, 255, 255, 0.05)', borderRadius: '999px', height: '6px', overflow: 'hidden' }}>
+                        <div style={{
+                          background: socialPublishStatus === 'success' 
+                            ? 'linear-gradient(90deg, #10b981, #059669)' 
+                            : socialPublishStatus === 'error'
+                              ? '#ef4444'
+                              : 'linear-gradient(90deg, #3b82f6, #60a5fa)',
+                          width: `${socialProgress}%`,
+                          height: '100%',
+                          borderRadius: '999px',
+                          transition: 'width 0.3s ease'
+                        }} />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
