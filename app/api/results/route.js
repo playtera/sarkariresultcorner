@@ -1,4 +1,5 @@
 import { supabase, supabaseAdmin } from '@/lib/supabase';
+import { sendNotificationWithButtons } from '@/lib/scraper-utils';
 
 // Helper to map category to its corresponding Supabase table
 function getSupabaseTable(category) {
@@ -255,6 +256,19 @@ export async function POST(request) {
         return Response.json({ success: false, error: insertError.message }, { status: 500 });
       }
       resultData = insertData[0];
+    }
+
+    // Send Telegram Notification with Buttons for each link
+    try {
+      const message = `🔔 <b>${title.trim()}</b>`;
+      const buttons = Array.isArray(links) ? links.map(l => ({ text: l.text, url: l.url })) : [];
+      
+      // Trigger Telegram notification asynchronously
+      sendNotificationWithButtons(message, buttons).catch(tgErr => {
+        console.error('[API POST Results] Telegram send error:', tgErr.message);
+      });
+    } catch (tgEx) {
+      console.error('[API POST Results] Telegram trigger exception:', tgEx.message);
     }
 
     return Response.json({ success: true, result: resultData });
