@@ -64,6 +64,8 @@ export default function AdminPostDetail() {
   const [socialProgress, setSocialProgress] = useState(0);
   const [activePromptTab, setActivePromptTab] = useState('json'); // 'json' or 'combo'
   const [socialShareDetails, setSocialShareDetails] = useState(null);
+  const [scheduleYoutube, setScheduleYoutube] = useState(false);
+  const [youtubeScheduleTime, setYoutubeScheduleTime] = useState('');
 
   const fetchSocialShareDetails = async () => {
     if (!slugPath) return;
@@ -734,6 +736,11 @@ Note for States and Qualifications:
     formData.append('video', videoFile);
     formData.append('metadata', socialJson);
     formData.append('slug', slugPath);
+    
+    if (scheduleYoutube && youtubeScheduleTime) {
+      // Send as ISO-8601 string format
+      formData.append('scheduledTime', new Date(youtubeScheduleTime).toISOString());
+    }
 
     try {
       setSocialProgress(40);
@@ -1633,6 +1640,50 @@ Note for States and Qualifications:
                       }}
                       placeholder="Enter JSON metadata..."
                     />
+                  </div>
+
+                  {/* YouTube Scheduling Controls */}
+                  <div style={{
+                    background: 'rgba(255, 255, 255, 0.02)',
+                    border: '1px solid rgba(255, 255, 255, 0.05)',
+                    borderRadius: '0.75rem',
+                    padding: '1rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.75rem'
+                  }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.85rem', color: '#cbd5e1', fontWeight: '700', margin: 0 }}>
+                      <input
+                        type="checkbox"
+                        checked={scheduleYoutube}
+                        onChange={(e) => setScheduleYoutube(e.target.checked)}
+                        style={{ width: '16px', height: '16px', cursor: 'pointer' }}
+                      />
+                      📅 Schedule YouTube Release
+                    </label>
+                    {scheduleYoutube && (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', marginTop: '0.2rem' }}>
+                        <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Release Date & Time (IST / Local):</span>
+                        <input
+                          type="datetime-local"
+                          value={youtubeScheduleTime}
+                          onChange={(e) => setYoutubeScheduleTime(e.target.value)}
+                          style={{
+                            background: 'rgba(0, 0, 0, 0.4)',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                            borderRadius: '0.5rem',
+                            padding: '0.6rem 0.8rem',
+                            color: 'white',
+                            fontSize: '0.85rem',
+                            width: '100%',
+                            outline: 'none'
+                          }}
+                        />
+                        <span style={{ fontSize: '0.7rem', color: '#64748b', lineHeight: '1.4' }}>
+                          💡 <b>Recommended:</b> Schedule 1 to 2 hours before peak times (e.g. set 5:30 PM for a 7:00 PM peak) to allow processing.
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Upload Progress Indicator */}

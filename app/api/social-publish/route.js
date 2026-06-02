@@ -3,7 +3,7 @@ import { Readable } from 'stream';
 import { supabaseAdmin } from '@/lib/supabase';
 
 
-async function uploadToYouTube(videoBuffer, fileName, fileType, ytMetadata) {
+async function uploadToYouTube(videoBuffer, fileName, fileType, ytMetadata, scheduledTime) {
   const clientId = process.env.YOUTUBE_CLIENT_ID;
   const clientSecret = process.env.YOUTUBE_CLIENT_SECRET;
   const refreshToken = process.env.YOUTUBE_REFRESH_TOKEN;
@@ -34,6 +34,20 @@ async function uploadToYouTube(videoBuffer, fileName, fileType, ytMetadata) {
     videoStream.push(null);
     
     console.log(`[YouTube Uploader] Initiating upload for file: ${fileName} (${videoBuffer.length} bytes)...`);
+    
+    // Build status object depending on scheduling
+    const status = {
+      selfDeclaredMadeForKids: false
+    };
+    
+    if (scheduledTime) {
+      status.privacyStatus = 'private';
+      status.publishAt = scheduledTime; // ISO-8601 string format
+      console.log(`[YouTube Uploader] Video is scheduled to publish at: ${scheduledTime}`);
+    } else {
+      status.privacyStatus = 'public';
+    }
+
     const res = await youtube.videos.insert({
       part: 'snippet,status',
       requestBody: {
@@ -43,10 +57,7 @@ async function uploadToYouTube(videoBuffer, fileName, fileType, ytMetadata) {
           tags: ytMetadata.tags || ['sarkarijob', 'jobrecruitment', 'onlineform'],
           categoryId: '27' // Education category
         },
-        status: {
-          privacyStatus: 'public',
-          selfDeclaredMadeForKids: false
-        }
+        status: status
       },
       media: {
         body: videoStream,
@@ -308,6 +319,7 @@ export async function POST(req) {
     const video = formData.get('video');
     const metadataStr = formData.get('metadata');
     const slug = formData.get('slug');
+    const scheduledTime = formData.get('scheduledTime'); // Read scheduledTime parameter if present
     
     if (!video) {
       return Response.json({ success: false, error: 'No video file provided.' }, { status: 400 });
@@ -323,7 +335,7 @@ export async function POST(req) {
 
     // Execute posts in parallel using Promise.allSettled for maximum fault tolerance
     const [ytResult, fbResult, igResult] = await Promise.all([
-      uploadToYouTube(buffer, video.name, video.type, metadata.youtube || {}),
+      uploadToYouTube(buffer, video.name, video.type, metadata.youtube || {}, scheduledTime || null),
       uploadToFacebookReel(buffer, video.name, video.type, metadata.facebook || {}),
       uploadToInstagramReel(buffer, video.name, video.type, metadata.instagram || {})
     ]);
