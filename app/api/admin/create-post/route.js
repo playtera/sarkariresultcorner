@@ -56,11 +56,12 @@ export async function POST(request) {
 
     // Double-layer protection: also upsert into Supabase post_source_links directly from admin panel!
     try {
+      const sourceSlugVal = (body.sourceSlug || body.source_slug || body.sourceLink || body.source_link || cleanSlug).replace('https://sarkariresult.com.cm/', '').replace(/^\//, '').trim();
       const { error: dbError } = await supabaseAdmin
         .from('post_source_links')
         .upsert({
-          id: cleanSlug,
-          source_link: cleanSlug
+          id: sourceSlugVal,      // Stores the clean source slug as ID
+          source_slug: cleanSlug   // Stores the main post slug (backend slug)
         });
       if (dbError) {
         console.error('[API create-post] Supabase source link upsert error:', dbError.message);

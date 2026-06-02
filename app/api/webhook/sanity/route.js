@@ -111,8 +111,8 @@ export async function POST(req) {
       const { error: dbError } = await supabaseAdmin
         .from('post_source_links')
         .upsert({
-          id: cleanSourceSlug, // ID must strictly be the original source slug for reliable admin dashboard publish checks!
-          source_link: cleanSourceSlug
+          id: cleanSourceSlug, // Stores the clean source slug as ID
+          source_slug: dbId     // Stores the main post slug (backend slug)
         });
 
       if (dbError) {

@@ -74,7 +74,7 @@ export async function GET(request) {
     // Helper function to safely fetch from post_source_links table even if it doesn't exist yet
     const fetchSourceLinksSafely = async () => {
       try {
-        const { data, error } = await supabaseAdmin.from('post_source_links').select('id');
+        const { data, error } = await supabaseAdmin.from('post_source_links').select('id, source_slug');
         if (error) return [];
         return data || [];
       } catch (err) {
