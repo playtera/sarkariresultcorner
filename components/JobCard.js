@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Calendar, ChevronRight, MapPin, GraduationCap, Clock, ChevronDown, ChevronUp } from 'lucide-react';
 
-const JobCard = ({ title, date, lastDate, link, isNew, isImportant, isClosed, isPending, states, qualifications, links = [], department, hideMeta = false, sanityExists }) => {
+const JobCard = ({ title, date, lastDate, link, isNew, isImportant, isClosed, isPending, states, qualifications, links = [], department, hideMeta = false, sanityExists, socialShare }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const hasLinks = links && links.length > 0;
   const isReallyClosed = isClosed || (lastDate && (lastDate.toLowerCase().includes('closed') || lastDate.toLowerCase().includes('khatam') || lastDate.toLowerCase().includes('over')));
@@ -155,6 +155,25 @@ const JobCard = ({ title, date, lastDate, link, isNew, isImportant, isClosed, is
         {sanityExists && (
           <span className="badge badge-published" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.3)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700, fontSize: '0.7rem', display: 'inline-flex', alignItems: 'center', height: '18px', lineHeight: '1' }}>
             ✓ Added
+          </span>
+        )}
+        {socialShare && (
+          <span style={{ display: 'inline-flex', gap: '4px', alignItems: 'center' }}>
+            {socialShare.youtube && (
+              <span title="Shared to YouTube" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.3)', padding: '2px 6px', borderRadius: '4px', fontWeight: 800, fontSize: '0.65rem', display: 'inline-flex', alignItems: 'center', height: '18px', lineHeight: '1' }}>
+                YT
+              </span>
+            )}
+            {socialShare.facebook && (
+              <span title="Shared to Facebook" style={{ background: 'rgba(59, 130, 246, 0.15)', color: '#3b82f6', border: '1px solid rgba(59, 130, 246, 0.3)', padding: '2px 6px', borderRadius: '4px', fontWeight: 800, fontSize: '0.65rem', display: 'inline-flex', alignItems: 'center', height: '18px', lineHeight: '1' }}>
+                FB
+              </span>
+            )}
+            {socialShare.instagram && (
+              <span title="Shared to Instagram" style={{ background: 'rgba(236, 72, 153, 0.15)', color: '#ec4899', border: '1px solid rgba(236, 72, 153, 0.3)', padding: '2px 6px', borderRadius: '4px', fontWeight: 800, fontSize: '0.65rem', display: 'inline-flex', alignItems: 'center', height: '18px', lineHeight: '1' }}>
+                IG
+              </span>
+            )}
           </span>
         )}
       </h5>

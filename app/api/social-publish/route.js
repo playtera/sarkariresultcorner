@@ -1,5 +1,6 @@
 import { google } from 'googleapis';
 import { Readable } from 'stream';
+import { supabaseAdmin } from '@/lib/supabase';
 
 
 async function uploadToYouTube(videoBuffer, fileName, fileType, ytMetadata) {
@@ -306,6 +307,7 @@ export async function POST(req) {
     const formData = await req.formData();
     const video = formData.get('video');
     const metadataStr = formData.get('metadata');
+    const slug = formData.get('slug');
     
     if (!video) {
       return Response.json({ success: false, error: 'No video file provided.' }, { status: 400 });
@@ -326,11 +328,59 @@ export async function POST(req) {
       uploadToInstagramReel(buffer, video.name, video.type, metadata.instagram || {})
     ]);
 
+    let dbUpdated = false;
+    let dbErrorMsg = null;
+
+    if (slug && (ytResult.success || fbResult.success || igResult.success)) {
+      try {
+        const cleanSlug = slug.startsWith('/') ? slug.slice(1) : slug;
+        const trimmedSlug = cleanSlug.trim();
+        
+        // Try to fetch existing share details to merge or just build the updates
+        let existing = null;
+        try {
+          const { data } = await supabaseAdmin
+            .from('social_shares')
+            .select('*')
+            .eq('slug', trimmedSlug)
+            .single();
+          existing = data;
+        } catch (e) {
+          // Row might not exist, ignore
+        }
+
+        const updateData = {
+          slug: trimmedSlug,
+          youtube_link: ytResult.success ? ytResult.link : (existing?.youtube_link || null),
+          facebook_link: fbResult.success ? fbResult.link : (existing?.facebook_link || null),
+          instagram_link: igResult.success ? igResult.link : (existing?.instagram_link || null),
+          shared_at: new Date().toISOString()
+        };
+
+        const { error: dbError } = await supabaseAdmin
+          .from('social_shares')
+          .upsert([updateData]);
+
+        if (dbError) {
+          console.error('[Social Publish API] Supabase upsert error:', dbError.message);
+          dbErrorMsg = dbError.message;
+        } else {
+          console.log(`[Social Publish API] Logged social share for: ${trimmedSlug}`);
+          dbUpdated = true;
+        }
+      } catch (dbErr) {
+        console.error('[Social Publish API] DB log exception:', dbErr.message);
+        dbErrorMsg = dbErr.message;
+      }
+    }
+
     return Response.json({
       success: true,
       youtube: ytResult,
       facebook: fbResult,
-      instagram: igResult
+      instagram: igResult,
+      dbUpdated,
+      dbError: dbErrorMsg
     });
   } catch (err) {
     console.error('[Social Publish API] Handler Error:', err.message || err);

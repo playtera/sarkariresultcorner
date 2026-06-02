@@ -63,6 +63,23 @@ export default function AdminPostDetail() {
   const [socialPublishStatus, setSocialPublishStatus] = useState('idle'); // 'idle', 'uploading', 'success', 'error'
   const [socialProgress, setSocialProgress] = useState(0);
   const [activePromptTab, setActivePromptTab] = useState('json'); // 'json' or 'combo'
+  const [socialShareDetails, setSocialShareDetails] = useState(null);
+
+  const fetchSocialShareDetails = async () => {
+    if (!slugPath) return;
+    try {
+      const cleanSlug = slugPath.startsWith('/') ? slugPath.slice(1) : slugPath;
+      const res = await fetch(`/api/publish?slug=${cleanSlug}`);
+      const json = await res.json();
+      if (json.success && json.socialShare) {
+        setSocialShareDetails(json.socialShare);
+      } else {
+        setSocialShareDetails(null);
+      }
+    } catch (e) {
+      console.error("Error fetching social share details:", e);
+    }
+  };
 
   useEffect(() => {
     if (!postTitle) return;
@@ -656,6 +673,7 @@ Note for States and Qualifications:
     if (slugPath) {
       fetchContent();
       checkSanity();
+      fetchSocialShareDetails();
     }
   }, [slugPath]);
 
@@ -715,6 +733,7 @@ Note for States and Qualifications:
     const formData = new FormData();
     formData.append('video', videoFile);
     formData.append('metadata', socialJson);
+    formData.append('slug', slugPath);
 
     try {
       setSocialProgress(40);
@@ -729,6 +748,7 @@ Note for States and Qualifications:
       if (res.ok && resData.success) {
         setSocialPublishStatus('success');
         setSocialProgress(100);
+        fetchSocialShareDetails(); // Refresh links from database!
 
         const platforms = [];
         const failures = [];
@@ -1697,6 +1717,44 @@ Note for States and Qualifications:
                       </>
                     )}
                   </button>
+
+                  {/* Shared Platforms Links Display */}
+                  {socialShareDetails && (
+                    <div style={{
+                      background: 'rgba(16, 185, 129, 0.05)',
+                      border: '1px solid rgba(16, 185, 129, 0.2)',
+                      borderRadius: '0.75rem',
+                      padding: '1rem',
+                      marginTop: '0.75rem',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.5rem'
+                    }}>
+                      <span style={{ fontSize: '0.8rem', fontWeight: '800', color: '#10b981', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <CheckCircle size={14} /> Shared Social Video Links
+                      </span>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.2rem' }}>
+                        {socialShareDetails.youtube_link && (
+                          <a href={socialShareDetails.youtube_link} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: '#ff4444', textDecoration: 'none', fontWeight: '600' }}>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: '#ff000022', width: '18px', height: '18px', borderRadius: '4px', fontSize: '9px', fontWeight: '800' }}>YT</span>
+                            YouTube Video <ExternalLink size={12} />
+                          </a>
+                        )}
+                        {socialShareDetails.facebook_link && (
+                          <a href={socialShareDetails.facebook_link} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: '#3b82f6', textDecoration: 'none', fontWeight: '600' }}>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: '#3b82f622', width: '18px', height: '18px', borderRadius: '4px', fontSize: '9px', fontWeight: '800' }}>FB</span>
+                            Facebook Reel <ExternalLink size={12} />
+                          </a>
+                        )}
+                        {socialShareDetails.instagram_link && (
+                          <a href={socialShareDetails.instagram_link} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: '#ec4899', textDecoration: 'none', fontWeight: '600' }}>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: '#ec489922', width: '18px', height: '18px', borderRadius: '4px', fontSize: '9px', fontWeight: '800' }}>IG</span>
+                            Instagram Reel <ExternalLink size={12} />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

@@ -7,12 +7,13 @@ export async function GET(request) {
 
     if (slug) {
       const cleanSlug = slug.startsWith('/') ? slug.slice(1) : slug;
+      const trimmedSlug = cleanSlug.trim();
       
       // Check in posts tracking table first
       const { data, error } = await supabaseAdmin
         .from('posts')
         .select('*')
-        .eq('slug', cleanSlug.trim())
+        .eq('slug', trimmedSlug)
         .single();
 
       if (error && error.code !== 'PGRST116' && error.code !== '42P01') {
@@ -20,12 +21,25 @@ export async function GET(request) {
         return Response.json({ success: false, error: error.message }, { status: 500 });
       }
 
+      // Also query social shares
+      let socialShare = null;
+      try {
+        const { data: shareData } = await supabaseAdmin
+          .from('social_shares')
+          .select('*')
+          .eq('slug', trimmedSlug)
+          .single();
+        socialShare = shareData;
+      } catch (err) {
+        // Safe fallback if table doesn't exist
+      }
+
       if (data) {
-        return Response.json({ success: true, exists: true, post: data });
+        return Response.json({ success: true, exists: true, post: data, socialShare });
       }
 
       // Fallback: check standard tables
-      const fullUrl = `https://sarkariresult.com.cm/${cleanSlug}`;
+      const fullUrl = `https://sarkariresult.com.cm/${trimmedSlug}`;
       const [res, admit, ans, adm] = await Promise.all([
         supabaseAdmin.from('results').select('link').eq('link', fullUrl),
         supabaseAdmin.from('admit_cards').select('link').eq('link', fullUrl),
@@ -41,7 +55,8 @@ export async function GET(request) {
       return Response.json({
         success: true,
         exists: exists,
-        post: exists ? { slug: cleanSlug, published: true } : null
+        post: exists ? { slug: trimmedSlug, published: true } : null,
+        socialShare
       });
     }
 
@@ -67,14 +82,26 @@ export async function GET(request) {
       }
     };
 
+    // Helper function to safely fetch from social_shares table even if it doesn't exist yet
+    const fetchSocialSharesSafely = async () => {
+      try {
+        const { data, error } = await supabaseAdmin.from('social_shares').select('*');
+        if (error) return [];
+        return data || [];
+      } catch (err) {
+        return [];
+      }
+    };
+
     // Fetch from all production tables in parallel server-side (RLS bypassed safely)
-    const [resultsRes, admitCardsRes, answerKeysRes, admissionsRes, postsData, sourceLinksData] = await Promise.all([
+    const [resultsRes, admitCardsRes, answerKeysRes, admissionsRes, postsData, sourceLinksData, socialSharesData] = await Promise.all([
       supabaseAdmin.from('results').select('link'),
       supabaseAdmin.from('admit_cards').select('link'),
       supabaseAdmin.from('answer_keys').select('link'),
       supabaseAdmin.from('admissions').select('link'),
       fetchPostsSafely(),
-      fetchSourceLinksSafely()
+      fetchSourceLinksSafely(),
+      fetchSocialSharesSafely()
     ]);
 
     const publishedSlugs = new Set();
@@ -172,7 +199,8 @@ export async function GET(request) {
       answerKeySlugs: Array.from(answerKeySlugs),
       resultSlugs: Array.from(resultSlugs),
       admissionSlugs: Array.from(admissionSlugs),
-      postSlugs: Array.from(postSlugs)
+      postSlugs: Array.from(postSlugs),
+      socialShares: socialSharesData || []
     });
 
   } catch (err) {

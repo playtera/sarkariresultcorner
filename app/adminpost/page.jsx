@@ -10,6 +10,7 @@ export default function AdminPost() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [supabaseStatusMap, setSupabaseStatusMap] = useState({});
+  const [socialSharesMap, setSocialSharesMap] = useState({});
   const [checkingSupabase, setCheckingSupabase] = useState(false);
   const [countsMap, setCountsMap] = useState({ admitCard: 0, answerKey: 0, result: 0, admission: 0, post: 0, total: 0 });
 
@@ -55,6 +56,7 @@ export default function AdminPost() {
       const res = await fetch('/api/publish');
       const json = await res.json();
       const map = {};
+      const sharesMap = {};
       if (json.success) {
         if (json.publishedSlugs) {
           json.publishedSlugs.forEach(slug => {
@@ -62,7 +64,21 @@ export default function AdminPost() {
             if (clean) map[clean] = true;
           });
         }
+        
+        if (json.socialShares) {
+          json.socialShares.forEach(share => {
+            if (share.slug) {
+              sharesMap[share.slug] = {
+                youtube: share.youtube_link,
+                facebook: share.facebook_link,
+                instagram: share.instagram_link
+              };
+            }
+          });
+        }
+        
         setSupabaseStatusMap(map);
+        setSocialSharesMap(sharesMap);
         setCountsMap({
           admitCard: json.admitCardSlugs ? json.admitCardSlugs.length : 0,
           answerKey: json.answerKeySlugs ? json.answerKeySlugs.length : 0,
@@ -207,7 +223,8 @@ export default function AdminPost() {
                     link: item.link.startsWith('/') 
                       ? `/adminpost${item.link}` 
                       : item.link,
-                    sanityExists: !!supabaseStatusMap[slug]
+                    sanityExists: !!supabaseStatusMap[slug],
+                    socialShare: socialSharesMap[slug] || null
                   };
                 })}
                 viewMoreLink={getLinkForCategory(category.title)}
