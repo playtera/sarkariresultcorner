@@ -1350,7 +1350,8 @@ Note for States and Qualifications:
                       "    \"description\": \"[Short punchy Hinglish post with emojis and direct link]\"\n" +
                       "  },\n" +
                       "  \"instagram\": {\n" +
-                      "    \"description\": \"[Engaging caption with emojis telling user to visit link in Bio]\"\n" +
+                      "    \"description\": \"[Engaging caption with emojis telling user to visit link in Bio]\",\n" +
+                      "    \"collaborators\": [\"govtjobsdetail\"]\n" +
                       "  }\n" +
                       "}\n\n" +
                       "Return ONLY this valid JSON object. Do not wrap it in markdown block, do not write any additional explanation before or after."

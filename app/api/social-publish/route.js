@@ -200,12 +200,19 @@ async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata
     // Step 1: Create Container
     console.log(`[Instagram Reels Uploader] Step 1: Creating Reels container...`);
     const initUrl = `https://graph.facebook.com/v19.0/${igUserId}/media`;
-    const params = new URLSearchParams({
+    const initParams = {
       access_token: accessToken,
       media_type: 'REELS',
       upload_type: 'resumable',
       caption: igMetadata.description || igMetadata.caption || 'New Recruitment Update! Check details.'
-    });
+    };
+
+    if (igMetadata.collaborators && Array.isArray(igMetadata.collaborators) && igMetadata.collaborators.length > 0) {
+      initParams.collaborators = JSON.stringify(igMetadata.collaborators);
+      console.log(`[Instagram Reels Uploader] Inviting collaborators: ${initParams.collaborators}`);
+    }
+
+    const params = new URLSearchParams(initParams);
 
     const initRes = await fetch(`${initUrl}?${params.toString()}`, {
       method: 'POST'
