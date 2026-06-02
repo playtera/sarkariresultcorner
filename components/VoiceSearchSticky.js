@@ -22,21 +22,30 @@ export default function VoiceSearchSticky() {
 
   const messagesEndRef = useRef(null);
 
-  // Scroll visibility threshold - show after scrolling down slightly
+  // Scroll visibility threshold - show after scrolling down slightly on desktop, immediately on mobile
   useEffect(() => {
     const handleScroll = () => {
-      setIsVisible(window.scrollY > 150); // Visible on both mobile and desktop!
+      if (window.innerWidth <= 768) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(window.scrollY > 150);
+      }
     };
 
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
+      const mobile = window.innerWidth <= 768;
+      setIsMobile(mobile);
+      if (mobile) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(window.scrollY > 150);
+      }
     };
 
     window.addEventListener('scroll', handleScroll);
     window.addEventListener('resize', handleResize);
     
     // Initial check
-    handleScroll();
     handleResize();
 
     return () => {
