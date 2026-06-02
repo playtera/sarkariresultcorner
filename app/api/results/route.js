@@ -258,10 +258,41 @@ export async function POST(request) {
       resultData = insertData[0];
     }
 
-    // Send Telegram Notification with Buttons for each link
+    // Send Telegram Notification with single search query button
     try {
+      // 1. Resolve Category Paths and Button Text
+      let catPath = '/sarkari-result-2026';
+      let btnText = '👉 Check Result Here 👈';
+      
+      const cat = (category || '').toLowerCase().trim();
+      if (cat === 'admit-card') {
+        catPath = '/admit-cards';
+        btnText = '👉 Download Admit Card 👈';
+      } else if (cat === 'answer-key') {
+        catPath = '/answer-key';
+        btnText = '👉 Check Answer Key 👈';
+      } else if (cat === 'admission') {
+        catPath = '/admission';
+        btnText = '👉 Admission Details 👈';
+      }
+      
+      // 2. Resolve hostname origin (e.g. localhost testing vs production)
+      let origin = 'https://sarkariresultcorner.com';
+      try {
+        const host = request.headers.get('host');
+        if (host && (host.includes('localhost') || host.includes('127.0.0.1'))) {
+          origin = `http://${host}`;
+        }
+      } catch (err) {
+        // Fallback to production
+      }
+      
+      // 3. Build dynamic button target URL
+      const encodedTitle = encodeURIComponent(title.trim());
+      const searchUrl = `${origin}${catPath}?s=${encodedTitle}`;
+      
       const message = `🔔 <b>${title.trim()}</b>`;
-      const buttons = Array.isArray(links) ? links.map(l => ({ text: l.text, url: l.url })) : [];
+      const buttons = [{ text: btnText, url: searchUrl }];
       
       // Trigger Telegram notification asynchronously
       sendNotificationWithButtons(message, buttons).catch(tgErr => {

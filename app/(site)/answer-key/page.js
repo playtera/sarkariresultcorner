@@ -36,6 +36,17 @@ export default function AnswerKeyPage() {
 
   const [searchTerm, setSearchTerm] = useState('');
 
+  // Auto-initialize search query on mount if ?s=, ?search=, or ?q= is in the URL (Pure JS - prevents SSR de-opt)
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const query = params.get('s') || params.get('search') || params.get('q');
+      if (query) {
+        setSearchTerm(decodeURIComponent(query).trim());
+      }
+    }
+  }, []);
+
   const filteredToday = (data?.grouped?.today || []).filter(item => 
     item.title.toLowerCase().includes(searchTerm.toLowerCase())
   );

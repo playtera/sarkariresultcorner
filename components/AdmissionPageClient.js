@@ -36,11 +36,11 @@ export default function AdmissionPageClient() {
 
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Auto-initialize search query on mount if ?search= or ?q= is in the URL (Pure JS - prevents SSR de-opt)
+  // Auto-initialize search query on mount if ?s=, ?search=, or ?q= is in the URL (Pure JS - prevents SSR de-opt)
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      const query = params.get('search') || params.get('q');
+      const query = params.get('s') || params.get('search') || params.get('q');
       if (query) {
         setSearchTerm(decodeURIComponent(query).trim());
       }
