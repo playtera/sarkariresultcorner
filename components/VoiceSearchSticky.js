@@ -189,10 +189,8 @@ export default function VoiceSearchSticky() {
           className="voice-sticky-pill shadow-lg hover-glow animate-bounce-slow"
           style={{
             position: 'fixed',
-            bottom: '24px',
-            right: isMobile ? 'auto' : '24px',
-            left: isMobile ? '50%' : 'auto',
-            transform: isMobile ? 'translateX(-50%)' : 'none',
+            bottom: isMobile ? '20px' : '24px',
+            right: isMobile ? '20px' : '24px',
             zIndex: 9999,
             background: 'linear-gradient(135deg, var(--primary) 0%, #a855f7 100%)',
             border: '1px solid rgba(255, 255, 255, 0.2)',
@@ -497,8 +495,8 @@ export default function VoiceSearchSticky() {
           100% { transform: scale(1.5); opacity: 0; }
         }
         @keyframes bounceSlow {
-          0%, 100% { transform: ${isMobile ? 'translateX(-50%) translateY(0)' : 'translateY(0)'}; }
-          50% { transform: ${isMobile ? 'translateX(-50%) translateY(-6px)' : 'translateY(-6px)'}; }
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-6px); }
         }
         .animate-bounce-slow {
           animation: bounceSlow 3s infinite ease-in-out;
