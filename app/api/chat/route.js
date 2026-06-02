@@ -39,7 +39,7 @@ export async function POST(request) {
     const { GoogleGenerativeAI } = await import('@google/generative-ai');
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({ 
-      model: 'gemini-1.5-flash',
+      model: 'gemini-2.5-flash',
       systemInstruction: `You are "Sarkari AI Mitra", an intelligent, highly helpful government exam guidance chatbot on SarkariResultCorner.com.
 Aspirants will ask you queries about latest jobs, eligibility, preparation strategy, admit cards, exam patterns, or physical test criteria.
 
