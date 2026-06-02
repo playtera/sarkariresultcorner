@@ -173,6 +173,127 @@ async function uploadToFacebookReel(videoBuffer, fileName, fileType, fbMetadata)
   }
 }
 
+
+async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata) {
+  const pageId = process.env.FACEBOOK_PAGE_ID;
+  const configuredToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
+
+  if (!pageId || !configuredToken) {
+    return { success: false, error: 'Facebook Page ID or Page Access Token is not configured.' };
+  }
+
+  try {
+    const accessToken = await getPageAccessToken(configuredToken, pageId);
+    
+    // Step 0: Resolve Instagram Business Account ID dynamically
+    console.log(`[Instagram Reels Uploader] Querying linked Instagram Account for Page ${pageId}...`);
+    const pageDetailsUrl = `https://graph.facebook.com/v19.0/${pageId}?fields=instagram_business_account&access_token=${accessToken}`;
+    const pageDetailsRes = await fetch(pageDetailsUrl);
+    const pageDetails = await pageDetailsRes.json();
+    
+    const igUserId = pageDetails?.instagram_business_account?.id;
+    if (!igUserId) {
+      throw new Error('No linked Instagram Business Account found for this Facebook Page.');
+    }
+    console.log(`[Instagram Reels Uploader] Found Instagram Business ID: ${igUserId}`);
+
+    // Step 1: Create Container
+    console.log(`[Instagram Reels Uploader] Step 1: Creating Reels container...`);
+    const initUrl = `https://graph.facebook.com/v19.0/${igUserId}/media`;
+    const params = new URLSearchParams({
+      access_token: accessToken,
+      media_type: 'REELS',
+      upload_type: 'resumable',
+      caption: igMetadata.description || igMetadata.caption || 'New Recruitment Update! Check details.'
+    });
+
+    const initRes = await fetch(`${initUrl}?${params.toString()}`, {
+      method: 'POST'
+    });
+    
+    const initData = await initRes.json();
+    if (!initRes.ok) {
+      throw new Error(initData.error?.message || 'Failed to initialize Instagram Reels container.');
+    }
+    
+    const containerId = initData.id;
+    const uploadUri = initData.uri;
+    console.log(`[Instagram Reels Uploader] Container created. ID: ${containerId}`);
+
+    // Step 2: Upload Video Binary
+    console.log(`[Instagram Reels Uploader] Step 2: Uploading video binary data...`);
+    const uploadRes = await fetch(uploadUri, {
+      method: 'POST',
+      headers: {
+        'Authorization': `OAuth ${accessToken}`,
+        'Content-Type': 'application/octet-stream',
+        'offset': '0',
+        'file_size': videoBuffer.length.toString()
+      },
+      body: videoBuffer
+    });
+    
+    const uploadData = await uploadRes.json();
+    if (!uploadRes.ok) {
+      throw new Error(uploadData.error?.message || 'Failed to stream video binary to Instagram.');
+    }
+    console.log(`[Instagram Reels Uploader] Binary upload completed successfully.`);
+
+    // Step 3: Polling for Container status until FINISHED
+    console.log(`[Instagram Reels Uploader] Step 3: Polling status for Container ${containerId}...`);
+    const statusUrl = `https://graph.facebook.com/v19.0/${containerId}?fields=status_code&access_token=${accessToken}`;
+    let isFinished = false;
+    let attempts = 0;
+    
+    while (!isFinished && attempts < 15) {
+      attempts++;
+      console.log(`[Instagram Reels Uploader] Polling attempt ${attempts}...`);
+      await new Promise(resolve => setTimeout(resolve, 4000)); // Wait 4 seconds
+      
+      const statusRes = await fetch(statusUrl);
+      const statusData = await statusRes.json();
+      
+      if (statusData.status_code === 'FINISHED') {
+        isFinished = true;
+        console.log(`[Instagram Reels Uploader] Container processing status: FINISHED`);
+      } else if (statusData.status_code === 'ERROR') {
+        throw new Error(statusData.status_code_reason || 'Instagram video processing failed.');
+      }
+    }
+    
+    if (!isFinished) {
+      throw new Error('Video processing on Instagram servers timed out.');
+    }
+
+    // Step 4: Publish Reel
+    console.log(`[Instagram Reels Uploader] Step 4: Publishing Reel...`);
+    const publishUrl = `https://graph.facebook.com/v19.0/${igUserId}/media_publish`;
+    const publishRes = await fetch(publishUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_token: accessToken,
+        creation_id: containerId
+      })
+    });
+    
+    const publishData = await publishRes.json();
+    if (!publishRes.ok) {
+      throw new Error(publishData.error?.message || 'Failed to publish media to Instagram.');
+    }
+    
+    console.log(`[Instagram Reels Uploader] Instagram Reel published successfully! Reel ID: ${publishData.id}`);
+    return {
+      success: true,
+      id: publishData.id,
+      link: `https://instagram.com/reel/${publishData.id}`
+    };
+  } catch (err) {
+    console.error(`[Instagram Reels Uploader] Error:`, err.message || err);
+    return { success: false, error: err.message || 'Unknown error occurred during Instagram Reels upload.' };
+  }
+}
+
 export async function POST(req) {
   try {
     const formData = await req.formData();
@@ -192,15 +313,17 @@ export async function POST(req) {
     console.log(`[Social Publish API] Video upload received. Size: ${(buffer.length / (1024 * 1024)).toFixed(2)} MB`);
 
     // Execute posts in parallel using Promise.allSettled for maximum fault tolerance
-    const [ytResult, fbResult] = await Promise.all([
+    const [ytResult, fbResult, igResult] = await Promise.all([
       uploadToYouTube(buffer, video.name, video.type, metadata.youtube || {}),
-      uploadToFacebookReel(buffer, video.name, video.type, metadata.facebook || {})
+      uploadToFacebookReel(buffer, video.name, video.type, metadata.facebook || {}),
+      uploadToInstagramReel(buffer, video.name, video.type, metadata.instagram || {})
     ]);
 
     return Response.json({
       success: true,
       youtube: ytResult,
-      facebook: fbResult
+      facebook: fbResult,
+      instagram: igResult
     });
   } catch (err) {
     console.error('[Social Publish API] Handler Error:', err.message || err);

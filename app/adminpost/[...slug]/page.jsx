@@ -52,6 +52,9 @@ export default function AdminPostDetail() {
       facebook: {
         title: "",
         description: "Sarkari Job Recruitment Online Form Updates! Complete details are live on our portal. Check apply link in the page description!"
+      },
+      instagram: {
+        description: "🚨 NEW RECRUITMENT IS LIVE! 🚨\n\n📌 Post Name: [Job Name]\n👉 Direct Apply details link is available in the Bio!\n\nFollow us for daily direct alerts! 👍"
       }
     }, null, 2);
   });
@@ -740,6 +743,12 @@ Note for States and Qualifications:
         } else if (resData.facebook) {
           failures.push(`Facebook Reel: ${resData.facebook.error || 'Failed'}`);
         }
+        
+        if (resData.instagram?.success) {
+          platforms.push(`Instagram Reel (Watch: ${resData.instagram.link})`);
+        } else if (resData.instagram) {
+          failures.push(`Instagram Reel: ${resData.instagram.error || 'Failed'}`);
+        }
 
         let alertMsg = "";
         if (platforms.length > 0) {
@@ -1321,13 +1330,14 @@ Note for States and Qualifications:
                   }}>
                     {activePromptTab === 'json' ? (
                       "Write the perfect social media metadata JSON for the job post: \"" + (postTitle || 'Job Post Update') + "\".\n" +
-                      "We have a video update about this post and want to publish it to our YouTube channel and Facebook Page.\n" +
+                      "We have a video update about this post and want to publish it to our YouTube channel, Facebook Page, and Instagram Reels.\n" +
                       "Analyze the recruiting body (like SSC, Railway, UPSC, Banking, State Police, etc.) and generate 5+ highly relevant, trending hashtags/tags (e.g. #sscjobs, #ssccgl, #mts, #rrb, #railwayjobs, #policebharti, etc.) that will maximize the video's reach.\n\n" +
-                      "Write two completely unique, separate descriptions for YouTube and Facebook so they do not look generic or repetitive:\n" +
+                      "Write three completely unique, separate descriptions/captions for YouTube, Facebook, and Instagram so they do not look generic or repetitive:\n" +
                       "- YouTube: Write a highly engaging Hinglish description (using Devanagari script for Hindi words and English letters for technical terms). It must highlight key details (eligibility, last date, etc.) and include the official direct link:\n" +
                       "  🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
-                      "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct link:\n" +
-                      "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n\n" +
+                      "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct clickable link:\n" +
+                      "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
+                      "- Instagram: Write an engaging caption with emojis. Since links are not clickable on Instagram, strictly tell the user to visit the Bio link: \"👉 Direct details links are available in our Bio! Visit @gk_current_affairs_quiz\"\n\n" +
                       "Output strictly in the following JSON format so I can copy-paste it directly into my JSON editor:\n" +
                       "{\n" +
                       "  \"youtube\": {\n" +
@@ -1338,6 +1348,9 @@ Note for States and Qualifications:
                       "  \"facebook\": {\n" +
                       "    \"title\": \"[High-converting Facebook Video Title, e.g., '" + (postTitle || 'Job') + " Recruitment 2026: Online Form Out now!']\",\n" +
                       "    \"description\": \"[Short punchy Hinglish post with emojis and direct link]\"\n" +
+                      "  },\n" +
+                      "  \"instagram\": {\n" +
+                      "    \"description\": \"[Engaging caption with emojis telling user to visit link in Bio]\"\n" +
                       "  }\n" +
                       "}\n\n" +
                       "Return ONLY this valid JSON object. Do not wrap it in markdown block, do not write any additional explanation before or after."
@@ -1347,11 +1360,12 @@ Note for States and Qualifications:
                       "Write an energetic, fast-paced video script in Hinglish (using Devanagari script for Hindi words and English letters for technical terms). Use an interactive style suitable for voiceover (under 60 seconds). Detail the post name, vacancy count, application starting & last dates, application fee, and eligibility checklist clearly.\n\n" +
                       "PART 2: SOCIAL METADATA JSON\n" +
                       "Analyze the recruiting body (like SSC, Railway, UPSC, State Police, etc.) and generate 5+ highly relevant, trending hashtags/tags that will maximize the video's reach.\n" +
-                      "Write two completely unique, separate descriptions for YouTube and Facebook so they do not look generic or repetitive:\n" +
+                      "Write three completely unique, separate descriptions/captions for YouTube, Facebook, and Instagram so they do not look generic or repetitive:\n" +
                       "- YouTube: Write a highly engaging Hinglish description (using Devanagari script for Hindi words and English letters for technical terms). It must highlight key details (eligibility, last date, etc.) and include the official direct link:\n" +
                       "  🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
-                      "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct link:\n" +
-                      "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n\n" +
+                      "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct clickable link:\n" +
+                      "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
+                      "- Instagram: Write an engaging caption with emojis. Since links are not clickable on Instagram, strictly tell the user to visit the Bio link: \"👉 Direct details links are available in our Bio! Visit @gk_current_affairs_quiz\"\n\n" +
                       "Output the JSON strictly in the following format at the end of your response, wrapped inside a JSON code block:\n" +
                       "{\n" +
                       "  \"youtube\": {\n" +
@@ -1362,6 +1376,9 @@ Note for States and Qualifications:
                       "  \"facebook\": {\n" +
                       "    \"title\": \"[High-converting Facebook Title]\",\n" +
                       "    \"description\": \"[Short punchy Hinglish post with emojis and link]\"\n" +
+                      "  },\n" +
+                      "  \"instagram\": {\n" +
+                      "    \"description\": \"[Engaging caption with emojis telling user to visit link in Bio]\"\n" +
                       "  }\n" +
                       "}"
                     )}
@@ -1372,13 +1389,14 @@ Note for States and Qualifications:
                     onClick={() => {
                       const promptText = activePromptTab === 'json' 
                         ? ("Write the perfect social media metadata JSON for the job post: \"" + (postTitle || 'Job Post Update') + "\".\n" +
-                           "We have a video update about this post and want to publish it to our YouTube channel and Facebook Page.\n" +
+                           "We have a video update about this post and want to publish it to our YouTube channel, Facebook Page, and Instagram Reels.\n" +
                            "Analyze the recruiting body (like SSC, Railway, UPSC, Banking, State Police, etc.) and generate 5+ highly relevant, trending hashtags/tags (e.g. #sscjobs, #ssccgl, #mts, #rrb, #railwayjobs, #policebharti, etc.) that will maximize the video's reach.\n\n" +
-                           "Write two completely unique, separate descriptions for YouTube and Facebook so they do not look generic or repetitive:\n" +
+                           "Write three completely unique, separate descriptions/captions for YouTube, Facebook, and Instagram so they do not look generic or repetitive:\n" +
                            "- YouTube: Write a highly engaging Hinglish description (using Devanagari script for Hindi words and English letters for technical terms). It must highlight key details (eligibility, last date, etc.) and include the official direct link:\n" +
                            "  🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
-                           "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct link:\n" +
-                           "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n\n" +
+                           "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct clickable link:\n" +
+                           "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
+                           "- Instagram: Write an engaging caption with emojis. Since links are not clickable on Instagram, strictly tell the user to visit the Bio link: \"👉 Direct details links are available in our Bio! Visit @gk_current_affairs_quiz\"\n\n" +
                            "Output strictly in the following JSON format so I can copy-paste it directly into my JSON editor:\n" +
                            "{\n" +
                            "  \"youtube\": {\n" +
@@ -1389,6 +1407,9 @@ Note for States and Qualifications:
                            "  \"facebook\": {\n" +
                            "    \"title\": \"[High-converting Facebook Video Title, e.g., '" + (postTitle || 'Job') + " Recruitment 2026: Online Form Out now!']\",\n" +
                            "    \"description\": \"[Short punchy Hinglish post with emojis and direct link]\"\n" +
+                           "  },\n" +
+                           "  \"instagram\": {\n" +
+                           "    \"description\": \"[Engaging caption with emojis telling user to visit link in Bio]\"\n" +
                            "  }\n" +
                            "}\n\n" +
                            "Return ONLY this valid JSON object. Do not wrap it in markdown block, do not write any additional explanation before or after.")
@@ -1397,11 +1418,12 @@ Note for States and Qualifications:
                            "Write an energetic, fast-paced video script in Hinglish (using Devanagari script for Hindi words and English letters for technical terms). Use an interactive style suitable for voiceover (under 60 seconds). Detail the post name, vacancy count, application starting & last dates, application fee, and eligibility checklist clearly.\n\n" +
                            "PART 2: SOCIAL METADATA JSON\n" +
                            "Analyze the recruiting body (like SSC, Railway, UPSC, State Police, etc.) and generate 5+ highly relevant, trending hashtags/tags that will maximize the video's reach.\n" +
-                           "Write two completely unique, separate descriptions for YouTube and Facebook so they do not look generic or repetitive:\n" +
+                           "Write three completely unique, separate descriptions/captions for YouTube, Facebook, and Instagram so they do not look generic or repetitive:\n" +
                            "- YouTube: Write a highly engaging Hinglish description (using Devanagari script for Hindi words and English letters for technical terms). It must highlight key details (eligibility, last date, etc.) and include the official direct link:\n" +
                            "  🔗 https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
-                           "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct link:\n" +
-                           "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n\n" +
+                           "- Facebook: Write a short, punchy Facebook post in Hinglish with eye-catching emojis (🚨, 📌, 👉) and the direct clickable link:\n" +
+                           "  https://sarkariresultcorner.com/" + (slugPath || '') + "\n" +
+                           "- Instagram: Write an engaging caption with emojis. Since links are not clickable on Instagram, strictly tell the user to visit the Bio link: \"👉 Direct details links are available in our Bio! Visit @gk_current_affairs_quiz\"\n\n" +
                            "Output the JSON strictly in the following format at the end of your response, wrapped inside a JSON code block:\n" +
                            "{\n" +
                            "  \"youtube\": {\n" +
@@ -1412,6 +1434,9 @@ Note for States and Qualifications:
                            "  \"facebook\": {\n" +
                            "    \"title\": \"[High-converting Facebook Title]\",\n" +
                            "    \"description\": \"[Short punchy Hinglish post with emojis and link]\"\n" +
+                           "  },\n" +
+                           "  \"instagram\": {\n" +
+                           "    \"description\": \"[Engaging caption with emojis telling user to visit link in Bio]\"\n" +
                            "  }\n" +
                            "}");
                       navigator.clipboard.writeText(promptText);
