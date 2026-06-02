@@ -65,15 +65,40 @@ async function uploadToYouTube(videoBuffer, fileName, fileType, ytMetadata) {
   }
 }
 
+async function getPageAccessToken(token, pId) {
+  try {
+    const url = `https://graph.facebook.com/v19.0/me/accounts?access_token=${token}`;
+    const res = await fetch(url);
+    if (!res.ok) {
+      return token; // If already a page token, this fails and we return it directly
+    }
+    const data = await res.json();
+    if (data.data && Array.isArray(data.data)) {
+      const pageAccount = data.data.find(acc => acc.id === pId);
+      if (pageAccount && pageAccount.access_token) {
+        console.log(`[Facebook Access Token] Successfully resolved Page Access Token from User Access Token.`);
+        return pageAccount.access_token;
+      }
+    }
+    return token;
+  } catch (err) {
+    console.error(`[Facebook Access Token] Error resolving page token:`, err.message || err);
+    return token;
+  }
+}
+
 async function uploadToFacebookReel(videoBuffer, fileName, fileType, fbMetadata) {
   const pageId = process.env.FACEBOOK_PAGE_ID;
-  const accessToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
+  const configuredToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
 
-  if (!pageId || !accessToken) {
+  if (!pageId || !configuredToken) {
     return { success: false, error: 'Facebook Page ID or Page Access Token is not configured in environment variables.' };
   }
 
   try {
+    // Dynamically resolve correct Page Access Token in case configuredToken is a User Access Token
+    const accessToken = await getPageAccessToken(configuredToken, pageId);
+
     console.log(`[Facebook Reels Uploader] Step 1: Initializing Reels upload session for Page ${pageId}...`);
     const initUrl = `https://graph.facebook.com/v19.0/${pageId}/video_reels`;
     const initRes = await fetch(initUrl, {
@@ -92,10 +117,10 @@ async function uploadToFacebookReel(videoBuffer, fileName, fileType, fbMetadata)
     }
     
     const videoId = initData.video_id;
+    const uploadUrl = initData.upload_url;
     console.log(`[Facebook Reels Uploader] Session initialized. Video ID: ${videoId}`);
 
     console.log(`[Facebook Reels Uploader] Step 2: Uploading video binary data (${(videoBuffer.length / (1024 * 1024)).toFixed(2)} MB)...`);
-    const uploadUrl = `https://rupload.facebook.com/video-upload/v19.0/${videoId}`;
     const uploadRes = await fetch(uploadUrl, {
       method: 'POST',
       headers: {

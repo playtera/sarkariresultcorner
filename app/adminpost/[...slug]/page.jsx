@@ -728,13 +728,28 @@ Note for States and Qualifications:
         setSocialProgress(100);
 
         const platforms = [];
-        if (resData.youtube?.success) platforms.push(`YouTube (Watch: ${resData.youtube.link})`);
-        if (resData.facebook?.success) platforms.push('Facebook Video');
+        const failures = [];
+        if (resData.youtube?.success) {
+          platforms.push(`YouTube (Watch: ${resData.youtube.link})`);
+        } else if (resData.youtube) {
+          failures.push(`YouTube: ${resData.youtube.error || 'Failed'}`);
+        }
+        
+        if (resData.facebook?.success) {
+          platforms.push(`Facebook Reel (Watch: ${resData.facebook.link})`);
+        } else if (resData.facebook) {
+          failures.push(`Facebook Reel: ${resData.facebook.error || 'Failed'}`);
+        }
 
-        alert(platforms.length > 0
-          ? `✓ Video successfully published to: ${platforms.join(', ')}!`
-          : '⚠️ Video processed, but no platforms were fully configured.'
-        );
+        let alertMsg = "";
+        if (platforms.length > 0) {
+          alertMsg += `✓ Video successfully published to:\n- ${platforms.join('\n- ')}\n\n`;
+        }
+        if (failures.length > 0) {
+          alertMsg += `⚠️ Failed to publish to:\n- ${failures.join('\n- ')}`;
+        }
+        
+        alert(alertMsg || '⚠️ Video processed, but no platforms were fully configured.');
       } else {
         setSocialPublishStatus('error');
         alert(`Social Auto-Post Error: ${resData.error || 'Unknown error occurred.'}`);
