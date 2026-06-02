@@ -65,7 +65,27 @@ export default function AdminPostDetail() {
   const [activePromptTab, setActivePromptTab] = useState('json'); // 'json' or 'combo'
   const [socialShareDetails, setSocialShareDetails] = useState(null);
   const [scheduleYoutube, setScheduleYoutube] = useState(false);
+  const [scheduleType, setScheduleType] = useState('evening'); // 'evening', 'morning', 'custom'
   const [youtubeScheduleTime, setYoutubeScheduleTime] = useState('');
+
+  useEffect(() => {
+    const getNextOccurrence = (hour, minute) => {
+      const now = new Date();
+      const target = new Date();
+      target.setHours(hour, minute, 0, 0);
+      if (target <= now) {
+        target.setDate(target.getDate() + 1);
+      }
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${target.getFullYear()}-${pad(target.getMonth()+1)}-${pad(target.getDate())}T${pad(target.getHours())}:${pad(target.getMinutes())}`;
+    };
+
+    if (scheduleType === 'evening') {
+      setYoutubeScheduleTime(getNextOccurrence(17, 0));
+    } else if (scheduleType === 'morning') {
+      setYoutubeScheduleTime(getNextOccurrence(11, 0));
+    }
+  }, [scheduleType, scheduleYoutube]);
 
   const fetchSocialShareDetails = async () => {
     if (!slugPath) return;
@@ -1662,25 +1682,89 @@ Note for States and Qualifications:
                       📅 Schedule YouTube Release
                     </label>
                     {scheduleYoutube && (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', marginTop: '0.2rem' }}>
-                        <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Release Date & Time (IST / Local):</span>
-                        <input
-                          type="datetime-local"
-                          value={youtubeScheduleTime}
-                          onChange={(e) => setYoutubeScheduleTime(e.target.value)}
-                          style={{
-                            background: 'rgba(0, 0, 0, 0.4)',
-                            border: '1px solid rgba(255, 255, 255, 0.1)',
-                            borderRadius: '0.5rem',
-                            padding: '0.6rem 0.8rem',
-                            color: 'white',
-                            fontSize: '0.85rem',
-                            width: '100%',
-                            outline: 'none'
-                          }}
-                        />
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.2rem' }}>
+                        <div style={{ display: 'flex', gap: '8px', width: '100%' }}>
+                          <button
+                            type="button"
+                            onClick={() => setScheduleType('evening')}
+                            style={{
+                              flex: 1,
+                              background: scheduleType === 'evening' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(0, 0, 0, 0.2)',
+                              border: scheduleType === 'evening' ? '1px solid #3b82f6' : '1px solid rgba(255, 255, 255, 0.08)',
+                              color: scheduleType === 'evening' ? '#60a5fa' : '#94a3b8',
+                              padding: '0.45rem 0.5rem',
+                              borderRadius: '0.5rem',
+                              fontSize: '0.75rem',
+                              fontWeight: '700',
+                              cursor: 'pointer',
+                              transition: 'all 0.2s'
+                            }}
+                          >
+                            🌆 Evening (5 PM)
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setScheduleType('morning')}
+                            style={{
+                              flex: 1,
+                              background: scheduleType === 'morning' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(0, 0, 0, 0.2)',
+                              border: scheduleType === 'morning' ? '1px solid #3b82f6' : '1px solid rgba(255, 255, 255, 0.08)',
+                              color: scheduleType === 'morning' ? '#60a5fa' : '#94a3b8',
+                              padding: '0.45rem 0.5rem',
+                              borderRadius: '0.5rem',
+                              fontSize: '0.75rem',
+                              fontWeight: '700',
+                              cursor: 'pointer',
+                              transition: 'all 0.2s'
+                            }}
+                          >
+                            🌅 Morning (11 AM)
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setScheduleType('custom')}
+                            style={{
+                              flex: 1,
+                              background: scheduleType === 'custom' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(0, 0, 0, 0.2)',
+                              border: scheduleType === 'custom' ? '1px solid #3b82f6' : '1px solid rgba(255, 255, 255, 0.08)',
+                              color: scheduleType === 'custom' ? '#60a5fa' : '#94a3b8',
+                              padding: '0.45rem 0.5rem',
+                              borderRadius: '0.5rem',
+                              fontSize: '0.75rem',
+                              fontWeight: '700',
+                              cursor: 'pointer',
+                              transition: 'all 0.2s'
+                            }}
+                          >
+                            ⚙️ Custom
+                          </button>
+                        </div>
+
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                          <span style={{ fontSize: '0.75rem', color: '#cbd5e1', fontWeight: '600' }}>
+                            Will go live on: <span style={{ color: '#60a5fa' }}>{youtubeScheduleTime ? new Date(youtubeScheduleTime).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : 'Select time'}</span>
+                          </span>
+                          {scheduleType === 'custom' && (
+                            <input
+                              type="datetime-local"
+                              value={youtubeScheduleTime}
+                              onChange={(e) => setYoutubeScheduleTime(e.target.value)}
+                              style={{
+                                background: 'rgba(0, 0, 0, 0.4)',
+                                border: '1px solid rgba(255, 255, 255, 0.1)',
+                                borderRadius: '0.5rem',
+                                padding: '0.5rem 0.75rem',
+                                color: 'white',
+                                fontSize: '0.85rem',
+                                width: '100%',
+                                outline: 'none',
+                                marginTop: '0.2rem'
+                              }}
+                            />
+                          )}
+                        </div>
                         <span style={{ fontSize: '0.7rem', color: '#64748b', lineHeight: '1.4' }}>
-                          💡 <b>Recommended:</b> Schedule 1 to 2 hours before peak times (e.g. set 5:30 PM for a 7:00 PM peak) to allow processing.
+                          ℹ️ Scheduled posts will be uploaded as Private and released automatically at the selected time.
                         </span>
                       </div>
                     )}
