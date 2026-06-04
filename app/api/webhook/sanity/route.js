@@ -95,17 +95,18 @@ async function postToFacebook(title, slug, id) {
 }
 
 async function postToWhatsApp(title, slug, id) {
-  const apiUrl = process.env.WHATSAPP_API_URL || 'https://gate.whapi.cloud/messages';
-  const token = process.env.WHATSAPP_API_TOKEN;
-  const channelId = process.env.WHATSAPP_CHANNEL_ID;
+  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
+  const accessToken = process.env.WHATSAPP_ACCESS_TOKEN;
+  const recipientPhone = process.env.WHATSAPP_RECIPIENT_PHONE;
+  const templateName = process.env.WHATSAPP_TEMPLATE_NAME; // Optional: specify pre-approved template name
 
-  if (!token || !channelId) {
-    console.warn('[WhatsApp Auto-Post] Skipping WhatsApp post: WHATSAPP_API_TOKEN or WHATSAPP_CHANNEL_ID not configured.');
+  if (!phoneNumberId || !accessToken || !recipientPhone) {
+    console.warn('[WhatsApp Official API] Skipping WhatsApp notify: WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_ACCESS_TOKEN, or WHATSAPP_RECIPIENT_PHONE not configured.');
     return;
   }
 
   if (id && id.startsWith('drafts.')) {
-    console.log('[WhatsApp Auto-Post] Skipping WhatsApp post for draft document.');
+    console.log('[WhatsApp Official API] Skipping WhatsApp notify for draft document.');
     return;
   }
 
@@ -126,81 +127,91 @@ async function postToWhatsApp(title, slug, id) {
     
     // Construct the direct apply link on our site
     const liveLink = `https://sarkariresultcorner.com/${cleanSlug || ''}`;
-
-    // Premium Caption with professional Hinglish and emojis for WhatsApp (using * for bold)
-    const statusEmoji = postStatus === 'pending' ? '⏳' : '🚀';
     const statusText = postStatus === 'pending' 
-      ? 'Coming Soon / Inactive Link (Update Jald Hi Aayega!)' 
+      ? 'Coming Soon (Update Jald Hi Aayega!)' 
       : 'Active / Apply Online Link Live! ✓';
 
-    const message = `${statusEmoji} *NEW RECRUITMENT UPDATE LIVE!* ${statusEmoji}\n\n` +
-      `📌 *Title:* ${postTitle}\n` +
-      `👉 *Status:* ${statusText}\n\n` +
-      `🔗 *Official Details & Direct Apply Link:*\n` +
-      `${liveLink}\n\n` +
-      `Sabhi Govt Job Updates sabse pehle paane ke liye hamare channel ko Join karein! 📣`;
-
     const imageUrl = post?.imageUrl;
-
-    // Detect if we are using Whapi.cloud endpoint by checking URL or default
-    const isWhapi = apiUrl.includes('whapi.cloud') || !process.env.WHATSAPP_API_URL;
+    const metaUrl = `https://graph.facebook.com/v20.0/${phoneNumberId}/messages`;
     
-    if (isWhapi) {
-      // Whapi.cloud endpoint structures
-      let whapiEndpoint = `${apiUrl}/text`;
-      let payload = {
-        to: channelId.includes('@newsletter') ? channelId : `${channelId}@newsletter`,
-        body: message
+    let payload;
+
+    if (templateName) {
+      // 1. Official Template Message (Required by Meta for proactive messaging to users)
+      payload = {
+        messaging_product: "whatsapp",
+        recipient_type: "individual",
+        to: recipientPhone,
+        type: "template",
+        template: {
+          name: templateName,
+          language: {
+            code: "en_US"
+          },
+          components: []
+        }
       };
 
+      const bodyParameters = [
+        { type: "text", text: postTitle },
+        { type: "text", text: statusText },
+        { type: "text", text: liveLink }
+      ];
+
+      // Add image header if template supports it and image exists
       if (imageUrl) {
-        whapiEndpoint = `${apiUrl}/image`;
-        payload = {
-          to: channelId.includes('@newsletter') ? channelId : `${channelId}@newsletter`,
-          media: imageUrl,
-          caption: message
-        };
+        payload.template.components.push({
+          type: "header",
+          parameters: [
+            {
+              type: "image",
+              image: {
+                link: imageUrl
+              }
+            }
+          ]
+        });
       }
 
-      console.log(`[WhatsApp Auto-Post] Sending to Whapi: ${whapiEndpoint}`);
-      const response = await fetch(whapiEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify(payload)
+      payload.template.components.push({
+        type: "body",
+        parameters: bodyParameters
       });
-
-      const resData = await response.json();
-      if (!response.ok) {
-        throw new Error(resData.error?.message || JSON.stringify(resData) || 'Whapi request failed');
-      }
-      console.log(`[WhatsApp Auto-Post] Successfully posted to WhatsApp Channel via Whapi! ID: ${resData.message?.id || resData.id || 'N/A'}`);
     } else {
-      // Generic/custom gateway endpoint: POST to custom URL
-      console.log(`[WhatsApp Auto-Post] Sending to Custom Gateway: ${apiUrl}`);
-      const response = await fetch(apiUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          channel_id: channelId,
-          message: message,
-          image: imageUrl
-        })
-      });
+      // 2. Fallback: Free-form Text Message (Note: only delivers if user initiated a chat in last 24h)
+      const textMessage = `🚀 *NEW RECRUITMENT UPDATE LIVE!* 🚀\n\n` +
+        `📌 *Title:* ${postTitle}\n` +
+        `👉 *Status:* ${statusText}\n\n` +
+        `🔗 *Details & Apply:* ${liveLink}`;
 
-      const resData = await response.json();
-      if (!response.ok) {
-        throw new Error(JSON.stringify(resData) || 'Custom gateway request failed');
-      }
-      console.log(`[WhatsApp Auto-Post] Successfully posted to WhatsApp Channel via Custom Gateway!`);
+      payload = {
+        messaging_product: "whatsapp",
+        recipient_type: "individual",
+        to: recipientPhone,
+        type: "text",
+        text: {
+          body: textMessage
+        }
+      };
     }
+
+    console.log(`[WhatsApp Official API] Sending message to ${recipientPhone} via Phone Number ID ${phoneNumberId}`);
+    const response = await fetch(metaUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${accessToken}`
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const resData = await response.json();
+    if (!response.ok) {
+      throw new Error(resData.error?.message || JSON.stringify(resData) || 'Meta API request failed');
+    }
+    console.log(`[WhatsApp Official API] Message sent successfully! Msg ID: ${resData.messages?.[0]?.id || 'N/A'}`);
   } catch (error) {
-    console.error('[WhatsApp Auto-Post] Error posting to WhatsApp:', error.message || error);
+    console.error('[WhatsApp Official API] Error sending WhatsApp message:', error.message || error);
   }
 }
 
