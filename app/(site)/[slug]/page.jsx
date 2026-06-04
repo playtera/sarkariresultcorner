@@ -112,7 +112,13 @@ export async function generateMetadata({ params }) {
       }
     }
   } catch (e) {
-    return { title: 'Notification Details - SarkariResultCorner | Latest Govt Jobs' }
+    const cleanSlug = typeof slug === 'string' ? slug.replace(/^\/+/, '').replace(/\/+$/, '') : '';
+    return { 
+      title: 'Notification Details - SarkariResultCorner | Latest Govt Jobs',
+      alternates: {
+        canonical: `https://sarkariresultcorner.com/${cleanSlug}`,
+      }
+    }
   }
 }
 

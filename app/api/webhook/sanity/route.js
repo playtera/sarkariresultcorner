@@ -94,6 +94,116 @@ async function postToFacebook(title, slug, id) {
   }
 }
 
+async function postToWhatsApp(title, slug, id) {
+  const apiUrl = process.env.WHATSAPP_API_URL || 'https://gate.whapi.cloud/messages';
+  const token = process.env.WHATSAPP_API_TOKEN;
+  const channelId = process.env.WHATSAPP_CHANNEL_ID;
+
+  if (!token || !channelId) {
+    console.warn('[WhatsApp Auto-Post] Skipping WhatsApp post: WHATSAPP_API_TOKEN or WHATSAPP_CHANNEL_ID not configured.');
+    return;
+  }
+
+  if (id && id.startsWith('drafts.')) {
+    console.log('[WhatsApp Auto-Post] Skipping WhatsApp post for draft document.');
+    return;
+  }
+
+  try {
+    // Fetch high-res image URL and fresh status from Sanity using writeClient
+    const post = await writeClient.fetch(
+      `*[_id == $id][0] {
+        title,
+        status,
+        "imageUrl": mainImage.asset->url
+      }`,
+      { id }
+    );
+
+    const postTitle = post?.title || title || 'New Recruitment Update';
+    const postStatus = post?.status || 'published';
+    const cleanSlug = typeof slug === 'string' ? slug : slug?.current;
+    
+    // Construct the direct apply link on our site
+    const liveLink = `https://sarkariresultcorner.com/${cleanSlug || ''}`;
+
+    // Premium Caption with professional Hinglish and emojis for WhatsApp (using * for bold)
+    const statusEmoji = postStatus === 'pending' ? '⏳' : '🚀';
+    const statusText = postStatus === 'pending' 
+      ? 'Coming Soon / Inactive Link (Update Jald Hi Aayega!)' 
+      : 'Active / Apply Online Link Live! ✓';
+
+    const message = `${statusEmoji} *NEW RECRUITMENT UPDATE LIVE!* ${statusEmoji}\n\n` +
+      `📌 *Title:* ${postTitle}\n` +
+      `👉 *Status:* ${statusText}\n\n` +
+      `🔗 *Official Details & Direct Apply Link:*\n` +
+      `${liveLink}\n\n` +
+      `Sabhi Govt Job Updates sabse pehle paane ke liye hamare channel ko Join karein! 📣`;
+
+    const imageUrl = post?.imageUrl;
+
+    // Detect if we are using Whapi.cloud endpoint by checking URL or default
+    const isWhapi = apiUrl.includes('whapi.cloud') || !process.env.WHATSAPP_API_URL;
+    
+    if (isWhapi) {
+      // Whapi.cloud endpoint structures
+      let whapiEndpoint = `${apiUrl}/text`;
+      let payload = {
+        to: channelId.includes('@newsletter') ? channelId : `${channelId}@newsletter`,
+        body: message
+      };
+
+      if (imageUrl) {
+        whapiEndpoint = `${apiUrl}/image`;
+        payload = {
+          to: channelId.includes('@newsletter') ? channelId : `${channelId}@newsletter`,
+          media: imageUrl,
+          caption: message
+        };
+      }
+
+      console.log(`[WhatsApp Auto-Post] Sending to Whapi: ${whapiEndpoint}`);
+      const response = await fetch(whapiEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const resData = await response.json();
+      if (!response.ok) {
+        throw new Error(resData.error?.message || JSON.stringify(resData) || 'Whapi request failed');
+      }
+      console.log(`[WhatsApp Auto-Post] Successfully posted to WhatsApp Channel via Whapi! ID: ${resData.message?.id || resData.id || 'N/A'}`);
+    } else {
+      // Generic/custom gateway endpoint: POST to custom URL
+      console.log(`[WhatsApp Auto-Post] Sending to Custom Gateway: ${apiUrl}`);
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          channel_id: channelId,
+          message: message,
+          image: imageUrl
+        })
+      });
+
+      const resData = await response.json();
+      if (!response.ok) {
+        throw new Error(JSON.stringify(resData) || 'Custom gateway request failed');
+      }
+      console.log(`[WhatsApp Auto-Post] Successfully posted to WhatsApp Channel via Custom Gateway!`);
+    }
+  } catch (error) {
+    console.error('[WhatsApp Auto-Post] Error posting to WhatsApp:', error.message || error);
+  }
+}
+
 export async function POST(req) {
   try {
     const body = await req.json();
@@ -123,7 +233,7 @@ export async function POST(req) {
     }
 
     // ⛔ SILENCE RULE: If already notified or automation is active, don't send notifications again
-    if (tracking?.telegramNotified || tracking?.facebookPosted || (tracking?.enabled && tracking?.lastScrapedLinks)) {
+    if (tracking?.telegramNotified || tracking?.facebookPosted || tracking?.whatsappPosted || (tracking?.enabled && tracking?.lastScrapedLinks)) {
        return Response.json({ success: true, message: 'Already notified / active' });
     }
 
@@ -132,11 +242,15 @@ export async function POST(req) {
     // Auto-post to Facebook Page
     await postToFacebook(title, slug, _id);
 
+    // Auto-post to WhatsApp Channel
+    await postToWhatsApp(title, slug, _id);
+
     // Mark as notified in Sanity to prevent duplicate alerts on future edits
     try {
       await writeClient.patch(_id).set({
         'tracking.telegramNotified': true,
-        'tracking.facebookPosted': true
+        'tracking.facebookPosted': true,
+        'tracking.whatsappPosted': true
       }).commit();
       console.log(`[Sanity Webhook] Successfully marked post ${_id} as notified in Sanity.`);
     } catch (patchErr) {

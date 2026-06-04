@@ -89,6 +89,12 @@ export default {
           title: 'Facebook Page Posted',
           type: 'boolean',
           initialValue: false,
+        },
+        {
+          name: 'whatsappPosted',
+          title: 'WhatsApp Channel Posted',
+          type: 'boolean',
+          initialValue: false,
         }
       ]
     },
