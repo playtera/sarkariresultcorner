@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { supabaseAdmin } from '../../../../lib/supabase';
 
 // helper to send messages back to the user via Meta Cloud API
 async function sendMetaMessage(to, payload) {
@@ -75,6 +76,7 @@ export async function POST(req) {
       if (message) {
         const from = message.from; // Sender's phone number
         const msgType = message.type;
+        let bodyText = '';
 
         console.log(`[WhatsApp Chatbot] Received message of type "${msgType}" from ${from}`);
 
@@ -84,6 +86,8 @@ export async function POST(req) {
           
           if (interactiveType === 'button_reply') {
             const buttonId = message.interactive?.button_reply?.id;
+            const buttonTitle = message.interactive?.button_reply?.title || '';
+            bodyText = `Button Clicked: ${buttonTitle} (${buttonId})`;
             console.log(`[WhatsApp Chatbot] Button click detected: ${buttonId}`);
 
             if (buttonId === 'btn_hire') {
@@ -139,7 +143,8 @@ export async function POST(req) {
         } 
         // Handle Standard Text Messages (First Contact)
         else if (msgType === 'text') {
-          const textBody = message.text?.body?.toLowerCase() || '';
+          const textBody = message.text?.body || '';
+          bodyText = textBody;
           console.log(`[WhatsApp Chatbot] Text content: "${textBody}"`);
 
           // Reply with Description + "HIRE" button
@@ -163,6 +168,27 @@ export async function POST(req) {
               }
             }
           });
+        } else {
+          bodyText = `Other Message Type: ${msgType}`;
+        }
+
+        // Log the interaction into Supabase for tracking & analytics!
+        try {
+          const { error: dbError } = await supabaseAdmin
+            .from('whatsapp_chat_logs')
+            .insert([{
+              sender_phone: from,
+              message_type: msgType,
+              message_body: bodyText
+            }]);
+
+          if (dbError) {
+            console.error('[WhatsApp Chatbot Log] Supabase error:', dbError.message);
+          } else {
+            console.log(`[WhatsApp Chatbot Log] Logged conversation event for user ${from} successfully.`);
+          }
+        } catch (dbErr) {
+          console.error('[WhatsApp Chatbot Log] Supabase exception:', dbErr.message || dbErr);
         }
       }
       return NextResponse.json({ status: 'success' });
