@@ -473,6 +473,10 @@ export default function AdminPost() {
           .dashboard-grid {
             grid-template-columns: 1fr;
           }
+          .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+          }
           .hero-section {
             padding: 2rem 1rem;
           }

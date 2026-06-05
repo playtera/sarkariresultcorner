@@ -949,20 +949,22 @@ Note for States and Qualifications:
             </div>
           ) : (
             <>
-              <button className={`toggle-btn ${viewMode === 'raw' ? 'active' : ''}`} onClick={() => setViewMode('raw')}>
-                <Code size={18} /> Raw HTML
-              </button>
-              <button className={`toggle-btn ${viewMode === 'gemini' ? 'active' : ''}`} onClick={() => setViewMode('gemini')}>
-                <Sparkles size={18} /> Gemini Ready
-              </button>
-              <button className={`toggle-btn ${viewMode === 'summary' ? 'active' : ''}`} onClick={() => setViewMode('summary')}>
-                <ListFilter size={18} /> Links Only
-              </button>
-              <button className={`toggle-btn ${viewMode === 'preview' ? 'active' : ''}`} onClick={() => setViewMode('preview')}>
-                <Eye size={18} /> Preview
-              </button>
+              <div className="view-mode-toggles">
+                <button className={`toggle-btn ${viewMode === 'raw' ? 'active' : ''}`} onClick={() => setViewMode('raw')}>
+                  <Code size={16} /> Raw HTML
+                </button>
+                <button className={`toggle-btn ${viewMode === 'gemini' ? 'active' : ''}`} onClick={() => setViewMode('gemini')}>
+                  <Sparkles size={16} /> Gemini Ready
+                </button>
+                <button className={`toggle-btn ${viewMode === 'summary' ? 'active' : ''}`} onClick={() => setViewMode('summary')}>
+                  <ListFilter size={16} /> Links Only
+                </button>
+                <button className={`toggle-btn ${viewMode === 'preview' ? 'active' : ''}`} onClick={() => setViewMode('preview')}>
+                  <Eye size={16} /> Preview
+                </button>
+              </div>
               <button className="copy-btn" onClick={copyToClipboard}>
-                <Copy size={18} /> Copy Content
+                <Copy size={16} /> Copy Content
               </button>
             </>
           )}
@@ -971,7 +973,7 @@ Note for States and Qualifications:
 
       <div className="content-area glass-card">
         {isSupabasePost ? (
-          <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem', overflowY: 'auto' }}>
+          <div className="supabase-editor-content">
             <div style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '1rem', marginBottom: '0.5rem' }}>
               <h2 style={{ fontSize: '1.5rem', fontWeight: '800', color: '#60a5fa', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Sparkles size={22} /> {isAdmitCardPost ? 'Sarkari Admit Cards Publisher' : isAnswerKeyPost ? 'Sarkari Answer Keys Publisher' : isAdmissionPost ? 'Sarkari Admissions Publisher' : 'Sarkari Results Publisher'}
@@ -986,8 +988,7 @@ Note for States and Qualifications:
                       : 'Publish exam scorecards, results, and merit lists directly to Supabase Results Dashboard.'}
               </p>
             </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
+            <div className="admin-grid-two-col">
               {/* Left Form */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -1062,10 +1063,8 @@ Note for States and Qualifications:
                       width: '100%'
                     }}
                   />
-                  <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Scraped source slug link. Pointing to original post page.</span>
                 </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div className="admin-grid-two-col-small">
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     <label style={{ fontSize: '0.85rem', fontWeight: '600', color: '#cbd5e1' }}>Release Date & Time (IST)</label>
                     <input
@@ -1233,16 +1232,7 @@ Note for States and Qualifications:
                   Live {isAdmitCardPost ? 'Admit Card' : isAnswerKeyPost ? 'Answer Key' : isAdmissionPost ? 'Admission' : 'Result'} Card Preview
                 </h4>
 
-                <div style={{
-                  background: 'rgba(0, 0, 0, 0.4)',
-                  border: '1px solid rgba(255, 255, 255, 0.05)',
-                  borderRadius: '1rem',
-                  padding: '1.5rem',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.5)'
-                }}>
+                <div className="live-preview-card">
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', maxWidth: '70%' }}>
                     <h3 style={{ margin: 0, fontSize: '1.025rem', fontWeight: '600', color: '#cbd5e1', lineHeight: '1.4' }}>
                       {postTitle || (isAdmitCardPost ? 'Example Admit Card Post Title 2026' : isAnswerKeyPost ? 'Example Answer Key Post Title 2026' : 'Example Result Post Title 2026')}
@@ -1262,30 +1252,19 @@ Note for States and Qualifications:
                     </div>
                   </div>
                   {isUpcomingResult ? (
-                    <button disabled style={{
+                    <button disabled className="preview-action-btn" style={{
                       background: 'rgba(255,255,255,0.02)',
                       border: '1px solid rgba(255,255,255,0.05)',
                       color: '#475569',
-                      padding: '0.5rem 1rem',
-                      borderRadius: '0.5rem',
-                      fontSize: '0.85rem',
-                      fontWeight: '600',
                       cursor: 'not-allowed'
                     }}>
                       Link Inactive
                     </button>
                   ) : (
-                    <div style={{
+                    <div className="preview-action-btn" style={{
                       background: 'rgba(59, 130, 246, 0.1)',
                       border: '1px solid rgba(59, 130, 246, 0.2)',
-                      color: '#60a5fa',
-                      padding: '0.5rem 1rem',
-                      borderRadius: '0.5rem',
-                      fontSize: '0.85rem',
-                      fontWeight: '600',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.4rem'
+                      color: '#60a5fa'
                     }}>
                       Check Now <ArrowRight size={14} />
                     </div>
@@ -1906,7 +1885,7 @@ Note for States and Qualifications:
                   placeholder="Post Title..."
                 />
               </div>
-              <div className="status-container" style={{ display: 'flex', gap: '0.5rem' }}>
+              <div className="status-container">
                 {existsInSupabase && (
                   <div className="status-badge exists" style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
                     <CheckCircle size={14} /> Already in Supabase
@@ -2131,6 +2110,7 @@ Note for States and Qualifications:
           display: flex;
           flex-direction: column;
           height: calc(100vh - 180px);
+          min-height: 500px;
         }
         .info-bar {
           background: rgba(0, 0, 0, 0.2);
@@ -2283,7 +2263,119 @@ Note for States and Qualifications:
         @keyframes spin {
           to { transform: rotate(360deg); }
         }
+        .admin-grid-two-col {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2rem;
+        }
+        .admin-grid-two-col-small {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+        }
+        .view-mode-toggles {
+          display: flex;
+          gap: 0.5rem;
+        }
+        .supabase-editor-content {
+          padding: 2rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+          overflow-y: auto;
+          height: 100%;
+        }
+        .live-preview-card {
+          background: rgba(0, 0, 0, 0.4);
+          border: 1px solid rgba(255, 255, 255, 0.05);
+          border-radius: 1rem;
+          padding: 1.5rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+          gap: 1rem;
+        }
+        .preview-action-btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.4rem;
+          padding: 0.5rem 1rem;
+          border-radius: 0.5rem;
+          font-size: 0.85rem;
+          font-weight: 600;
+          text-align: center;
+          white-space: nowrap;
+        }
+        .preview-display table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-bottom: 1rem;
+        }
+        .preview-display th, .preview-display td {
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          padding: 8px;
+          text-align: left;
+        }
         @media (max-width: 768px) {
+          .admin-detail-container {
+            padding: 1rem;
+          }
+          .header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+          }
+          .actions {
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
+            gap: 0.75rem;
+          }
+          .actions > div {
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
+            gap: 0.75rem !important;
+          }
+          .actions > button, .actions > div, .actions > a {
+            width: 100% !important;
+            justify-content: center;
+          }
+          .view-mode-toggles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            width: 100%;
+            gap: 0.5rem;
+          }
+          .supabase-editor-content {
+            padding: 1rem;
+            gap: 1.25rem;
+          }
+          .live-preview-card {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 1.25rem;
+            gap: 1.25rem;
+          }
+          .live-preview-card > div:first-child {
+            max-width: 100% !important;
+          }
+          .content-area {
+            height: auto;
+            min-height: auto;
+            border-radius: 1rem;
+          }
+          .admin-grid-two-col {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+          }
+          .admin-grid-two-col-small {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+          }
           .info-bar {
             flex-direction: column;
             gap: 1rem;
@@ -2294,7 +2386,15 @@ Note for States and Qualifications:
             align-items: stretch;
           }
           .right-controls {
-            justify-content: space-between;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.75rem;
+            width: 100%;
+          }
+          .right-controls button, .right-controls a {
+            width: 100% !important;
+            justify-content: center;
+            text-align: center;
           }
         }
       `}</style>
