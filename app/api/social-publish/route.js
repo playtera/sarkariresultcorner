@@ -195,6 +195,8 @@ async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata
     return { success: false, error: 'Facebook Page ID or Page Access Token is not configured.' };
   }
 
+  let tempFilepath = null;
+
   try {
     const accessToken = await getPageAccessToken(configuredToken, pageId);
     
@@ -210,13 +212,33 @@ async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata
     }
     console.log(`[Instagram Reels Uploader] Found Instagram Business ID: ${igUserId}`);
 
-    // Step 1: Create Container
-    console.log(`[Instagram Reels Uploader] Step 1: Creating Reels container...`);
+    // Step 1: Upload video to Supabase Storage temporarily to get public URL
+    tempFilepath = `temp-reels-${Date.now()}-${Math.random().toString(36).substring(2, 7)}.mp4`;
+    console.log(`[Instagram Reels Uploader] Uploading temporary video to Supabase bucket 'temp-video-shares' as '${tempFilepath}'...`);
+    const { error: uploadError } = await supabaseAdmin.storage
+      .from('temp-video-shares')
+      .upload(tempFilepath, videoBuffer, {
+        contentType: fileType || 'video/mp4',
+        upsert: true
+      });
+
+    if (uploadError) {
+      throw new Error(`Supabase video upload failed: ${uploadError.message}`);
+    }
+
+    const { data: urlData } = supabaseAdmin.storage
+      .from('temp-video-shares')
+      .getPublicUrl(tempFilepath);
+    const publicUrl = urlData.publicUrl;
+    console.log(`[Instagram Reels Uploader] Video uploaded to Supabase. Public URL: ${publicUrl}`);
+
+    // Step 2: Create Container using video_url
+    console.log(`[Instagram Reels Uploader] Step 2: Creating Reels container via Graph API...`);
     const initUrl = `https://graph.facebook.com/v19.0/${igUserId}/media`;
     const initParams = {
       access_token: accessToken,
       media_type: 'REELS',
-      upload_type: 'resumable',
+      video_url: publicUrl,
       caption: igMetadata.description || igMetadata.caption || 'New Recruitment Update! Check details.'
     };
 
@@ -237,28 +259,7 @@ async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata
     }
     
     const containerId = initData.id;
-    const uploadUri = initData.uri;
     console.log(`[Instagram Reels Uploader] Container created. ID: ${containerId}`);
-
-    // Step 2: Upload Video Binary
-    console.log(`[Instagram Reels Uploader] Step 2: Uploading video binary data...`);
-    const uploadRes = await fetch(uploadUri, {
-      method: 'POST',
-      headers: {
-        'Authorization': `OAuth ${accessToken}`,
-        'Content-Type': 'application/octet-stream',
-        'offset': '0',
-        'file_size': videoBuffer.length.toString(),
-        'Content-Length': videoBuffer.length.toString()
-      },
-      body: videoBuffer
-    });
-    
-    const uploadData = await uploadRes.json();
-    if (!uploadRes.ok) {
-      throw new Error(uploadData.error?.message || 'Failed to stream video binary to Instagram.');
-    }
-    console.log(`[Instagram Reels Uploader] Binary upload completed successfully.`);
 
     // Step 3: Polling for Container status until FINISHED
     console.log(`[Instagram Reels Uploader] Step 3: Polling status for Container ${containerId}...`);
@@ -266,10 +267,10 @@ async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata
     let isFinished = false;
     let attempts = 0;
     
-    while (!isFinished && attempts < 15) {
+    while (!isFinished && attempts < 30) {
       attempts++;
       console.log(`[Instagram Reels Uploader] Polling attempt ${attempts}...`);
-      await new Promise(resolve => setTimeout(resolve, 4000)); // Wait 4 seconds
+      await new Promise(resolve => setTimeout(resolve, 5000)); // Wait 5 seconds
       
       const statusRes = await fetch(statusUrl);
       const statusData = await statusRes.json();
@@ -286,24 +287,54 @@ async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata
       throw new Error('Video processing on Instagram servers timed out.');
     }
 
-    // Step 4: Publish Reel
-    console.log(`[Instagram Reels Uploader] Step 4: Publishing Reel...`);
+    // Step 4: Publish Reel with retry logic for transient errors
+    console.log(`[Instagram Reels Uploader] Step 4: Publishing Reel with retry logic...`);
     const publishUrl = `https://graph.facebook.com/v19.0/${igUserId}/media_publish`;
-    const publishRes = await fetch(publishUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        access_token: accessToken,
-        creation_id: containerId
-      })
-    });
+    let publishData = null;
+    let publishSuccess = false;
+    let publishAttempts = 0;
     
-    const publishData = await publishRes.json();
-    if (!publishRes.ok) {
-      throw new Error(publishData.error?.message || 'Failed to publish media to Instagram.');
+    while (!publishSuccess && publishAttempts < 4) {
+      publishAttempts++;
+      console.log(`[Instagram Reels Uploader] Publishing attempt ${publishAttempts}...`);
+      const publishRes = await fetch(publishUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_token: accessToken,
+          creation_id: containerId
+        })
+      });
+      
+      publishData = await publishRes.json();
+      
+      if (publishRes.ok && publishData.id) {
+        publishSuccess = true;
+        console.log(`[Instagram Reels Uploader] Instagram Reel published successfully! Reel ID: ${publishData.id}`);
+      } else {
+        const errCode = publishData.error?.code;
+        const errType = publishData.error?.type;
+        const errMsg = publishData.error?.message;
+        console.log(`[Instagram Reels Uploader] Publish failed with code ${errCode} (${errType}): ${errMsg}`);
+        
+        if (errMsg && (errMsg.includes("already been published") || errMsg.includes("Already Published"))) {
+          console.log("[Instagram Reels Uploader] Reel was already successfully published despite the error!");
+          publishSuccess = true;
+          publishData = { id: containerId }; // Fallback container ID if exact post ID is missing
+        } else if (publishData.error?.is_transient || errCode === 2 || errCode === 2207001) {
+          console.log("[Instagram Reels Uploader] Transient error. Waiting 10 seconds before retrying...");
+          await new Promise(resolve => setTimeout(resolve, 10000));
+        } else {
+          console.log("[Instagram Reels Uploader] Non-retriable error encountered. Aborting publish retries.");
+          break;
+        }
+      }
+    }
+
+    if (!publishSuccess) {
+      throw new Error(publishData?.error?.message || 'Failed to publish media to Instagram after multiple attempts.');
     }
     
-    console.log(`[Instagram Reels Uploader] Instagram Reel published successfully! Reel ID: ${publishData.id}`);
     return {
       success: true,
       id: publishData.id,
@@ -312,6 +343,18 @@ async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata
   } catch (err) {
     console.error(`[Instagram Reels Uploader] Error:`, err.message || err);
     return { success: false, error: err.message || 'Unknown error occurred during Instagram Reels upload.' };
+  } finally {
+    if (tempFilepath) {
+      try {
+        console.log(`[Instagram Reels Uploader] Cleaning up temporary file from Supabase storage: ${tempFilepath}...`);
+        await supabaseAdmin.storage
+          .from('temp-video-shares')
+          .remove([tempFilepath]);
+        console.log(`[Instagram Reels Uploader] Cleaned up temporary file successfully.`);
+      } catch (cleanupErr) {
+        console.error(`[Instagram Reels Uploader] Failed to delete temporary storage file:`, cleanupErr.message || cleanupErr);
+      }
+    }
   }
 }
 
