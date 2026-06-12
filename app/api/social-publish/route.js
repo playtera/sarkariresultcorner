@@ -139,7 +139,8 @@ async function uploadToFacebookReel(videoBuffer, fileName, fileType, fbMetadata)
         'Authorization': `OAuth ${accessToken}`,
         'Content-Type': 'application/octet-stream',
         'offset': '0',
-        'file_size': videoBuffer.length.toString()
+        'file_size': videoBuffer.length.toString(),
+        'Content-Length': videoBuffer.length.toString()
       },
       body: videoBuffer
     });
@@ -247,7 +248,8 @@ async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata
         'Authorization': `OAuth ${accessToken}`,
         'Content-Type': 'application/octet-stream',
         'offset': '0',
-        'file_size': videoBuffer.length.toString()
+        'file_size': videoBuffer.length.toString(),
+        'Content-Length': videoBuffer.length.toString()
       },
       body: videoBuffer
     });
