@@ -2,9 +2,8 @@ import { Suspense } from 'react';
 import PersonalizedHomeDashboard from '@/components/PersonalizedHomeDashboard';
 import HomeSEOContent from '@/components/HomeSEOContent';
 import { CategorySkeleton } from '@/components/Skeleton';
-import { client } from '@/lib/sanity/client';
-import { groq } from 'next-sanity';
 import { supabaseAdmin } from '@/lib/supabase';
+import { getLocalPosts } from '@/lib/posts';
 import styles from './page.module.css';
 import dashboardStyles from '@/components/HomeDashboard.module.css';
 
@@ -107,25 +106,25 @@ function parseToolkitData(post) {
 }
 
 async function HomeDashboardWrapper() {
-  // 1. Fetch active recruitment jobs from Sanity CMS
-  const query = groq`*[_type == "post" && defined(slug.current) && !(_id in path('drafts.**')) && (publishedAt == null || publishedAt <= now())] {
-    title,
-    "link": "/" + slug.current,
-    _createdAt,
-    startDate,
-    lastDate,
-    states,
-    qualifications,
-    toolkitJson,
-    rawPostJson,
-    status
-  }`;
-  
+  // 1. Fetch active recruitment jobs from local JSON files
   let posts = [];
   try {
-    posts = await client.fetch(query);
+    posts = getLocalPosts().map(post => ({
+      title: post.title,
+      slug: post.slug || '',
+      category: post.category || '',
+      link: "/" + post.slug,
+      _createdAt: post._createdAt || post.publishedAt,
+      startDate: post.startDate || null,
+      lastDate: post.lastDate || null,
+      states: post.states || [],
+      qualifications: post.qualifications || [],
+      toolkitJson: post.toolkitJson || null,
+      rawPostJson: post.rawPostJson || null,
+      status: post.status || 'published'
+    }));
   } catch (e) {
-    console.error("Failed to fetch Sanity posts for homepage:", e.message);
+    console.error("Failed to fetch local posts for homepage:", e.message);
   }
 
   // 2. Fetch live updates dynamically from Supabase database
@@ -316,7 +315,44 @@ async function HomeDashboardWrapper() {
     if (isPending) {
       categories["Pending Updates (Link Active Soon)"].push(mappedItem);
     } else {
-      categories["Latest Jobs"].push(mappedItem);
+      const getPostCategory = (p) => {
+        const cat = (p.category || '').toLowerCase().trim();
+        const slugStr = (p.slug || '').toLowerCase().trim();
+        const titleStr = (p.title || '').toLowerCase().trim();
+        
+        if (cat.includes('admit') || cat === 'admit_card' ||
+            slugStr.includes('admit') || slugStr.includes('card') || slugStr.includes('hall') || slugStr.includes('ticket') ||
+            titleStr.includes('admit card') || titleStr.includes('hall ticket') || titleStr.includes('call letter')) {
+          return "Admit Card";
+        }
+        
+        if (cat.includes('answer') || cat === 'answer_key' ||
+            slugStr.includes('answer') || slugStr.includes('key') ||
+            titleStr.includes('answer key') || titleStr.includes('response sheet')) {
+          return "Answer Key";
+        }
+        
+        if (cat.includes('result') || slugStr.includes('result') || titleStr.includes('result')) {
+          return "Result";
+        }
+        
+        if (cat.includes('admission') || slugStr.includes('admission') || titleStr.includes('admission')) {
+          return "Admission";
+        }
+
+        if (cat.includes('syllabus') || slugStr.includes('syllabus') || titleStr.includes('syllabus')) {
+          return "Syllabus";
+        }
+        
+        return "Latest Jobs";
+      };
+
+      const targetCategory = getPostCategory(post);
+      if (categories[targetCategory]) {
+        categories[targetCategory].push(mappedItem);
+      } else {
+        categories["Latest Jobs"].push(mappedItem);
+      }
     }
   });
   

@@ -78,10 +78,7 @@ export default function RootLayout({ children }) {
         <meta name="geo.country" content="India" />
         <meta name="language" content="English" />
         <meta name="revisit-after" content="1 day" />
-        <link rel="preconnect" href="https://cdn.sanity.io" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://v8stz9v0.api.sanity.io" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://cdn.sanity.io" />
-        <link rel="dns-prefetch" href="https://v8stz9v0.api.sanity.io" />
+
         <link rel="me" href="https://t.me/sarkariresult_corner" />
         <link rel="shortcut icon" href="/favicon_io/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />

@@ -90,52 +90,13 @@ export async function POST(req) {
             bodyText = `Button Clicked: ${buttonTitle} (${buttonId})`;
             console.log(`[WhatsApp Chatbot] Button click detected: ${buttonId}`);
 
-            if (buttonId === 'btn_hire') {
-              // User clicked "HIRE" -> Send "CV" & "Portfolio" options
+            if (buttonId === 'btn_portfolio') {
+              // User clicked "PORTFOLIO" -> Send Portfolio Link
               await sendMetaMessage(from, {
-                type: 'interactive',
-                interactive: {
-                  type: 'button',
-                  body: {
-                    text: 'Please select what you would like to view:'
-                  },
-                  action: {
-                    buttons: [
-                      {
-                        type: 'reply',
-                        reply: {
-                          id: 'btn_cv',
-                          title: 'CV 📄'
-                        }
-                      },
-                      {
-                        type: 'reply',
-                        reply: {
-                          id: 'btn_portfolio',
-                          title: 'Portfolio 🎨'
-                        }
-                      }
-                    ]
-                  }
-                }
-              });
-            } else if (buttonId === 'btn_cv') {
-              // User clicked "CV" -> Send CV document file
-              await sendMetaMessage(from, {
-                type: 'document',
-                document: {
-                  link: 'https://sarkariresultcorner.com/assets/sample-cv.pdf', // Replace with your real CV PDF URL
-                  filename: 'My_Resume.pdf',
-                  caption: 'Here is my CV/Resume. Let me know if you have any questions!'
-                }
-              });
-            } else if (buttonId === 'btn_portfolio') {
-              // User clicked "Portfolio" -> Send Portfolio Link / Image
-              await sendMetaMessage(from, {
-                type: 'image',
-                image: {
-                  link: 'https://sarkariresultcorner.com/srcheader_darkmode.png', // Replace with your portfolio screenshot URL
-                  caption: 'Here is a screenshot of my portfolio site. Visit https://sarkariresultcorner.com for more details!'
+                type: 'text',
+                text: {
+                  body: 'Here is the link to my portfolio:\nhttps://www.ganeshportfolio.com/',
+                  preview_url: true
                 }
               });
             }
@@ -147,21 +108,21 @@ export async function POST(req) {
           bodyText = textBody;
           console.log(`[WhatsApp Chatbot] Text content: "${textBody}"`);
 
-          // Reply with Description + "HIRE" button
+          // Reply with Description + "PORTFOLIO" button
           await sendMetaMessage(from, {
             type: 'interactive',
             interactive: {
               type: 'button',
               body: {
-                text: 'Welcome! I am glad to connect with you. Please select the option below to proceed.'
+                text: 'Welcome! I am glad to connect with you. Please select the option below to proceed.\n\nNOTE: THIS PROJECT UNDER PROGRES'
               },
               action: {
                 buttons: [
                   {
                     type: 'reply',
                     reply: {
-                      id: 'btn_hire',
-                      title: 'HIRE 💼'
+                      id: 'btn_portfolio',
+                      title: 'PORTFOLIO 🌐'
                     }
                   }
                 ]

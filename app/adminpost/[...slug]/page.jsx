@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { ArrowLeft, Copy, ExternalLink, Code, Eye, ListFilter, Sparkles, Send, Check, AlertCircle, Loader2, CheckCircle, Clock, ArrowRight } from 'lucide-react';
-import { client } from '@/lib/sanity/client';
+import { ArrowLeft, Copy, ExternalLink, Code, Eye, ListFilter, Sparkles, Send, Check, AlertCircle, Loader2, CheckCircle, Clock, ArrowRight, Split } from 'lucide-react';
 
 export default function AdminPostDetail() {
   const params = useParams();
@@ -16,11 +15,14 @@ export default function AdminPostDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [viewMode, setViewMode] = useState('raw'); // 'raw', 'preview', 'summary', or 'gemini'
+  const [editableHtml, setEditableHtml] = useState('');
+  const [rightPaneMode, setRightPaneMode] = useState('gemini-ready'); // 'gemini-ready' or 'plain-text'
+  const [editablePlainText, setEditablePlainText] = useState('');
   const [postTitle, setPostTitle] = useState('');
   const [publishing, setPublishing] = useState(false);
   const [publishStatus, setPublishStatus] = useState(null); // 'success', 'error', or null
-  const [existsInSanity, setExistsInSanity] = useState(false);
-  const [checkingSanity, setCheckingSanity] = useState(true);
+  const [existsLocally, setExistsLocally] = useState(false);
+  const [checkingLocal, setCheckingLocal] = useState(true);
 
   const [isUpcomingResult, setIsUpcomingResult] = useState(false);
   const [resultDate, setResultDate] = useState(() => {
@@ -163,10 +165,54 @@ export default function AdminPostDetail() {
     }
   };
 
+  const cleanExcludedLines = (text) => {
+    if (!text) return '';
+    return text
+      .split('\n')
+      .filter(line => {
+        const lower = line.toLowerCase();
+        
+        // Exclude lines with sarkariresult (excluding sarkariresultcorner.com)
+        const hasForbiddenDomain = 
+          (lower.includes('sarkariresult.com') && !lower.includes('sarkariresultcorner.com')) || 
+          lower.includes('sarkariresult.com.cm') ||
+          lower.includes('sarkariexam.com');
+
+        // Exclude lines with social links or app store links
+        const hasSocialOrAppStoreLink = 
+          lower.includes('telegram') || 
+          lower.includes('t.me') || 
+          lower.includes('whatsapp') || 
+          lower.includes('wa.me') || 
+          lower.includes('instagram') || 
+          lower.includes('facebook') || 
+          lower.includes('twitter') || 
+          lower.includes('x.com') || 
+          lower.includes('youtube') || 
+          lower.includes('youtu.be') || 
+          lower.includes('pinterest') || 
+          lower.includes('linkedin') ||
+          lower.includes('play.google.com');
+
+        return !hasForbiddenDomain && !hasSocialOrAppStoreLink;
+      })
+      .join('\n');
+  };
+
+  const sliceHtmlFromFirstH2 = (html) => {
+    if (!html) return '';
+    const index = html.search(/<h2\b/i);
+    if (index !== -1) {
+      return html.slice(index);
+    }
+    return html;
+  };
+
   const getPlainTextFromHtml = (html) => {
     if (!html) return '';
+    const slicedHtml = sliceHtmlFromFirstH2(html);
     // Remove script and style elements
-    let text = html.replace(/<(script|style)\b[^>]*>([\s\S]*?)<\/\1>/gi, '');
+    let text = slicedHtml.replace(/<(script|style)\b[^>]*>([\s\S]*?)<\/\1>/gi, '');
     // Replace block tags with newlines
     text = text.replace(/<(p|div|tr|h1|h2|h3|h4|h5|h6|li|blockquote|br)\b[^>]*>/gi, '\n');
     // Remove all remaining HTML tags
@@ -180,7 +226,8 @@ export default function AdminPostDetail() {
       .replace(/&quot;/gi, '"')
       .replace(/&#39;/gi, "'");
     // Collapse multiple empty lines
-    return text.replace(/\n\s*\n+/g, '\n\n').trim();
+    const collapsed = text.replace(/\n\s*\n+/g, '\n\n').trim();
+    return cleanExcludedLines(collapsed);
   };
 
   const GEMINI_PROMPT_TEMPLATE = `You are an expert SEO content rewriter for SarkariResultCorner.com.
@@ -392,8 +439,9 @@ Note for States and Qualifications:
 
   const getGeminiReadyHtml = (html) => {
     if (!html) return '';
+    const slicedHtml = sliceHtmlFromFirstH2(html);
     const tempDiv = document.createElement('div');
-    tempDiv.innerHTML = html;
+    tempDiv.innerHTML = slicedHtml;
 
     const processNode = (node) => {
       // 1. Text Nodes: Return the text as is
@@ -444,11 +492,12 @@ Note for States and Qualifications:
 
     let result = processNode(tempDiv);
     // Final cleanup: remove excessive newlines but keep paragraphs, fix table spacing
-    return result
+    const cleaned = result
       .replace(/\n\s*\n\s*\n+/g, '\n\n')
       .replace(/[ \t]+\|/g, ' |')
       .replace(/\|[ \t]+/g, '| ')
       .trim();
+    return cleanExcludedLines(cleaned);
   };
 
   const getSimplifiedHtml = (fullHtml) => {
@@ -652,6 +701,7 @@ Note for States and Qualifications:
         const json = await res.json();
         if (json.success) {
           setData(json);
+          setEditableHtml(json.html || '');
           const initialTitle = json.title || '';
           setPostTitle(initialTitle);
           scrapedLinks = extractLinksFromHtml(json.html);
@@ -677,24 +727,34 @@ Note for States and Qualifications:
       }
     }
 
-    async function checkSanity() {
+    async function checkLocalPost() {
       if (!slugPath) return;
-      setCheckingSanity(true);
+      setCheckingLocal(true);
       try {
         const cleanSlug = slugPath.startsWith('/') ? slugPath.slice(1) : slugPath;
-        const query = `*[_type == "post" && slug.current == $slug][0]`;
-        const post = await client.fetch(query, { slug: cleanSlug });
-        setExistsInSanity(!!post);
+        const res = await fetch(`/api/admin/create-post?slug=${cleanSlug}`);
+        const json = await res.json();
+        if (json.success) {
+          setExistsLocally(json.exists);
+          if (json.exists && json.post && json.post.rawPostJson) {
+            setPastedJson(json.post.rawPostJson);
+            try {
+              const parsed = JSON.parse(json.post.rawPostJson);
+              setParsedJsonData(parsed);
+              if (parsed.postName) setPostTitle(parsed.postName);
+            } catch (e) {}
+          }
+        }
       } catch (err) {
-        console.error("Sanity check error", err);
+        console.error("Local post check error", err);
       } finally {
-        setCheckingSanity(false);
+        setCheckingLocal(false);
       }
     }
 
     if (slugPath) {
       fetchContent();
-      checkSanity();
+      checkLocalPost();
       fetchSocialShareDetails();
     }
   }, [slugPath]);
@@ -706,10 +766,18 @@ Note for States and Qualifications:
     }
   }, [selectedCategory]);
 
+  useEffect(() => {
+    const text = rightPaneMode === 'gemini-ready' 
+      ? getGeminiReadyHtml(editableHtml) 
+      : getPlainTextFromHtml(editableHtml);
+    setEditablePlainText(text);
+  }, [editableHtml, rightPaneMode]);
+
   const copyToClipboard = () => {
-    let content = data?.html;
-    if (viewMode === 'summary') content = getSimplifiedHtml(data?.html);
-    if (viewMode === 'gemini') content = getFullGeminiPrompt(postTitle, getGeminiReadyHtml(data?.html));
+    let content = editableHtml;
+    if (viewMode === 'summary') content = getSimplifiedHtml(editableHtml);
+    if (viewMode === 'gemini') content = getFullGeminiPrompt(postTitle, editablePlainText);
+    if (viewMode === 'split-edit') content = editablePlainText;
 
     if (content) {
       navigator.clipboard.writeText(content);
@@ -750,26 +818,66 @@ Note for States and Qualifications:
     }
 
     setSocialPublishStatus('uploading');
-    setSocialProgress(15);
-
-    const formData = new FormData();
-    formData.append('video', videoFile);
-    formData.append('metadata', socialJson);
-    formData.append('slug', slugPath);
-    
-    if (scheduleYoutube && youtubeScheduleTime) {
-      // Send as ISO-8601 string format
-      formData.append('scheduledTime', new Date(youtubeScheduleTime).toISOString());
-    }
+    setSocialProgress(5);
 
     try {
-      setSocialProgress(40);
+      // 1. Get signed upload URL from backend
+      const signRes = await fetch(`/api/social-publish?fileName=${encodeURIComponent(videoFile.name)}`);
+      if (!signRes.ok) {
+        const signData = await signRes.json();
+        throw new Error(signData.error || 'Failed to generate signed upload URL.');
+      }
+      
+      const { signedUrl, path: videoPath } = await signRes.json();
+      
+      // 2. Upload file directly to Supabase storage via signed URL using XHR to track progress
+      setSocialProgress(10);
+      
+      await new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('PUT', signedUrl);
+        xhr.setRequestHeader('Content-Type', videoFile.type || 'video/mp4');
+        
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) {
+            const percent = (event.loaded / event.total) * 100;
+            // Map 0-100% upload progress to 10-50% on progress bar
+            setSocialProgress(10 + Math.round(percent * 0.40));
+          }
+        };
+        
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve();
+          } else {
+            reject(new Error(`Storage upload failed with status ${xhr.status}`));
+          }
+        };
+        
+        xhr.onerror = () => reject(new Error('Network error during storage upload.'));
+        xhr.send(videoFile);
+      });
+
+      // 3. Request backend to publish the post using the uploaded videoPath
+      setSocialProgress(55);
+
+      const formData = new FormData();
+      formData.append('videoPath', videoPath);
+      formData.append('metadata', socialJson);
+      formData.append('slug', slugPath);
+      
+      if (scheduleYoutube && youtubeScheduleTime) {
+        // Send as ISO-8601 string format
+        formData.append('scheduledTime', new Date(youtubeScheduleTime).toISOString());
+      }
+
+      setSocialProgress(60);
       const res = await fetch('/api/social-publish', {
         method: 'POST',
         body: formData
       });
 
-      setSocialProgress(80);
+      setSocialProgress(85);
       const resData = await res.json();
 
       if (res.ok && resData.success) {
@@ -871,6 +979,65 @@ Note for States and Qualifications:
     }
   };
 
+  const publishLocally = async (autoWithGemini = false) => {
+    if (!postTitle) {
+      alert("Please provide a title before publishing.");
+      return;
+    }
+
+    setPublishing(true);
+    setPublishStatus(null);
+
+    const cleanSlug = slugPath.startsWith('/') ? slugPath.slice(1) : slugPath;
+
+    let payload = {
+      title: postTitle,
+      slug: cleanSlug,
+      category: 'job'
+    };
+
+    if (autoWithGemini) {
+      payload.htmlBody = editableHtml;
+    } else {
+      if (!parsedJsonData) {
+        alert("Please paste valid Gemini JSON first.");
+        setPublishing(false);
+        return;
+      }
+      payload.title = parsedJsonData.postName || postTitle;
+      payload.htmlBody = parsedJsonData.contentHtml;
+      payload.rawPostJson = pastedJson;
+    }
+
+    try {
+      const res = await fetch('/api/admin/create-post', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const json = await res.json();
+      if (json.success) {
+        setPublishStatus('success');
+        setExistsLocally(true);
+        setTimeout(() => setPublishStatus(null), 3000);
+        alert(autoWithGemini 
+          ? "Post successfully created locally (AI generated content appended)!" 
+          : "Post successfully created locally using pasted JSON!"
+        );
+      } else {
+        setPublishStatus('error');
+        alert("Error creating post locally: " + json.error);
+      }
+    } catch (err) {
+      console.error("Local post creation error", err);
+      setPublishStatus('error');
+      alert("Failed to connect to the create-post API.");
+    } finally {
+      setPublishing(false);
+    }
+  };
+
   return (
     <div className="admin-detail-container">
       <div className="header">
@@ -898,14 +1065,14 @@ Note for States and Qualifications:
                   height: '40px'
                 }}
               >
-                Switch to Job Mode (Sanity)
+                Switch to Job Mode (Local JSON)
               </button>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.2)', padding: '0.5rem 1rem', borderRadius: '0.75rem', fontSize: '0.85rem', fontWeight: '700', color: '#60a5fa', height: '40px' }}>
                 <Sparkles size={16} /> {isAdmitCardPost ? 'Admit Card Mode' : isAnswerKeyPost ? 'Answer Key Mode' : isAdmissionPost ? 'Admission Mode' : 'Results Mode'}
               </div>
-              {existsInSanity && (
+              {existsLocally && (
                 <div className="status-badge exists" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.8rem', borderRadius: '2rem', fontSize: '0.85rem', fontWeight: '600', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
-                  <CheckCircle size={14} /> Already in Sanity CMS
+                  <CheckCircle size={14} /> Already Saved Locally (JSON)
                 </div>
               )}
               <div className="status-container">
@@ -953,6 +1120,9 @@ Note for States and Qualifications:
                 <button className={`toggle-btn ${viewMode === 'raw' ? 'active' : ''}`} onClick={() => setViewMode('raw')}>
                   <Code size={16} /> Raw HTML
                 </button>
+                <button className={`toggle-btn ${viewMode === 'split-edit' ? 'active' : ''}`} onClick={() => setViewMode('split-edit')}>
+                  <Split size={16} /> Split Edit
+                </button>
                 <button className={`toggle-btn ${viewMode === 'gemini' ? 'active' : ''}`} onClick={() => setViewMode('gemini')}>
                   <Sparkles size={16} /> Gemini Ready
                 </button>
@@ -962,10 +1132,45 @@ Note for States and Qualifications:
                 <button className={`toggle-btn ${viewMode === 'preview' ? 'active' : ''}`} onClick={() => setViewMode('preview')}>
                   <Eye size={16} /> Preview
                 </button>
+                <button className={`toggle-btn ${viewMode === 'paste-json' ? 'active' : ''}`} onClick={() => setViewMode('paste-json')}>
+                  <Sparkles size={16} /> Paste JSON
+                </button>
               </div>
               <button className="copy-btn" onClick={copyToClipboard}>
                 <Copy size={16} /> Copy Content
               </button>
+
+              {viewMode === 'paste-json' ? (
+                <button 
+                  className="publish-btn" 
+                  onClick={() => publishLocally(false)} 
+                  disabled={publishing || !parsedJsonData}
+                  style={{
+                    background: publishStatus === 'success' ? '#10b981' : '#f59e0b',
+                    color: 'white',
+                    boxShadow: '0 4px 12px rgba(245, 158, 11, 0.2)',
+                    height: '40px'
+                  }}
+                >
+                  {publishing ? <Loader2 size={16} className="spin" /> : publishStatus === 'success' ? <Check size={16} /> : <Send size={16} />}
+                  {publishing ? 'Publishing...' : publishStatus === 'success' ? 'Published!' : 'Publish Pasted JSON'}
+                </button>
+              ) : (
+                <button 
+                  className="publish-btn" 
+                  onClick={() => publishLocally(true)} 
+                  disabled={publishing}
+                  style={{
+                    background: publishStatus === 'success' ? '#10b981' : '#3b82f6',
+                    color: 'white',
+                    boxShadow: '0 4px 12px rgba(59, 130, 246, 0.2)',
+                    height: '40px'
+                  }}
+                >
+                  {publishing ? <Loader2 size={16} className="spin" /> : publishStatus === 'success' ? <Check size={16} /> : <Sparkles size={16} />}
+                  {publishing ? 'Generating...' : publishStatus === 'success' ? 'Published!' : 'Auto-Publish with Gemini'}
+                </button>
+              )}
             </>
           )}
         </div>
@@ -1891,17 +2096,17 @@ Note for States and Qualifications:
                     <CheckCircle size={14} /> Already in Supabase
                   </div>
                 )}
-                {checkingSanity ? (
+                {checkingLocal ? (
                   <div className="status-badge checking">
-                    <Loader2 size={14} className="spin" /> Checking Sanity...
+                    <Loader2 size={14} className="spin" /> Checking Local...
                   </div>
-                ) : existsInSanity ? (
+                ) : existsLocally ? (
                   <div className="status-badge exists">
-                    <CheckCircle size={14} /> Already in Sanity
+                    <CheckCircle size={14} /> Already Saved Locally (JSON)
                   </div>
                 ) : (
                   <div className="status-badge new">
-                    <Sparkles size={14} /> Available to Publish
+                    <Sparkles size={14} /> Available to Publish Locally
                   </div>
                 )}
               </div>
@@ -1949,15 +2154,71 @@ Note for States and Qualifications:
               <div className="viewer-container">
                 {viewMode === 'raw' ? (
                   <pre className="html-display">
-                    <code>{data?.html}</code>
+                    <code>{editableHtml}</code>
                   </pre>
+                ) : viewMode === 'split-edit' ? (
+                  <div className="split-edit-container">
+                    <div className="split-edit-pane">
+                      <div className="split-pane-header">
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#60a5fa', fontWeight: '700' }}>
+                          <Code size={14} /> SCRAPED HTML SOURCE (EDITABLE)
+                        </span>
+                        <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                          {editableHtml ? `${editableHtml.length} characters` : '0 characters'}
+                        </span>
+                      </div>
+                      <div className="split-pane-content">
+                        <textarea
+                          className="split-edit-textarea"
+                          value={editableHtml}
+                          onChange={(e) => setEditableHtml(e.target.value)}
+                          placeholder="Scraped HTML content goes here. You can edit this to clean up the content..."
+                          spellCheck="false"
+                        />
+                      </div>
+                    </div>
+                    
+                    <div className="split-edit-pane">
+                      <div className="split-pane-header">
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#10b981', fontWeight: '700' }}>
+                          <Sparkles size={14} /> PLAIN TEXT AUDIT (EDITABLE)
+                        </span>
+                        <div style={{ display: 'flex', gap: '0.5rem' }}>
+                          <button 
+                            className={`toggle-btn ${rightPaneMode === 'gemini-ready' ? 'active' : ''}`}
+                            onClick={() => setRightPaneMode('gemini-ready')}
+                            style={{ padding: '0.2rem 0.6rem', fontSize: '0.75rem', height: 'auto', borderRadius: '0.4rem' }}
+                          >
+                            Gemini Ready
+                          </button>
+                          <button 
+                            className={`toggle-btn ${rightPaneMode === 'plain-text' ? 'active' : ''}`}
+                            onClick={() => setRightPaneMode('plain-text')}
+                            style={{ padding: '0.2rem 0.6rem', fontSize: '0.75rem', height: 'auto', borderRadius: '0.4rem' }}
+                          >
+                            Simple Text
+                          </button>
+                        </div>
+                      </div>
+                      <div className="split-pane-content">
+                        <textarea
+                          className="split-edit-textarea"
+                          value={editablePlainText}
+                          onChange={(e) => setEditablePlainText(e.target.value)}
+                          placeholder="Plain text representation..."
+                          spellCheck="false"
+                          style={{ color: '#10b981' }}
+                        />
+                      </div>
+                    </div>
+                  </div>
                 ) : viewMode === 'gemini' ? (
                   <pre className="html-display gemini">
-                    <code>{getFullGeminiPrompt(postTitle, getGeminiReadyHtml(data?.html))}</code>
+                    <code>{getFullGeminiPrompt(postTitle, editablePlainText)}</code>
                   </pre>
                 ) : viewMode === 'summary' ? (
                   <pre className="html-display summary">
-                    <code>{getSimplifiedHtml(data?.html)}</code>
+                    <code>{getSimplifiedHtml(editableHtml)}</code>
                   </pre>
                 ) : viewMode === 'paste-json' ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', padding: '1.5rem', height: '100%', overflowY: 'auto' }}>
@@ -2035,7 +2296,7 @@ Note for States and Qualifications:
                     )}
                   </div>
                 ) : (
-                  <div className="preview-display" dangerouslySetInnerHTML={{ __html: data?.html }} />
+                  <div className="preview-display" dangerouslySetInnerHTML={{ __html: editableHtml }} />
                 )}
               </div>
             )}
@@ -2142,6 +2403,65 @@ Note for States and Qualifications:
           flex: 1;
           overflow: auto;
           background: #020617;
+        }
+        .split-edit-container {
+          display: flex;
+          height: 100%;
+          background: #020617;
+        }
+        .split-edit-pane {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          border-right: 1px solid rgba(255, 255, 255, 0.05);
+          overflow: hidden;
+        }
+        .split-edit-pane:last-child {
+          border-right: none;
+        }
+        .split-pane-header {
+          background: rgba(15, 23, 42, 0.8);
+          padding: 0.75rem 1.25rem;
+          font-size: 0.8rem;
+          font-weight: 700;
+          color: #94a3b8;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          letter-spacing: 0.05em;
+        }
+        .split-pane-content {
+          flex: 1;
+          overflow: auto;
+          position: relative;
+          height: calc(100% - 37px);
+        }
+        .split-edit-textarea {
+          width: 100%;
+          height: 100%;
+          background: #030712;
+          color: #e2e8f0;
+          font-family: 'Fira Code', 'Monaco', monospace;
+          font-size: 0.85rem;
+          line-height: 1.6;
+          padding: 1.5rem;
+          border: none;
+          resize: none;
+          outline: none;
+        }
+        .split-edit-textarea::placeholder {
+          color: #4b5563;
+        }
+        .split-preview-pre {
+          margin: 0;
+          padding: 1.5rem;
+          color: #cbd5e1;
+          font-family: 'Fira Code', 'Monaco', monospace;
+          font-size: 0.85rem;
+          line-height: 1.6;
+          white-space: pre-wrap;
+          word-break: break-all;
         }
         .html-display {
           margin: 0;
@@ -2362,6 +2682,18 @@ Note for States and Qualifications:
           }
           .live-preview-card > div:first-child {
             max-width: 100% !important;
+          }
+          .split-edit-container {
+            flex-direction: column;
+            height: auto;
+          }
+          .split-edit-pane {
+            border-right: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            height: 350px;
+          }
+          .split-edit-pane:last-child {
+            border-bottom: none;
           }
           .content-area {
             height: auto;

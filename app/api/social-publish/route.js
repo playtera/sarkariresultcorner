@@ -187,7 +187,7 @@ async function uploadToFacebookReel(videoBuffer, fileName, fileType, fbMetadata)
 }
 
 
-async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata) {
+async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata, existingPublicUrl = null) {
   const pageId = process.env.FACEBOOK_PAGE_ID;
   const configuredToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
 
@@ -212,25 +212,31 @@ async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata
     }
     console.log(`[Instagram Reels Uploader] Found Instagram Business ID: ${igUserId}`);
 
-    // Step 1: Upload video to Supabase Storage temporarily to get public URL
-    tempFilepath = `temp-reels-${Date.now()}-${Math.random().toString(36).substring(2, 7)}.mp4`;
-    console.log(`[Instagram Reels Uploader] Uploading temporary video to Supabase bucket 'temp-video-shares' as '${tempFilepath}'...`);
-    const { error: uploadError } = await supabaseAdmin.storage
-      .from('temp-video-shares')
-      .upload(tempFilepath, videoBuffer, {
-        contentType: fileType || 'video/mp4',
-        upsert: true
-      });
+    let publicUrl = existingPublicUrl;
 
-    if (uploadError) {
-      throw new Error(`Supabase video upload failed: ${uploadError.message}`);
+    if (!publicUrl) {
+      // Step 1: Upload video to Supabase Storage temporarily to get public URL
+      tempFilepath = `temp-reels-${Date.now()}-${Math.random().toString(36).substring(2, 7)}.mp4`;
+      console.log(`[Instagram Reels Uploader] Uploading temporary video to Supabase bucket 'temp-video-shares' as '${tempFilepath}'...`);
+      const { error: uploadError } = await supabaseAdmin.storage
+        .from('temp-video-shares')
+        .upload(tempFilepath, videoBuffer, {
+          contentType: fileType || 'video/mp4',
+          upsert: true
+        });
+
+      if (uploadError) {
+        throw new Error(`Supabase video upload failed: ${uploadError.message}`);
+      }
+
+      const { data: urlData } = supabaseAdmin.storage
+        .from('temp-video-shares')
+        .getPublicUrl(tempFilepath);
+      publicUrl = urlData.publicUrl;
+      console.log(`[Instagram Reels Uploader] Video uploaded to Supabase. Public URL: ${publicUrl}`);
+    } else {
+      console.log(`[Instagram Reels Uploader] Using existing public URL: ${publicUrl}`);
     }
-
-    const { data: urlData } = supabaseAdmin.storage
-      .from('temp-video-shares')
-      .getPublicUrl(tempFilepath);
-    const publicUrl = urlData.publicUrl;
-    console.log(`[Instagram Reels Uploader] Video uploaded to Supabase. Public URL: ${publicUrl}`);
 
     // Step 2: Create Container using video_url
     console.log(`[Instagram Reels Uploader] Step 2: Creating Reels container via Graph API...`);
@@ -358,31 +364,94 @@ async function uploadToInstagramReel(videoBuffer, fileName, fileType, igMetadata
   }
 }
 
+export async function GET(req) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const fileName = searchParams.get('fileName') || 'video.mp4';
+    
+    // Generate a unique path for the video
+    const tempFilepath = `temp-reels-${Date.now()}-${Math.random().toString(36).substring(2, 7)}.mp4`;
+    
+    console.log(`[Social Publish API] Generating signed upload URL for: ${tempFilepath}...`);
+    
+    const { data, error } = await supabaseAdmin.storage
+      .from('temp-video-shares')
+      .createSignedUploadUrl(tempFilepath);
+      
+    if (error) {
+      console.error('[Social Publish API] Error generating signed upload URL:', error);
+      return Response.json({ success: false, error: error.message }, { status: 500 });
+    }
+    
+    return Response.json({
+      success: true,
+      signedUrl: data.signedUrl,
+      token: data.token,
+      path: data.path,
+      filepath: tempFilepath
+    });
+  } catch (err) {
+    console.error('[Social Publish API] GET Handler Error:', err.message || err);
+    return Response.json({ success: false, error: err.message || 'Internal server error.' }, { status: 500 });
+  }
+}
+
 export async function POST(req) {
+  let uploadedPathToDelete = null;
   try {
     const formData = await req.formData();
     const video = formData.get('video');
+    const videoPath = formData.get('videoPath');
     const metadataStr = formData.get('metadata');
     const slug = formData.get('slug');
     const scheduledTime = formData.get('scheduledTime'); // Read scheduledTime parameter if present
     
-    if (!video) {
-      return Response.json({ success: false, error: 'No video file provided.' }, { status: 400 });
-    }
-    
     const metadata = JSON.parse(metadataStr || '{}');
     
-    // Extract file bytes
-    const arrayBuffer = await video.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
+    let buffer;
+    let fileType = 'video/mp4';
+    let fileName = 'video.mp4';
+    let publicUrl = null;
+
+    if (videoPath) {
+      console.log(`[Social Publish API] Processing videoPath from storage: ${videoPath}`);
+      uploadedPathToDelete = videoPath;
+      
+      const { data, error } = await supabaseAdmin.storage
+        .from('temp-video-shares')
+        .download(videoPath);
+        
+      if (error) {
+        throw new Error(`Failed to download video from Supabase storage: ${error.message}`);
+      }
+      
+      const arrayBuffer = await data.arrayBuffer();
+      buffer = Buffer.from(arrayBuffer);
+      fileType = data.type || 'video/mp4';
+      fileName = videoPath.split('/').pop() || 'video.mp4';
+
+      const { data: urlData } = supabaseAdmin.storage
+        .from('temp-video-shares')
+        .getPublicUrl(videoPath);
+      publicUrl = urlData.publicUrl;
+      console.log(`[Social Publish API] Resolved public URL: ${publicUrl}`);
+    } else if (video) {
+      console.log(`[Social Publish API] Video upload received via request body. Size: ${(video.size / (1024 * 1024)).toFixed(2)} MB`);
+      const arrayBuffer = await video.arrayBuffer();
+      buffer = Buffer.from(arrayBuffer);
+      fileType = video.type;
+      fileName = video.name;
+    } else {
+      return Response.json({ success: false, error: 'No video file or path provided.' }, { status: 400 });
+    }
     
-    console.log(`[Social Publish API] Video upload received. Size: ${(buffer.length / (1024 * 1024)).toFixed(2)} MB`);
+    console.log(`[Social Publish API] Video size for processing: ${(buffer.length / (1024 * 1024)).toFixed(2)} MB`);
 
     // Execute posts in parallel using Promise.allSettled for maximum fault tolerance
     const [ytResult, fbResult, igResult] = await Promise.all([
-      uploadToYouTube(buffer, video.name, video.type, metadata.youtube || {}, scheduledTime || null),
-      uploadToFacebookReel(buffer, video.name, video.type, metadata.facebook || {}),
-      uploadToInstagramReel(buffer, video.name, video.type, metadata.instagram || {})
+      uploadToYouTube(buffer, fileName, fileType, metadata.youtube || {}, scheduledTime || null),
+      uploadToFacebookReel(buffer, fileName, fileType, metadata.facebook || {}),
+      uploadToInstagramReel(buffer, fileName, fileType, metadata.instagram || {}, publicUrl)
     ]);
 
     let dbUpdated = false;
@@ -442,5 +511,17 @@ export async function POST(req) {
   } catch (err) {
     console.error('[Social Publish API] Handler Error:', err.message || err);
     return Response.json({ success: false, error: err.message || 'Internal server error.' }, { status: 500 });
+  } finally {
+    if (uploadedPathToDelete) {
+      try {
+        console.log(`[Social Publish API] Cleaning up uploaded file from storage: ${uploadedPathToDelete}...`);
+        await supabaseAdmin.storage
+          .from('temp-video-shares')
+          .remove([uploadedPathToDelete]);
+        console.log(`[Social Publish API] Cleaned up uploaded file successfully.`);
+      } catch (cleanupErr) {
+        console.error(`[Social Publish API] Failed to delete uploaded storage file:`, cleanupErr.message || cleanupErr);
+      }
+    }
   }
 }

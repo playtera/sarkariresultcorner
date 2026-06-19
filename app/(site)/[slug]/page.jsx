@@ -1,13 +1,20 @@
-import { client } from '../../../lib/sanity/client'
-import { getPageMetadata, getPostSchemaData } from '../../../lib/sanity/seo'
-import { PortableText } from '@portabletext/react'
-import { urlFor } from '../../../lib/sanity/image'
 import Image from 'next/image'
 import PrintButton from '../../../components/PrintButton'
 import * as cheerio from 'cheerio'
 import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
 import JobComments from '@/components/JobComments'
+import { 
+  SarkariJobToolkit,
+  AgeCalculatorWidget, 
+  SalaryCalculatorWidget, 
+  EligibilityCheckerWidget, 
+  FeeCalculatorWidget, 
+  ExamCountdownWidget, 
+  SarkariCalendarWidget 
+} from '@/components/SarkariTools'
+import { getLocalPost } from '@/lib/posts'
+import { parsePostData } from '@/lib/post-parser'
 
 function getExamParamFromTitle(title) {
   const t = title.toLowerCase();
@@ -64,66 +71,466 @@ function CutOffCTABanner({ title }) {
   );
 }
 
+function RecruitmentActionCenter({ postData }) {
+  if (!postData) return null;
+
+  const todayStr = new Date().toISOString().split('T')[0];
+  
+  // Calculate status
+  const hasApplyStart = !!postData.dates.applyStart;
+  const hasApplyLast = !!postData.dates.applyLast;
+  const hasExamDate = !!postData.dates.examDate;
+  const hasAdmitCard = !!postData.dates.admitCardDate;
+  const hasResult = !!postData.dates.resultDate;
+
+  const isApplyActive = hasApplyLast ? (todayStr <= postData.dates.applyLast) : true;
+  const isApplyUpcoming = hasApplyStart ? (todayStr < postData.dates.applyStart) : false;
+
+  let applyStatus = 'Active';
+  if (isApplyUpcoming) applyStatus = 'Upcoming';
+  else if (!isApplyActive) applyStatus = 'Closed';
+
+  let admitStatus = 'Awaiting';
+  if (hasAdmitCard) admitStatus = 'Released';
+  else if (hasExamDate && !isApplyActive) admitStatus = 'Releasing Soon';
+
+  let examStatus = 'Announced Soon';
+  if (hasExamDate) {
+    const isExamPassed = todayStr > postData.dates.examDate;
+    examStatus = isExamPassed ? 'Conducted' : postData.dates.examDate;
+  }
+
+  let resultStatus = 'Awaited';
+  if (hasResult) resultStatus = 'Declared';
+  else if (hasExamDate && todayStr > postData.dates.examDate) resultStatus = 'Expected Soon';
+
+  return (
+    <div className="recruitment-action-center glass" style={{
+      margin: '25px 15px',
+      padding: '24px',
+      background: 'rgba(15, 23, 42, 0.65)',
+      border: '1px solid rgba(59, 130, 246, 0.15)',
+      borderRadius: '16px',
+      boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255,255,255,0.05)',
+      fontFamily: 'system-ui, -apple-system, sans-serif'
+    }}>
+      {/* HEADER SECTION */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '16px', marginBottom: '20px', gap: '15px' }}>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#3b82f6', background: 'rgba(59, 130, 246, 0.15)', padding: '4px 8px', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              ⚡ Quick Summary
+            </span>
+            {postData.department && (
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#10b981', background: 'rgba(16, 185, 129, 0.1)', padding: '4px 8px', borderRadius: '6px' }}>
+                🏫 {postData.department}
+              </span>
+            )}
+          </div>
+          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#ffffff', margin: '10px 0 4px 0', textAlign: 'left', lineHeight: 1.3 }}>
+            {postData.title}
+          </h2>
+        </div>
+
+        {/* Timeline Dates summary */}
+        <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', alignItems: 'center' }}>
+          {postData.dates.applyStart && (
+            <div style={{ minWidth: '90px' }}>
+              <span style={{ fontSize: '0.72rem', color: '#94a3b8', display: 'block', fontWeight: 600 }}>Start Date</span>
+              <strong style={{ fontSize: '0.9rem', color: '#10b981' }}>{postData.dates.applyStart}</strong>
+            </div>
+          )}
+          <div style={{ minWidth: '90px' }}>
+            <span style={{ fontSize: '0.72rem', color: '#94a3b8', display: 'block', fontWeight: 600 }}>Apply Last Date</span>
+            <strong style={{ fontSize: '0.9rem', color: applyStatus === 'Active' ? '#f59e0b' : applyStatus === 'Upcoming' ? '#3b82f6' : '#ef4444' }}>
+              {postData.dates.applyLast || "Check Table"}
+            </strong>
+          </div>
+        </div>
+      </div>
+
+      {/* RECRUITMENT PROGRESS FLOW TIMELINE */}
+      <div className="recruitment-flow" style={{ marginBottom: '25px', padding: '10px 0', overflowX: 'auto' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', position: 'relative', width: '100%', minWidth: '500px', paddingBottom: '5px' }}>
+          {/* Background progress line */}
+          <div style={{ position: 'absolute', top: '15px', left: '5%', right: '5%', height: '3px', background: 'rgba(255, 255, 255, 0.08)', zIndex: 1 }} />
+          
+          {/* Step 1: Notification */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 2, flex: 1 }}>
+            <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, border: '3px solid rgba(15, 23, 42, 0.9)' }}>✓</div>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#ffffff', marginTop: '6px', textAlign: 'center' }}>Notification</span>
+            <span style={{ fontSize: '0.65rem', color: '#10b981', fontWeight: 600 }}>Released</span>
+          </div>
+
+          {/* Step 2: Apply */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 2, flex: 1 }}>
+            <div style={{ 
+              width: '32px', height: '32px', borderRadius: '50%', 
+              background: applyStatus === 'Active' ? '#3b82f6' : applyStatus === 'Closed' ? '#10b981' : '#1e293b', 
+              display: 'flex', alignItems: 'center', justifyContent: 'center', 
+              color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, 
+              border: '3px solid rgba(15, 23, 42, 0.9)',
+              boxShadow: applyStatus === 'Active' ? '0 0 15px rgba(59, 130, 246, 0.5)' : 'none'
+            }}>
+              {applyStatus === 'Closed' ? '✓' : '2'}
+            </div>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: applyStatus !== 'Upcoming' ? '#ffffff' : '#64748b', marginTop: '6px', textAlign: 'center' }}>Apply Online</span>
+            <span style={{ 
+              fontSize: '0.65rem', 
+              color: applyStatus === 'Active' ? '#60a5fa' : applyStatus === 'Closed' ? '#10b981' : '#64748b',
+              fontWeight: 600 
+            }}>{applyStatus}</span>
+          </div>
+
+          {/* Step 3: Admit Card */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 2, flex: 1 }}>
+            <div style={{ 
+              width: '32px', height: '32px', borderRadius: '50%', 
+              background: admitStatus === 'Released' ? '#10b981' : admitStatus === 'Releasing Soon' ? '#f59e0b' : '#1e293b', 
+              display: 'flex', alignItems: 'center', justifyContent: 'center', 
+              color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, 
+              border: '3px solid rgba(15, 23, 42, 0.9)' 
+            }}>
+              {admitStatus === 'Released' ? '✓' : '3'}
+            </div>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: admitStatus !== 'Awaiting' ? '#ffffff' : '#64748b', marginTop: '6px', textAlign: 'center' }}>Admit Card</span>
+            <span style={{ 
+              fontSize: '0.65rem', 
+              color: admitStatus === 'Released' ? '#10b981' : admitStatus === 'Releasing Soon' ? '#f59e0b' : '#64748b',
+              fontWeight: 600 
+            }}>{admitStatus}</span>
+          </div>
+
+          {/* Step 4: Exam Date */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 2, flex: 1 }}>
+            <div style={{ 
+              width: '32px', height: '32px', borderRadius: '50%', 
+              background: examStatus === 'Conducted' ? '#10b981' : hasExamDate ? '#f59e0b' : '#1e293b', 
+              display: 'flex', alignItems: 'center', justifyContent: 'center', 
+              color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, 
+              border: '3px solid rgba(15, 23, 42, 0.9)' 
+            }}>
+              {examStatus === 'Conducted' ? '✓' : '4'}
+            </div>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: hasExamDate ? '#ffffff' : '#64748b', marginTop: '6px', textAlign: 'center' }}>Exam Date</span>
+            <span style={{ 
+              fontSize: '0.65rem', 
+              color: examStatus === 'Conducted' ? '#10b981' : hasExamDate ? '#f59e0b' : '#64748b',
+              fontWeight: 600 
+            }}>{hasExamDate ? (examStatus === 'Conducted' ? 'Done' : 'Scheduled') : 'Awaiting'}</span>
+          </div>
+
+          {/* Step 5: Result */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 2, flex: 1 }}>
+            <div style={{ 
+              width: '32px', height: '32px', borderRadius: '50%', 
+              background: resultStatus === 'Declared' ? '#10b981' : resultStatus === 'Expected Soon' ? '#f59e0b' : '#1e293b', 
+              display: 'flex', alignItems: 'center', justifyContent: 'center', 
+              color: '#ffffff', fontSize: '0.85rem', fontWeight: 700, 
+              border: '3px solid rgba(15, 23, 42, 0.9)' 
+            }}>
+              {resultStatus === 'Declared' ? '✓' : '5'}
+            </div>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, color: resultStatus !== 'Awaited' ? '#ffffff' : '#64748b', marginTop: '6px', textAlign: 'center' }}>Result</span>
+            <span style={{ 
+              fontSize: '0.65rem', 
+              color: resultStatus === 'Declared' ? '#10b981' : resultStatus === 'Expected Soon' ? '#f59e0b' : '#64748b',
+              fontWeight: 600 
+            }}>{resultStatus}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* ACTION DASHBOARD GRID */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '16px' }}>
+        {/* Box 1: Apply Info */}
+        <div style={{ 
+          background: 'rgba(255, 255, 255, 0.02)', 
+          border: '1px solid rgba(255, 255, 255, 0.05)', 
+          padding: '18px', 
+          borderRadius: '12px', 
+          display: 'flex', 
+          flexDirection: 'column', 
+          justifyContent: 'space-between',
+          transition: 'transform 0.2s',
+          boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+        }} className="hover-glow-card">
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+              <h3 style={{ fontSize: '0.92rem', fontWeight: 800, color: '#e2e8f0', margin: 0 }}>📋 Apply Online</h3>
+              <span style={{ 
+                fontSize: '0.68rem', 
+                fontWeight: 800, 
+                padding: '3px 8px', 
+                borderRadius: '4px', 
+                background: applyStatus === 'Active' ? 'rgba(16, 185, 129, 0.15)' : applyStatus === 'Upcoming' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(239, 68, 68, 0.15)', 
+                color: applyStatus === 'Active' ? '#34d399' : applyStatus === 'Upcoming' ? '#60a5fa' : '#f87171',
+                letterSpacing: '0.05em'
+              }}>
+                {applyStatus.toUpperCase()}
+              </span>
+            </div>
+            <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: '0 0 16px 0', lineHeight: 1.4, textAlign: 'left' }}>
+              {applyStatus === 'Active' 
+                ? `Online apply link active hai. Last date: ${postData.dates.applyLast || "check table"}. Server down se bachne ke liye jaldi fill karein.`
+                : applyStatus === 'Upcoming' 
+                  ? `Application form ${postData.dates.applyStart || "soon"} se start hoga. Apne documents ready rakhein.`
+                  : "Is recruitment ka application form submit karne ki date nikal chuki hai."}
+            </p>
+          </div>
+          {postData.links.applyOnline && applyStatus === 'Active' ? (
+            <a href={postData.links.applyOnline} target="_blank" rel="nofollow noopener" style={{ 
+              display: 'block', 
+              textAlign: 'center', 
+              padding: '12px', 
+              background: 'linear-gradient(135deg, #10b981, #059669)', 
+              color: 'white', 
+              borderRadius: '8px', 
+              fontSize: '0.85rem', 
+              fontWeight: 800, 
+              textDecoration: 'none', 
+              boxShadow: '0 4px 15px rgba(16, 185, 129, 0.3)',
+            }} className="action-btn-pulse">
+              Apply Online Karein 🚀
+            </a>
+          ) : postData.links.applyOnline ? (
+            <a href={postData.links.applyOnline} target="_blank" rel="nofollow noopener" style={{ 
+              display: 'block', 
+              textAlign: 'center', 
+              padding: '12px', 
+              background: 'rgba(255,255,255,0.05)', 
+              border: '1px solid rgba(255,255,255,0.1)',
+              color: '#94a3b8', 
+              borderRadius: '8px', 
+              fontSize: '0.85rem', 
+              fontWeight: 700, 
+              textDecoration: 'none'
+            }}>
+              Official Apply Link
+            </a>
+          ) : (
+            <span style={{ display: 'block', textAlign: 'center', padding: '12px', background: 'rgba(255,255,255,0.02)', color: '#64748b', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700 }}>
+              Apply Link Inactive
+            </span>
+          )}
+        </div>
+
+        {/* Box 2: Admit Card */}
+        <div style={{ 
+          background: 'rgba(255, 255, 255, 0.02)', 
+          border: '1px solid rgba(255, 255, 255, 0.05)', 
+          padding: '18px', 
+          borderRadius: '12px', 
+          display: 'flex', 
+          flexDirection: 'column', 
+          justifyContent: 'space-between',
+          transition: 'transform 0.2s',
+          boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+        }} className="hover-glow-card">
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+              <h3 style={{ fontSize: '0.92rem', fontWeight: 800, color: '#e2e8f0', margin: 0 }}>🪪 Admit Card</h3>
+              <span style={{ 
+                fontSize: '0.68rem', 
+                fontWeight: 800, 
+                padding: '3px 8px', 
+                borderRadius: '4px', 
+                background: admitStatus === 'Released' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)', 
+                color: admitStatus === 'Released' ? '#34d399' : '#fbbf24',
+                letterSpacing: '0.05em'
+              }}>
+                {admitStatus.toUpperCase()}
+              </span>
+            </div>
+            <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: '0 0 16px 0', lineHeight: 1.4, textAlign: 'left' }}>
+              {admitStatus === 'Released' 
+                ? "Admit Card release ho chuka hai! Niche link se turant download karein."
+                : examStatus !== 'Announced Soon'
+                  ? `Admit Card exam date (${examStatus}) se 7-10 din pehle release kiya jayega.`
+                  : "Application process end hone ke baad, exam schedule release hote hi admit card ka status yahan active hoga."}
+            </p>
+          </div>
+          {postData.links.downloadNotification ? (
+            <a href={postData.links.downloadNotification} target="_blank" rel="nofollow noopener" style={{ 
+              display: 'block', 
+              textAlign: 'center', 
+              padding: '12px', 
+              background: 'rgba(255, 255, 255, 0.05)', 
+              border: '1px solid rgba(255, 255, 255, 0.1)', 
+              color: '#e2e8f0', 
+              borderRadius: '8px', 
+              fontSize: '0.85rem', 
+              fontWeight: 800, 
+              textDecoration: 'none',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+            }}>
+              Download Notification PDF 📄
+            </a>
+          ) : (
+            <span style={{ display: 'block', textAlign: 'center', padding: '12px', background: 'rgba(255,255,255,0.02)', color: '#64748b', borderRadius: '8px', fontSize: '0.85rem', fontWeight: 700 }}>
+              Admit Card Awaited
+            </span>
+          )}
+        </div>
+
+        {/* Box 3: Result / Answer Key */}
+        <div style={{ 
+          background: 'rgba(255, 255, 255, 0.02)', 
+          border: '1px solid rgba(255, 255, 255, 0.05)', 
+          padding: '18px', 
+          borderRadius: '12px', 
+          display: 'flex', 
+          flexDirection: 'column', 
+          justifyContent: 'space-between',
+          transition: 'transform 0.2s',
+          boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+        }} className="hover-glow-card">
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+              <h3 style={{ fontSize: '0.92rem', fontWeight: 800, color: '#e2e8f0', margin: 0 }}>🏆 Result & Cut-off</h3>
+              <span style={{ 
+                fontSize: '0.68rem', 
+                fontWeight: 800, 
+                padding: '3px 8px', 
+                borderRadius: '4px', 
+                background: resultStatus === 'Declared' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(148, 163, 184, 0.15)', 
+                color: resultStatus === 'Declared' ? '#34d399' : '#94a3b8',
+                letterSpacing: '0.05em'
+              }}>
+                {resultStatus.toUpperCase()}
+              </span>
+            </div>
+            <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: '0 0 16px 0', lineHeight: 1.4, textAlign: 'left' }}>
+              {resultStatus === 'Declared' 
+                ? "Exam result and merit list declare ho chuka hai. Niche button se cut-off list check karein."
+                : resultStatus === 'Expected Soon'
+                  ? "Exam complete ho chuka hai! Official answer key and merit cutoff list jald hi update ki jayegi."
+                  : "Exam conduct hone ke baad official answer key aur marks normalisation details ke sath result link link active kiya jayega."}
+            </p>
+          </div>
+          <a href={`/sarkari-rank-predictor?exam=${getExamParamFromTitle(postData.title)}`} style={{ 
+            display: 'block', 
+            textAlign: 'center', 
+            padding: '12px', 
+            background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.05))', 
+            border: '1px solid rgba(59, 130, 246, 0.25)', 
+            color: '#60a5fa', 
+            borderRadius: '8px', 
+            fontSize: '0.85rem', 
+            fontWeight: 800, 
+            textDecoration: 'none'
+          }}>
+            Check Safe Score & Rank 📊
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function renderBodyWithInlineWidgets(htmlBody, title, postData, className = "scraped-tables") {
+  if (!htmlBody) return null;
+
+  // Split tokens list
+  const tokens = [
+    { token: '###WIDGET_COUNTDOWN###', getWidget: (key) => <ExamCountdownWidget key={key} title={title} postData={postData} /> },
+    { token: '###WIDGET_FEE###', getWidget: (key) => <FeeCalculatorWidget key={key} title={title} postData={postData} /> },
+    { token: '###WIDGET_AGE###', getWidget: (key) => <AgeCalculatorWidget key={key} title={title} postData={postData} /> },
+    { token: 'token: ###WIDGET_ELIGIBILITY###', getWidget: (key) => <EligibilityCheckerWidget key={key} title={title} postData={postData} /> },
+    { token: '###WIDGET_ELIGIBILITY###', getWidget: (key) => <EligibilityCheckerWidget key={key} title={title} postData={postData} /> },
+    { token: '###WIDGET_SALARY###', getWidget: (key) => <SalaryCalculatorWidget key={key} title={title} postData={postData} /> }
+  ];
+
+  // We will split the HTML recursively by tokens and construct an array of React elements
+  let elements = [htmlBody];
+
+  tokens.forEach(({ token, getWidget }) => {
+    const newElements = [];
+    elements.forEach(part => {
+      if (typeof part === 'string') {
+        if (part.includes(token)) {
+          const splitParts = part.split(token);
+          for (let i = 0; i < splitParts.length; i++) {
+            if (splitParts[i]) {
+              newElements.push(splitParts[i]);
+            }
+            if (i < splitParts.length - 1) {
+              const uniqueKey = `widget-${token}-${i}`;
+              newElements.push(getWidget(uniqueKey));
+            }
+          }
+        } else {
+          newElements.push(part);
+        }
+      } else {
+        newElements.push(part);
+      }
+    });
+    elements = newElements;
+  });
+
+  return (
+    <div className={className}>
+      {elements.map((el, idx) => {
+        if (typeof el === 'string') {
+          return <div key={idx} dangerouslySetInnerHTML={{ __html: el }} style={{ display: 'contents' }} />;
+        }
+        return el;
+      })}
+    </div>
+  );
+}
+
 
 
 export async function generateMetadata({ params }) {
-  const { slug } = await params
+  const { slug: rawSlug } = await params;
+  const slug = decodeURIComponent(rawSlug).trim().toLowerCase().replace(/\s+/g, '-');
   try {
-    const metadata = await getPageMetadata(slug)
-    if (metadata) return metadata
+    const post = getLocalPost(slug);
+    if (post) {
+      const cleanSlug = slug.replace(/^\/+/, '').replace(/\/+$/, '');
+      const titleFromSlug = post.title || slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      const shareImage = 'https://sarkariresultcorner.com/og-image.jpg';
 
-    // 2. Fetch Scraped Data temporarily disabled for AdSense Review
-    const post = null;
-
-    const cleanSlug = slug.replace(/^\/+/, '').replace(/\/+$/, '');
-    const titleFromSlug = post?.title || slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-    const shareImage = post?.featuredImage || 'https://sarkariresultcorner.com/og-image.jpg';
-
-    return {
-      title: `${titleFromSlug} - SarkariResultCorner | Vacancy, Eligibility & Result Details`,
-      description: `Sarkari Result Corner: Get latest ${titleFromSlug} updates, vacancy details, eligibility, and direct application links. Verified government job portal 2026.`,
-      keywords: `${titleFromSlug}, Sarkari Result, Govt Jobs 2026, ${titleFromSlug} Notification, Eligibility, Exam Date`,
-      alternates: {
-        canonical: `https://sarkariresultcorner.com/${cleanSlug}`,
-      },
-      openGraph: {
+      return {
         title: `${titleFromSlug} - SarkariResultCorner | Vacancy, Eligibility & Result Details`,
-        description: `Sarkari Result Corner: Get latest ${titleFromSlug} updates, vacancy details, eligibility, and direct application links.`,
-        url: `https://sarkariresultcorner.com/${cleanSlug}`,
-        type: 'article',
-        siteName: 'SarkariResultCorner',
-        images: [{ url: shareImage, width: 1200, height: 630 }],
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: `${titleFromSlug} - SarkariResultCorner | Vacancy, Eligibility & Result Details`,
-        description: `Sarkari Result Corner: Get latest ${titleFromSlug} updates, vacancy details, eligibility, and direct application links.`,
-        images: [shareImage],
-      },
-      robots: {
-        index: true,
-        follow: true,
-        googleBot: {
-          index: true,
-          follow: true,
-          'max-image-preview': 'large',
-          'max-snippet': -1,
+        description: post.description || `Sarkari Result Corner: Get latest ${titleFromSlug} updates, vacancy details, eligibility, and direct application links. Verified government job portal 2026.`,
+        keywords: post.keywords || `${titleFromSlug}, Sarkari Result, Govt Jobs 2026, ${titleFromSlug} Notification, Eligibility, Exam Date`,
+        alternates: {
+          canonical: `https://sarkariresultcorner.com/${cleanSlug}`,
+        },
+        openGraph: {
+          title: `${titleFromSlug} - SarkariResultCorner | Vacancy, Eligibility & Result Details`,
+          description: post.description || `Sarkari Result Corner: Get latest ${titleFromSlug} updates, vacancy details, eligibility, and direct application links.`,
+          url: `https://sarkariresultcorner.com/${cleanSlug}`,
+          type: 'article',
+          siteName: 'SarkariResultCorner',
+          images: [{ url: shareImage, width: 1200, height: 630 }],
+        },
+        twitter: {
+          card: 'summary_large_image',
+          title: `${titleFromSlug} - SarkariResultCorner | Vacancy, Eligibility & Result Details`,
+          description: post.description || `Sarkari Result Corner: Get latest ${titleFromSlug} updates, vacancy details, eligibility, and direct application links.`,
+          images: [shareImage],
         }
-      }
+      };
     }
   } catch (e) {
-    const cleanSlug = typeof slug === 'string' ? slug.replace(/^\/+/, '').replace(/\/+$/, '') : '';
-    return { 
-      title: 'Notification Details - SarkariResultCorner | Latest Govt Jobs',
-      alternates: {
-        canonical: `https://sarkariresultcorner.com/${cleanSlug}`,
-      }
-    }
+    console.error('[METADATA ERROR] Failed to generate local metadata:', e);
   }
+
+  const cleanSlug = typeof slug === 'string' ? slug.replace(/^\/+/, '').replace(/\/+$/, '') : '';
+  return { 
+    title: 'Notification Details - SarkariResultCorner | Latest Govt Jobs',
+    alternates: {
+      canonical: `https://sarkariresultcorner.com/${cleanSlug}`,
+    }
+  };
 }
 
 // Helper to intelligently analyze and tag table content based on word density
-function enhanceScrapedHtml(html, inlineLink, allLinks, trendingLinks, mainImageUrl, title) {
+function enhanceScrapedHtml(html, inlineLink, allLinks, trendingLinks, mainImageUrl, title, disableWidgets = false) {
   if (!html) return html;
   try {
     const $ = cheerio.load(html, null, false); // Load as fragment
@@ -423,7 +830,128 @@ function enhanceScrapedHtml(html, inlineLink, allLinks, trendingLinks, mainImage
       }
     }
 
-    return $.html();
+    const injectedTokens = new Set();
+    const allTokensList = [
+      '###WIDGET_COUNTDOWN###',
+      '###WIDGET_FEE###',
+      '###WIDGET_AGE###',
+      '###WIDGET_ELIGIBILITY###',
+      '###WIDGET_SALARY###'
+    ];
+    allTokensList.forEach(t => {
+      if (html.includes(t)) {
+        injectedTokens.add(t);
+      }
+    });
+
+    const injectTokenAfterSection = (keyword, token) => {
+      if (injectedTokens.has(token)) return true;
+
+      const header = $('h2, h3, h4, h5, h6, strong, p').filter((_, el) => {
+        const text = $(el).text().toLowerCase();
+        return text.includes(keyword) && !$(el).closest('table').length;
+      }).first();
+
+      if (header.length > 0) {
+        let next = header.next();
+        if (next.length === 0) {
+          next = header.parent().next();
+        }
+        if (next.is('table, ul, ol, div') || next.hasClass('table-wrapper')) {
+          next.after(token);
+        } else {
+          header.after(token);
+        }
+        injectedTokens.add(token);
+        return true;
+      }
+      return false;
+    };
+
+    const injectTokenBeforeSection = (keyword, token) => {
+      if (injectedTokens.has(token)) return true;
+
+      const header = $('h2, h3, h4, h5, h6, strong').filter((_, el) => {
+        const text = $(el).text().toLowerCase();
+        return text.includes(keyword) && !$(el).closest('table').length;
+      }).first();
+
+      if (header.length > 0) {
+        header.before(token);
+        injectedTokens.add(token);
+        return true;
+      }
+      return false;
+    };
+
+    if (!disableWidgets) {
+      // 1. Countdown Widget: Inject after first paragraph of Hinglish guide or first paragraph generally
+      if (!injectedTokens.has('###WIDGET_COUNTDOWN###')) {
+        const firstSeoP = $('.sarkari-seo-section p').first();
+        if (firstSeoP.length > 0) {
+          firstSeoP.after('###WIDGET_COUNTDOWN###');
+          injectedTokens.add('###WIDGET_COUNTDOWN###');
+        } else {
+          const firstAnyP = $('p').first();
+          if (firstAnyP.length > 0 && !firstAnyP.closest('table').length) {
+            firstAnyP.after('###WIDGET_COUNTDOWN###');
+            injectedTokens.add('###WIDGET_COUNTDOWN###');
+          } else {
+            injectTokenAfterSection('important dates', '###WIDGET_COUNTDOWN###');
+          }
+        }
+      }
+
+      // 2. Fee Calculator Widget
+      injectTokenAfterSection('bachat tip', '###WIDGET_FEE###');
+      injectTokenAfterSection('paise kaise bachayein', '###WIDGET_FEE###');
+      injectTokenAfterSection('form kaise bharein', '###WIDGET_FEE###');
+      injectTokenAfterSection('application fee', '###WIDGET_FEE###');
+
+      // 3. Age Calculator Widget
+      injectTokenAfterSection('age limit', '###WIDGET_AGE###');
+      injectTokenAfterSection('age relaxation', '###WIDGET_AGE###');
+      injectTokenAfterSection('umr limit', '###WIDGET_AGE###');
+      injectTokenAfterSection('umr', '###WIDGET_AGE###');
+      injectTokenAfterSection('form kaise bharein', '###WIDGET_AGE###');
+      injectTokenAfterSection('eligibility', '###WIDGET_AGE###');
+
+      // 4. Eligibility Checker Widget
+      injectTokenAfterSection('selection process', '###WIDGET_ELIGIBILITY###');
+      injectTokenAfterSection('exam pattern', '###WIDGET_ELIGIBILITY###');
+      injectTokenAfterSection('chayan prakriya', '###WIDGET_ELIGIBILITY###');
+      injectTokenAfterSection('yogyata', '###WIDGET_ELIGIBILITY###');
+      injectTokenAfterSection('qualification', '###WIDGET_ELIGIBILITY###');
+      injectTokenAfterSection('eligibility', '###WIDGET_ELIGIBILITY###');
+      injectTokenAfterSection('vacancy details', '###WIDGET_ELIGIBILITY###');
+
+      // 5. Salary Calculator Widget
+      injectTokenAfterSection('salary', '###WIDGET_SALARY###');
+      injectTokenAfterSection('vetan', '###WIDGET_SALARY###');
+      injectTokenAfterSection('pay scale', '###WIDGET_SALARY###');
+      injectTokenAfterSection('pay commission', '###WIDGET_SALARY###');
+      injectTokenAfterSection('selection process', '###WIDGET_SALARY###');
+    }
+
+    let finalHtml = $.html();
+
+    if (!disableWidgets) {
+      const allTokens = [
+        '###WIDGET_COUNTDOWN###',
+        '###WIDGET_FEE###',
+        '###WIDGET_AGE###',
+        '###WIDGET_ELIGIBILITY###',
+        '###WIDGET_SALARY###'
+      ];
+
+      allTokens.forEach(token => {
+        if (!injectedTokens.has(token)) {
+          finalHtml += `\n${token}\n`;
+        }
+      });
+    }
+
+    return finalHtml;
   } catch (e) {
     console.error("Error enhancing HTML:", e);
     return html;
@@ -441,9 +969,8 @@ export default async function PostPage({ params }) {
     return null; // Or you could return notFound() if you want to be stricter
   }
 
-  // 1. TRY TO FETCH FROM SANITY (Priority 1)
-  const query = `*[_type == "post" && lower(slug.current) == lower($slug)][0]`
-  let post = await client.fetch(query, { slug })
+  // 1. TRY TO FETCH FROM LOCAL POSTS (Priority 1)
+  let post = getLocalPost(slug);
 
   // 2. FALLBACK TO SCRAPED DATA (Cached) - Temporarily disabled for AdSense Review
   // if (!post) {
@@ -487,139 +1014,67 @@ export default async function PostPage({ params }) {
 
   let mainImageUrl = null;
   if (post.mainImage) {
-    try {
-      mainImageUrl = urlFor(post.mainImage).width(800).url();
-    } catch (err) {
-      console.error("Failed to generate mainImageUrl:", err);
+    mainImageUrl = typeof post.mainImage === 'string' ? post.mainImage : null;
+  }
+
+  // Parse HTML tables dynamically into structured postData
+  const postData = parsePostData(post.htmlBody, post.title);
+
+  // Merge explicitly defined fields from the local JSON post if available
+  if (post.startDate) postData.dates.applyStart = post.startDate;
+  if (post.lastDate) postData.dates.applyLast = post.lastDate;
+  if (post.department) postData.department = post.department;
+  
+  if (post.fees) {
+    postData.fees = { ...postData.fees, ...post.fees };
+  }
+  if (post.age) {
+    postData.age = { ...postData.age, ...post.age };
+  }
+  if (post.salary) {
+    postData.salary = { ...postData.salary, ...post.salary };
+  }
+  if (post.links) {
+    postData.links = { ...postData.links, ...post.links };
+  }
+  if (post.education) {
+    postData.education = { ...postData.education, ...post.education };
+  }
+
+  // Merge any fields from post.toolkit if they exist (they might come from Gemini)
+  if (post.toolkit) {
+    if (post.toolkit.startDate) postData.dates.applyStart = post.toolkit.startDate;
+    if (post.toolkit.lastDate) postData.dates.applyLast = post.toolkit.lastDate;
+    if (post.toolkit.department) postData.department = post.toolkit.department;
+    if (post.toolkit.qualifications && Array.isArray(post.toolkit.qualifications)) {
+      postData.education.required = post.toolkit.qualifications[0] || '10th Pass';
     }
   }
 
   // Transform HTML body to add smart layout classes and inject internal links
   if (post.htmlBody) {
-    post.htmlBody = enhanceScrapedHtml(post.htmlBody, inlineLink, allLinks, trendingLinks, mainImageUrl, post.title);
+    post.htmlBody = enhanceScrapedHtml(post.htmlBody, inlineLink, allLinks, trendingLinks, mainImageUrl, post.title, post.disableWidgets || post.disableTools || post.disable_widgets || post.disable_tools);
   }
 
-  if (post.isFromScraper) {
-    return <ScrapedPostUI post={post} slug={slug} inlineLink={inlineLink} trendingLinks={trendingLinks} />;
-  }
-
-  // Fetch additional schema data for Sanity posts (author, dates)
-  const schemaData = await getPostSchemaData(slug).catch(() => null);
-  return <SanityPostUI post={post} slug={slug} schemaData={schemaData} inlineLink={inlineLink} trendingLinks={trendingLinks} />;
+  return <LocalPostUI post={post} slug={slug} inlineLink={inlineLink} trendingLinks={trendingLinks} postData={postData} />;
 }
 
 // ==========================================
-// 1. UI FOR SCRAPED CONTENT (Real-time)
+// 1. UI FOR LOCAL JSON POSTS
 // ==========================================
-function ScrapedPostUI({ post, slug, inlineLink, trendingLinks }) {
-  const now = new Date().toISOString();
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    "headline": post.title,
-    "name": post.title,
-    "description": `Latest updates and details for ${post.title} - eligibility, dates, and application links.`,
-    "publisher": {
-      "@type": "Organization",
-      "name": "SarkariResultCorner",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://sarkariresultcorner.com/og-image.jpg"
-      }
-    },
-    "datePublished": now,
-    "dateModified": now,
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": typeof window !== 'undefined' ? window.location.href : 'https://sarkariresultcorner.com'
-    },
-    "inLanguage": "en-IN",
-    "keywords": "Sarkari Result, Government Jobs, Recruitment 2026, India"
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sarkariresultcorner.com" },
-      { "@type": "ListItem", "position": 2, "name": "Live Updates", "item": "https://sarkariresultcorner.com/latest-jobs" },
-      { "@type": "ListItem", "position": 3, "name": post.title }
-    ]
-  };
-
-
-
-  return (
-    <div className="sarkari-wrapper">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-
-      <div className="sarkari-card">
-        {/* Main Header Title Box */}
-        <header className="sarkari-title-box" style={{ background: 'var(--primary)' }}>
-          <h1>{post.title}</h1>
-        </header>
-
-        <div style={{ textAlign: 'center', padding: '10px 0', borderBottom: '1px solid var(--border)', fontSize: '0.9rem' }}>
-          <a href="/" style={{ color: 'var(--primary)', fontWeight: 'bold' }}>Home</a>
-          <span style={{ margin: '0 8px', color: '#666' }}>»</span>
-          <a href="/latest-jobs" style={{ color: 'var(--primary)' }}>Live Updates</a>
-          <span style={{ margin: '0 8px', color: '#666' }}>»</span>
-          <span style={{ color: '#666' }}>Details</span>
-        </div>
-
-
-
-
-
-
-
-
-
-        {/* Main Content Area (Scraped Tables) */}
-        <div className="sarkari-content-area" style={{ padding: '0' }}>
-          {post.htmlBody && (
-            <div
-              className="scraped-tables"
-              dangerouslySetInnerHTML={{ __html: post.htmlBody }}
-            />
-          )}
-        </div>
-
-        {/* Safe Score Predictor Banner CTA */}
-        <CutOffCTABanner title={post.title} />
-
-        {/* Verified Comments Discussion Section */}
-        <JobComments slug={slug} />
-
-        {/* AdSense Compliance: Bottom Trending Section */}
-        <TrendingSection links={trendingLinks} />
-
-
-
-      </div>
-
-
-    </div>
-  );
-}
-
-// ==========================================
-// 2. UI FOR SANITY CONTENT (Manual / CMS)
-// ==========================================
-function SanityPostUI({ post, slug, schemaData, inlineLink, trendingLinks }) {
-  const publishedAt = schemaData?.publishedAt || post.publishedAt || post._createdAt || new Date().toISOString();
-  const modifiedAt = schemaData?._updatedAt || post._updatedAt || publishedAt;
-  const authorName = schemaData?.author || post.author || 'TeamSRC';
-  const pageUrl = `https://sarkariresultcorner.com/${schemaData?.slug || post.slug?.current || ''}`;
+function LocalPostUI({ post, slug, inlineLink, trendingLinks, postData }) {
+  const publishedAt = post.publishedAt || post._createdAt || new Date().toISOString();
+  const modifiedAt = post._updatedAt || publishedAt;
+  const authorName = post.author || 'TeamSRC';
+  const pageUrl = `https://sarkariresultcorner.com/${slug}`;
 
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     "headline": post.title,
     "name": post.title,
-    "description": schemaData?.seo?.description || post.seo?.description || `Get the latest updates, vacancy details, eligibility, and application links for ${post.title}.`,
-    "image": post.mainImage ? [urlFor(post.mainImage).width(1200).height(630).url()] : ["https://sarkariresultcorner.com/og-image.jpg"],
+    "description": post.description || `Get the latest updates, vacancy details, eligibility, and application links for ${post.title}.`,
+    "image": post.mainImage ? [post.mainImage] : ["https://sarkariresultcorner.com/og-image.jpg"],
     "datePublished": publishedAt,
     "dateModified": modifiedAt,
     "author": {
@@ -634,25 +1089,28 @@ function SanityPostUI({ post, slug, schemaData, inlineLink, trendingLinks }) {
     },
     "mainEntityOfPage": { "@type": "WebPage", "@id": pageUrl },
     "inLanguage": "en-IN",
-    "keywords": schemaData?.seo?.keywords?.join(', ') || "Sarkari Result, Government Jobs, Recruitment 2026, India"
+    "keywords": post.keywords || "Sarkari Result, Government Jobs, Recruitment 2026, India"
   };
 
-  // JobPosting schema — enables Google Jobs rich results for recruitment posts
   const jobPostingSchema = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     "title": post.title,
-    "description": schemaData?.seo?.description || `Apply online for ${post.title}. Check eligibility, vacancy details, important dates, and application fee at SarkariResultCorner.com.`,
+    "description": post.description || `Apply online for ${post.title}. Check eligibility, vacancy details, important dates, and application fee at SarkariResultCorner.com.`,
     "datePosted": publishedAt,
     "validThrough": (() => {
-      // Default validThrough = 90 days from publishedAt
+      if (post.lastDate) {
+        try {
+          return new Date(post.lastDate).toISOString();
+        } catch (e) {}
+      }
       const d = new Date(publishedAt);
       d.setDate(d.getDate() + 90);
       return d.toISOString();
     })(),
     "hiringOrganization": {
       "@type": "Organization",
-      "name": "Government of India / State Governments",
+      "name": post.department || "Government of India / State Governments",
       "sameAs": "https://india.gov.in"
     },
     "jobLocation": {
@@ -685,8 +1143,6 @@ function SanityPostUI({ post, slug, schemaData, inlineLink, trendingLinks }) {
     ]
   };
 
-
-
   return (
     <div className="sarkari-wrapper">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
@@ -708,26 +1164,19 @@ function SanityPostUI({ post, slug, schemaData, inlineLink, trendingLinks }) {
           <span style={{ color: 'var(--danger)', fontWeight: 'bold' }}>{post.title}</span>
         </div>
 
-
-
-
-
-
         {/* Short Information Section */}
-        {post.body && (
+        {post.description && (
           <div className="sarkari-short-info" style={{ padding: '20px', borderBottom: '1px solid var(--border)', color: 'var(--foreground)' }}>
             <strong>Short Information: </strong>
-            <div style={{ display: 'inline', fontSize: '0.9rem', color: 'var(--foreground-muted)' }}>
-              <PortableText value={post.body} />
-            </div>
+            <p style={{ display: 'inline', fontSize: '0.9rem', color: 'var(--foreground-muted)' }}>
+              {post.description}
+            </p>
           </div>
         )}
 
         {/* Main Content Area (Tables / HTML) */}
-        <div className="sarkari-content-area" style={{ padding: '5px' }}>
-          {post.htmlBody && (
-            <div className="scraped-tables" dangerouslySetInnerHTML={{ __html: post.htmlBody }} />
-          )}
+        <div className={post.disableWidgets || post.disableTools || post.disable_widgets || post.disable_tools ? "custom-post-content-area" : "sarkari-content-area"} style={{ padding: '0' }}>
+          {post.htmlBody && renderBodyWithInlineWidgets(post.htmlBody, post.title, postData, "local-post-tables")}
 
           {/* Safe Score Predictor Banner CTA */}
           <CutOffCTABanner title={post.title} />
@@ -739,15 +1188,13 @@ function SanityPostUI({ post, slug, schemaData, inlineLink, trendingLinks }) {
           <TrendingSection links={trendingLinks} />
         </div>
 
-
-
       </div>
     </div>
   );
 }
 
 // ==========================================
-// 3. INTERNAL LINKING COMPONENT (AdSense)
+// 2. INTERNAL LINKING COMPONENT (AdSense)
 // ==========================================
 function RelatedLinks({ links }) {
   if (!links || links.length === 0) return null;
@@ -764,13 +1211,12 @@ function RelatedLinks({ links }) {
           </a>
         ))}
       </div>
-
     </div>
   );
 }
 
 // ==========================================
-// 4. BOTTOM TRENDING SECTION (AdSense)
+// 3. BOTTOM TRENDING SECTION (AdSense)
 // ==========================================
 function TrendingSection({ links }) {
   if (!links || links.length === 0) return null;

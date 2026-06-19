@@ -16,31 +16,14 @@ export default async function LatestJobsPage() {
   await connection();
   const pageTitle = 'Latest Government Jobs';
 
-  // 1. Query active recruitment jobs from Sanity CMS directly
+  // 1. Query active recruitment jobs from local JSON files directly
   let localJobs = [];
   try {
-    const { client } = await import('@/lib/sanity/client');
-    const { groq } = await import('next-sanity');
-    
-    const query = groq`*[_type == "post" && defined(slug.current) && !(_id in path('drafts.**')) && (publishedAt == null || publishedAt <= now())] {
-      _id,
-      title,
-      "slug": slug.current,
-      _createdAt,
-      publishedAt,
-      category,
-      status,
-      startDate,
-      lastDate,
-      states,
-      qualifications,
-      toolkitJson,
-      rawPostJson
-    }`;
-    const sanityPosts = await client.fetch(query);
-    if (sanityPosts) {
-      // Helper to classify Sanity post category based on slug and title keywords
-      const getSanityPostCategory = (post) => {
+    const { getLocalPosts } = await import('@/lib/posts');
+    const localPosts = getLocalPosts();
+    if (localPosts) {
+      // Helper to classify post category based on slug and title keywords
+      const getPostCategory = (post) => {
         const cat = (post.category || '').toLowerCase().trim();
         const slug = (post.slug || '').toLowerCase().trim();
         const title = (post.title || '').toLowerCase().trim();
@@ -65,10 +48,10 @@ export default async function LatestJobsPage() {
       };
 
       // Filter only jobs
-      localJobs = sanityPosts.filter(post => getSanityPostCategory(post) === 'job');
+      localJobs = localPosts.filter(post => getPostCategory(post) === 'job');
     }
   } catch (e) {
-    console.error('[PAGE LATEST JOBS] Sanity fetch error:', e);
+    console.error('[PAGE LATEST JOBS] Local posts fetch error:', e);
   }
 
   function parseToolkitData(post) {
@@ -166,7 +149,7 @@ export default async function LatestJobsPage() {
   return (
     <CategoryPageClientUI 
       pageTitle={pageTitle} 
-      subtitle="SarkariResultCorner par Sanity ke verified jobs aur real-time notifications search karein." 
+      subtitle="SarkariResultCorner par verified government jobs aur real-time notifications search karein." 
       items={mergedItems} 
       seoContent={<LatestJobsSEO />} 
     />
