@@ -63,6 +63,10 @@ export async function GET(req) {
 
 // 2. POST Request: Handles Chat Messages & Button Click Events
 export async function POST(req) {
+  // --- CURRENTLY PAUSED ---
+  // Webhook is being handled by the other project.
+  return NextResponse.json({ status: 'paused' });
+
   try {
     const body = await req.json();
 
