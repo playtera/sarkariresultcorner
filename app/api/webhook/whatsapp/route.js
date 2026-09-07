@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { supabaseAdmin } from '../../../../lib/supabase';
 
 // helper to send messages back to the user via Meta Cloud API
 async function sendMetaMessage(to, payload) {

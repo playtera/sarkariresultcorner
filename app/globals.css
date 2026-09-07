@@ -2668,3 +2668,11 @@ a {
   box-shadow: 0 4px 15px rgba(52, 211, 153, 0.2) !important;
 }
 
+/* Custom Page Layout Utilities */
+.bg-card-light {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+[data-theme='light'] .bg-card-light {
+  background: #f1f5f9 !important;
+}
+

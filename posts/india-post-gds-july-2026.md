@@ -116,75 +116,10 @@ India Post GDS 2026 Online Form भरने का process बहुत ही 
 ## 🧠 Skill Test — Exam Practice
 चूंकि India Post GDS 2026 में कोई written exam नहीं है, इसलिए हमने General Knowledge और Basic Mathematics (Class 10 level) के कुछ questions दिए हैं जो आपको Document Verification या future Exams में help कर सकते हैं।
 
-**Q1. (General Knowledge) भारत में पिन कोड (PIN Code) प्रणाली की शुरुआत कब हुई थी?**
-A. 1970
-B. 1972
-C. 1980
-D. 1985
-
-<details>
-<summary>👉 Answer देखने के लिए click करो</summary>
-
-**Answer: B — 1972**
-
-💡 PIN (Postal Index Number) System India में 15 August 1972 को introduce किया गया था।
-</details>
-
-**Q2. (Basic Math) If a train travels 60 km in 1.5 hours, what is its speed?**
-A. 30 km/hr
-B. 40 km/hr
-C. 45 km/hr
-D. 50 km/hr
-
-<details>
-<summary>👉 Answer देखने के लिए click करो</summary>
-
-**Answer: B — 40 km/hr**
-
-💡 Speed = Distance / Time ➔ 60 / 1.5 = 40 km/hr.
-</details>
-
-**Q3. (General Awareness) विश्व डाक दिवस (World Post Day) कब मनाया जाता है?**
-A. 9 October
-B. 15 January
-C. 24 October
-D. 5 September
-
-<details>
-<summary>👉 Answer देखने के लिए click करो</summary>
-
-**Answer: A — 9 October**
-
-💡 World Post Day हर साल 9 October को Universal Postal Union की स्थापना की याद में मनाया जाता है।
-</details>
-
-**Q4. (Basic Math) 25% of 400 is equal to:**
-A. 50
-B. 75
-C. 100
-D. 125
-
-<details>
-<summary>👉 Answer देखने के लिए click करो</summary>
-
-**Answer: C — 100**
-
-💡 25/100 * 400 = 100.
-</details>
-
-**Q5. (General Knowledge) India का सबसे पहला Post Office कहाँ खुला था?**
-A. Mumbai
-B. Delhi
-C. Chennai
-D. Kolkata (Calcutta)
-
-<details>
-<summary>👉 Answer देखने के लिए click करो</summary>
-
-**Answer: D — Kolkata (Calcutta)**
-
-💡 India का पहला Post Office East India Company द्वारा 1727 में Kolkata में open किया गया था।
-</details>
+<InteractiveQuiz 
+  title="India Post GDS Mock Practice 2026"
+  subtitle="General Awareness & Basic Math 10th Level Questions — Live Test"
+/>
 
 [⬆️ Back to top](#)
 

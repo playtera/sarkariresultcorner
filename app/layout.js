@@ -1,7 +1,5 @@
 import './globals.css';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import AdSenseLoader from '../components/AdSenseLoader';
+
 import { Suspense } from 'react';
 import { Inter, Outfit } from 'next/font/google';
 import Script from 'next/script';
@@ -97,6 +95,35 @@ export default function RootLayout({ children }) {
           strategy="afterInteractive"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2635309868525139"
           crossOrigin="anonymous"
+        />
+        {/* Google Structured Metadata Schema for Searchbox and Organization info */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": "SarkariResultCorner",
+                "url": "https://sarkariresultcorner.com",
+                "potentialAction": {
+                  "@type": "SearchAction",
+                  "target": "https://sarkariresultcorner.com/?s={search_term_string}",
+                  "query-input": "required name=search_term_string"
+                }
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "SarkariResultCorner",
+                "url": "https://sarkariresultcorner.com",
+                "logo": "https://sarkariresultcorner.com/app_logo_new.png",
+                "sameAs": [
+                  "https://t.me/sarkariresult_corner"
+                ]
+              }
+            ])
+          }}
         />
       </head>
       <body className={inter.className}>
