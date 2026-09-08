@@ -4,16 +4,18 @@ import Footer from '@/components/Footer';
 import BookmarkButton from '@/components/BookmarkButton';
 import { getPostBySlug, getMergedPosts } from '@/lib/postsData';
 import { mdxComponents } from '@/components/MDXComponents';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 
-// Pre-render slugs at build time
+// Pre-render slugs at build time (exclude direct links without dedicated pages)
 export async function generateStaticParams() {
   const posts = getMergedPosts();
-  return posts.map(post => ({ slug: post.slug }));
+  return posts
+    .filter(post => post.slug && !post.isDirectLink && !post.directUrl)
+    .map(post => ({ slug: post.slug }));
 }
 
 // Generate dynamic metadata for SEO
@@ -44,6 +46,11 @@ export default async function PostPage({ params }) {
 
   if (!post) {
     notFound();
+  }
+
+  // If this is a direct link / short post, redirect to /viewjob#slug
+  if (post.isDirectLink || post.directUrl) {
+    redirect(`/viewjob#${post.slug}`);
   }
 
   return (

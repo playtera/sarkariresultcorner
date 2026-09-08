@@ -4,38 +4,41 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
+        disallow: ['/viewjob', '/admin', '/adminpost', '/api/'],
+      },
+      {
+        userAgent: 'Googlebot',
+        allow: '/',
+        disallow: ['/viewjob', '/admin', '/adminpost', '/api/'],
+      },
+      {
+        userAgent: 'Bingbot',
+        allow: '/',
+        disallow: ['/viewjob', '/admin', '/adminpost', '/api/'],
       },
       {
         userAgent: 'Mediapartners-Google',
         allow: '/',
       },
       {
-        userAgent: 'Googlebot',
-        allow: '/',
-      },
-      {
-        userAgent: 'Bingbot',
-        allow: '/',
-      },
-      {
         userAgent: 'PerplexityBot',
         allow: '/',
+        disallow: ['/viewjob', '/admin', '/adminpost', '/api/'],
       },
       {
         userAgent: 'ChatGPT-User',
         allow: '/',
+        disallow: ['/viewjob', '/admin', '/adminpost', '/api/'],
       },
       {
         userAgent: 'ClaudeBot',
         allow: '/',
-      },
-      {
-        userAgent: 'anthropic-ai',
-        allow: '/',
+        disallow: ['/viewjob', '/admin', '/adminpost', '/api/'],
       },
       {
         userAgent: 'GPTBot',
         allow: '/',
+        disallow: ['/viewjob', '/admin', '/adminpost', '/api/'],
       }
     ],
     sitemap: 'https://sarkariresultcorner.com/sitemap.xml',

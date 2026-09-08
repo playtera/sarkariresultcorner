@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Send, Globe, Award, ShieldAlert, Heart } from 'lucide-react';
+import { Send, ShieldAlert, Heart, ShieldCheck, FileText, PhoneCall, HelpCircle } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = 2026;
@@ -9,115 +9,161 @@ export default function Footer() {
     <footer className="footer-area bg-card border-t border-border mt-16 py-12 px-6 relative select-none">
       <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         
-        {/* Brand & Social Segment */}
+        {/* Column 1: Brand & Social Segment */}
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary to-info flex items-center justify-center text-white font-extrabold text-lg">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary to-info flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
               S
             </div>
             <span className="font-outfit text-xl font-bold tracking-tight text-foreground">
               SarkariResult<span className="text-primary">Corner</span>
             </span>
           </div>
-          <p className="text-sm text-foreground-muted leading-relaxed">
-            India's most trusted educational alert portal. Providing instant updates on Sarkari Results, Admit Cards, Latest Online Forms, and Syllabus for UPSC, SSC, Bank, Railway, and State PSC recruitments.
+          <p className="text-xs text-foreground-muted leading-relaxed">
+            India's modern educational alert portal. Providing 100% verified updates on Sarkari Results, Admit Cards, Latest Online Forms, and Syllabus for UPSC, SSC, Bank, Railway, and State PSC recruitments.
           </p>
           <a
             href="https://t.me/sarkariresult_corner"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 justify-center bg-primary hover:bg-primary-hover text-white font-semibold text-sm py-2.5 px-4 rounded-xl shadow-md transition-all w-max mt-2 hover:scale-[1.02]"
+            className="flex items-center gap-2 justify-center bg-primary hover:bg-primary-hover text-white font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all w-max mt-1 hover:scale-[1.02]"
           >
-            <Send size={16} /> Join Telegram Alert Channel
+            <Send size={15} /> Join Telegram Alert Channel
           </a>
         </div>
 
-        {/* Quick Links Column */}
+        {/* Column 2: Quick Links */}
         <div className="flex flex-col gap-4">
-          <h4 className="text-base font-bold text-foreground relative pb-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:height-[2px] after:bg-primary">
+          <h4 className="text-sm font-bold text-foreground relative pb-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-[2px] after:bg-primary">
             Quick Navigation
           </h4>
-          <ul className="flex flex-col gap-2.5 text-sm text-foreground-muted">
+          <ul className="flex flex-col gap-2.5 text-xs text-foreground-muted">
             <li>
               <Link href="/" className="hover:text-primary transition-colors">
                 Home Portal
               </Link>
             </li>
             <li>
-              <Link href="/#jobs" className="hover:text-primary transition-colors">
-                Latest Online Forms
+              <Link href="/latest-jobs" className="hover:text-primary transition-colors">
+                Latest Online Forms (Jobs)
               </Link>
             </li>
             <li>
-              <Link href="/#admit-card" className="hover:text-primary transition-colors">
+              <Link href="/admit-card" className="hover:text-primary transition-colors">
                 Download Admit Cards
               </Link>
             </li>
             <li>
-              <Link href="/#results" className="hover:text-primary transition-colors">
+              <Link href="/results" className="hover:text-primary transition-colors">
                 Sarkari Result Sheets
               </Link>
             </li>
             <li>
               <Link href="/#tools" className="hover:text-primary transition-colors">
-                Student Utilities
+                Free Student Utilities
+              </Link>
+            </li>
+            <li>
+              <Link href="/#faq" className="hover:text-primary transition-colors">
+                Frequently Asked Questions
               </Link>
             </li>
           </ul>
         </div>
 
-        {/* Popular Exams Column */}
+        {/* Column 3: Important Policies (AdSense Mandatory) */}
         <div className="flex flex-col gap-4">
-          <h4 className="text-base font-bold text-foreground relative pb-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:height-[2px] after:bg-primary">
+          <h4 className="text-sm font-bold text-foreground relative pb-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-[2px] after:bg-primary">
+            Important Pages
+          </h4>
+          <ul className="flex flex-col gap-2.5 text-xs text-foreground-muted">
+            <li>
+              <Link href="/about-us" className="hover:text-primary transition-colors flex items-center gap-1.5">
+                About Us
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact-us" className="hover:text-primary transition-colors flex items-center gap-1.5">
+                Contact Us & Support
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy-policy" className="hover:text-primary transition-colors flex items-center gap-1.5 font-medium">
+                Privacy Policy (GDPR / AdSense)
+              </Link>
+            </li>
+            <li>
+              <Link href="/disclaimer" className="hover:text-primary transition-colors flex items-center gap-1.5">
+                Disclaimer
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms-and-conditions" className="hover:text-primary transition-colors flex items-center gap-1.5">
+                Terms & Conditions
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Column 4: Popular Board Forms & Non-Govt Notice */}
+        <div className="flex flex-col gap-4">
+          <h4 className="text-sm font-bold text-foreground relative pb-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-[2px] after:bg-primary">
             Popular Board Forms
           </h4>
-          <ul className="flex flex-col gap-2.5 text-sm text-foreground-muted">
+          <ul className="flex flex-col gap-2 text-xs text-foreground-muted mb-2">
             <li>
-              <Link href="/#jobs?q=ssc" className="hover:text-primary transition-colors">
+              <Link href="/latest-jobs?q=ssc" className="hover:text-primary transition-colors">
                 Staff Selection Commission (SSC)
               </Link>
             </li>
             <li>
-              <Link href="/#jobs?q=upsc" className="hover:text-primary transition-colors">
+              <Link href="/latest-jobs?q=upsc" className="hover:text-primary transition-colors">
                 Union Public Service Commission (UPSC)
               </Link>
             </li>
             <li>
-              <Link href="/#jobs?q=railway" className="hover:text-primary transition-colors">
+              <Link href="/latest-jobs?q=railway" className="hover:text-primary transition-colors">
                 Railway Recruitment Board (RRB)
               </Link>
             </li>
             <li>
-              <Link href="/#jobs?q=bank" className="hover:text-primary transition-colors">
-                IBPS, SBI & NABARD Exams
-              </Link>
-            </li>
-            <li>
-              <Link href="/#jobs?q=police" className="hover:text-primary transition-colors">
-                State Police & Army Recruitments
+              <Link href="/latest-jobs?q=bank" className="hover:text-primary transition-colors">
+                IBPS & State Bank of India (SBI)
               </Link>
             </li>
           </ul>
-        </div>
 
-        {/* Disclaimer / Trust segment */}
-        <div className="flex flex-col gap-4">
-          <h4 className="text-base font-bold text-foreground relative pb-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:height-[2px] after:bg-primary flex items-center gap-1.5">
-            <ShieldAlert size={18} className="text-warning" /> Disclaimer
-          </h4>
-          <p className="text-xs text-foreground-soft leading-relaxed">
-            SarkariResultCorner.com is not associated with any government organization or board. All content provided here is collected from public official notifications for informational purposes only. Aspirants must cross-verify all details on the respective official websites before applying.
-          </p>
+          <div className="p-3 rounded-xl border border-warning/25 bg-warning/5 text-[11px] text-foreground-soft leading-relaxed">
+            <span className="font-bold text-warning flex items-center gap-1 mb-1">
+              <ShieldAlert size={13} /> Non-Govt Entity
+            </span>
+            SarkariResultCorner is not associated with any government department. Content is for informational purposes only.
+          </div>
         </div>
 
       </div>
 
+      {/* Bottom Legal Links Bar & Copyright */}
       <div className="container mx-auto border-t border-border/60 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-foreground-muted">
         <div>
           © {currentYear} <strong>SarkariResultCorner.com</strong>. All Rights Reserved.
         </div>
-        <div className="flex items-center gap-1">
-          Made with <Heart size={12} className="text-danger fill-danger animate-pulse" /> for Indian Students & Aspirants.
+
+        {/* AdSense Legal Policy Row */}
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11.5px] text-foreground-soft">
+          <Link href="/about-us" className="hover:text-primary transition-colors">About Us</Link>
+          <span>•</span>
+          <Link href="/contact-us" className="hover:text-primary transition-colors">Contact Us</Link>
+          <span>•</span>
+          <Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+          <span>•</span>
+          <Link href="/disclaimer" className="hover:text-primary transition-colors">Disclaimer</Link>
+          <span>•</span>
+          <Link href="/terms-and-conditions" className="hover:text-primary transition-colors">Terms & Conditions</Link>
+        </div>
+
+        <div className="flex items-center gap-1 text-[11.5px]">
+          Made with <Heart size={12} className="text-danger fill-danger animate-pulse" /> for Indian Aspirants.
         </div>
       </div>
     </footer>

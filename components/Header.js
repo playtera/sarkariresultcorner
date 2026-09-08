@@ -91,13 +91,13 @@ export default function Header({ tickerItems = [] }) {
           <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
             Home
           </Link>
-          <Link href="/#jobs" className="hover:text-primary transition-colors flex items-center gap-1">
+          <Link href="/latest-jobs" className="hover:text-primary transition-colors flex items-center gap-1">
             <Briefcase size={14} /> Jobs
           </Link>
-          <Link href="/#admit-card" className="hover:text-primary transition-colors flex items-center gap-1">
+          <Link href="/admit-card" className="hover:text-primary transition-colors flex items-center gap-1">
             <FileText size={14} /> Admit Cards
           </Link>
-          <Link href="/#results" className="hover:text-primary transition-colors flex items-center gap-1">
+          <Link href="/results" className="hover:text-primary transition-colors flex items-center gap-1">
             <CheckSquare size={14} /> Results
           </Link>
           <Link href="/#tools" className="hover:text-primary transition-colors flex items-center gap-1">
@@ -146,13 +146,13 @@ export default function Header({ tickerItems = [] }) {
           <Link href="/" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light">
             Home
           </Link>
-          <Link href="/#jobs" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
+          <Link href="/latest-jobs" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
             <Briefcase size={16} /> Latest Jobs
           </Link>
-          <Link href="/#admit-card" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
+          <Link href="/admit-card" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
             <FileText size={16} /> Admit Cards
           </Link>
-          <Link href="/#results" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
+          <Link href="/results" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
             <CheckSquare size={16} /> Results
           </Link>
           <Link href="/#tools" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">

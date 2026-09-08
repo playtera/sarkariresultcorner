@@ -2,12 +2,14 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Search, Bookmark, BookmarkCheck, Calendar, MapPin, Award, Trash2, ArrowRight, CheckSquare, FileText } from 'lucide-react';
+import { Search, Bookmark, BookmarkCheck, Calendar, MapPin, Award, Trash2, ArrowRight, CheckSquare, FileText, ExternalLink, Clock } from 'lucide-react';
+import { getJobStatus, formatDisplayDate } from '@/lib/dateUtils';
 
 export default function SearchAndGrid({ initialPosts = [] }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [savedSlugs, setSavedSlugs] = useState([]);
   const [activeTab, setActiveTab] = useState('all'); // all, saved
+  const [activeJobTab, setActiveJobTab] = useState('live'); // live, latest, expiring-soon
 
   // Synchronize bookmarked slugs from localStorage on mount
   useEffect(() => {
@@ -34,7 +36,10 @@ export default function SearchAndGrid({ initialPosts = [] }) {
   };
 
   // Filter posts based on search query
-  const filteredPosts = initialPosts.filter(post => {
+  const filteredPosts = initialPosts.map(post => {
+    const status = post.status || getJobStatus(post);
+    return { ...post, status };
+  }).filter(post => {
     const query = searchQuery.toLowerCase().trim();
     if (!query) return true;
 
@@ -51,10 +56,20 @@ export default function SearchAndGrid({ initialPosts = [] }) {
   // Categorize posts
   const results = filteredPosts.filter(p => p.category === 'result');
   const admitCards = filteredPosts.filter(p => p.category === 'admit-card');
-  const jobs = filteredPosts.filter(p => p.category === 'job');
+  const allJobs = filteredPosts.filter(p => p.category === 'job');
   const answerKeys = filteredPosts.filter(p => p.category === 'answer-key');
   const syllabus = filteredPosts.filter(p => p.category === 'syllabus');
   const admissions = filteredPosts.filter(p => p.category === 'admission');
+
+  // Strict outdated filter: outdated jobs are NEVER shown in active job tabs
+  const activeJobs = allJobs.filter(j => !j.status?.isOutdated);
+  const liveJobs = activeJobs;
+  const latestJobs = activeJobs.filter(j => j.status?.isLatest);
+  const expiringJobs = activeJobs.filter(j => j.status?.isExpiringSoon);
+
+  let displayedJobs = liveJobs;
+  if (activeJobTab === 'latest') displayedJobs = latestJobs;
+  if (activeJobTab === 'expiring-soon') displayedJobs = expiringJobs;
 
   // Bookmarked posts
   const bookmarkedPosts = initialPosts.filter(p => savedSlugs.includes(p.slug));
@@ -72,43 +87,105 @@ export default function SearchAndGrid({ initialPosts = [] }) {
       <ul className="flex flex-col">
         {postsList.map(post => {
           const isSaved = savedSlugs.includes(post.slug);
-          const isNew = post.isNew;
+          const status = post.status || {};
+          const isExpiring = status.isExpiringSoon;
+          const isNew = status.isLatest || post.isNew;
 
           return (
             <li key={post.slug} className="border-b border-border/40 hover:bg-border-light/20 transition-all duration-200">
-              <Link href={`/${post.slug}`} className="flex items-center justify-between p-3.5 gap-3 group">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap mb-1">
-                    {/* Badge details */}
-                    {isNew && (
-                      <span className="bg-success/15 text-success text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider animate-pulse">
-                        New
+              {post.isDirectLink || post.directUrl ? (
+                <a 
+                  href={`/viewjob#${post.slug}`} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex items-center justify-between p-3.5 gap-3 group"
+                >
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap mb-1">
+                      <span className="bg-warning/15 text-warning text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                        ⚡ Quick View <ExternalLink size={9} />
                       </span>
-                    )}
-                    {post.lastDate && (
-                      <span className="text-[10px] text-foreground-soft flex items-center gap-0.5 font-medium">
-                        <Calendar size={10} /> Last Date: {post.lastDate}
-                      </span>
+                      {isExpiring ? (
+                        <span className="bg-danger/15 text-danger border border-danger/25 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider flex items-center gap-0.5 animate-pulse">
+                          ⏳ {status.daysLeft === 0 ? 'Today Last Day' : `${status.daysLeft}d left`}
+                        </span>
+                      ) : isNew ? (
+                        <span className="bg-success/15 text-success text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider animate-pulse">
+                          🔥 New
+                        </span>
+                      ) : null}
+                      {post.lastDate && (
+                        <span className={`text-[10px] flex items-center gap-0.5 font-medium ${isExpiring ? 'text-danger font-semibold' : 'text-foreground-soft'}`}>
+                          <Calendar size={10} /> Last Date: {formatDisplayDate(post.lastDate)}
+                        </span>
+                      )}
+                    </div>
+                    <h4 className="text-[13.5px] font-semibold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
+                      {post.title.replace(/Notification – .*|Answer Key.*|2026.*/g, '').trim()}
+                    </h4>
+                    {post.shortDetail && (
+                      <p className="text-[11px] text-foreground-muted mt-1 line-clamp-1">
+                        {post.shortDetail}
+                      </p>
                     )}
                   </div>
-                  <h4 className="text-[13.5px] font-semibold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
-                    {post.title.replace(/Notification – .*|Answer Key.*|2026.*/g, '').trim()}
-                  </h4>
-                </div>
-                
-                {/* Actions: Bookmark Toggle */}
-                <button
-                  onClick={(e) => toggleBookmark(post.slug, e)}
-                  className={`p-2 rounded-lg transition-all ${
-                    isSaved 
-                      ? 'text-primary bg-primary/5 hover:bg-primary/10' 
-                      : 'text-foreground-soft hover:text-primary hover:bg-card-light'
-                  }`}
-                  title={isSaved ? 'Remove Bookmark' : 'Save Job'}
-                >
-                  {isSaved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
-                </button>
-              </Link>
+                  
+                  {/* Actions: Bookmark Toggle */}
+                  <button
+                    onClick={(e) => toggleBookmark(post.slug, e)}
+                    className={`p-2 rounded-lg transition-all ${
+                      isSaved 
+                        ? 'text-primary bg-primary/5 hover:bg-primary/10' 
+                        : 'text-foreground-soft hover:text-primary hover:bg-card-light'
+                    }`}
+                    title={isSaved ? 'Remove Bookmark' : 'Save Job'}
+                  >
+                    {isSaved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
+                  </button>
+                </a>
+              ) : (
+                <Link href={`/${post.slug}`} className="flex items-center justify-between p-3.5 gap-3 group">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap mb-1">
+                      {isExpiring ? (
+                        <span className="bg-danger/15 text-danger border border-danger/25 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider flex items-center gap-0.5 animate-pulse">
+                          ⏳ {status.daysLeft === 0 ? 'Today Last Day' : `${status.daysLeft}d left`}
+                        </span>
+                      ) : isNew ? (
+                        <span className="bg-success/15 text-success text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider animate-pulse">
+                          🔥 New
+                        </span>
+                      ) : null}
+                      {post.lastDate && (
+                        <span className={`text-[10px] flex items-center gap-0.5 font-medium ${isExpiring ? 'text-danger font-semibold' : 'text-foreground-soft'}`}>
+                          <Calendar size={10} /> Last Date: {formatDisplayDate(post.lastDate)}
+                        </span>
+                      )}
+                    </div>
+                    <h4 className="text-[13.5px] font-semibold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
+                      {post.title.replace(/Notification – .*|Answer Key.*|2026.*/g, '').trim()}
+                    </h4>
+                    {post.shortDetail && (
+                      <p className="text-[11px] text-foreground-muted mt-1 line-clamp-1">
+                        {post.shortDetail}
+                      </p>
+                    )}
+                  </div>
+                  
+                  {/* Actions: Bookmark Toggle */}
+                  <button
+                    onClick={(e) => toggleBookmark(post.slug, e)}
+                    className={`p-2 rounded-lg transition-all ${
+                      isSaved 
+                        ? 'text-primary bg-primary/5 hover:bg-primary/10' 
+                        : 'text-foreground-soft hover:text-primary hover:bg-card-light'
+                    }`}
+                    title={isSaved ? 'Remove Bookmark' : 'Save Job'}
+                  >
+                    {isSaved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
+                  </button>
+                </Link>
+              )}
             </li>
           );
         })}
@@ -151,7 +228,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
             <Search size={18} className="absolute left-4 text-foreground-soft pointer-events-none" />
             <input
               type="text"
-              placeholder="Search by Exam, Board, State, or Qualification (e.g. UPSC, 10th Pass)..."
+              placeholder="Search by Exam, Board, State, or Qualification (e.g. SSC, UPSC, 12th Pass)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-card-light border border-border rounded-xl pl-11 pr-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary placeholder-foreground-soft transition-colors"
@@ -199,7 +276,8 @@ export default function SearchAndGrid({ initialPosts = [] }) {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {bookmarkedPosts.map(post => {
-                const isUrgent = post.isUrgent;
+                const status = post.status || getJobStatus(post);
+                const isExpiring = status.isExpiringSoon;
 
                 return (
                   <div key={post.slug} className="p-4 rounded-xl border border-border bg-card-light hover:border-primary/40 transition-all flex flex-col justify-between gap-4 group relative">
@@ -210,18 +288,26 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                         </span>
                         {post.lastDate && (
                           <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
-                            isUrgent ? 'bg-danger/10 text-danger animate-pulse' : 'bg-card text-foreground-soft'
+                            isExpiring ? 'bg-danger/10 text-danger animate-pulse' : 'bg-card text-foreground-soft'
                           }`}>
-                            Last: {post.lastDate}
+                            Last: {formatDisplayDate(post.lastDate)}
                           </span>
                         )}
                       </div>
                       
-                      <Link href={`/${post.slug}`}>
-                        <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2 cursor-pointer">
-                          {post.title}
-                        </h4>
-                      </Link>
+                      {post.isDirectLink || post.directUrl ? (
+                        <a href={`/viewjob#${post.slug}`} target="_blank" rel="noopener noreferrer">
+                          <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2 cursor-pointer">
+                            {post.title}
+                          </h4>
+                        </a>
+                      ) : (
+                        <Link href={`/${post.slug}`}>
+                          <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2 cursor-pointer">
+                            {post.title}
+                          </h4>
+                        </Link>
+                      )}
 
                       <div className="flex items-center gap-3 text-[10px] text-foreground-muted mt-3">
                         {post.states && post.states[0] && (
@@ -238,9 +324,15 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                     </div>
 
                     <div className="flex items-center justify-between mt-2 pt-3 border-t border-border/40">
-                      <Link href={`/${post.slug}`} className="text-xs text-primary font-bold flex items-center gap-1 hover:underline">
-                        Details & Apply <ArrowRight size={12} />
-                      </Link>
+                      {post.isDirectLink || post.directUrl ? (
+                        <a href={`/viewjob#${post.slug}`} target="_blank" rel="noopener noreferrer" className="text-xs text-primary font-bold flex items-center gap-1 hover:underline">
+                          ⚡ Quick View <ExternalLink size={12} />
+                        </a>
+                      ) : (
+                        <Link href={`/${post.slug}`} className="text-xs text-primary font-bold flex items-center gap-1 hover:underline">
+                          Details & Apply <ArrowRight size={12} />
+                        </Link>
+                      )}
                       <button
                         onClick={(e) => toggleBookmark(post.slug, e)}
                         className="text-xs text-danger font-semibold hover:underline"
@@ -267,6 +359,9 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                 <h3 className="text-[15px] font-bold text-success mb-0 flex items-center gap-1.5">
                   <CheckSquare size={16} /> Latest Results
                 </h3>
+                <Link href="/results" className="text-xs text-success font-bold hover:underline flex items-center gap-0.5">
+                  View All <ArrowRight size={12} />
+                </Link>
               </div>
               <div className="flex-1">
                 {renderPostList(results, 'No results listed')}
@@ -279,21 +374,76 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                 <h3 className="text-[15px] font-bold text-info mb-0 flex items-center gap-1.5">
                   <FileText size={16} /> Admit Cards
                 </h3>
+                <Link href="/admit-card" className="text-xs text-info font-bold hover:underline flex items-center gap-0.5">
+                  View All <ArrowRight size={12} />
+                </Link>
               </div>
               <div className="flex-1">
                 {renderPostList(admitCards, 'No admit cards listed')}
               </div>
             </div>
 
-            {/* Column 3: Latest Jobs */}
+            {/* Column 3: Latest Jobs (WITH 3 TABS: LIVE, LATEST, EXPIRING SOON) */}
             <div className="card glass-column rounded-2xl overflow-hidden border border-border bg-card shadow-md flex flex-col" id="jobs">
-              <div className="bg-gradient-to-r from-primary/10 to-primary/5 p-4 border-b border-border flex items-center justify-between">
-                <h3 className="text-[15px] font-bold text-primary mb-0 flex items-center gap-1.5">
-                  <BookmarkCheck size={16} /> Latest Jobs (Online Forms)
-                </h3>
+              <div className="bg-gradient-to-r from-primary/10 to-primary/5 p-3.5 border-b border-border flex flex-col gap-2.5">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-[15px] font-bold text-primary mb-0 flex items-center gap-1.5">
+                    <BookmarkCheck size={16} /> Latest Jobs (Online Forms)
+                  </h3>
+                  <Link href="/latest-jobs" className="text-xs text-primary font-bold hover:underline flex items-center gap-0.5">
+                    View All <ArrowRight size={12} />
+                  </Link>
+                </div>
+
+                {/* 3 Active Job Tabs: LIVE, LATEST, EXPIRY SOON */}
+                <div className="flex items-center bg-card-light/80 p-1 rounded-xl border border-border/50 text-[11px] font-semibold gap-1">
+                  <button
+                    onClick={() => setActiveJobTab('live')}
+                    className={`flex-1 py-1.5 px-2 rounded-lg transition-all flex items-center justify-center gap-1 ${
+                      activeJobTab === 'live'
+                        ? 'bg-primary text-white shadow-sm font-bold'
+                        : 'text-foreground-muted hover:text-primary'
+                    }`}
+                    title="All active jobs where application window is open"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Live ({liveJobs.length})
+                  </button>
+                  <button
+                    onClick={() => setActiveJobTab('latest')}
+                    className={`flex-1 py-1.5 px-2 rounded-lg transition-all flex items-center justify-center gap-1 ${
+                      activeJobTab === 'latest'
+                        ? 'bg-primary text-white shadow-sm font-bold'
+                        : 'text-foreground-muted hover:text-primary'
+                    }`}
+                    title="Jobs released in the last 7 days"
+                  >
+                    <span>🔥</span>
+                    Latest ({latestJobs.length})
+                  </button>
+                  <button
+                    onClick={() => setActiveJobTab('expiring-soon')}
+                    className={`flex-1 py-1.5 px-2 rounded-lg transition-all flex items-center justify-center gap-1 ${
+                      activeJobTab === 'expiring-soon'
+                        ? 'bg-danger text-white shadow-sm font-bold'
+                        : 'text-foreground-muted hover:text-danger'
+                    }`}
+                    title="Jobs closing within the next 7 days"
+                  >
+                    <span>⏳</span>
+                    Expiry Soon ({expiringJobs.length})
+                  </button>
+                </div>
               </div>
               <div className="flex-1">
-                {renderPostList(jobs, 'No active job applications')}
+                {renderPostList(
+                  displayedJobs, 
+                  activeJobTab === 'expiring-soon' 
+                    ? 'No jobs expiring this week' 
+                    : activeJobTab === 'latest' 
+                    ? 'No jobs released this week' 
+                    : 'No active job applications'
+                )}
               </div>
             </div>
 

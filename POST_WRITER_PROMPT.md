@@ -18,10 +18,11 @@
    ```yaml
    ---
    title: "[Recruitment Name] 2026: Apply Online for [X] Posts"
+   slug: "[keyword-rich-long-seo-slug-2026]" # e.g. upsssc-pet-prelims-online-form-2026-eligibility-syllabus (Google Ranking)
+   sourceSlug: "[original-source-slug]" # e.g. upsssc-pet-2026 (Live sitemap tracking & duplicate check ke liye)
    date: "YYYY-MM-DD"
    description: "[Meta description for Google 150-160 chars]"
    keywords: "Keyword 1, Keyword 2, Sarkari Result"
-   slug: "[slug-name-2026]"
    category: "job" # or "result", "admit-card", "answer-key"
    ---
    ```
@@ -56,3 +57,37 @@
 - Mobile App download links NAHI daalna.
 - Standalone Duplicate Dates table NAHI daalna.
 - Total word count 1,200 - 1,500 words se kam NAHI hona chahiye (AdSense Grade-A standard).
+
+---
+
+## 4. Non-Trending Posts / Direct Links (No Slug / Micro-Post)
+
+जब कोई ऐसा Recruitment, Result, या Admit Card आए जो **Trending नहीं है** (जैसे: Autonomous Institute, High Court Translator, 10-20 seats ki choti bharti, ya Apprentice form), तो **1,500 words ka bada post likhne ki zaroorat NAHI hai** aur **iska koi slug / internal page NAHI banega**।
+
+Aise posts ke liye sirf niche diya gaya Frontmatter `.md` file me `posts/` folder me save karein:
+
+```yaml
+---
+title: "[Recruitment/Department Name] 2026 Online Form / Notification"
+category: "job" # or "result", "admit-card", "answer-key", "syllabus", "admission"
+slug: "[custom-seo-slug-2026]"
+sourceSlug: "[original-source-slug]" # e.g. bel-project-engineer-2026 (Live sitemap tracking ke liye)
+date: "YYYY-MM-DD"
+lastDate: "YYYY-MM-DD"
+department: "[Board/Department Name]"
+directUrl: "[Official Apply Link]"
+notificationUrl: "[Official Notification PDF Link (Optional)]"
+officialWebsite: "[Official Board Portal Link (Optional)]"
+shortDetail: "[Total Posts] Posts | [Eligibility] | Age: [Min-Max] | Apply Online"
+isDirectLink: true
+---
+```
+
+### Key Rules for Non-Trending Posts:
+1. **No Article Body:** Frontmatter ke baad koi markdown text likhne ki zaroorat nahi hai.
+2. **Home Page Behavior:** Home page par yeh category column me `⚡ Quick View ↗` badge aur `shortDetail` ke sath aayega.
+3. **Click Behavior:** Click karne par ek naye tab (`target="_blank"`) me dedicated lightweight page `/viewjob#[slug]` open hoga.
+4. **Information & Links:** `/viewjob#[slug]` page par short information, dates, aur sabhi official links (Apply Online, Notification PDF, Official Website) prominently dikhai dete hain.
+5. **Zero Thin Content (100% Non-Indexed):** `/viewjob` page par `<meta name="robots" content="noindex, nofollow" />` laga hai aur `robots.txt` me `Disallow: /viewjob` hai, jisse Google is thin-content page ko index nahi karta aur SEO par zero penalty aati hai.
+
+
