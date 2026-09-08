@@ -12,9 +12,10 @@ categories: ["latest-jobs"]
 Department of Post, India Post ने Gramin Dak Sevak (GDS) Online Engagement Schedule-II, July-2026 के लिए Official Notification रिलीज़ कर दिया है। Total 23,757 Vacancies available हैं, और eligible Candidates 21 September 2026 तक Online Apply कर सकते हैं।
 
 ## 📑 Quick Navigation
-- [⚡ TL;DR Quick Summary](#-tldr-quick-summary)
 - [🔄 Status Tracker](#-status-tracker)
 - [✅❌ Eligibility Checker](#-eligibility-checker)
+- [📋 Documents Required Checklist](#-documents-required-checklist)
+- [🛠️ Job Profile & Duty Hours](#️-job-profile--duty-hours)
 - [🏆 Competition Meter](#-competition-meter)
 - [💰 Salary Breakdown](#-salary-breakdown)
 - [📊 Previous Year Cutoff Marks](#-previous-year-cutoff-marks)
@@ -23,9 +24,6 @@ Department of Post, India Post ने Gramin Dak Sevak (GDS) Online Engagement S
 - [🧠 Skill Test — Exam Practice](#-skill-test--exam-practice)
 - [❓ FAQ](#-faq)
 - [🔗 Important Links](#-important-links)
-
-## ⚡ TL;DR Quick Summary
-> India Post GDS 2026 Notification 23,757 Posts के लिए आउट हो गया है; Class 10 Pass Candidates 21 September 2026 तक Apply कर सकते हैं।
 
 ## 🔄 Status Tracker
 India Post GDS Recruitment 2026 के लिए सभी Important Dates और current Status यहाँ check करें।
@@ -49,6 +47,28 @@ India Post GDS 2026 Vacancy के लिए Apply करने से पहल
 | Local Language | Candidate को local language की knowledge होनी चाहिए | ✅ |
 | Minimum Age | 18 Years | ✅ |
 | Maximum Age | 40 Years (Age relaxation applicable as per rules) | ✅ |
+
+[⬆️ Back to top](#)
+
+## 📋 Documents Required Checklist
+India Post GDS Online Form भरते समय Candidates को अपने सभी जरूरी Documents तैयार रखने चाहिए ताकि Cyber Cafe पर या घर से Form Fill करते समय कोई गलती ना हो।
+
+* **10th Class Marksheet & Certificate:** Original marksheet (Roll Number, Marks और Passing Year सही-सही भरने के लिए)।
+* **Passport Size Photograph:** Recent color photo (File Size: 20 KB से 50 KB, JPG/JPEG format में)।
+* **Candidate Signature:** Clear signature on white paper with dark ink (File Size: 10 KB से 20 KB)।
+* **Caste Certificate:** OBC / SC / ST / EWS Candidates के लिए सक्षम अधिकारी द्वारा जारी Central Government format प्रमाणपत्र।
+* **Aadhar Card / Identity Proof:** Identity verification और DOB cross-check के लिए मान्य पहचान पत्र।
+* **Active Mobile Number & Email ID:** Merit list selection SMS और Registration OTP प्राप्त करने के लिए अनिवार्य।
+
+[⬆️ Back to top](#)
+
+## 🛠️ Job Profile & Duty Hours
+India Post GDS Recruitment के तहत मुख्य रूप से दो प्रकार के पदों पर नियुक्ति की जाती है — Branch Post Master (BPM) और Assistant Branch Post Master (ABPM) / Dak Sevak:
+
+* **Branch Post Master (BPM):** ग्राम डाकघर (BO) का प्रमुख कार्यभार संभालना, बचत खाते (Savings Accounts) खोलना, IPPB Banking transactions, डाक वितरण की निगरानी और डाक उपकरणों का रखरखाव करना।
+* **ABPM / Dak Sevak:** घर-घर जाकर डाक, पार्सल व मनीऑर्डर वितरण करना, डाक टिकट बिक्री करना और BPM को प्रशासनिक कार्यों में सहयोग देना।
+* **Duty Hours (काम के घंटे):** GDS पद पूर्णकालिक (Full-time) नहीं होते हैं। TRCA slab के अनुसार प्रतिदिन केवल **4 घंटे से 5 घंटे** की ड्यूटी करनी होती है, जिससे युवाओं को आगे की उच्च परीक्षाओं की तैयारी के लिए पर्याप्त समय मिलता है।
+* **Posting Location:** चयनित अभ्यर्थियों को उनके चुने हुए संबंधित ग्रामीण Branch Post Office में पदस्थ किया जाता है।
 
 [⬆️ Back to top](#)
 
