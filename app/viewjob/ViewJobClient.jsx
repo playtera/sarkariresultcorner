@@ -614,26 +614,6 @@ export default function ViewJobClient({ allPosts = [] }) {
               </div>
             </div>
 
-            {/* Detailed Guidelines & Notification Summary (if full markdown/html content exists) */}
-            {activePost.htmlBody && activePost.htmlBody.length > 50 && (
-              <div className="bg-card p-6 md:p-8 rounded-3xl border border-border shadow-sm flex flex-col gap-4">
-                <div className="flex items-center gap-2.5 border-b border-border pb-3">
-                  <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold">
-                    <BookOpen size={16} />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-foreground">Detailed Notification Summary & Notes</h3>
-                    <p className="text-[11px] text-foreground-muted">Official notification breakdown and guidelines</p>
-                  </div>
-                </div>
-
-                <div 
-                  className="prose prose-invert max-w-none text-xs md:text-sm text-foreground-soft leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: activePost.htmlBody }}
-                />
-              </div>
-            )}
-
             {/* Other Quick Updates Box */}
             <div className="bg-card p-6 rounded-3xl border border-border shadow-sm flex flex-col gap-4">
               <div className="flex items-center justify-between">
