@@ -92,7 +92,7 @@ export default function RootLayout({ children }) {
         {/* AdSense Verification Script - Using next/script for better performance while maintaining bot visibility */}
         <Script
           id="adsbygoogle-init"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2635309868525139"
           crossOrigin="anonymous"
         />
