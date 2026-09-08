@@ -481,7 +481,7 @@ CONTENT TEXT:
 ${cleanText.slice(0, 3500)}
 `;
 
-  const candidateModels = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-1.5-flash'];
+  const candidateModels = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-flash-latest'];
   let lastError = null;
 
   for (const modelName of candidateModels) {
@@ -670,7 +670,7 @@ async function main() {
   console.log('🚀 Starting Sarkari Post Auto-Sync & Publishing');
   console.log(`⏰ Time: ${new Date().toISOString()}`);
   console.log(`⚙️ Mode: ${isDryRun ? 'DRY-RUN (No file writes)' : 'LIVE'}`);
-  console.log(`🔑 Gemini AI: ${genAI ? 'ENABLED (gemini-2.5-flash)' : 'DISABLED (Using Cheerio Fallback)'}`);
+  console.log(`🔑 Gemini AI: ${genAI ? 'ENABLED (gemini-3.1-flash-lite / 500 RPD)' : 'DISABLED (Using Cheerio Fallback)'}`);
   console.log(`📦 Max Batch Limit: ${BATCH_LIMIT}`);
   console.log('==================================================\n');
 
