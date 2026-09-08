@@ -13,9 +13,14 @@ import remarkGfm from 'remark-gfm';
 // Pre-render slugs at build time (exclude direct links without dedicated pages)
 export async function generateStaticParams() {
   const posts = getMergedPosts();
-  return posts
+  const valid = posts
     .filter(post => post.slug && !post.isDirectLink && !post.directUrl)
     .map(post => ({ slug: post.slug }));
+
+  if (valid.length === 0) {
+    return [{ slug: 'default' }];
+  }
+  return valid;
 }
 
 // Generate dynamic metadata for SEO
