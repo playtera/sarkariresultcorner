@@ -46,7 +46,7 @@ function loadEnv() {
 loadEnv();
 
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
-const genAI = (GEMINI_API_KEY && GEMINI_API_KEY.startsWith('AIzaSy')) ? new GoogleGenerativeAI(GEMINI_API_KEY) : null;
+const genAI = (GEMINI_API_KEY && GEMINI_API_KEY.length > 20) ? new GoogleGenerativeAI(GEMINI_API_KEY) : null;
 
 // Helper: Infer Category from slug/title
 function inferCategory(str) {
@@ -481,30 +481,37 @@ CONTENT TEXT:
 ${cleanText.slice(0, 3500)}
 `;
 
-  try {
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-1.5-flash',
-      generationConfig: { responseMimeType: 'application/json' }
-    });
+  const candidateModels = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-1.5-flash'];
+  let lastError = null;
 
-    const result = await model.generateContent(prompt);
-    const responseText = result.response.text();
-    const parsed = JSON.parse(responseText);
+  for (const modelName of candidateModels) {
+    try {
+      const model = genAI.getGenerativeModel({
+        model: modelName,
+        generationConfig: { responseMimeType: 'application/json' }
+      });
 
-    // Merge fallback links if Gemini missed directUrl
-    if (!parsed.directUrl && foundLinks.length > 0) {
-      parsed.directUrl = foundLinks[0].url;
+      const result = await model.generateContent(prompt);
+      const responseText = result.response.text();
+      const parsed = JSON.parse(responseText);
+
+      // Merge fallback links if Gemini missed directUrl
+      if (!parsed.directUrl && foundLinks.length > 0) {
+        parsed.directUrl = foundLinks[0].url;
+      }
+      if (!parsed.directUrl) parsed.directUrl = targetUrl;
+      if (!parsed.importantLinks || parsed.importantLinks.length === 0) {
+        parsed.importantLinks = foundLinks.slice(0, 5);
+      }
+
+      return parsed;
+    } catch (err) {
+      lastError = err;
     }
-    if (!parsed.directUrl) parsed.directUrl = targetUrl;
-    if (!parsed.importantLinks || parsed.importantLinks.length === 0) {
-      parsed.importantLinks = foundLinks.slice(0, 5);
-    }
-
-    return parsed;
-  } catch (err) {
-    console.warn(`[Gemini Error for ${slug}]: ${err.message}. Using Cheerio fallback...`);
-    return extractWithCheerioFallback(scraped);
   }
+
+  console.warn(`[Gemini Error for ${slug}]: ${lastError?.message}. Using Cheerio fallback...`);
+  return extractWithCheerioFallback(scraped);
 }
 
 // 7. Generate Markdown Content
@@ -663,7 +670,7 @@ async function main() {
   console.log('🚀 Starting Sarkari Post Auto-Sync & Publishing');
   console.log(`⏰ Time: ${new Date().toISOString()}`);
   console.log(`⚙️ Mode: ${isDryRun ? 'DRY-RUN (No file writes)' : 'LIVE'}`);
-  console.log(`🔑 Gemini AI: ${genAI ? 'ENABLED (gemini-1.5-flash)' : 'DISABLED (Using Cheerio Fallback)'}`);
+  console.log(`🔑 Gemini AI: ${genAI ? 'ENABLED (gemini-2.5-flash)' : 'DISABLED (Using Cheerio Fallback)'}`);
   console.log(`📦 Max Batch Limit: ${BATCH_LIMIT}`);
   console.log('==================================================\n');
 
