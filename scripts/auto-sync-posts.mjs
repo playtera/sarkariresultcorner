@@ -51,13 +51,29 @@ const genAI = (GEMINI_API_KEY && GEMINI_API_KEY.length > 20) ? new GoogleGenerat
 // Helper: Infer Category from slug/title
 function inferCategory(str) {
   const s = (str || '').toLowerCase();
-  if (s.includes('result') || s.includes('merit') || s.includes('cutoff') || s.includes('score-card')) {
+  if (s.includes('result') || s.includes('merit') || s.includes('cutoff') || s.includes('score-card') || s.includes('marks')) {
     return 'result';
   }
-  if (s.includes('admit') || s.includes('hall-ticket') || s.includes('call-letter') || s.includes('exam-city')) {
+  if (
+    s.includes('admit') ||
+    s.includes('hall-ticket') ||
+    s.includes('hall ticket') ||
+    s.includes('call-letter') ||
+    s.includes('call letter') ||
+    s.includes('exam-city') ||
+    s.includes('exam city') ||
+    s.includes('exam-date') ||
+    s.includes('exam date') ||
+    s.includes('mains exam') ||
+    s.includes('pre exam') ||
+    s.includes('exam schedule') ||
+    s.includes('intimation') ||
+    s.includes('pet-pst') ||
+    s.includes('pet/pst')
+  ) {
     return 'admit-card';
   }
-  if (s.includes('answer-key') || s.includes('key') || s.includes('objection')) {
+  if (s.includes('answer-key') || s.includes('answer key') || s.includes('key') || s.includes('objection')) {
     return 'answer-key';
   }
   if (s.includes('syllabus') || s.includes('pattern')) {

@@ -9,7 +9,18 @@ function inferCategoryFromSlug(slug) {
   if (s.includes('result') || s.includes('merit') || s.includes('cutoff') || s.includes('marks')) {
     return 'result';
   }
-  if (s.includes('admit') || s.includes('hall-ticket') || s.includes('city') || s.includes('call-letter')) {
+  if (
+    s.includes('admit') ||
+    s.includes('hall-ticket') ||
+    s.includes('city') ||
+    s.includes('call-letter') ||
+    s.includes('exam-date') ||
+    s.includes('exam date') ||
+    s.includes('mains exam') ||
+    s.includes('exam schedule') ||
+    s.includes('pet-pst') ||
+    s.includes('intimation')
+  ) {
     return 'admit-card';
   }
   if (s.includes('answer-key') || s.includes('key') || s.includes('objection')) {

@@ -1,6 +1,6 @@
 ---
 title: "Delhi High Court JJA Stage-II Mains Exam Date 2026"
-category: "job"
+category: "admit-card"
 slug: "delhi-high-court-jja-stage-ii-mains-exam-date-2026"
 sourceSlug: "delhi-high-court-jja-2026"
 date: "2026-09-08"
