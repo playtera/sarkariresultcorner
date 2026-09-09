@@ -48,14 +48,12 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
     const parseUrlIdentifier = () => {
       if (typeof window === 'undefined') return;
 
-      // Check Hash first (#ssc-chsl)
       const hash = window.location.hash.replace(/^#/, '').trim();
       if (hash) {
         setSelectedSlug(hash);
         return;
       }
 
-      // Check Query Params (?slug=... or ?post=...)
       if (window.location.search) {
         const params = new URLSearchParams(window.location.search);
         const querySlug = params.get('slug') || params.get('post');
@@ -94,112 +92,121 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
     }) || null;
   }, [selectedSlug, allPosts]);
 
-  // 3. Safe Field Parsers (Prevents React crashes when fields are objects)
-  const displayAge = useMemo(() => {
-    if (!activePost) return '';
+  // 3. Safe Field Parsers
+  const displayAgeMin = useMemo(() => {
+    if (!activePost) return '18 Years';
+    if (activePost.ageLimit?.min) return `${activePost.ageLimit.min} Years`;
+    if (activePost.age?.min) return `${activePost.age.min} Years`;
+    if (activePost.minAge) return `${activePost.minAge} Years`;
     if (typeof activePost.ageLimit === 'string') return activePost.ageLimit;
-    if (activePost.ageLimit && typeof activePost.ageLimit === 'object') {
-      if (activePost.ageLimit.rawText) return String(activePost.ageLimit.rawText);
-      if (activePost.ageLimit.min && activePost.ageLimit.max) {
-        return `${activePost.ageLimit.min}-${activePost.ageLimit.max} Years`;
-      }
-    }
-    if (activePost.minAge && activePost.maxAge) {
-      return `${activePost.minAge}-${activePost.maxAge} Years`;
-    }
+    return '18 Years';
+  }, [activePost]);
+
+  const displayAgeMax = useMemo(() => {
+    if (!activePost) return 'As per rules';
+    if (activePost.ageLimit?.max) return `${activePost.ageLimit.max} Years`;
+    if (activePost.age?.max) return `${activePost.age.max} Years`;
+    if (activePost.maxAge) return `${activePost.maxAge} Years`;
     return 'As per rules';
   }, [activePost]);
 
-  const displayVacancies = useMemo(() => {
-    if (!activePost) return '';
-    const val = activePost.totalVacancies || activePost.totalPosts;
-    if (typeof val === 'string' || typeof val === 'number') return String(val);
-    if (val && typeof val === 'object') return String(val.rawText || val.total || '');
-    return '';
+  const displayAgeRelaxation = useMemo(() => {
+    if (!activePost) return 'Extra as per Govt Norms';
+    if (activePost.ageLimit?.relaxation) return activePost.ageLimit.relaxation;
+    if (activePost.age?.relaxation) return activePost.age.relaxation;
+    if (activePost.ageRelaxation) return activePost.ageRelaxation;
+    return 'Extra as per Recruitment Rules';
   }, [activePost]);
 
-  const displayLastDate = useMemo(() => {
+  const displayAgeAsOn = useMemo(() => {
     if (!activePost) return '';
-    const d = activePost.lastDate || activePost.endDate;
-    if (typeof d === 'string') return d;
-    if (d && typeof d === 'object') return String(d.rawText || '');
-    return 'Check Notification';
+    return activePost.ageLimit?.asOn || activePost.age?.asOn || activePost.ageAsOn || activePost.asOn || '';
+  }, [activePost]);
+
+  const displayTotalVacancies = useMemo(() => {
+    if (!activePost) return '';
+    const v = activePost.totalPosts || activePost.totalVacancies;
+    if (typeof v === 'string' || typeof v === 'number') return `${v} Posts`;
+    if (v && typeof v === 'object') return v.rawText || v.total || '';
+    return 'Refer Notification';
   }, [activePost]);
 
   const displayFeeGeneral = useMemo(() => {
-    if (!activePost) return 'Check Notification';
-    if (activePost.feeGeneral && typeof activePost.feeGeneral === 'string') return activePost.feeGeneral;
+    if (!activePost) return 'Refer Notification';
     if (activePost.fees?.general) return String(activePost.fees.general);
+    if (activePost.feeGeneral) return String(activePost.feeGeneral);
     if (activePost.fees?.rawText) return String(activePost.fees.rawText);
-    return 'Check Notification';
+    return 'Refer Notification';
   }, [activePost]);
 
   const displayFeeReserved = useMemo(() => {
-    if (!activePost) return 'Check Notification';
-    if (activePost.feeReserved && typeof activePost.feeReserved === 'string') return activePost.feeReserved;
+    if (!activePost) return 'Exempted / ₹ 0';
     if (activePost.fees?.sc_st) return String(activePost.fees.sc_st);
+    if (activePost.feeScSt) return String(activePost.feeScSt);
     if (activePost.fees?.reserved) return String(activePost.fees.reserved);
-    return 'Check Notification';
+    return 'Exempted / ₹ 0';
   }, [activePost]);
 
   const displayPaymentMode = useMemo(() => {
-    if (!activePost) return 'Online Payment (Debit/Credit, UPI, Net Banking)';
-    if (activePost.paymentMode && typeof activePost.paymentMode === 'string') return activePost.paymentMode;
+    if (!activePost) return 'Online Payment (Debit/Credit, Net Banking, UPI)';
     if (activePost.fees?.paymentMode) return String(activePost.fees.paymentMode);
-    return 'Online Payment (Debit/Credit, UPI, Net Banking)';
+    if (activePost.paymentMode) return String(activePost.paymentMode);
+    return 'Online Payment (Debit/Credit, Net Banking, UPI)';
   }, [activePost]);
 
   const vacanciesList = useMemo(() => {
     if (!activePost) return [];
-    if (Array.isArray(activePost.vacancyTable)) return activePost.vacancyTable;
     if (Array.isArray(activePost.vacancies)) return activePost.vacancies;
+    if (Array.isArray(activePost.vacancyTable)) return activePost.vacancyTable;
     return [];
   }, [activePost]);
 
-  // 4. Safe Links Parser
+  // 4. Compiled Official Links (Displayed prominently at the bottom of the card)
   const compiledLinks = useMemo(() => {
     if (!activePost) return [];
     const list = [];
     const seenUrls = new Set();
 
-    const addLink = (label, url, isPrimary = false) => {
+    const addLink = (label, url, isPrimary = false, isPdf = false, isPortal = false) => {
       if (url && typeof url === 'string' && url.trim().startsWith('http') && !seenUrls.has(url.trim())) {
         seenUrls.add(url.trim());
-        list.push({ label, url: url.trim(), isPrimary });
+        list.push({ label, url: url.trim(), isPrimary, isPdf, isPortal });
       }
     };
 
-    // Primary Action Link
+    // Primary Apply / Result / Admit Link
     if (activePost.directUrl) {
       const isResult = activePost.category === 'result';
       const isAdmit = activePost.category === 'admit-card';
-      let label = 'Apply Online / Official Portal Link';
-      if (isResult) label = 'Check Result / Download Scorecard';
+      let label = 'Apply Online / Candidate Portal';
+      if (isResult) label = 'Download Result / Merit List';
       else if (isAdmit) label = 'Download Admit Card / Hall Ticket';
-      addLink(label, activePost.directUrl, true);
+      addLink(label, activePost.directUrl, true, false, false);
     }
 
-    // Important Links
+    // Important Links Array
     const rawLinks = Array.isArray(activePost.importantLinks)
       ? activePost.importantLinks
       : (Array.isArray(activePost.links) ? activePost.links : []);
 
     rawLinks.forEach(l => {
       if (typeof l === 'object' && l !== null) {
-        addLink(l.label || l.title || 'Official Link', l.url, false);
+        const isPdf = Boolean(l.isPdf || (l.url && l.url.toLowerCase().endsWith('.pdf')));
+        addLink(l.label || l.title || 'Official Link', l.url, false, isPdf, false);
       } else if (typeof l === 'string') {
-        addLink('Official Link', l, false);
+        const isPdf = l.toLowerCase().endsWith('.pdf');
+        addLink('Official Link', l, false, isPdf, false);
       }
     });
 
-    // Notification URL
+    // Notification PDF
     if (activePost.notificationUrl) {
-      addLink('Download Notification PDF', activePost.notificationUrl, false);
+      addLink('Download Official Notification PDF', activePost.notificationUrl, false, true, false);
     }
 
     // Official Website
     if (activePost.officialWebsite) {
-      addLink('Official Organization Website', activePost.officialWebsite, false);
+      addLink('Official Organization Portal', activePost.officialWebsite, false, false, true);
     }
 
     return list;
@@ -227,7 +234,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
   };
 
   const shareToWhatsApp = (title, url) => {
-    const shareText = encodeURIComponent(`*${title}*\nOfficial details aur direct apply link:\n${url}`);
+    const shareText = encodeURIComponent(`*${title}*\nCheck official details & apply online:\n${url}`);
     window.open(`https://api.whatsapp.com/send?text=${shareText}`, '_blank');
   };
 
@@ -252,15 +259,6 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
   const toggleFaq = (index) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
-
-  const categoryColor = {
-    'job': 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
-    'admit-card': 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
-    'result': 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
-    'answer-key': 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
-    'syllabus': 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20',
-    'admission': 'bg-pink-500/10 text-pink-600 dark:text-pink-400 border-pink-500/20',
-  }[activePost?.category] || 'bg-primary/10 text-primary border-primary/20';
 
   const faqItems = [
     {
@@ -293,200 +291,381 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Header />
 
-      <main className="flex-grow container mx-auto px-4 py-6 max-w-5xl flex flex-col gap-8">
+      <main className="flex-grow container mx-auto px-4 py-8 max-w-4xl flex flex-col gap-6">
 
         {/* ========================================================================= */}
-        {/* SECTION 1: DYNAMIC TOP JOB CARD (If activePost is present via #slug)      */}
+        {/* TOP CONTROLS & BREADCRUMB */}
+        {/* ========================================================================= */}
+        <div className="flex items-center justify-between gap-3 text-xs text-foreground-soft font-semibold pb-2 border-b border-border/60">
+          {activePost ? (
+            <button
+              onClick={clearSelection}
+              className="flex items-center gap-1.5 hover:text-primary transition-colors py-1 px-2.5 rounded-lg border border-border/70 bg-card hover:border-primary text-foreground"
+            >
+              <ArrowLeft size={14} /> Back to Application Handbook
+            </button>
+          ) : (
+            <Link
+              href="/"
+              className="flex items-center gap-1.5 hover:text-primary transition-colors py-1 px-2.5 rounded-lg border border-border/70 bg-card hover:border-primary text-foreground"
+            >
+              <ArrowLeft size={14} /> Back to Sarkari Result Home
+            </Link>
+          )}
+
+          <div className="flex items-center gap-2">
+            <span className="bg-primary/10 text-primary px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1.5">
+              <Zap size={12} /> Official Portal Gateway
+            </span>
+          </div>
+        </div>
+
+        {/* ========================================================================= */}
+        {/* SECTION 1: BELOVED BOX DESIGN (When activePost is present via #slug)      */}
         {/* ========================================================================= */}
         {activePost ? (
-          <div className="bg-card border-2 border-primary/30 rounded-2xl p-5 md:p-8 shadow-xl relative overflow-hidden transition-all animate-in fade-in duration-300">
-            {/* Top Accent Bar */}
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary via-emerald-500 to-amber-500" />
+          <div className="flex flex-col gap-6 animate-in fade-in duration-300">
 
-            {/* Close / Return button */}
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <span className={`px-3 py-1 text-xs font-bold uppercase rounded-full border ${categoryColor}`}>
-                {activePost.category || 'Recruitment'} Update
-              </span>
-              <button
-                onClick={clearSelection}
-                className="text-xs text-foreground-soft hover:text-foreground flex items-center gap-1 bg-surface-elevated px-2.5 py-1 rounded-md border border-border hover:border-primary transition-all"
-                title="Browse Full Application Guide"
-              >
-                <ArrowLeft size={13} /> View Full Guide
-              </button>
-            </div>
+            {/* 1. MAIN HERO HEADER BOX */}
+            <div className="bg-card p-6 md:p-8 rounded-3xl border border-border shadow-md flex flex-col gap-5 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
-            {/* Post Title */}
-            <h1 className="text-xl md:text-2xl font-black text-foreground mb-3 leading-snug">
-              {activePost.title}
-            </h1>
+              {/* Tag Row */}
+              <div className="flex items-center gap-2 flex-wrap">
+                {activePost.department && (
+                  <span className="bg-card-light text-foreground font-semibold text-xs px-3 py-1 rounded-xl border border-border flex items-center gap-1.5">
+                    <Building2 size={13} className="text-primary" /> {activePost.department}
+                  </span>
+                )}
 
-            {/* Quick Metrics Strip */}
-            <div className="flex flex-wrap items-center gap-3 text-xs text-foreground-soft mb-6 pb-4 border-b border-border">
-              {displayVacancies && (
-                <span className="flex items-center gap-1 font-semibold text-foreground">
-                  <UserCheck size={14} className="text-primary" /> {displayVacancies} Posts
+                <span className="bg-primary/15 text-primary text-[10px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider">
+                  {activePost.category || 'Recruitment'}
                 </span>
-              )}
-              {displayAge && (
-                <span className="flex items-center gap-1 font-semibold text-foreground">
-                  <Clock size={14} className="text-amber-500" /> Age: {displayAge}
-                </span>
-              )}
-              {displayLastDate && (
-                <span className="flex items-center gap-1 font-semibold text-rose-500">
-                  <Calendar size={14} /> Last Date: {displayLastDate}
-                </span>
-              )}
-            </div>
 
-            {/* PRIMARY ACTION BUTTONS (Direct Verified Links) */}
-            <div className="bg-surface-elevated rounded-xl p-4 border border-border mb-6">
-              <div className="flex items-center gap-2 mb-3">
-                <ShieldCheck size={18} className="text-emerald-500" />
-                <h3 className="text-sm font-bold text-foreground">
-                  Official Verification & Direct Application Links
-                </h3>
+                <span className="bg-success/15 text-success text-[10px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider flex items-center gap-1">
+                  <ShieldCheck size={12} /> 100% Official
+                </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3">
-                {compiledLinks.length > 0 ? (
-                  compiledLinks.map((link, idx) => {
-                    const isPrimary = link.isPrimary || idx === 0;
-                    return (
-                      <a
-                        key={idx}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`flex-1 flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm transition-all shadow-md active:scale-95 ${
-                          isPrimary
-                            ? 'bg-gradient-to-r from-primary to-emerald-600 hover:from-primary-hover hover:to-emerald-700 text-white shadow-primary/20'
-                            : 'bg-card hover:bg-surface border border-border text-foreground'
-                        }`}
-                      >
-                        {isPrimary ? <Zap size={16} /> : <FileText size={16} />}
-                        <span>{link.label}</span>
-                        <ExternalLink size={14} className="opacity-70" />
-                      </a>
-                    );
-                  })
-                ) : (
-                  <div className="p-3 text-xs text-foreground-soft">
-                    Links are being verified. Check official website below.
+              {/* H1 Title */}
+              <h1 className="text-xl md:text-2xl font-black text-foreground leading-snug">
+                {activePost.title}
+              </h1>
+
+              {/* Short Detail Summary Box */}
+              {activePost.shortDetail && (
+                <div className="bg-primary/5 border border-primary/20 rounded-2xl p-4 text-xs md:text-sm font-medium text-foreground leading-relaxed flex items-start gap-3">
+                  <span className="text-primary text-base">📌</span>
+                  <p className="flex-1">{activePost.shortDetail}</p>
+                </div>
+              )}
+
+              {/* Key Info Stat Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                <div className="bg-card-light/60 p-3 rounded-xl border border-border flex flex-col gap-1">
+                  <span className="text-[10px] font-semibold text-foreground-soft uppercase tracking-wider flex items-center gap-1">
+                    <Calendar size={11} /> Application Begin
+                  </span>
+                  <span className="text-xs font-bold text-foreground truncate">
+                    {activePost.startDate || activePost.applicationBegin || activePost.date || 'Available Now'}
+                  </span>
+                </div>
+
+                <div className="bg-card-light/60 p-3 rounded-xl border border-danger/30 bg-danger/5 flex flex-col gap-1">
+                  <span className="text-[10px] font-bold text-danger uppercase tracking-wider flex items-center gap-1">
+                    <Clock size={11} /> Last Date to Apply
+                  </span>
+                  <span className="text-xs font-black text-danger truncate">
+                    {activePost.lastDate || 'Refer Notification'}
+                  </span>
+                </div>
+
+                <div className="bg-card-light/60 p-3 rounded-xl border border-border flex flex-col gap-1">
+                  <span className="text-[10px] font-semibold text-foreground-soft uppercase tracking-wider flex items-center gap-1">
+                    <GraduationCap size={11} /> Total Vacancies
+                  </span>
+                  <span className="text-xs font-bold text-primary truncate">
+                    {displayTotalVacancies}
+                  </span>
+                </div>
+
+                <div className="bg-card-light/60 p-3 rounded-xl border border-border flex flex-col gap-1">
+                  <span className="text-[10px] font-semibold text-foreground-soft uppercase tracking-wider flex items-center gap-1">
+                    <Radio size={11} /> Official Access
+                  </span>
+                  <span className="text-xs font-bold text-emerald-500 truncate flex items-center gap-1">
+                    <CheckCircle2 size={12} /> Direct Verified
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* 2. DATES & FEES SIDE-BY-SIDE GRID */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+              {/* 📅 Important Dates Card */}
+              <div className="bg-card p-6 rounded-3xl border border-border shadow-sm flex flex-col gap-4">
+                <div className="flex items-center gap-2.5 border-b border-border pb-3">
+                  <div className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
+                    <Calendar size={16} />
                   </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-foreground">Important Dates</h3>
+                    <p className="text-[11px] text-foreground-muted">Online application & exam timeline</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2.5 text-xs">
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-card-light">
+                    <span className="text-foreground-soft font-medium">Online Apply Start</span>
+                    <span className="font-bold text-foreground">{activePost.startDate || activePost.applicationBegin || activePost.date || 'Available Now'}</span>
+                  </div>
+
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-card-light border border-danger/30">
+                    <span className="text-danger font-bold flex items-center gap-1">
+                      <Clock size={12} /> Registration Last Date
+                    </span>
+                    <span className="font-extrabold text-danger">{activePost.lastDate || 'Refer Notification'}</span>
+                  </div>
+
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-card-light">
+                    <span className="text-foreground-soft font-medium">Fee Payment Last Date</span>
+                    <span className="font-bold text-foreground">{activePost.feeLastDate || activePost.lastDate || 'Refer Notification'}</span>
+                  </div>
+
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-card-light">
+                    <span className="text-foreground-soft font-medium">Exam Date</span>
+                    <span className="font-bold text-primary">{activePost.examDate || 'To be announced'}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* 💰 Application Fee Card */}
+              <div className="bg-card p-6 rounded-3xl border border-border shadow-sm flex flex-col gap-4">
+                <div className="flex items-center gap-2.5 border-b border-border pb-3">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold">
+                    <CreditCard size={16} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-foreground">Application Fee</h3>
+                    <p className="text-[11px] text-foreground-muted">Category-wise examination fee</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2.5 text-xs">
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-card-light">
+                    <span className="text-foreground-soft font-medium">General / OBC / EWS</span>
+                    <span className="font-bold text-foreground">{displayFeeGeneral}</span>
+                  </div>
+
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-card-light">
+                    <span className="text-foreground-soft font-medium">SC / ST / PH / Reserved</span>
+                    <span className="font-bold text-emerald-500">{displayFeeReserved}</span>
+                  </div>
+
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-card-light">
+                    <span className="text-foreground-soft font-medium">Payment Mode</span>
+                    <span className="font-semibold text-foreground truncate">{displayPaymentMode}</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            {/* 3. AGE LIMIT CRITERIA CARD */}
+            <div className="bg-card p-6 rounded-3xl border border-border shadow-sm flex flex-col gap-4">
+              <div className="flex items-center gap-2.5 border-b border-border pb-3">
+                <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold">
+                  <UserCheck size={16} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-foreground">Age Limit Criteria</h3>
+                  <p className="text-[11px] text-foreground-muted">
+                    {displayAgeAsOn ? `Calculation as on ${displayAgeAsOn}` : 'As per recruitment board norms'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div className="p-3 rounded-2xl bg-card-light border border-border flex flex-col gap-0.5">
+                  <span className="text-[10px] uppercase font-bold text-foreground-soft tracking-wider">Minimum Age</span>
+                  <span className="text-sm font-extrabold text-foreground">{displayAgeMin}</span>
+                </div>
+
+                <div className="p-3 rounded-2xl bg-card-light border border-border flex flex-col gap-0.5">
+                  <span className="text-[10px] uppercase font-bold text-foreground-soft tracking-wider">Maximum Age</span>
+                  <span className="text-sm font-extrabold text-foreground">{displayAgeMax}</span>
+                </div>
+
+                <div className="p-3 rounded-2xl bg-card-light border border-border flex flex-col gap-0.5">
+                  <span className="text-[10px] uppercase font-bold text-foreground-soft tracking-wider">Age Relaxation</span>
+                  <span className="text-xs font-semibold text-primary truncate">{displayAgeRelaxation}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* 4. VACANCY DETAILS & ELIGIBILITY TABLE */}
+            <div className="bg-card p-6 md:p-8 rounded-3xl border border-border shadow-sm flex flex-col gap-4 overflow-hidden">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border pb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center font-bold">
+                    <GraduationCap size={16} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-foreground">Vacancy Details & Educational Qualification</h3>
+                    <p className="text-[11px] text-foreground-muted">Post-wise vacancy count & minimum educational qualification</p>
+                  </div>
+                </div>
+                {activePost.totalPosts && (
+                  <span className="text-xs font-extrabold text-primary bg-primary/10 px-3 py-1 rounded-full self-start sm:self-auto">
+                    Total: {activePost.totalPosts} Posts
+                  </span>
+                )}
+              </div>
+
+              {vacanciesList.length > 0 ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr className="border-b border-border bg-card-light/60 text-foreground-soft">
+                        <th className="p-3.5 font-bold uppercase tracking-wider text-[10px]">Post Name</th>
+                        <th className="p-3.5 font-bold uppercase tracking-wider text-[10px] text-center">Total Posts</th>
+                        <th className="p-3.5 font-bold uppercase tracking-wider text-[10px]">Educational Qualification & Criteria</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {vacanciesList.map((v, i) => (
+                        <tr key={i} className="hover:bg-card-light/40 transition-colors">
+                          <td className="p-3.5 font-bold text-foreground whitespace-nowrap align-top">
+                            {v.postName || v.name || v.post || '-'}
+                          </td>
+                          <td className="p-3.5 font-black text-primary text-center whitespace-nowrap align-top">
+                            {v.total || v.posts || v.vacancies || '-'}
+                          </td>
+                          <td className="p-3.5 text-foreground-soft leading-relaxed align-top">
+                            {v.eligibility || v.qualification || v.criteria || 'Refer to the official notification for complete details.'}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="p-4 rounded-2xl bg-card-light border border-border flex flex-col gap-2">
+                  <div className="flex items-center gap-2 text-xs font-bold text-foreground">
+                    <BookOpen size={14} className="text-primary" />
+                    <span>Educational Eligibility & Criteria</span>
+                  </div>
+                  <p className="text-xs text-foreground-soft leading-relaxed">
+                    {activePost.shortDetail || 'Please refer to the official advertisement PDF for detailed educational eligibility and age qualifications.'}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* 5. OFFICIAL VERIFIED LINKS SECTION (THE STAR COMPONENT AT THE BOTTOM!) */}
+            <div className="bg-card p-6 md:p-8 rounded-3xl border-2 border-primary/40 shadow-lg flex flex-col gap-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border pb-4">
+                <div>
+                  <h2 className="text-base md:text-lg font-black text-foreground flex items-center gap-2">
+                    <Globe size={18} className="text-primary" />
+                    Official Important Links
+                  </h2>
+                  <p className="text-xs text-foreground-muted mt-0.5">
+                    Directly access the official government portal without any intermediate ad links.
+                  </p>
+                </div>
+                <span className="text-[10px] font-bold bg-success/15 text-success px-2.5 py-1 rounded-full flex items-center gap-1 w-max">
+                  <ShieldCheck size={12} /> Official Verified
+                </span>
+              </div>
+
+              {/* Links List */}
+              <div className="flex flex-col gap-3">
+                {compiledLinks.length === 0 ? (
+                  <div className="p-4 rounded-xl bg-card-light text-center text-xs text-foreground-muted">
+                    Official links are being updated. Check department website shortly.
+                  </div>
+                ) : (
+                  compiledLinks.map((link, idx) => (
+                    <div
+                      key={idx}
+                      className={`p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                        link.isPrimary
+                          ? 'bg-primary/10 border-primary shadow-sm'
+                          : 'bg-card-light border-border hover:border-primary/50'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold flex-shrink-0 ${
+                          link.isPrimary
+                            ? 'bg-primary text-white'
+                            : 'bg-card border border-border text-foreground-soft'
+                        }`}>
+                          {link.isPdf ? <FileText size={16} /> : link.isPortal ? <Globe size={16} /> : <Zap size={16} />}
+                        </div>
+                        <div className="min-w-0">
+                          <h4 className="text-sm font-bold text-foreground truncate">
+                            {link.label}
+                          </h4>
+                          <span className="text-[11px] text-foreground-muted font-mono truncate block max-w-sm">
+                            {link.url}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
+                        <button
+                          onClick={() => copyText(link.url, `link-${idx}`)}
+                          className="p-2 rounded-xl border border-border bg-card hover:bg-card-light text-foreground-soft hover:text-foreground text-xs font-semibold flex items-center gap-1"
+                          title="Copy Link URL"
+                        >
+                          {copiedKey === `link-${idx}` ? <Check size={14} className="text-success" /> : <Copy size={14} />}
+                        </button>
+
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`px-4 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-sm transition-transform active:scale-95 ${
+                            link.isPrimary
+                              ? 'bg-primary text-white hover:opacity-95'
+                              : 'bg-card border border-border text-foreground hover:border-primary'
+                          }`}
+                        >
+                          Open Link <ExternalLink size={13} />
+                        </a>
+                      </div>
+                    </div>
+                  ))
                 )}
               </div>
             </div>
 
-            {/* DETAILS GRID (Dates, Fees, Eligibility) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mb-6">
-              {/* Important Dates */}
-              <div className="bg-surface-elevated rounded-xl p-4 border border-border">
-                <h4 className="font-bold text-foreground mb-2.5 flex items-center gap-1.5 text-xs uppercase tracking-wider text-primary">
-                  <Calendar size={14} /> Important Dates
-                </h4>
-                <div className="space-y-1.5 text-foreground-soft">
-                  <div className="flex justify-between py-1 border-b border-border/50">
-                    <span>Application Begin:</span>
-                    <strong className="text-foreground">{activePost.applicationBegin || activePost.startDate || 'Check Notification'}</strong>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-border/50">
-                    <span>Last Date to Apply:</span>
-                    <strong className="text-rose-500 font-bold">{displayLastDate}</strong>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-border/50">
-                    <span>Fee Payment Last Date:</span>
-                    <strong className="text-foreground">{activePost.feeLastDate || displayLastDate}</strong>
-                  </div>
-                  <div className="flex justify-between py-1">
-                    <span>Exam Date:</span>
-                    <strong className="text-foreground">{activePost.examDate || 'Notify Soon'}</strong>
-                  </div>
-                </div>
-              </div>
-
-              {/* Application Fee */}
-              <div className="bg-surface-elevated rounded-xl p-4 border border-border">
-                <h4 className="font-bold text-foreground mb-2.5 flex items-center gap-1.5 text-xs uppercase tracking-wider text-emerald-500">
-                  <CreditCard size={14} /> Application Fee
-                </h4>
-                <div className="space-y-1.5 text-foreground-soft">
-                  <div className="flex justify-between py-1 border-b border-border/50">
-                    <span>General / OBC / EWS:</span>
-                    <strong className="text-foreground">{displayFeeGeneral}</strong>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-border/50">
-                    <span>SC / ST / PH:</span>
-                    <strong className="text-foreground">{displayFeeReserved}</strong>
-                  </div>
-                  <div className="flex justify-between py-1">
-                    <span>Payment Mode:</span>
-                    <strong className="text-foreground">{displayPaymentMode}</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Vacancy Details Table (If Available) */}
-            {vacanciesList.length > 0 && (
-              <div className="bg-surface-elevated rounded-xl p-4 border border-border mb-6">
-                <h4 className="font-bold text-foreground mb-3 flex items-center gap-1.5 text-xs uppercase tracking-wider text-primary">
-                  <GraduationCap size={15} /> Vacancy Details & Eligibility Criteria
-                </h4>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs border-collapse">
-                    <thead>
-                      <tr className="border-b border-border text-foreground-soft bg-surface">
-                        <th className="p-2.5 font-bold">Post Name</th>
-                        <th className="p-2.5 font-bold">Total Posts</th>
-                        <th className="p-2.5 font-bold">Eligibility & Criteria</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {vacanciesList.map((row, rIdx) => {
-                        const postName = typeof row === 'object' && row !== null ? (row.postName || row.name || row.post || '-') : String(row);
-                        const total = typeof row === 'object' && row !== null ? (row.total || row.posts || row.vacancies || '-') : '-';
-                        const eligibility = typeof row === 'object' && row !== null ? (row.eligibility || row.qualification || row.criteria || '-') : '-';
-                        return (
-                          <tr key={rIdx} className="border-b border-border/50 hover:bg-surface/50">
-                            <td className="p-2.5 font-semibold text-foreground">{postName}</td>
-                            <td className="p-2.5 font-bold text-primary">{total}</td>
-                            <td className="p-2.5 text-foreground-soft">{eligibility}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {/* Social Share & Bottom Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
-              <div className="flex items-center gap-2 text-xs text-foreground-soft font-semibold">
-                <Share2 size={14} /> Share Direct Link:
-              </div>
+            {/* 6. SOCIAL SHARE STRIP */}
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-card rounded-2xl border border-border">
+              <span className="text-xs font-semibold text-foreground-soft flex items-center gap-1.5">
+                <Share2 size={14} /> Share Direct Verified Update:
+              </span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => shareToWhatsApp(activePost.title, typeof window !== 'undefined' ? window.location.href : '')}
-                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+                  className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
                 >
                   WhatsApp
                 </button>
                 <button
                   onClick={() => shareToTelegram(activePost.title, typeof window !== 'undefined' ? window.location.href : '')}
-                  className="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+                  className="px-3.5 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
                 >
                   Telegram
                 </button>
                 <button
-                  onClick={() => copyText(typeof window !== 'undefined' ? window.location.href : '', 'postUrl')}
-                  className="px-3 py-1.5 bg-surface-elevated hover:bg-surface text-foreground border border-border rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all"
+                  onClick={() => copyText(typeof window !== 'undefined' ? window.location.href : '', 'activeUrl')}
+                  className="px-3.5 py-1.5 bg-card-light hover:bg-surface text-foreground border border-border rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all"
                 >
-                  {copiedKey === 'postUrl' ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
-                  {copiedKey === 'postUrl' ? 'Copied!' : 'Copy Link'}
+                  {copiedKey === 'activeUrl' ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
+                  {copiedKey === 'activeUrl' ? 'Copied!' : 'Copy Link'}
                 </button>
               </div>
             </div>
@@ -545,7 +724,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
         {/* ========================================================================= */}
         {/* SECTION 2: 1400+ WORDS COMPREHENSIVE HINGLISH CANDIDATE MASTER GUIDE      */}
         {/* ========================================================================= */}
-        <article className="bg-card border border-border rounded-3xl p-6 md:p-10 shadow-sm space-y-8 text-foreground leading-relaxed">
+        <article className="bg-card border border-border rounded-3xl p-6 md:p-10 shadow-sm space-y-8 text-foreground leading-relaxed mt-4">
 
           {/* Section Header */}
           <div className="border-b border-border pb-5">
@@ -570,19 +749,19 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
               किसी भी सरकारी भर्ती (जैसे SSC, Railway, UPSC, Banking, या State Police) का Online Application Form भरने से पहले यह सुनिश्चित करें कि आपके पास निम्नलिखित मूल दस्तावेज तैयार हैं:
             </p>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <li className="p-3.5 bg-surface-elevated rounded-xl border border-border flex items-start gap-2.5">
+              <li className="p-3.5 bg-card-light rounded-xl border border-border flex items-start gap-2.5">
                 <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                 <span><strong>10th (Matriculation) Certificate:</strong> नाम, पिता का नाम, और Date of Birth इसी के अनुसार भरा जाएगा।</span>
               </li>
-              <li className="p-3.5 bg-surface-elevated rounded-xl border border-border flex items-start gap-2.5">
+              <li className="p-3.5 bg-card-light rounded-xl border border-border flex items-start gap-2.5">
                 <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                 <span><strong>Valid Photo ID (Aadhaar / PAN / Voter ID):</strong> पहचान संख्या और पता बिल्कुल स्पष्ट होना चाहिए।</span>
               </li>
-              <li className="p-3.5 bg-surface-elevated rounded-xl border border-border flex items-start gap-2.5">
+              <li className="p-3.5 bg-card-light rounded-xl border border-border flex items-start gap-2.5">
                 <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                 <span><strong>Active Mobile Number & Email ID:</strong> पूरे भर्ती चक्र (Joining तक) इसे चालू रखना अनिवार्य है।</span>
               </li>
-              <li className="p-3.5 bg-surface-elevated rounded-xl border border-border flex items-start gap-2.5">
+              <li className="p-3.5 bg-card-light rounded-xl border border-border flex items-start gap-2.5">
                 <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                 <span><strong>Category Certificate (OBC-NCL / EWS / SC / ST):</strong> यह वर्तमान Financial Year का होना चाहिए।</span>
               </li>
@@ -598,7 +777,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
             <p className="text-sm text-foreground-soft">
               आजकल अधिकांश बड़े भर्ती आयोग (जैसे <strong>Staff Selection Commission (SSC)</strong>, <strong>UPSC</strong>, <strong>UPPSC</strong>, और <strong>BPSC</strong>) ने OTR प्रणाली अनिवार्य कर दी है। OTR का मुख्य उद्देश्य यह है कि उम्मीदवार को अपनी मूल शैक्षणिक और व्यक्तिगत जानकारी बार-बार न भरनी पड़े।
             </p>
-            <div className="bg-surface-elevated rounded-2xl p-5 border border-border space-y-3 text-xs">
+            <div className="bg-card-light rounded-2xl p-5 border border-border space-y-3 text-xs">
               <div className="font-bold text-foreground text-sm flex items-center gap-1.5">
                 <Zap size={15} className="text-amber-500" /> OTR Registration के 4 मुख्य चरण:
               </div>
@@ -624,7 +803,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
             {/* Specifications Table */}
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border border-border rounded-xl overflow-hidden">
-                <thead className="bg-surface text-foreground font-bold border-b border-border">
+                <thead className="bg-card-light text-foreground font-bold border-b border-border">
                   <tr>
                     <th className="p-3">दस्तावेज (Document)</th>
                     <th className="p-3">स्वीकृत फाइल साइज</th>
@@ -633,19 +812,19 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border text-foreground-soft">
-                  <tr className="hover:bg-surface/40">
+                  <tr className="hover:bg-card-light/40">
                     <td className="p-3 font-semibold text-foreground">Passport Size Photo</td>
                     <td className="p-3 font-bold text-primary">20 KB – 50 KB</td>
                     <td className="p-3">3.5 cm x 4.5 cm (138 x 177 px)</td>
                     <td className="p-3">Light/White Background, दोनों कान साफ दिखें, चश्मा/टोपी वर्जित।</td>
                   </tr>
-                  <tr className="hover:bg-surface/40">
+                  <tr className="hover:bg-card-light/40">
                     <td className="p-3 font-semibold text-foreground">Candidate Signature</td>
                     <td className="p-3 font-bold text-emerald-500">10 KB – 20 KB</td>
                     <td className="p-3">4.0 cm x 2.0 cm (140 x 60 px)</td>
                     <td className="p-3">सफेद कागज पर काले/नीले पेन से, Capital Letters में न करें।</td>
                   </tr>
-                  <tr className="hover:bg-surface/40">
+                  <tr className="hover:bg-card-light/40">
                     <td className="p-3 font-semibold text-foreground">Thumb / Certificates</td>
                     <td className="p-3 font-bold text-purple-500">50 KB – 100 KB (PDF)</td>
                     <td className="p-3">Standard A4 Scan (100–200 DPI)</td>
@@ -674,7 +853,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
               फॉर्म भरते समय जब सर्वर पर अधिक लोड होता है, तो अक्सर UPI या Net Banking के माध्यम से पैसे कट जाते हैं परंतु फॉर्म में "Fee Not Received / Pending" प्रदर्शित होता है।
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 bg-surface-elevated rounded-xl border border-border space-y-2">
+              <div className="p-4 bg-card-light rounded-xl border border-border space-y-2">
                 <div className="font-bold text-foreground flex items-center gap-1.5 text-sm text-rose-500">
                   <AlertCircle size={15} /> क्या न करें (Avoid):
                 </div>
@@ -683,7 +862,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
                 </p>
               </div>
 
-              <div className="p-4 bg-surface-elevated rounded-xl border border-border space-y-2">
+              <div className="p-4 bg-card-light rounded-xl border border-border space-y-2">
                 <div className="font-bold text-foreground flex items-center gap-1.5 text-sm text-emerald-500">
                   <CheckCircle2 size={15} /> सही कदम (24-Hour Rule):
                 </div>
@@ -703,7 +882,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
             <p className="text-sm text-foreground-soft">
               यदि फॉर्म सबमिट करते समय कोई गलती हो गई हो (जैसे परीक्षा केंद्र का चुनाव या रोल नंबर में त्रुटि), तो घबराने की आवश्यकता नहीं है:
             </p>
-            <div className="bg-surface-elevated rounded-2xl p-5 border border-border text-xs space-y-2.5 text-foreground-soft">
+            <div className="bg-card-light rounded-2xl p-5 border border-border text-xs space-y-2.5 text-foreground-soft">
               <p>
                 <strong>Correction Window Timeline:</strong> अधिकांश आयोग रजिस्ट्रेशन विंडो बंद होने के 2 से 4 दिन बाद <strong>Form Correction Window</strong> खोलते हैं (जो सामान्यतः 2 से 5 दिन तक खुली रहती है)।
               </p>
@@ -732,7 +911,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
                 'पासवर्ड ऐसा बनाएं जो आपको याद रहे (जैसे Name@123) और उसे डायरी में नोट कर लें।',
                 'Final Submit करने से पहले Preview पेज का प्रत्येक कॉलम 2 बार ध्यानपूर्वक जांचें।'
               ].map((rule, rIndex) => (
-                <div key={rIndex} className="p-3 bg-surface-elevated rounded-xl border border-border flex items-start gap-2.5">
+                <div key={rIndex} className="p-3 bg-card-light rounded-xl border border-border flex items-start gap-2.5">
                   <span className="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold flex items-center justify-center shrink-0 text-[10px]">
                     {rIndex + 1}
                   </span>
@@ -757,7 +936,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
                 return (
                   <div
                     key={idx}
-                    className="border border-border rounded-xl overflow-hidden bg-surface-elevated transition-all"
+                    className="border border-border rounded-xl overflow-hidden bg-card-light transition-all"
                   >
                     <button
                       onClick={() => toggleFaq(idx)}
