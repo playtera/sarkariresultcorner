@@ -106,50 +106,50 @@ export default function ApplyOnlinePage() {
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'क्या 10th की Marksheet और Aadhaar Card में नाम अलग होने पर Form Reject हो जाएगा?',
+            name: 'क्या 10th की Marksheet और ID Proof में नाम अलग होने पर Form Reject हो सकता है?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'हाँ, अगर आपके 10th Certificate और Aadhaar Card में नाम, पिता का नाम या Date of Birth में Spelling की गलती है, तो Document Verification (DV) के समय समस्या हो सकती है। Form भरते समय हमेशा 10th Marksheet के अनुसार ही Exact नाम भरें और Aadhaar को समय रहते अपडेट कराएं।',
+              text: 'हाँ, यदि आपके 10th Certificate और Photo ID Proof (Aadhaar, PAN आदि) में नाम, पिता का नाम या जन्मतिथि में अंतर है, तो Document Verification (DV) के समय उम्मीदवारी निरस्त हो सकती है। हमेशा 10th Marksheet के अनुसार ही सटीक विवरण दर्ज करें और त्रुटि होने पर पहचान पत्र को अपडेट कराएं।',
             },
           },
           {
             '@type': 'Question',
-            name: 'Payment कटने के बाद भी Form पर "Pending" या "Incomplete" दिखे तो क्या करें?',
+            name: 'Bank से पैसे कटने के बाद भी Portal पर Status "Pending" या "Incomplete" दिखे तो क्या करें?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'बैंक से पैसा कटते ही सर्वर पर अपडेट होने में 24 से 48 घंटे का समय लग सकता है। तुरंत दोबारा Payment न करें। अपने Recruitment Portal पर जाकर "Double Verification of Payment" या "Check Transaction Status" बटन पर क्लिक करें।',
+              text: 'सर्वर और बैंकिंग गेटवे के बीच टाइम-लैग हो सकता है। तुरंत दोबारा पेमेंट करने के बजाय आयोग के पोर्टल पर उपलब्ध "Double Verification of Payment" या "Verify Transaction Status" विकल्प का उपयोग करें और बैंक स्टेटमेंट जांचें।',
             },
           },
           {
             '@type': 'Question',
-            name: 'One-Time Registration (OTR) क्या होता है और इसमें गलतियां कैसे सुधारें?',
+            name: 'One-Time Registration (OTR) क्या होता है और क्या यह सभी फॉर्म्स में जरूरी है?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'OTR (One-Time Registration) एक केंद्रीय डिजिटल प्रोफाइल सिस्टम है जो SSC, UPSC, UPPSC और BPSC जैसे भर्ती आयोगों द्वारा उपयोग किया जाता है। गलतियां सुधारने के लिए "Edit OTR / Modify Profile" सुविधा का उपयोग करें।',
+              text: 'One-Time Registration (OTR) एक केंद्रीकृत प्रोफाइल प्रणाली है जो कुछ प्रमुख भर्ती आयोगों (जैसे SSC, UPSC, राज्य लोक सेवा आयोगों) द्वारा उपयोग की जाती है। यह सभी परीक्षाओं के लिए अनिवार्य नहीं है, बल्कि केवल उन आयोगों के लिए है जिन्होंने इसे लागू किया है।',
             },
           },
           {
             '@type': 'Question',
-            name: 'Photo और Signature का Size मोबाइल से 20KB से 50KB के बीच कैसे सेट करें?',
+            name: 'Photo और Signature का Size और Format कैसे निर्धारित करें?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'सरकारी फॉर्म्स में फोटो 20KB–50KB और सिग्नेचर 10KB–20KB (JPEG/JPG फॉर्मेट) में मांगा जाता है। फोटो का बैकग्राउंड हल्का (Light/White) रखें, दोनों कान स्पष्ट दिखने चाहिए और सिग्नेचर सादे सफेद कागज पर नीले या काले पेन से करें।',
+              text: 'फोटो और सिग्नेचर का सटीक साइज, पिक्सेल डाइमेंशन और फॉर्मेट (जैसे JPG या लाइव वेबकैम सेल्फी) प्रत्येक भर्ती की आधिकारिक अधिसूचना (Notification) के अनुसार अलग-अलग हो सकता है। हमेशा भर्ती के आधिकारिक विज्ञापन के निर्देशों का पालन करें।',
             },
           },
           {
             '@type': 'Question',
-            name: 'OBC-NCL और EWS Certificate किस Financial Year का मान्य माना जाता है?',
+            name: 'OBC-NCL, EWS या Category Certificate किस तारीख और वर्ष का मान्य माना जाता है?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'OBC Non-Creamy Layer (NCL) और EWS सर्टिफिकेट वर्तमान वित्तीय वर्ष (Financial Year) का होना चाहिए और संबंधित भर्ती नोटिफिकेशन की "Crucial Date" (आवेदन की अंतिम तिथि) से पहले का जारी होना चाहिए।',
+              text: 'आरक्षण प्रमाण पत्रों की वैधता अवधि और क्रूशियल डेट (Crucial Date) भर्ती अधिसूचना में स्पष्ट दी होती है। केंद्र व राज्य सरकारों की भर्तियों के लिए वित्तीय वर्ष और सक्षम प्राधिकारी के नियम भिन्न होते हैं, अतः अधिसूचना की कटऑफ तारीख अवश्य जांचें।',
             },
           },
           {
             '@type': 'Question',
-            name: 'Admit Card पर फोटो या सिग्नेचर गायब होने पर परीक्षा केंद्र में क्या ले जाना अनिवार्य है?',
+            name: 'क्या हर भर्ती में Form Submit होने के बाद Correction Window की सुविधा मिलती है?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: '2 नवीनतम पासपोर्ट साइज फोटो (वही जो फॉर्म में अपलोड की थी), ओरिजिनल फोटो पहचान पत्र (Aadhaar/PAN), और पहचान पत्र की फोटोकॉपी लेकर परीक्षा केंद्र पर रिपोर्टिंग टाइम से 45 मिनट पहले पहुंचें और Undertaking Form भरें।',
+              text: 'नहीं, करेक्शन विंडो सभी भर्तियों में उपलब्ध नहीं होती। कुछ आयोग सीमित दिनों के लिए संशोधन का अवसर देते हैं (जिसमें निर्धारित शुल्क लग सकता है), जबकि कई आयोगों में अंतिम सबमिशन के बाद किसी भी बदलाव की अनुमति नहीं होती।',
             },
           },
         ],
