@@ -94,7 +94,118 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
     }) || null;
   }, [selectedSlug, allPosts]);
 
-  // 3. Filtered short posts list for quick switcher
+  // 3. Safe Field Parsers (Prevents React crashes when fields are objects)
+  const displayAge = useMemo(() => {
+    if (!activePost) return '';
+    if (typeof activePost.ageLimit === 'string') return activePost.ageLimit;
+    if (activePost.ageLimit && typeof activePost.ageLimit === 'object') {
+      if (activePost.ageLimit.rawText) return String(activePost.ageLimit.rawText);
+      if (activePost.ageLimit.min && activePost.ageLimit.max) {
+        return `${activePost.ageLimit.min}-${activePost.ageLimit.max} Years`;
+      }
+    }
+    if (activePost.minAge && activePost.maxAge) {
+      return `${activePost.minAge}-${activePost.maxAge} Years`;
+    }
+    return 'As per rules';
+  }, [activePost]);
+
+  const displayVacancies = useMemo(() => {
+    if (!activePost) return '';
+    const val = activePost.totalVacancies || activePost.totalPosts;
+    if (typeof val === 'string' || typeof val === 'number') return String(val);
+    if (val && typeof val === 'object') return String(val.rawText || val.total || '');
+    return '';
+  }, [activePost]);
+
+  const displayLastDate = useMemo(() => {
+    if (!activePost) return '';
+    const d = activePost.lastDate || activePost.endDate;
+    if (typeof d === 'string') return d;
+    if (d && typeof d === 'object') return String(d.rawText || '');
+    return 'Check Notification';
+  }, [activePost]);
+
+  const displayFeeGeneral = useMemo(() => {
+    if (!activePost) return 'Check Notification';
+    if (activePost.feeGeneral && typeof activePost.feeGeneral === 'string') return activePost.feeGeneral;
+    if (activePost.fees?.general) return String(activePost.fees.general);
+    if (activePost.fees?.rawText) return String(activePost.fees.rawText);
+    return 'Check Notification';
+  }, [activePost]);
+
+  const displayFeeReserved = useMemo(() => {
+    if (!activePost) return 'Check Notification';
+    if (activePost.feeReserved && typeof activePost.feeReserved === 'string') return activePost.feeReserved;
+    if (activePost.fees?.sc_st) return String(activePost.fees.sc_st);
+    if (activePost.fees?.reserved) return String(activePost.fees.reserved);
+    return 'Check Notification';
+  }, [activePost]);
+
+  const displayPaymentMode = useMemo(() => {
+    if (!activePost) return 'Online Payment (Debit/Credit, UPI, Net Banking)';
+    if (activePost.paymentMode && typeof activePost.paymentMode === 'string') return activePost.paymentMode;
+    if (activePost.fees?.paymentMode) return String(activePost.fees.paymentMode);
+    return 'Online Payment (Debit/Credit, UPI, Net Banking)';
+  }, [activePost]);
+
+  const vacanciesList = useMemo(() => {
+    if (!activePost) return [];
+    if (Array.isArray(activePost.vacancyTable)) return activePost.vacancyTable;
+    if (Array.isArray(activePost.vacancies)) return activePost.vacancies;
+    return [];
+  }, [activePost]);
+
+  // 4. Safe Links Parser
+  const compiledLinks = useMemo(() => {
+    if (!activePost) return [];
+    const list = [];
+    const seenUrls = new Set();
+
+    const addLink = (label, url, isPrimary = false) => {
+      if (url && typeof url === 'string' && url.trim().startsWith('http') && !seenUrls.has(url.trim())) {
+        seenUrls.add(url.trim());
+        list.push({ label, url: url.trim(), isPrimary });
+      }
+    };
+
+    // Primary Action Link
+    if (activePost.directUrl) {
+      const isResult = activePost.category === 'result';
+      const isAdmit = activePost.category === 'admit-card';
+      let label = 'Apply Online / Official Portal Link';
+      if (isResult) label = 'Check Result / Download Scorecard';
+      else if (isAdmit) label = 'Download Admit Card / Hall Ticket';
+      addLink(label, activePost.directUrl, true);
+    }
+
+    // Important Links
+    const rawLinks = Array.isArray(activePost.importantLinks)
+      ? activePost.importantLinks
+      : (Array.isArray(activePost.links) ? activePost.links : []);
+
+    rawLinks.forEach(l => {
+      if (typeof l === 'object' && l !== null) {
+        addLink(l.label || l.title || 'Official Link', l.url, false);
+      } else if (typeof l === 'string') {
+        addLink('Official Link', l, false);
+      }
+    });
+
+    // Notification URL
+    if (activePost.notificationUrl) {
+      addLink('Download Notification PDF', activePost.notificationUrl, false);
+    }
+
+    // Official Website
+    if (activePost.officialWebsite) {
+      addLink('Official Organization Website', activePost.officialWebsite, false);
+    }
+
+    return list;
+  }, [activePost]);
+
+  // 5. Filtered short posts list for quick switcher
   const filteredPosts = useMemo(() => {
     const q = searchFilter.toLowerCase().trim();
     if (!q) return allPosts.slice(0, 12);
@@ -106,7 +217,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
     );
   }, [allPosts, searchFilter]);
 
-  // 4. Copy to Clipboard
+  // 6. Helpers
   const copyText = async (text, key) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -115,7 +226,6 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
     } catch (e) {}
   };
 
-  // 5. Social Sharing Helpers
   const shareToWhatsApp = (title, url) => {
     const shareText = encodeURIComponent(`*${title}*\nOfficial details aur direct apply link:\n${url}`);
     window.open(`https://api.whatsapp.com/send?text=${shareText}`, '_blank');
@@ -142,52 +252,6 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
   const toggleFaq = (index) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
-
-  // 6. Direct Action Links compilation
-  const compiledLinks = useMemo(() => {
-    if (!activePost) return [];
-    const list = [];
-    const seenUrls = new Set();
-
-    if (activePost.directUrl && !seenUrls.has(activePost.directUrl)) {
-      seenUrls.add(activePost.directUrl);
-      const isResult = activePost.category === 'result';
-      const isAdmit = activePost.category === 'admit-card';
-      let label = 'Apply Online / Official Portal Link';
-      if (isResult) label = 'Check Result / Download Scorecard';
-      else if (isAdmit) label = 'Download Admit Card / Hall Ticket';
-
-      list.push({
-        label,
-        url: activePost.directUrl,
-        isPrimary: true,
-      });
-    }
-
-    if (activePost.links && Array.isArray(activePost.links)) {
-      activePost.links.forEach(l => {
-        if (l.url && !seenUrls.has(l.url)) {
-          seenUrls.add(l.url);
-          list.push({
-            label: l.title || 'Official Link',
-            url: l.url,
-            isPrimary: false,
-          });
-        }
-      });
-    }
-
-    if (activePost.officialWebsite && !seenUrls.has(activePost.officialWebsite)) {
-      seenUrls.add(activePost.officialWebsite);
-      list.push({
-        label: 'Official Organization Website',
-        url: activePost.officialWebsite,
-        isPrimary: false,
-      });
-    }
-
-    return list;
-  }, [activePost]);
 
   const categoryColor = {
     'job': 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
@@ -260,19 +324,19 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
 
             {/* Quick Metrics Strip */}
             <div className="flex flex-wrap items-center gap-3 text-xs text-foreground-soft mb-6 pb-4 border-b border-border">
-              {activePost.totalVacancies && (
+              {displayVacancies && (
                 <span className="flex items-center gap-1 font-semibold text-foreground">
-                  <UserCheck size={14} className="text-primary" /> {activePost.totalVacancies} Posts
+                  <UserCheck size={14} className="text-primary" /> {displayVacancies} Posts
                 </span>
               )}
-              {activePost.ageLimit && (
+              {displayAge && (
                 <span className="flex items-center gap-1 font-semibold text-foreground">
-                  <Clock size={14} className="text-amber-500" /> Age: {activePost.ageLimit}
+                  <Clock size={14} className="text-amber-500" /> Age: {displayAge}
                 </span>
               )}
-              {activePost.lastDate && (
+              {displayLastDate && (
                 <span className="flex items-center gap-1 font-semibold text-rose-500">
-                  <Calendar size={14} /> Last Date: {activePost.lastDate}
+                  <Calendar size={14} /> Last Date: {displayLastDate}
                 </span>
               )}
             </div>
@@ -287,26 +351,32 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3">
-                {compiledLinks.map((link, idx) => {
-                  const isPrimary = link.isPrimary || idx === 0;
-                  return (
-                    <a
-                      key={idx}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`flex-1 flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm transition-all shadow-md active:scale-95 ${
-                        isPrimary
-                          ? 'bg-gradient-to-r from-primary to-emerald-600 hover:from-primary-hover hover:to-emerald-700 text-white shadow-primary/20'
-                          : 'bg-card hover:bg-surface border border-border text-foreground'
-                      }`}
-                    >
-                      {isPrimary ? <Zap size={16} /> : <FileText size={16} />}
-                      <span>{link.label}</span>
-                      <ExternalLink size={14} className="opacity-70" />
-                    </a>
-                  );
-                })}
+                {compiledLinks.length > 0 ? (
+                  compiledLinks.map((link, idx) => {
+                    const isPrimary = link.isPrimary || idx === 0;
+                    return (
+                      <a
+                        key={idx}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`flex-1 flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm transition-all shadow-md active:scale-95 ${
+                          isPrimary
+                            ? 'bg-gradient-to-r from-primary to-emerald-600 hover:from-primary-hover hover:to-emerald-700 text-white shadow-primary/20'
+                            : 'bg-card hover:bg-surface border border-border text-foreground'
+                        }`}
+                      >
+                        {isPrimary ? <Zap size={16} /> : <FileText size={16} />}
+                        <span>{link.label}</span>
+                        <ExternalLink size={14} className="opacity-70" />
+                      </a>
+                    );
+                  })
+                ) : (
+                  <div className="p-3 text-xs text-foreground-soft">
+                    Links are being verified. Check official website below.
+                  </div>
+                )}
               </div>
             </div>
 
@@ -320,15 +390,15 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
                 <div className="space-y-1.5 text-foreground-soft">
                   <div className="flex justify-between py-1 border-b border-border/50">
                     <span>Application Begin:</span>
-                    <strong className="text-foreground">{activePost.applicationBegin || 'Check Notification'}</strong>
+                    <strong className="text-foreground">{activePost.applicationBegin || activePost.startDate || 'Check Notification'}</strong>
                   </div>
                   <div className="flex justify-between py-1 border-b border-border/50">
                     <span>Last Date to Apply:</span>
-                    <strong className="text-rose-500 font-bold">{activePost.lastDate || 'Check Notification'}</strong>
+                    <strong className="text-rose-500 font-bold">{displayLastDate}</strong>
                   </div>
                   <div className="flex justify-between py-1 border-b border-border/50">
                     <span>Fee Payment Last Date:</span>
-                    <strong className="text-foreground">{activePost.feeLastDate || activePost.lastDate || 'As per Schedule'}</strong>
+                    <strong className="text-foreground">{activePost.feeLastDate || displayLastDate}</strong>
                   </div>
                   <div className="flex justify-between py-1">
                     <span>Exam Date:</span>
@@ -345,22 +415,22 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
                 <div className="space-y-1.5 text-foreground-soft">
                   <div className="flex justify-between py-1 border-b border-border/50">
                     <span>General / OBC / EWS:</span>
-                    <strong className="text-foreground">{activePost.feeGeneral || 'Check Notification'}</strong>
+                    <strong className="text-foreground">{displayFeeGeneral}</strong>
                   </div>
                   <div className="flex justify-between py-1 border-b border-border/50">
                     <span>SC / ST / PH:</span>
-                    <strong className="text-foreground">{activePost.feeReserved || 'Check Notification'}</strong>
+                    <strong className="text-foreground">{displayFeeReserved}</strong>
                   </div>
                   <div className="flex justify-between py-1">
                     <span>Payment Mode:</span>
-                    <strong className="text-foreground">{activePost.paymentMode || 'Debit Card / Credit Card / UPI / Net Banking'}</strong>
+                    <strong className="text-foreground">{displayPaymentMode}</strong>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Vacancy Details Table (If Available) */}
-            {activePost.vacancyTable && Array.isArray(activePost.vacancyTable) && activePost.vacancyTable.length > 0 && (
+            {vacanciesList.length > 0 && (
               <div className="bg-surface-elevated rounded-xl p-4 border border-border mb-6">
                 <h4 className="font-bold text-foreground mb-3 flex items-center gap-1.5 text-xs uppercase tracking-wider text-primary">
                   <GraduationCap size={15} /> Vacancy Details & Eligibility Criteria
@@ -375,13 +445,18 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
                       </tr>
                     </thead>
                     <tbody>
-                      {activePost.vacancyTable.map((row, rIdx) => (
-                        <tr key={rIdx} className="border-b border-border/50 hover:bg-surface/50">
-                          <td className="p-2.5 font-semibold text-foreground">{row.postName || '-'}</td>
-                          <td className="p-2.5 font-bold text-primary">{row.total || '-'}</td>
-                          <td className="p-2.5 text-foreground-soft">{row.eligibility || '-'}</td>
-                        </tr>
-                      ))}
+                      {vacanciesList.map((row, rIdx) => {
+                        const postName = typeof row === 'object' && row !== null ? (row.postName || row.name || row.post || '-') : String(row);
+                        const total = typeof row === 'object' && row !== null ? (row.total || row.posts || row.vacancies || '-') : '-';
+                        const eligibility = typeof row === 'object' && row !== null ? (row.eligibility || row.qualification || row.criteria || '-') : '-';
+                        return (
+                          <tr key={rIdx} className="border-b border-border/50 hover:bg-surface/50">
+                            <td className="p-2.5 font-semibold text-foreground">{postName}</td>
+                            <td className="p-2.5 font-bold text-primary">{total}</td>
+                            <td className="p-2.5 text-foreground-soft">{eligibility}</td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -468,20 +543,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
         )}
 
         {/* ========================================================================= */}
-        {/* ADSENSE UNIT 1 PLACEHOLDER (Highest CTR Placement)                       */}
-        {/* ========================================================================= */}
-        <div className="w-full min-h-[90px] bg-surface-elevated/60 border border-dashed border-border rounded-xl flex flex-col items-center justify-center p-4 text-center">
-          <span className="text-[10px] uppercase tracking-widest text-foreground-soft font-bold mb-1">
-            Advertisement
-          </span>
-          <div className="text-xs text-foreground-soft/80">
-            Google AdSense / High-CTR Banner Placement
-          </div>
-        </div>
-
-        {/* ========================================================================= */}
-        {/* SECTION 2: 1200+ WORDS COMPREHENSIVE HINGLISH CANDIDATE MASTER GUIDE      */}
-        {/* (English in English script + Conversational Hindi in Devanagari lipi)     */}
+        {/* SECTION 2: 1400+ WORDS COMPREHENSIVE HINGLISH CANDIDATE MASTER GUIDE      */}
         {/* ========================================================================= */}
         <article className="bg-card border border-border rounded-3xl p-6 md:p-10 shadow-sm space-y-8 text-foreground leading-relaxed">
 
@@ -601,16 +663,6 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
               </div>
             </div>
           </section>
-
-          {/* ADSENSE UNIT 2 PLACEHOLDER */}
-          <div className="w-full min-h-[90px] bg-surface-elevated/60 border border-dashed border-border rounded-xl flex flex-col items-center justify-center p-4 text-center">
-            <span className="text-[10px] uppercase tracking-widest text-foreground-soft font-bold mb-1">
-              Advertisement
-            </span>
-            <div className="text-xs text-foreground-soft/80">
-              In-Content Native Ad Placement
-            </div>
-          </div>
 
           {/* Module 4: Fee Payment & Refund */}
           <section className="space-y-4">
