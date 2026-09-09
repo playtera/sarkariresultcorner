@@ -106,50 +106,50 @@ export default function ApplyOnlinePage() {
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'क्या 10th की Marksheet और ID Proof में नाम अलग होने पर Form Reject हो सकता है?',
+            name: 'क्या 10th Marksheet और ID Proof में Name अलग होने पर Form Reject हो सकता है?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'हाँ, यदि आपके 10th Certificate और Photo ID Proof (Aadhaar, PAN आदि) में नाम, पिता का नाम या जन्मतिथि में अंतर है, तो Document Verification (DV) के समय उम्मीदवारी निरस्त हो सकती है। हमेशा 10th Marksheet के अनुसार ही सटीक विवरण दर्ज करें और त्रुटि होने पर पहचान पत्र को अपडेट कराएं।',
+              text: 'हाँ, अगर आपके 10th (Matriculation) Certificate और Photo ID Proof (Aadhaar Card, PAN Card या Voter ID) में Name, Father Name या Date of Birth में mismatch है, तो Document Verification (DV) के time candidate को reject किया जा सकता है। Form भरते समय हमेशा 10th Marksheet के exact details ही fill करें।',
             },
           },
           {
             '@type': 'Question',
-            name: 'Bank से पैसे कटने के बाद भी Portal पर Status "Pending" या "Incomplete" दिखे तो क्या करें?',
+            name: 'Bank से पैसे कटने के बाद भी Portal पर Status "Pending" दिखे तो क्या करें?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'सर्वर और बैंकिंग गेटवे के बीच टाइम-लैग हो सकता है। तुरंत दोबारा पेमेंट करने के बजाय आयोग के पोर्टल पर उपलब्ध "Double Verification of Payment" या "Verify Transaction Status" विकल्प का उपयोग करें और बैंक स्टेटमेंट जांचें।',
+              text: 'यह server और banking gateway के बीच normal time-lag हो सकता है। तुरंत panic करके duplicate payment न करें। Portal पर login करके "Double Verification of Payment" या "Check Transaction Status" option का use करें और bank statement check करें।',
             },
           },
           {
             '@type': 'Question',
-            name: 'One-Time Registration (OTR) क्या होता है और क्या यह सभी फॉर्म्स में जरूरी है?',
+            name: 'One-Time Registration (OTR) क्या होता है और क्या यह सभी Forms में जरूरी है?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'One-Time Registration (OTR) एक केंद्रीकृत प्रोफाइल प्रणाली है जो कुछ प्रमुख भर्ती आयोगों (जैसे SSC, UPSC, राज्य लोक सेवा आयोगों) द्वारा उपयोग की जाती है। यह सभी परीक्षाओं के लिए अनिवार्य नहीं है, बल्कि केवल उन आयोगों के लिए है जिन्होंने इसे लागू किया है।',
+              text: 'One-Time Registration (OTR) एक centralized candidate profile system है जो कुछ प्रमुख recruitment commissions (जैसे SSC, UPSC, State PSCs) द्वारा use किया जाता है। यह सभी exams के लिए mandatory नहीं है, बल्कि केवल specific boards में ही लागू होता है।',
             },
           },
           {
             '@type': 'Question',
-            name: 'Photo और Signature का Size और Format कैसे निर्धारित करें?',
+            name: 'Photo और Signature का Size और Format कैसे set करें?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'फोटो और सिग्नेचर का सटीक साइज, पिक्सेल डाइमेंशन और फॉर्मेट (जैसे JPG या लाइव वेबकैम सेल्फी) प्रत्येक भर्ती की आधिकारिक अधिसूचना (Notification) के अनुसार अलग-अलग हो सकता है। हमेशा भर्ती के आधिकारिक विज्ञापन के निर्देशों का पालन करें।',
+              text: 'Photo और Signature का exact file size (KB), pixel dimensions और format (JPG/JPEG या Live Webcam capture) हर recruitment board की Official Notification के अनुसार अलग-अलग हो सकता है। हमेशा official notification के guidelines follow करें।',
             },
           },
           {
             '@type': 'Question',
-            name: 'OBC-NCL, EWS या Category Certificate किस तारीख और वर्ष का मान्य माना जाता है?',
+            name: 'OBC-NCL, EWS या Category Certificate किस Financial Year का valid माना जाता है?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'आरक्षण प्रमाण पत्रों की वैधता अवधि और क्रूशियल डेट (Crucial Date) भर्ती अधिसूचना में स्पष्ट दी होती है। केंद्र व राज्य सरकारों की भर्तियों के लिए वित्तीय वर्ष और सक्षम प्राधिकारी के नियम भिन्न होते हैं, अतः अधिसूचना की कटऑफ तारीख अवश्य जांचें।',
+              text: 'Reservation certificates की validity period और Crucial Cut-off Date recruitment notification में clearly mention होती है। Central Government jobs में Central OBC List और current Financial Year का certificate जरूरी होता है।',
             },
           },
           {
             '@type': 'Question',
-            name: 'क्या हर भर्ती में Form Submit होने के बाद Correction Window की सुविधा मिलती है?',
+            name: 'क्या हर Sarkari Job में Form Submit होने के बाद Correction Window मिलती है?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'नहीं, करेक्शन विंडो सभी भर्तियों में उपलब्ध नहीं होती। कुछ आयोग सीमित दिनों के लिए संशोधन का अवसर देते हैं (जिसमें निर्धारित शुल्क लग सकता है), जबकि कई आयोगों में अंतिम सबमिशन के बाद किसी भी बदलाव की अनुमति नहीं होती।',
+              text: 'नहीं, Correction Window हर recruitment में available नहीं होती। कुछ commissions application deadline खत्म होने के बाद 2 से 5 days के लिए Edit/Correction portal open करते हैं, जबकि कई boards में final submit के बाद modification allow नहीं होता।',
             },
           },
         ],
