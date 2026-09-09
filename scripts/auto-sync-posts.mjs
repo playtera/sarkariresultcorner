@@ -21,7 +21,7 @@ const postsDir = path.join(cwd, 'posts');
 const args = process.argv.slice(2);
 const isDryRun = args.includes('--dry-run');
 const limitArgIdx = args.indexOf('--limit');
-const BATCH_LIMIT = limitArgIdx !== -1 && args[limitArgIdx + 1] ? parseInt(args[limitArgIdx + 1], 10) : 35;
+const BATCH_LIMIT = limitArgIdx !== -1 && args[limitArgIdx + 1] ? parseInt(args[limitArgIdx + 1], 10) : 10;
 
 // Load local .env if available
 function loadEnv() {
