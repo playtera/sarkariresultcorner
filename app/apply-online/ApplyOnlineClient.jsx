@@ -167,6 +167,20 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
     return [];
   }, [activePost]);
 
+  const isApplicationExpired = useMemo(() => {
+    if (!activePost) return false;
+    if (activePost.status?.isOutdated) return true;
+    if (activePost.lastDate) {
+      const parsed = new Date(activePost.lastDate);
+      if (!isNaN(parsed.getTime())) {
+        const endOfDay = new Date(parsed);
+        endOfDay.setHours(23, 59, 59, 999);
+        return endOfDay.getTime() < Date.now();
+      }
+    }
+    return false;
+  }, [activePost]);
+
   // 4. Compiled Official Links (Displayed prominently at the bottom of the card)
   const compiledLinks = useMemo(() => {
     if (!activePost) return [];
@@ -184,7 +198,9 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
     if (activePost.directUrl) {
       const isResult = activePost.category === 'result';
       const isAdmit = activePost.category === 'admit-card';
-      let label = 'Apply Online / Candidate Portal';
+      let label = isApplicationExpired
+        ? 'Candidate Portal / Login (Registration Over)'
+        : 'Apply Online / Candidate Portal';
       if (isResult) label = 'Download Result / Merit List';
       else if (isAdmit) label = 'Download Admit Card / Hall Ticket';
       addLink(label, activePost.directUrl, true, false, false);
@@ -216,7 +232,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
     }
 
     return list;
-  }, [activePost]);
+  }, [activePost, isApplicationExpired]);
 
   // 5. Filtered short posts list for quick switcher
   const filteredPosts = useMemo(() => {
@@ -348,9 +364,15 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
                   {activePost.category || 'Recruitment'}
                 </span>
 
-                <span className="bg-success/15 text-success text-[10px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider flex items-center gap-1">
-                  <ShieldCheck size={12} /> 100% Official
-                </span>
+                {isApplicationExpired ? (
+                  <span className="bg-danger/15 text-danger text-[10px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider flex items-center gap-1">
+                    <AlertCircle size={12} /> Registration Closed
+                  </span>
+                ) : (
+                  <span className="bg-success/15 text-success text-[10px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider flex items-center gap-1">
+                    <ShieldCheck size={12} /> 100% Official
+                  </span>
+                )}
               </div>
 
               {/* H1 Title */}
@@ -363,6 +385,17 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
                 <div className="bg-primary/5 border border-primary/20 rounded-2xl p-4 text-xs md:text-sm font-medium text-foreground leading-relaxed flex items-start gap-3">
                   <span className="text-primary text-base">📌</span>
                   <p className="flex-1">{activePost.shortDetail}</p>
+                </div>
+              )}
+
+              {/* Registration Closed Notice Banner */}
+              {isApplicationExpired && (
+                <div className="bg-danger/10 border border-danger/30 rounded-2xl p-4 text-xs font-semibold text-danger flex items-start gap-3 leading-relaxed">
+                  <AlertCircle size={18} className="shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="font-bold text-sm block mb-0.5">Registration Closed (अंतिम तिथि समाप्त)</strong>
+                    इस भर्ती के लिए ऑनलाइन आवेदन की अंतिम तिथि ({activePost.lastDate || 'अंतिम तिथि'}) समाप्त हो चुकी है। Candidate Portal पर अब केवल Application Printout, Login या आगामी Admit Card / Result अपडेट देखे जा सकते हैं।
+                  </div>
                 </div>
               )}
 
@@ -382,7 +415,7 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
                     <Clock size={11} /> Last Date to Apply
                   </span>
                   <span className="text-xs font-black text-danger truncate">
-                    {activePost.lastDate || 'Refer Notification'}
+                    {activePost.lastDate || 'Refer Notification'} {isApplicationExpired ? '(Closed)' : ''}
                   </span>
                 </div>
 
@@ -397,11 +430,17 @@ export default function ApplyOnlineClient({ allPosts = [] }) {
 
                 <div className="bg-card-light/60 p-3 rounded-xl border border-border flex flex-col gap-1">
                   <span className="text-[10px] font-semibold text-foreground-soft uppercase tracking-wider flex items-center gap-1">
-                    <Radio size={11} /> Official Access
+                    <Radio size={11} /> Official Status
                   </span>
-                  <span className="text-xs font-bold text-emerald-500 truncate flex items-center gap-1">
-                    <CheckCircle2 size={12} /> Direct Verified
-                  </span>
+                  {isApplicationExpired ? (
+                    <span className="text-xs font-bold text-danger truncate flex items-center gap-1">
+                      <Clock size={12} /> Closed
+                    </span>
+                  ) : (
+                    <span className="text-xs font-bold text-emerald-500 truncate flex items-center gap-1">
+                      <CheckCircle2 size={12} /> Direct Verified
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

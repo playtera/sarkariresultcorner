@@ -891,6 +891,19 @@ async function main() {
   console.log(`🎉 Batch finished! Created ${createdCount} new posts.`);
   console.log('==================================================');
 
+  // Auto-advance REFERENCE_TIME in lib/postsData.js to today's date so expired posts leave Expiry Soon
+  try {
+    const postsDataPath = path.join(__dirname, '..', 'lib', 'postsData.js');
+    if (fs.existsSync(postsDataPath)) {
+      let code = fs.readFileSync(postsDataPath, 'utf8');
+      code = code.replace(/REFERENCE_TIME = new Date\(['"][^'"]+['"]\)\.getTime\(\);/, `REFERENCE_TIME = new Date('${todayStr}T23:59:59Z').getTime();`);
+      fs.writeFileSync(postsDataPath, code, 'utf8');
+      console.log(`⏱️ Automatically advanced REFERENCE_TIME in lib/postsData.js to ${todayStr}`);
+    }
+  } catch (err) {
+    console.warn('⚠️ Could not update REFERENCE_TIME in postsData.js:', err.message);
+  }
+
   // Broadcast newly published posts to Telegram
   if (!isDryRun && publishedPostsList.length > 0) {
     await broadcastToTelegram(publishedPostsList);
