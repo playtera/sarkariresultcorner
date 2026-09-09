@@ -14,7 +14,12 @@ const nextConfig = {
       },
       {
         source: '/viewjobs',
-        destination: '/viewjob',
+        destination: '/apply-online',
+        permanent: true,
+      },
+      {
+        source: '/viewjob',
+        destination: '/apply-online',
         permanent: true,
       },
       {

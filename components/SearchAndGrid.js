@@ -95,7 +95,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
             <li key={post.slug} className="border-b border-border/40 hover:bg-border-light/20 transition-all duration-200">
               {post.isDirectLink || post.directUrl ? (
                 <a 
-                  href={`/viewjob#${post.slug}`} 
+                  href={`/apply-online#${post.slug}`} 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="flex items-center justify-between p-3.5 gap-3 group"
@@ -296,7 +296,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                       </div>
                       
                       {post.isDirectLink || post.directUrl ? (
-                        <a href={`/viewjob#${post.slug}`} target="_blank" rel="noopener noreferrer">
+                        <a href={`/apply-online#${post.slug}`} target="_blank" rel="noopener noreferrer">
                           <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2 cursor-pointer">
                             {post.title}
                           </h4>
@@ -325,7 +325,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
 
                     <div className="flex items-center justify-between mt-2 pt-3 border-t border-border/40">
                       {post.isDirectLink || post.directUrl ? (
-                        <a href={`/viewjob#${post.slug}`} target="_blank" rel="noopener noreferrer" className="text-xs text-primary font-bold flex items-center gap-1 hover:underline">
+                        <a href={`/apply-online#${post.slug}`} target="_blank" rel="noopener noreferrer" className="text-xs text-primary font-bold flex items-center gap-1 hover:underline">
                           ⚡ Quick View <ExternalLink size={12} />
                         </a>
                       ) : (

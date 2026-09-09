@@ -156,7 +156,7 @@ export default function ResultsClient({ results = [] }) {
                   </div>
 
                   {post.isDirectLink || post.directUrl ? (
-                    <a href={`/viewjob#${post.slug}`} target="_blank" rel="noopener noreferrer">
+                    <a href={`/apply-online#${post.slug}`} target="_blank" rel="noopener noreferrer">
                       <h3 className="text-[15px] font-bold text-foreground group-hover:text-success transition-colors leading-snug line-clamp-2 cursor-pointer mb-2">
                         {post.title}
                       </h3>
@@ -186,7 +186,7 @@ export default function ResultsClient({ results = [] }) {
                 <div className="flex items-center justify-between pt-3 border-t border-border/50 select-none">
                   {post.isDirectLink || post.directUrl ? (
                     <a
-                      href={`/viewjob#${post.slug}`}
+                      href={`/apply-online#${post.slug}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="bg-success hover:bg-success/90 text-white text-xs font-bold py-2 px-3.5 rounded-xl flex items-center gap-1 transition-all shadow-sm"

@@ -30,6 +30,12 @@ export default function sitemap() {
       changeFrequency: 'daily',
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/apply-online`,
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
     // AdSense Mandatory Policy Pages
     {
       url: `${baseUrl}/about-us`,

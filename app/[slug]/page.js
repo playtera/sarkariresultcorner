@@ -53,9 +53,9 @@ export default async function PostPage({ params }) {
     notFound();
   }
 
-  // If this is a direct link / short post, redirect to /viewjob#slug
+  // If this is a direct link / short post, redirect to /apply-online#slug
   if (post.isDirectLink || post.directUrl) {
-    redirect(`/viewjob#${post.slug}`);
+    redirect(`/apply-online#${post.slug}`);
   }
 
   return (

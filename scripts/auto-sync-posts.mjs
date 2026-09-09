@@ -739,7 +739,7 @@ async function broadcastToTelegram(newPosts = []) {
       const p = newPosts[0];
       const emoji = categoryEmojiMap[p.category] || '📌';
       const catLabel = (p.category || 'Job').toUpperCase();
-      const jobUrl = `https://sarkariresultcorner.com/viewjob#${p.slug}`;
+      const jobUrl = `https://sarkariresultcorner.com/apply-online#${p.slug}`;
 
       let msg = `📢 <b>New Update Published!</b>\n\n`;
       msg += `${emoji} <b>${escapeHtml(p.title)}</b>\n\n`;
@@ -759,7 +759,7 @@ async function broadcastToTelegram(newPosts = []) {
       for (let i = 0; i < newPosts.length; i++) {
         const p = newPosts[i];
         const emoji = categoryEmojiMap[p.category] || '📌';
-        const jobUrl = `https://sarkariresultcorner.com/viewjob#${p.slug}`;
+        const jobUrl = `https://sarkariresultcorner.com/apply-online#${p.slug}`;
 
         let itemText = `${i + 1}️⃣ ${emoji} <b>${escapeHtml(p.title)}</b>\n`;
         if (p.totalVacancies && p.totalVacancies !== 'Various') {
