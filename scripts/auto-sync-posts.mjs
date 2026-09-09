@@ -155,6 +155,11 @@ async function fetchLatestSitemapUrls(existingMap) {
             const urlObj = new URL(loc);
             const slug = urlObj.pathname.replace(/^\/|\/$/g, '').toLowerCase();
             const modDate = lastmod ? new Date(lastmod) : new Date(0);
+            const modTime = modDate.getTime();
+
+            // Safety Cutoff: Ignore anything modified before September 1, 2026 to prevent expired historical archives
+            const CUTOFF_DATE = new Date('2026-09-01T00:00:00Z').getTime();
+            if (modTime > 0 && modTime < CUTOFF_DATE) return;
 
             // Skip if already in existingMap
             if (existingMap.has(slug)) return;
@@ -162,7 +167,7 @@ async function fetchLatestSitemapUrls(existingMap) {
             candidateItems.push({
               loc,
               slug,
-              modTime: modDate.getTime(),
+              modTime,
               lastmod
             });
           } catch (e) {}
