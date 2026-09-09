@@ -811,6 +811,86 @@ async function sendPersonalAlertToAdmin({ postTitle, slug, loc, lastmod, current
   }
 }
 
+// 8.5 Personal Sync Execution / Status Report to Admin (@ganeshmrxx)
+async function sendAdminSyncReport({ type, newCount = 0, updatedCount = 0, protectedCount = 0, newPosts = [], updatedPosts = [], totalIndexed = 0 }) {
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_PERSONAL_CHAT_ID) {
+    return;
+  }
+
+  const escapeHtml = (text = '') =>
+    String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true });
+  const dateStr = now.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric' });
+
+  let msg = '';
+  if (type === 'ALL_UP_TO_DATE') {
+    msg = `✅ <b>[Sync Status: All Up-to-Date]</b>\n\n`;
+    msg += `Hello <b>@ganeshmrxx</b>! Sitemap check complete:\n\n`;
+    msg += `⚡ <b>Status:</b> All links are already up-to-date!\n`;
+    msg += `🆕 <b>New Posts:</b> 0\n`;
+    msg += `🔄 <b>Updated Posts:</b> 0\n`;
+    msg += `📁 <b>Total Indexed in System:</b> ${totalIndexed}\n`;
+    msg += `🕒 <b>Time:</b> ${timeStr}, ${dateStr}\n\n`;
+    msg += `Everything is synchronized with SarkariResult.`;
+  } else {
+    msg = `📊 <b>[Sync Execution Report]</b>\n\n`;
+    msg += `Hello <b>@ganeshmrxx</b>! Auto-Sync batch finished at ${timeStr}:\n\n`;
+    msg += `✨ <b>New Posts Created:</b> ${newCount}\n`;
+    msg += `🔄 <b>Posts Updated:</b> ${updatedCount}\n`;
+    if (protectedCount > 0) {
+      msg += `🛡️ <b>Long Posts Protected:</b> ${protectedCount}\n`;
+    }
+    msg += `📁 <b>Total Posts in System:</b> ${totalIndexed}\n\n`;
+
+    if (updatedPosts && updatedPosts.length > 0) {
+      msg += `<b>🔄 Updated Post Details (${updatedPosts.length}):</b>\n`;
+      for (const p of updatedPosts) {
+        msg += `• <b>${escapeHtml(p.title)}</b>\n`;
+        if (p.updateDetail) msg += `  ↳ <i>${escapeHtml(p.updateDetail)}</i>\n`;
+        msg += `  🔗 https://sarkariresultcorner.com/apply-online#${p.slug}\n`;
+      }
+      msg += `\n`;
+    }
+
+    if (newPosts && newPosts.length > 0) {
+      msg += `<b>✨ New Post Details (${newPosts.length}):</b>\n`;
+      for (const p of newPosts) {
+        msg += `• <b>${escapeHtml(p.title)}</b> [${(p.category || 'job').toUpperCase()}]\n`;
+        msg += `  🔗 https://sarkariresultcorner.com/apply-online#${p.slug}\n`;
+      }
+      msg += `\n`;
+    }
+
+    msg += `🌐 <b>Check Website:</b> https://sarkariresultcorner.com/apply-online`;
+  }
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_PERSONAL_CHAT_ID,
+        text: msg,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true
+      })
+    });
+    const d = await res.json();
+    if (d.ok) {
+      console.log(`   📨 Personal sync report delivered to @ganeshmrxx (Chat ID: ${TELEGRAM_PERSONAL_CHAT_ID})`);
+    } else {
+      console.warn(`   ⚠️ Could not send personal sync report:`, d.description);
+    }
+  } catch (e) {
+    console.warn(`   ⚠️ Failed to send personal sync report:`, e.message);
+  }
+}
+
 // 9. Telegram Broadcast Helper
 async function broadcastToTelegram(newPosts = [], updatedPosts = []) {
   if ((!newPosts || newPosts.length === 0) && (!updatedPosts || updatedPosts.length === 0)) return;
@@ -974,6 +1054,32 @@ async function main() {
       currentCategory: 'job',
       detectedUpdates: '• Download Admit Card (Released)\n• Check Exam Date Notice'
     });
+    await sendAdminSyncReport({
+      type: 'BATCH_FINISHED',
+      newCount: 1,
+      updatedCount: 2,
+      protectedCount: 0,
+      newPosts: [
+        {
+          title: 'Bank Of Baroda LBO Recruitment 2026',
+          slug: 'bank-of-baroda-lbo-recruitment-2026',
+          category: 'job'
+        }
+      ],
+      updatedPosts: [
+        {
+          title: 'UPSSSC PET 2026',
+          slug: 'upsssc-pet-correction-edit-form-2026',
+          updateDetail: 'Admit Card / Exam City Intimation Live'
+        },
+        {
+          title: 'India Post GDS Recruitment 2026',
+          slug: 'india-post-gds-recruitment-2026',
+          updateDetail: 'Result / Merit List / Cutoff Declared'
+        }
+      ],
+      totalIndexed: 104
+    });
     return;
   }
 
@@ -985,6 +1091,12 @@ async function main() {
 
   if (candidateItems.length === 0) {
     console.log('✅ All sitemap links are up to date. No new posts or updates found!');
+    if (!isDryRun) {
+      await sendAdminSyncReport({
+        type: 'ALL_UP_TO_DATE',
+        totalIndexed: existingMap.size
+      });
+    }
     return;
   }
 
@@ -993,6 +1105,7 @@ async function main() {
 
   let createdCount = 0;
   let updatedCount = 0;
+  let protectedCount = 0;
   const publishedPostsList = [];
   const updatedPostsList = [];
 
@@ -1006,6 +1119,7 @@ async function main() {
       // CASE 1: Long Post Protection -> Personal Alert to @ganeshmrxx
       // -------------------------------------------------------------
       if (isUpdate && item.isLongPost) {
+        protectedCount++;
         console.log(`   🛡️ [Long Post Protection] Detected update for Long SEO Post: ${item.slug}`);
         
         let detectedUpdates = '';
@@ -1167,6 +1281,19 @@ async function main() {
   // Broadcast newly published and updated posts to Telegram
   if (!isDryRun && (publishedPostsList.length > 0 || updatedPostsList.length > 0)) {
     await broadcastToTelegram(publishedPostsList, updatedPostsList);
+  }
+
+  // Send Personal Execution / Status Report to @ganeshmrxx
+  if (!isDryRun) {
+    await sendAdminSyncReport({
+      type: 'BATCH_FINISHED',
+      newCount: createdCount,
+      updatedCount: updatedCount,
+      protectedCount,
+      newPosts: publishedPostsList,
+      updatedPosts: updatedPostsList,
+      totalIndexed: existingMap.size
+    });
   }
 }
 
