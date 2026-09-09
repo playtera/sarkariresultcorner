@@ -13,6 +13,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/viewjobs',
+        destination: '/viewjob',
+        permanent: true,
+      },
+      {
         source: '/admit-cards',
         destination: '/admit-card',
         permanent: true,

@@ -48,6 +48,10 @@ loadEnv();
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
 const genAI = (GEMINI_API_KEY && GEMINI_API_KEY.length > 20) ? new GoogleGenerativeAI(GEMINI_API_KEY) : null;
 
+// Telegram channel credentials
+const TELEGRAM_BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+const TELEGRAM_CHANNEL_ID = (process.env.TELEGRAM_CHANNEL_ID || '-1003985356532').trim();
+
 // Helper: Infer Category from slug/title
 function inferCategory(str) {
   const s = (str || '').toLowerCase();
@@ -680,15 +684,134 @@ function generateMarkdownFile(data, sourceSlug) {
   return { slug: cleanSlug, content: md };
 }
 
-// 8. Main Automation Runner
+// 8. Telegram Broadcast Helper
+async function broadcastToTelegram(newPosts = []) {
+  if (!newPosts || newPosts.length === 0) return;
+  if (!TELEGRAM_BOT_TOKEN) {
+    console.log('ℹ️ Telegram Broadcast: TELEGRAM_BOT_TOKEN not provided in environment. Skipping Telegram alert.');
+    return;
+  }
+
+  console.log(`\n📢 Sending Telegram alert for ${newPosts.length} new post(s) to channel: ${TELEGRAM_CHANNEL_ID}...`);
+
+  const escapeHtml = (text = '') =>
+    String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  const categoryEmojiMap = {
+    'job': '💼',
+    'admit-card': '🎫',
+    'result': '🏆',
+    'answer-key': '🔑',
+    'syllabus': '📚',
+    'admission': '🎓'
+  };
+
+  const sendSingleTelegramMessage = async (htmlText) => {
+    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHANNEL_ID,
+        text: htmlText,
+        parse_mode: 'HTML',
+        disable_web_page_preview: false
+      })
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      throw new Error(data.description || 'Telegram API error');
+    }
+    return data;
+  };
+
+  try {
+    if (newPosts.length === 1) {
+      // Single post detailed card
+      const p = newPosts[0];
+      const emoji = categoryEmojiMap[p.category] || '📌';
+      const catLabel = (p.category || 'Job').toUpperCase();
+      const jobUrl = `https://sarkariresultcorner.com/viewjob#${p.slug}`;
+
+      let msg = `📢 <b>New Update Published!</b>\n\n`;
+      msg += `${emoji} <b>${escapeHtml(p.title)}</b>\n\n`;
+      msg += `🏷️ <b>Category:</b> ${catLabel}\n`;
+      if (p.totalVacancies) msg += `👥 <b>Total Posts:</b> ${escapeHtml(p.totalVacancies)}\n`;
+      if (p.lastDate) msg += `⏳ <b>Last Date:</b> ${escapeHtml(p.lastDate)}\n`;
+      msg += `\n🔗 <b>Check Full Details & Official Links:</b>\n`;
+      msg += `${jobUrl}`;
+
+      await sendSingleTelegramMessage(msg);
+      console.log(`   ✅ Telegram alert sent successfully for: ${p.title}`);
+    } else {
+      // Grouped digest for multiple posts
+      let msg = `📢 <b>New Recruitment Updates (${newPosts.length})</b>\n\n`;
+      const chunks = [];
+
+      for (let i = 0; i < newPosts.length; i++) {
+        const p = newPosts[i];
+        const emoji = categoryEmojiMap[p.category] || '📌';
+        const jobUrl = `https://sarkariresultcorner.com/viewjob#${p.slug}`;
+
+        let itemText = `${i + 1}️⃣ ${emoji} <b>${escapeHtml(p.title)}</b>\n`;
+        if (p.totalVacancies && p.totalVacancies !== 'Various') {
+          itemText += `   👥 ${escapeHtml(p.totalVacancies)} | `;
+        } else {
+          itemText += `   🏷️ ${(p.category || 'Job').toUpperCase()} | `;
+        }
+        itemText += `⏳ Last Date: ${escapeHtml(p.lastDate || 'Check Details')}\n`;
+        itemText += `   🔗 ${jobUrl}\n\n`;
+
+        if ((msg + itemText).length > 3800) {
+          chunks.push(msg);
+          msg = `📢 <b>New Updates (Continued)</b>\n\n` + itemText;
+        } else {
+          msg += itemText;
+        }
+      }
+      chunks.push(msg);
+
+      for (let c = 0; c < chunks.length; c++) {
+        await sendSingleTelegramMessage(chunks[c]);
+        if (c < chunks.length - 1) {
+          await new Promise(r => setTimeout(r, 1200));
+        }
+      }
+      console.log(`   ✅ Telegram digest sent successfully (${newPosts.length} posts).`);
+    }
+  } catch (err) {
+    console.error('   ❌ Failed to send Telegram alert:', err.message);
+  }
+}
+
+// 9. Main Automation Runner
 async function main() {
   console.log('==================================================');
   console.log('🚀 Starting Sarkari Post Auto-Sync & Publishing');
   console.log(`⏰ Time: ${new Date().toISOString()}`);
   console.log(`⚙️ Mode: ${isDryRun ? 'DRY-RUN (No file writes)' : 'LIVE'}`);
   console.log(`🔑 Gemini AI: ${genAI ? 'ENABLED (gemini-3.1-flash-lite / 500 RPD)' : 'DISABLED (Using Cheerio Fallback)'}`);
+  console.log(`✈️ Telegram: ${TELEGRAM_BOT_TOKEN ? 'ENABLED (' + TELEGRAM_CHANNEL_ID + ')' : 'DISABLED'}`);
   console.log(`📦 Max Batch Limit: ${BATCH_LIMIT}`);
   console.log('==================================================\n');
+
+  // One-click test flag for Telegram broadcast
+  if (args.includes('--test-telegram')) {
+    console.log('🧪 Testing Telegram broadcast to channel...');
+    await broadcastToTelegram([
+      {
+        title: 'Bank Of Baroda LBO Recruitment 2026',
+        slug: 'bank-of-baroda-lbo-recruitment-2026',
+        category: 'job',
+        totalVacancies: '2482 Posts',
+        lastDate: '17 September 2026'
+      }
+    ]);
+    return;
+  }
 
   const existingMap = getExistingPostsMap();
   console.log(`📁 Found ${existingMap.size} existing posts in local index.`);
@@ -705,6 +828,7 @@ async function main() {
   console.log(`⚡ Processing batch of ${toProcess.length} newest items...\n`);
 
   let createdCount = 0;
+  const publishedPostsList = [];
 
   for (let i = 0; i < toProcess.length; i++) {
     const item = toProcess[i];
@@ -741,6 +865,13 @@ async function main() {
         existingMap.set(postSlug, { slug: postSlug, isLongPost: false });
         existingMap.set(item.slug, { slug: postSlug, isLongPost: false });
         createdCount++;
+        publishedPostsList.push({
+          title: extractedData.title || item.slug,
+          slug: postSlug,
+          category: extractedData.category,
+          totalVacancies: extractedData.totalVacancies || '',
+          lastDate: extractedData.lastDate || ''
+        });
       }
 
       // Polite delay between requests to avoid rate limits
@@ -754,6 +885,11 @@ async function main() {
   console.log('\n==================================================');
   console.log(`🎉 Batch finished! Created ${createdCount} new posts.`);
   console.log('==================================================');
+
+  // Broadcast newly published posts to Telegram
+  if (!isDryRun && publishedPostsList.length > 0) {
+    await broadcastToTelegram(publishedPostsList);
+  }
 }
 
 main().catch(err => {

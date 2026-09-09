@@ -31,6 +31,8 @@ jobs:
       - name: Run Auto-Sync Script
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: node scripts/auto-sync-posts.mjs --limit 12
 
       - name: Commit and Push New Posts
