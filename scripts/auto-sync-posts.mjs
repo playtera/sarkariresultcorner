@@ -35,9 +35,11 @@ function loadEnv() {
         if (!trimmed || trimmed.startsWith('#') || !trimmed.includes('=')) continue;
         const [k, ...v] = trimmed.split('=');
         const key = k.trim();
-        const val = v.join('=').trim().replace(/^['"]|['"]$/g, '');
+        const rawVal = v.join('=').trim();
+        // Remove trailing comments unless inside quotes
+        const cleanVal = rawVal.replace(/\s+#.*$/, '').trim().replace(/^['"]|['"]$/g, '');
         if (!process.env[key]) {
-          process.env[key] = val;
+          process.env[key] = cleanVal;
         }
       }
     }
@@ -51,6 +53,7 @@ const genAI = (GEMINI_API_KEY && GEMINI_API_KEY.length > 20) ? new GoogleGenerat
 // Telegram channel credentials
 const TELEGRAM_BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const TELEGRAM_CHANNEL_ID = (process.env.TELEGRAM_CHANNEL_ID || '-1003985356532').trim();
+const TELEGRAM_PERSONAL_CHAT_ID = (process.env.TELEGRAM_CHAT_ID || '6379930799').replace(/#.*$/, '').trim();
 
 // Helper: Infer Category from slug/title
 function inferCategory(str) {
@@ -89,9 +92,9 @@ function inferCategory(str) {
   return 'job';
 }
 
-// 2. Scan Existing Posts
+// 2. Scan Existing Posts with Modification Timestamp & Long Post Detection
 function getExistingPostsMap() {
-  const existingMap = new Map(); // key -> { slug, isLongPost }
+  const existingMap = new Map(); // key -> rich post object
   if (!fs.existsSync(postsDir)) {
     fs.mkdirSync(postsDir, { recursive: true });
     return existingMap;
@@ -101,20 +104,69 @@ function getExistingPostsMap() {
   for (const file of files) {
     if (!file.endsWith('.md') && !file.endsWith('.mdx')) continue;
     const fileSlug = file.replace(/\.mdx?$/, '');
-    existingMap.set(fileSlug.toLowerCase(), { slug: fileSlug, isLongPost: false });
+    const filePath = path.join(postsDir, file);
 
     try {
-      const content = fs.readFileSync(path.join(postsDir, file), 'utf8');
-      const isLongPost = content.includes('type: "markdown"') || content.includes("type: 'markdown'") || content.length > 2000;
-      
+      const stats = fs.statSync(filePath);
+      const content = fs.readFileSync(filePath, 'utf8');
+
+      // A post is considered a custom Long Post if:
+      // 1. It explicitly specifies isLongPost: true
+      // 2. Or it does NOT have isDirectLink: true (e.g. manual in-depth guide)
+      // 3. Or it has type: 'markdown' / type: "markdown"
+      const isLongPost = content.includes('isLongPost: true') ||
+                         !content.includes('isDirectLink: true') ||
+                         content.includes('type: "markdown"') ||
+                         content.includes("type: 'markdown'");
+
+      const titleMatch = content.match(/title:\s*["']?([^"'\n\r]+)["']?/i);
+      const title = titleMatch ? titleMatch[1].trim() : fileSlug;
+
+      const catMatch = content.match(/category:\s*["']?([^"'\n\r]+)["']?/i);
+      const category = catMatch ? catMatch[1].trim() : 'job';
+
+      let sourceLastMod = null;
+      let sourceLastModTime = stats.mtimeMs; // Default fallback to file mtime
+
+      const lastModMatch = content.match(/sourceLastMod:\s*["']?([^"'\n\r]+)["']?/i);
+      if (lastModMatch && lastModMatch[1]) {
+        sourceLastMod = lastModMatch[1].trim();
+        const parsedMod = new Date(sourceLastMod).getTime();
+        if (!isNaN(parsedMod)) sourceLastModTime = parsedMod;
+      }
+
+      // Extract existing important links for safe merging
+      const existingLinks = [];
+      const linksBlockMatch = content.match(/importantLinks:\s*\n([\s\S]*?)(?=\n[a-zA-Z0-9_-]+:|\n---|\n##|$)/);
+      if (linksBlockMatch && linksBlockMatch[1]) {
+        const linkMatches = [...linksBlockMatch[1].matchAll(/-\s*label:\s*["']?([^"'\n\r]+)["']?\s*\n\s*url:\s*["']?([^"'\n\r]+)["']?/g)];
+        for (const m of linkMatches) {
+          existingLinks.push({ label: m[1].trim(), url: m[2].trim() });
+        }
+      }
+
+      const postObj = {
+        slug: fileSlug,
+        fileName: file,
+        filePath,
+        title,
+        category,
+        isLongPost,
+        sourceLastMod,
+        sourceLastModTime,
+        existingLinks
+      };
+
+      existingMap.set(fileSlug.toLowerCase(), postObj);
+
       const sourceMatch = content.match(/sourceSlug:\s*["']?([^"'\n\r]+)["']?/i);
       if (sourceMatch && sourceMatch[1]) {
-        existingMap.set(sourceMatch[1].trim().toLowerCase(), { slug: fileSlug, isLongPost });
+        existingMap.set(sourceMatch[1].trim().toLowerCase(), postObj);
       }
 
       const slugMatch = content.match(/slug:\s*["']?([^"'\n\r]+)["']?/i);
       if (slugMatch && slugMatch[1]) {
-        existingMap.set(slugMatch[1].trim().toLowerCase(), { slug: fileSlug, isLongPost });
+        existingMap.set(slugMatch[1].trim().toLowerCase(), postObj);
       }
     } catch (e) {}
   }
@@ -122,7 +174,7 @@ function getExistingPostsMap() {
   return existingMap;
 }
 
-// 3. Fetch Sitemaps
+// 3. Fetch Sitemaps & Detect New vs Updated Recruits
 async function fetchLatestSitemapUrls(existingMap) {
   console.log('📡 Fetching source sitemaps...');
   const sitemapUrls = [
@@ -161,15 +213,35 @@ async function fetchLatestSitemapUrls(existingMap) {
             const CUTOFF_DATE = new Date('2026-09-01T00:00:00Z').getTime();
             if (modTime > 0 && modTime < CUTOFF_DATE) return;
 
-            // Skip if already in existingMap
-            if (existingMap.has(slug)) return;
+            const existing = existingMap.get(slug);
 
-            candidateItems.push({
-              loc,
-              slug,
-              modTime,
-              lastmod
-            });
+            if (!existing) {
+              // Brand NEW post
+              candidateItems.push({
+                loc,
+                slug,
+                modTime,
+                lastmod,
+                isUpdate: false,
+                isLongPost: false
+              });
+            } else {
+              // Post already exists locally! Check if source lastmod is significantly newer (at least 30 min buffer)
+              const isFresher = modTime > (existing.sourceLastModTime + 30 * 60 * 1000);
+              if (isFresher) {
+                candidateItems.push({
+                  loc,
+                  slug,
+                  targetSlug: existing.slug,
+                  filePath: existing.filePath,
+                  modTime,
+                  lastmod,
+                  isUpdate: true,
+                  isLongPost: existing.isLongPost,
+                  existingPost: existing
+                });
+              }
+            }
           } catch (e) {}
         }
       });
@@ -540,8 +612,8 @@ ${cleanText.slice(0, 3500)}
 }
 
 // 7. Generate Markdown Content
-function generateMarkdownFile(data, sourceSlug) {
-  const cleanSlug = (data.title || sourceSlug)
+function generateMarkdownFile(data, sourceSlug, sourceLastMod = '', existingSlug = null) {
+  const cleanSlug = existingSlug || (data.title || sourceSlug)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '')
@@ -556,6 +628,8 @@ function generateMarkdownFile(data, sourceSlug) {
   md += `slug: "${cleanSlug}"\n`;
   md += `sourceSlug: "${sourceSlug}"\n`;
   md += `date: "${today}"\n`;
+  if (sourceLastMod) md += `sourceLastMod: "${sourceLastMod}"\n`;
+  if (data.updatedAt) md += `updatedAt: "${data.updatedAt}"\n`;
 
   if (data.dates?.startDate) md += `startDate: "${data.dates.startDate}"\n`;
   if (data.dates?.lastDate) md += `lastDate: "${data.dates.lastDate}"\n`;
@@ -689,15 +763,61 @@ function generateMarkdownFile(data, sourceSlug) {
   return { slug: cleanSlug, content: md };
 }
 
-// 8. Telegram Broadcast Helper
-async function broadcastToTelegram(newPosts = []) {
-  if (!newPosts || newPosts.length === 0) return;
+// 8. Personal Alert to Admin (@ganeshmrxx) for Long Post Updates
+async function sendPersonalAlertToAdmin({ postTitle, slug, loc, lastmod, currentCategory, detectedUpdates }) {
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_PERSONAL_CHAT_ID) {
+    console.log('ℹ️ Personal Alert: TELEGRAM_BOT_TOKEN or TELEGRAM_PERSONAL_CHAT_ID not provided.');
+    return;
+  }
+
+  const escapeHtml = (text = '') =>
+    String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  let msg = `🛡️ <b>[LONG POST UPDATE ALERT - MANUAL REVIEW NEEDED]</b>\n\n`;
+  msg += `Hello <b>@ganeshmrxx</b>! The official source has released an update for your protected Long Post:\n\n`;
+  msg += `📌 <b>Post Title:</b> ${escapeHtml(postTitle || slug)}\n`;
+  msg += `🏷️ <b>Current Category:</b> ${escapeHtml((currentCategory || 'job').toUpperCase())}\n`;
+  msg += `🌐 <b>Source URL:</b> ${loc}\n`;
+  msg += `🔗 <b>Your Page:</b> https://sarkariresultcorner.com/apply-online#${slug}\n`;
+  msg += `📅 <b>Source Lastmod:</b> ${escapeHtml(lastmod || 'Recently')}\n\n`;
+  if (detectedUpdates) {
+    msg += `🆕 <b>Detected Updates / New Links:</b>\n${escapeHtml(detectedUpdates)}\n\n`;
+  }
+  msg += `💡 <b>Long Post Protection Active:</b>\n`;
+  msg += `Is post ka content overwrite <b>nahi</b> kiya gaya hai taaki aapka custom SEO text aur design safe rahe. Kripya check karein ki naya Admit Card / Result / Answer Key link aaya hai ya last date extend hui hai, aur site par lines aur category manually update karein!`;
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_PERSONAL_CHAT_ID,
+        text: msg,
+        parse_mode: 'HTML',
+        disable_web_page_preview: false
+      })
+    });
+    const d = await res.json();
+    if (d.ok) {
+      console.log(`   📨 Sent personal Telegram alert to @ganeshmrxx (Chat ID: ${TELEGRAM_PERSONAL_CHAT_ID}) for ${slug}`);
+    } else {
+      console.warn(`   ⚠️ Telegram API error on personal alert:`, d.description);
+    }
+  } catch (err) {
+    console.warn(`   ⚠️ Failed to send personal Telegram alert:`, err.message);
+  }
+}
+
+// 9. Telegram Broadcast Helper
+async function broadcastToTelegram(newPosts = [], updatedPosts = []) {
+  if ((!newPosts || newPosts.length === 0) && (!updatedPosts || updatedPosts.length === 0)) return;
   if (!TELEGRAM_BOT_TOKEN) {
     console.log('ℹ️ Telegram Broadcast: TELEGRAM_BOT_TOKEN not provided in environment. Skipping Telegram alert.');
     return;
   }
-
-  console.log(`\n📢 Sending Telegram alert for ${newPosts.length} new post(s) to channel: ${TELEGRAM_CHANNEL_ID}...`);
 
   const escapeHtml = (text = '') =>
     String(text)
@@ -733,66 +853,96 @@ async function broadcastToTelegram(newPosts = []) {
     return data;
   };
 
-  try {
-    if (newPosts.length === 1) {
-      // Single post detailed card
-      const p = newPosts[0];
-      const emoji = categoryEmojiMap[p.category] || '📌';
-      const catLabel = (p.category || 'Job').toUpperCase();
+  // Broadcast Updated Posts
+  if (updatedPosts && updatedPosts.length > 0) {
+    console.log(`\n📢 Sending Telegram alert for ${updatedPosts.length} updated post(s) to channel: ${TELEGRAM_CHANNEL_ID}...`);
+    for (const p of updatedPosts) {
+      const emoji = categoryEmojiMap[p.category] || '⚡';
+      const catLabel = (p.category || 'Update').toUpperCase();
       const jobUrl = `https://sarkariresultcorner.com/apply-online#${p.slug}`;
 
-      let msg = `📢 <b>New Update Published!</b>\n\n`;
+      let msg = `⚡ <b>Recruitment Update / New Link Available!</b>\n\n`;
       msg += `${emoji} <b>${escapeHtml(p.title)}</b>\n\n`;
       msg += `🏷️ <b>Category:</b> ${catLabel}\n`;
-      if (p.totalVacancies) msg += `👥 <b>Total Posts:</b> ${escapeHtml(p.totalVacancies)}\n`;
+      if (p.updateDetail) msg += `📢 <b>Update:</b> ${escapeHtml(p.updateDetail)}\n`;
       if (p.lastDate) msg += `⏳ <b>Last Date:</b> ${escapeHtml(p.lastDate)}\n`;
-      msg += `\n🔗 <b>Check Full Details & Official Links:</b>\n`;
+      msg += `\n🔗 <b>Check Updated Details & Official Links:</b>\n`;
       msg += `${jobUrl}`;
 
-      await sendSingleTelegramMessage(msg);
-      console.log(`   ✅ Telegram alert sent successfully for: ${p.title}`);
-    } else {
-      // Grouped digest for multiple posts
-      let msg = `📢 <b>New Recruitment Updates (${newPosts.length})</b>\n\n`;
-      const chunks = [];
+      try {
+        await sendSingleTelegramMessage(msg);
+        console.log(`   ✅ Telegram update broadcast sent for: ${p.title}`);
+        await new Promise(r => setTimeout(r, 1200));
+      } catch (err) {
+        console.error(`   ❌ Failed to send Telegram update alert:`, err.message);
+      }
+    }
+  }
 
-      for (let i = 0; i < newPosts.length; i++) {
-        const p = newPosts[i];
+  // Broadcast New Posts
+  if (newPosts && newPosts.length > 0) {
+    console.log(`\n📢 Sending Telegram alert for ${newPosts.length} new post(s) to channel: ${TELEGRAM_CHANNEL_ID}...`);
+    try {
+      if (newPosts.length === 1) {
+        // Single post detailed card
+        const p = newPosts[0];
         const emoji = categoryEmojiMap[p.category] || '📌';
+        const catLabel = (p.category || 'Job').toUpperCase();
         const jobUrl = `https://sarkariresultcorner.com/apply-online#${p.slug}`;
 
-        let itemText = `${i + 1}️⃣ ${emoji} <b>${escapeHtml(p.title)}</b>\n`;
-        if (p.totalVacancies && p.totalVacancies !== 'Various') {
-          itemText += `   👥 ${escapeHtml(p.totalVacancies)} | `;
-        } else {
-          itemText += `   🏷️ ${(p.category || 'Job').toUpperCase()} | `;
-        }
-        itemText += `⏳ Last Date: ${escapeHtml(p.lastDate || 'Check Details')}\n`;
-        itemText += `   🔗 ${jobUrl}\n\n`;
+        let msg = `📢 <b>New Update Published!</b>\n\n`;
+        msg += `${emoji} <b>${escapeHtml(p.title)}</b>\n\n`;
+        msg += `🏷️ <b>Category:</b> ${catLabel}\n`;
+        if (p.totalVacancies) msg += `👥 <b>Total Posts:</b> ${escapeHtml(p.totalVacancies)}\n`;
+        if (p.lastDate) msg += `⏳ <b>Last Date:</b> ${escapeHtml(p.lastDate)}\n`;
+        msg += `\n🔗 <b>Check Full Details & Official Links:</b>\n`;
+        msg += `${jobUrl}`;
 
-        if ((msg + itemText).length > 3800) {
-          chunks.push(msg);
-          msg = `📢 <b>New Updates (Continued)</b>\n\n` + itemText;
-        } else {
-          msg += itemText;
-        }
-      }
-      chunks.push(msg);
+        await sendSingleTelegramMessage(msg);
+        console.log(`   ✅ Telegram alert sent successfully for: ${p.title}`);
+      } else {
+        // Grouped digest for multiple posts
+        let msg = `📢 <b>New Recruitment Updates (${newPosts.length})</b>\n\n`;
+        const chunks = [];
 
-      for (let c = 0; c < chunks.length; c++) {
-        await sendSingleTelegramMessage(chunks[c]);
-        if (c < chunks.length - 1) {
-          await new Promise(r => setTimeout(r, 1200));
+        for (let i = 0; i < newPosts.length; i++) {
+          const p = newPosts[i];
+          const emoji = categoryEmojiMap[p.category] || '📌';
+          const jobUrl = `https://sarkariresultcorner.com/apply-online#${p.slug}`;
+
+          let itemText = `${i + 1}️⃣ ${emoji} <b>${escapeHtml(p.title)}</b>\n`;
+          if (p.totalVacancies && p.totalVacancies !== 'Various') {
+            itemText += `   👥 ${escapeHtml(p.totalVacancies)} | `;
+          } else {
+            itemText += `   🏷️ ${(p.category || 'Job').toUpperCase()} | `;
+          }
+          itemText += `⏳ Last Date: ${escapeHtml(p.lastDate || 'Check Details')}\n`;
+          itemText += `   🔗 ${jobUrl}\n\n`;
+
+          if ((msg + itemText).length > 3800) {
+            chunks.push(msg);
+            msg = `📢 <b>New Updates (Continued)</b>\n\n` + itemText;
+          } else {
+            msg += itemText;
+          }
         }
+        chunks.push(msg);
+
+        for (let c = 0; c < chunks.length; c++) {
+          await sendSingleTelegramMessage(chunks[c]);
+          if (c < chunks.length - 1) {
+            await new Promise(r => setTimeout(r, 1200));
+          }
+        }
+        console.log(`   ✅ Telegram digest sent successfully (${newPosts.length} posts).`);
       }
-      console.log(`   ✅ Telegram digest sent successfully (${newPosts.length} posts).`);
+    } catch (err) {
+      console.error('   ❌ Failed to send Telegram alert:', err.message);
     }
-  } catch (err) {
-    console.error('   ❌ Failed to send Telegram alert:', err.message);
   }
 }
 
-// 9. Main Automation Runner
+// 10. Main Automation Runner
 async function main() {
   console.log('==================================================');
   console.log('🚀 Starting Sarkari Post Auto-Sync & Publishing');
@@ -800,12 +950,13 @@ async function main() {
   console.log(`⚙️ Mode: ${isDryRun ? 'DRY-RUN (No file writes)' : 'LIVE'}`);
   console.log(`🔑 Gemini AI: ${genAI ? 'ENABLED (gemini-3.1-flash-lite / 500 RPD)' : 'DISABLED (Using Cheerio Fallback)'}`);
   console.log(`✈️ Telegram: ${TELEGRAM_BOT_TOKEN ? 'ENABLED (' + TELEGRAM_CHANNEL_ID + ')' : 'DISABLED'}`);
+  console.log(`👤 Personal Alert: ${TELEGRAM_PERSONAL_CHAT_ID ? 'ENABLED (@ganeshmrxx / ' + TELEGRAM_PERSONAL_CHAT_ID + ')' : 'DISABLED'}`);
   console.log(`📦 Max Batch Limit: ${BATCH_LIMIT}`);
   console.log('==================================================\n');
 
   // One-click test flag for Telegram broadcast
   if (args.includes('--test-telegram')) {
-    console.log('🧪 Testing Telegram broadcast to channel...');
+    console.log('🧪 Testing Telegram broadcast to channel & personal chat...');
     await broadcastToTelegram([
       {
         title: 'Bank Of Baroda LBO Recruitment 2026',
@@ -815,17 +966,25 @@ async function main() {
         lastDate: '17 September 2026'
       }
     ]);
+    await sendPersonalAlertToAdmin({
+      postTitle: 'Test Long Post Protection Alert',
+      slug: 'bank-of-baroda-lbo-recruitment-2026',
+      loc: 'https://sarkariresult.com.cm/2026-bank-of-baroda-lbo-aug26/',
+      lastmod: new Date().toISOString(),
+      currentCategory: 'job',
+      detectedUpdates: '• Download Admit Card (Released)\n• Check Exam Date Notice'
+    });
     return;
   }
 
   const existingMap = getExistingPostsMap();
-  console.log(`📁 Found ${existingMap.size} existing posts in local index.`);
+  console.log(`📁 Found ${existingMap.size} indexed keys in local repository.`);
 
   const candidateItems = await fetchLatestSitemapUrls(existingMap);
-  console.log(`🔍 Discovered ${candidateItems.length} unposted items in source sitemaps.`);
+  console.log(`🔍 Discovered ${candidateItems.length} candidate items in source sitemaps.`);
 
   if (candidateItems.length === 0) {
-    console.log('✅ All sitemap links are already posted. Everything is up to date!');
+    console.log('✅ All sitemap links are up to date. No new posts or updates found!');
     return;
   }
 
@@ -833,17 +992,66 @@ async function main() {
   console.log(`⚡ Processing batch of ${toProcess.length} newest items...\n`);
 
   let createdCount = 0;
+  let updatedCount = 0;
   const publishedPostsList = [];
+  const updatedPostsList = [];
 
   for (let i = 0; i < toProcess.length; i++) {
     const item = toProcess[i];
-    console.log(`[${i + 1}/${toProcess.length}] Fetching: ${item.slug} (${item.loc})`);
+    const isUpdate = Boolean(item.isUpdate);
+    console.log(`[${i + 1}/${toProcess.length}] ${isUpdate ? '🔄 Updating' : '✨ New Post'}: ${item.slug} (${item.loc})`);
 
     try {
-      // 1. Scrape & Clean
+      // -------------------------------------------------------------
+      // CASE 1: Long Post Protection -> Personal Alert to @ganeshmrxx
+      // -------------------------------------------------------------
+      if (isUpdate && item.isLongPost) {
+        console.log(`   🛡️ [Long Post Protection] Detected update for Long SEO Post: ${item.slug}`);
+        
+        let detectedUpdates = '';
+        try {
+          const scraped = await scrapeAndCleanPage(item.loc, item.slug);
+          const newLinks = (scraped.foundLinks || []).filter(l => 
+            !item.existingPost.existingLinks.some(el => el.url === l.url)
+          );
+          if (newLinks.length > 0) {
+            detectedUpdates = newLinks.map(l => `• ${l.label}: ${l.url}`).join('\n');
+          }
+        } catch (e) {}
+
+        if (!isDryRun) {
+          await sendPersonalAlertToAdmin({
+            postTitle: item.existingPost?.title || item.slug,
+            slug: item.targetSlug || item.slug,
+            loc: item.loc,
+            lastmod: item.lastmod,
+            currentCategory: item.existingPost?.category,
+            detectedUpdates
+          });
+
+          // Update sourceLastMod in file frontmatter to prevent repeated alerts on subsequent cron runs
+          try {
+            if (item.filePath && fs.existsSync(item.filePath)) {
+              let fContent = fs.readFileSync(item.filePath, 'utf8');
+              if (fContent.includes('sourceLastMod:')) {
+                fContent = fContent.replace(/sourceLastMod:\s*["'][^"']+["']/, `sourceLastMod: "${item.lastmod}"`);
+              } else {
+                fContent = fContent.replace(/^---\r?\n/, `---\nsourceLastMod: "${item.lastmod}"\n`);
+              }
+              fs.writeFileSync(item.filePath, fContent, 'utf8');
+            }
+          } catch (e) {}
+        } else {
+          console.log(`   [Dry-Run] Would send personal Telegram alert to @ganeshmrxx for: ${item.slug}`);
+        }
+        continue; // CRITICAL: Skip overwriting custom long post!
+      }
+
+      // -------------------------------------------------------------
+      // CASE 2 & 3: Short Post (Update OR New Post)
+      // -------------------------------------------------------------
       const scraped = await scrapeAndCleanPage(item.loc, item.slug);
 
-      // 2. Extract Data (Gemini AI or Cheerio)
       let extractedData;
       if (genAI) {
         extractedData = await extractWithGeminiAI(scraped);
@@ -851,35 +1059,86 @@ async function main() {
         extractedData = extractWithCheerioFallback(scraped);
       }
 
-      // 3. Generate Markdown
-      const { slug: postSlug, content } = generateMarkdownFile(extractedData, item.slug);
-      const targetFile = path.join(postsDir, `${postSlug}.md`);
+      // If updating short post, merge existing important links
+      let updateDetail = '';
+      if (isUpdate && item.existingPost?.existingLinks?.length > 0) {
+        const seenUrls = new Set();
+        const mergedLinks = [];
 
-      // 4. Save file
+        // Newly scraped links first
+        for (const l of (extractedData.importantLinks || [])) {
+          if (l && l.url && !seenUrls.has(l.url.trim().toLowerCase())) {
+            seenUrls.add(l.url.trim().toLowerCase());
+            mergedLinks.push(l);
+          }
+        }
+        // Preserve existing links
+        for (const l of item.existingPost.existingLinks) {
+          if (l && l.url && !seenUrls.has(l.url.trim().toLowerCase())) {
+            seenUrls.add(l.url.trim().toLowerCase());
+            mergedLinks.push(l);
+          }
+        }
+        extractedData.importantLinks = mergedLinks;
+
+        // Auto-detect if category upgraded to result, admit-card, or answer-key
+        const newLinksText = (extractedData.importantLinks || []).map(l => l.label).join(' ').toLowerCase();
+        if (newLinksText.includes('result') || newLinksText.includes('merit') || newLinksText.includes('cutoff')) {
+          extractedData.category = 'result';
+          updateDetail = 'Result / Merit List / Cutoff Declared';
+        } else if (newLinksText.includes('admit') || newLinksText.includes('hall ticket') || newLinksText.includes('exam city')) {
+          extractedData.category = 'admit-card';
+          updateDetail = 'Admit Card / Exam City Intimation Live';
+        } else if (newLinksText.includes('answer key')) {
+          extractedData.category = 'answer-key';
+          updateDetail = 'Official Answer Key Available';
+        } else {
+          updateDetail = 'Important Links / Dates Updated';
+        }
+        extractedData.updatedAt = new Date().toISOString().split('T')[0];
+      }
+
+      // Determine target file and slug
+      const postSlug = (isUpdate && item.targetSlug) ? item.targetSlug : item.slug;
+      const { content } = generateMarkdownFile(extractedData, item.slug, item.lastmod || '', isUpdate ? postSlug : null);
+      const targetFile = (isUpdate && item.filePath) ? item.filePath : path.join(postsDir, `${postSlug}.md`);
+
+      // Save file
       if (isDryRun) {
-        console.log(`   [Dry-Run] Would create: posts/${postSlug}.md (Category: ${extractedData.category}, DirectUrl: ${extractedData.directUrl})`);
+        console.log(`   [Dry-Run] Would ${isUpdate ? 'update' : 'create'}: posts/${postSlug}.md (Category: ${extractedData.category}, DirectUrl: ${extractedData.directUrl})`);
       } else {
-        // Safety: Do not overwrite if file already exists as long post
-        if (existingMap.has(postSlug) && existingMap.get(postSlug).isLongPost) {
+        // Safety check: if targetFile exists and is a long post, do not overwrite!
+        if (!isUpdate && existingMap.has(postSlug) && existingMap.get(postSlug).isLongPost) {
           console.log(`   ⏭️ Skipping posts/${postSlug}.md because a Long SEO Post already exists.`);
           continue;
         }
 
         fs.writeFileSync(targetFile, content, 'utf8');
-        console.log(`   ✅ Created: posts/${postSlug}.md (Category: ${extractedData.category})`);
-        existingMap.set(postSlug, { slug: postSlug, isLongPost: false });
-        existingMap.set(item.slug, { slug: postSlug, isLongPost: false });
-        createdCount++;
-        publishedPostsList.push({
+        console.log(`   ✅ ${isUpdate ? 'Updated' : 'Created'}: posts/${postSlug}.md (Category: ${extractedData.category})`);
+
+        const postMeta = {
           title: extractedData.title || item.slug,
           slug: postSlug,
           category: extractedData.category,
           totalVacancies: extractedData.totalVacancies || '',
           lastDate: extractedData.lastDate || ''
-        });
+        };
+
+        if (isUpdate) {
+          updatedCount++;
+          updatedPostsList.push({
+            ...postMeta,
+            updateDetail
+          });
+        } else {
+          createdCount++;
+          publishedPostsList.push(postMeta);
+        }
+
+        existingMap.set(postSlug, { slug: postSlug, filePath: targetFile, isLongPost: false, sourceLastModTime: item.modTime });
+        existingMap.set(item.slug, { slug: postSlug, filePath: targetFile, isLongPost: false, sourceLastModTime: item.modTime });
       }
 
-      // Polite delay between requests to avoid rate limits
       await new Promise(r => setTimeout(r, 1200));
 
     } catch (err) {
@@ -888,12 +1147,13 @@ async function main() {
   }
 
   console.log('\n==================================================');
-  console.log(`🎉 Batch finished! Created ${createdCount} new posts.`);
+  console.log(`🎉 Batch finished! Created ${createdCount} new posts | Updated ${updatedCount} existing posts.`);
   console.log('==================================================');
 
   // Auto-advance REFERENCE_TIME in lib/postsData.js to today's date so expired posts leave Expiry Soon
   try {
-    const postsDataPath = path.join(__dirname, '..', 'lib', 'postsData.js');
+    const todayStr = new Date().toISOString().split('T')[0];
+    const postsDataPath = path.join(cwd, 'lib', 'postsData.js');
     if (fs.existsSync(postsDataPath)) {
       let code = fs.readFileSync(postsDataPath, 'utf8');
       code = code.replace(/REFERENCE_TIME = new Date\(['"][^'"]+['"]\)\.getTime\(\);/, `REFERENCE_TIME = new Date('${todayStr}T23:59:59Z').getTime();`);
@@ -904,9 +1164,9 @@ async function main() {
     console.warn('⚠️ Could not update REFERENCE_TIME in postsData.js:', err.message);
   }
 
-  // Broadcast newly published posts to Telegram
-  if (!isDryRun && publishedPostsList.length > 0) {
-    await broadcastToTelegram(publishedPostsList);
+  // Broadcast newly published and updated posts to Telegram
+  if (!isDryRun && (publishedPostsList.length > 0 || updatedPostsList.length > 0)) {
+    await broadcastToTelegram(publishedPostsList, updatedPostsList);
   }
 }
 
