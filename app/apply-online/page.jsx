@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { getMergedPosts } from '@/lib/postsData';
 import ApplyOnlineClient from './ApplyOnlineClient';
 
@@ -10,11 +10,17 @@ export const metadata = {
     'Sarkari Result Online Form 2026',
     'Sarkari Job Apply Online',
     'How to fill sarkari form online',
+    'Sarkari Naukri Apply Online',
     'Sarkari form photo signature size 20kb 50kb',
     'OTR Registration process',
     'Sarkari Result direct apply links',
     'Admit card download portal',
-    'Government job online application guide'
+    'Government job online application guide',
+    'Sarkari Result 2026',
+    'Sarkari Result latest vacancies',
+    'Free job alert apply online',
+    'Sarkari Result exam form',
+    'Sarkari Result official portal'
   ],
   alternates: {
     canonical: 'https://sarkariresultcorner.com/apply-online',
@@ -24,7 +30,23 @@ export const metadata = {
     description: 'Instant official links, step-by-step online form guidance, document resizing rules, and payment failure solutions.',
     url: 'https://sarkariresultcorner.com/apply-online',
     siteName: 'SarkariResultCorner.com',
+    images: [
+      {
+        url: 'https://sarkariresultcorner.com/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Sarkari Result Apply Online 2026',
+      },
+    ],
+    locale: 'en_IN',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Sarkari Result Apply Online 2026: Official Portal, Form Guide & Direct Links',
+    description: 'Direct official application links, step-by-step guidance on how to fill government online forms, OTR registration, and photo-signature resizing rules.',
+    images: ['https://sarkariresultcorner.com/og-image.jpg'],
+    site: '@SarkariResultCorner',
   },
   robots: {
     index: true,
@@ -43,49 +65,94 @@ export const metadata = {
 export default function ApplyOnlinePage() {
   const posts = getMergedPosts();
 
-  const faqSchema = {
+  const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+    '@graph': [
       {
-        '@type': 'Question',
-        name: 'Sarkari Online Form me Photo aur Signature ka size kitna hona chahiye?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Adhiktam Sarkari recruitments (jaise SSC, UPSC, Railway, State PSC) me Passport Size Photo ka size 20 KB se 50 KB ke beech aur Signature ka size 10 KB se 20 KB ke beech JPEG/JPG format me manga jata hai. Photo ka background white ya light hona chahiye aur dono kaan saaf dikhne chahiye.',
+        '@type': 'WebPage',
+        '@id': 'https://sarkariresultcorner.com/apply-online#webpage',
+        url: 'https://sarkariresultcorner.com/apply-online',
+        name: 'Sarkari Result Apply Online 2026: Official Portal & Online Form Guide',
+        description: 'Sarkari Result Apply Online 2026 official gateway with step-by-step guidance on how to fill government online forms, OTR registration, photo-signature resizing rules, and direct links.',
+        inLanguage: ['hi', 'en'],
+        isPartOf: {
+          '@type': 'WebSite',
+          '@id': 'https://sarkariresultcorner.com/#website',
+          url: 'https://sarkariresultcorner.com',
+          name: 'SarkariResultCorner',
         },
       },
       {
-        '@type': 'Question',
-        name: 'Payment katne ke baad bhi form par "Pending" ya "Incomplete" dikhe toh kya karein?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Agar aapke bank khate se paise kat chuke hain lekin form par payment pending dikha raha hai, toh turant dobara payment na karein. Bank aur recruitment portal ke beech reconciliation me 24 se 48 ghante lag sakte hain. Double payment se bachne ke liye 24 ghante wait karein aur transaction status check karein.',
-        },
+        '@type': 'BreadcrumbList',
+        '@id': 'https://sarkariresultcorner.com/apply-online#breadcrumb',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://sarkariresultcorner.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Apply Online',
+            item: 'https://sarkariresultcorner.com/apply-online',
+          },
+        ],
       },
       {
-        '@type': 'Question',
-        name: 'One-Time Registration (OTR) kya hota hai aur ye kyun zaruri hai?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'OTR (One-Time Registration) ek digital candidate profile system hai jo SSC, UPSC, UPPSC, BPSC aadi aayogo dwara lagoo kiya gaya hai. Isme candidate ko apni basic details, 10th marksheet, category aur photo ek baar register karni hoti hai, jisse har naye form me dobara details bharne ki zarurat nahi padti.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'OBC-NCL aur EWS Certificate kis financial year ka valid hona chahiye?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'OBC Non-Creamy Layer (NCL) aur EWS certificate hamesha current financial year ka hona chahiye aur notification ki last date (crucial date) se pehle bana hona chahiye. Purana certificate verification ke time reject ho sakta hai.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Form submit hone ke baad galti theek karne ke liye Correction Window kab khulti hai?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Aam taur par registration ki last date samapt hone ke 2 se 4 din baad official Correction/Edit Window kholi jati hai jo 2 se 5 din tak active rehti hai. Isme minor correction charges (jaise ₹200 se ₹500) dekar details modify ki ja sakti hain.',
-        },
+        '@type': 'FAQPage',
+        '@id': 'https://sarkariresultcorner.com/apply-online#faq',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'क्या 10th की Marksheet और Aadhaar Card में नाम अलग होने पर Form Reject हो जाएगा?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'हाँ, अगर आपके 10th Certificate और Aadhaar Card में नाम, पिता का नाम या Date of Birth में Spelling की गलती है, तो Document Verification (DV) के समय समस्या हो सकती है। Form भरते समय हमेशा 10th Marksheet के अनुसार ही Exact नाम भरें और Aadhaar को समय रहते अपडेट कराएं।',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Payment कटने के बाद भी Form पर "Pending" या "Incomplete" दिखे तो क्या करें?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'बैंक से पैसा कटते ही सर्वर पर अपडेट होने में 24 से 48 घंटे का समय लग सकता है। तुरंत दोबारा Payment न करें। अपने Recruitment Portal पर जाकर "Double Verification of Payment" या "Check Transaction Status" बटन पर क्लिक करें।',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'One-Time Registration (OTR) क्या होता है और इसमें गलतियां कैसे सुधारें?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'OTR (One-Time Registration) एक केंद्रीय डिजिटल प्रोफाइल सिस्टम है जो SSC, UPSC, UPPSC और BPSC जैसे भर्ती आयोगों द्वारा उपयोग किया जाता है। गलतियां सुधारने के लिए "Edit OTR / Modify Profile" सुविधा का उपयोग करें।',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Photo और Signature का Size मोबाइल से 20KB से 50KB के बीच कैसे सेट करें?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'सरकारी फॉर्म्स में फोटो 20KB–50KB और सिग्नेचर 10KB–20KB (JPEG/JPG फॉर्मेट) में मांगा जाता है। फोटो का बैकग्राउंड हल्का (Light/White) रखें, दोनों कान स्पष्ट दिखने चाहिए और सिग्नेचर सादे सफेद कागज पर नीले या काले पेन से करें।',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'OBC-NCL और EWS Certificate किस Financial Year का मान्य माना जाता है?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'OBC Non-Creamy Layer (NCL) और EWS सर्टिफिकेट वर्तमान वित्तीय वर्ष (Financial Year) का होना चाहिए और संबंधित भर्ती नोटिफिकेशन की "Crucial Date" (आवेदन की अंतिम तिथि) से पहले का जारी होना चाहिए।',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Admit Card पर फोटो या सिग्नेचर गायब होने पर परीक्षा केंद्र में क्या ले जाना अनिवार्य है?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: '2 नवीनतम पासपोर्ट साइज फोटो (वही जो फॉर्म में अपलोड की थी), ओरिजिनल फोटो पहचान पत्र (Aadhaar/PAN), और पहचान पत्र की फोटोकॉपी लेकर परीक्षा केंद्र पर रिपोर्टिंग टाइम से 45 मिनट पहले पहुंचें और Undertaking Form भरें।',
+            },
+          },
+        ],
       },
     ],
   };
@@ -94,7 +161,7 @@ export default function ApplyOnlinePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <ApplyOnlineClient allPosts={posts} />
     </>
