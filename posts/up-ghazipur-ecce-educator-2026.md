@@ -1,0 +1,75 @@
+---
+title: "UP Ghazipur ECCE Educator Recruitment 2026"
+category: "job"
+slug: "up-ghazipur-ecce-educator-recruitment-2026"
+sourceSlug: "up-ghazipur-ecce-educator-2026"
+date: "2026-09-10"
+sourceLastMod: "2026-09-05T07:47:52+00:00"
+startDate: "24 August 2026"
+lastDate: "01 September 2026"
+feeLastDate: "01 September 2026"
+department: "UP Rojgar Sangam (Sewayojan) Portal"
+totalPosts: "170"
+directUrl: "https://sewayojan.up.nic.in/"
+officialWebsite: "https://sewayojan.up.nic.in/"
+feeGeneral: "₹ 0/-"
+feeScSt: "₹ 0/-"
+minAge: "21"
+maxAge: "40"
+fees:
+  general: "₹ 0/-"
+  sc_st: "₹ 0/-"
+  paymentMode: "Exempted"
+  rawText: "There is no application fee for any candidate."
+ageLimit:
+  min: "21"
+  max: "40"
+  asOn: ""
+  relaxation: "Age relaxation will be provided as per the rules of UP Ghazipur ECCE Educator Vacancy."
+  rawText: "Minimum age 21 years, Maximum age 40 years. Age relaxation as per rules."
+vacancies:
+  - postName: "ECCE Educator"
+    total: "170 Posts"
+    eligibility: "Bachelor's Degree in Home Science with 50% marks OR 2 years Diploma in Teacher Nursery Training (NTT), CTT (Nursery), DPSE or equivalent."
+importantLinks:
+  - label: "Official Website"
+    url: "https://sewayojan.up.nic.in/"
+shortDetail: "170 Posts | Degree / Diploma Required | Age 21-40 | Apply Online"
+isDirectLink: true
+---
+
+# UP Ghazipur ECCE Educator Recruitment 2026
+
+> **Summary:** 170 Posts | Degree / Diploma Required | Age 21-40 | Apply Online
+
+## 📅 Important Dates
+| Event | Date |
+| :--- | :--- |
+| Application Start Date | 24 August 2026 |
+| Registration Last Date | **01 September 2026** |
+| Fee Payment Last Date | 01 September 2026 |
+
+## 💳 Application Fee
+| Category | Fee |
+| :--- | :--- |
+| General / OBC / EWS | ₹ 0/- |
+| SC / ST / PH | ₹ 0/- |
+| Payment Mode | Exempted |
+
+## 👤 Age Limit Criteria
+| Criteria | Details |
+| :--- | :--- |
+| Minimum Age | 21 Years |
+| Maximum Age | 40 Years |
+| Age Relaxation | Age relaxation will be provided as per the rules of UP Ghazipur ECCE Educator Vacancy. |
+
+## 📊 Vacancy Details & Eligibility
+| Post Name | Total Posts | Eligibility Criteria |
+| :--- | :--- | :--- |
+| ECCE Educator | 170 Posts | Bachelor's Degree in Home Science with 50% marks OR 2 years Diploma in Teacher Nursery Training (NTT), CTT (Nursery), DPSE or equivalent. |
+
+## 🔗 Official Important Links
+| Important Link | Direct Official Access |
+| :--- | :--- |
+| Official Website | [Click Here to Access](https://sewayojan.up.nic.in/) |
+
