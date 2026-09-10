@@ -61,9 +61,12 @@ export default function AgeCalculator() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* DOB input */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-foreground-muted">Date of Birth (DOB)</label>
+            <label htmlFor="calc-dob" className="text-xs font-semibold text-foreground-muted cursor-pointer">Date of Birth (DOB)</label>
             <input
               type="date"
+              id="calc-dob"
+              name="dob"
+              aria-label="Date of Birth (DOB)"
               value={dob}
               onChange={(e) => setDob(e.target.value)}
               required
@@ -73,9 +76,12 @@ export default function AgeCalculator() {
 
           {/* Reference Date input */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-foreground-muted">Calculate Age as on (Reference Date)</label>
+            <label htmlFor="calc-ref-date" className="text-xs font-semibold text-foreground-muted cursor-pointer">Calculate Age as on (Reference Date)</label>
             <input
               type="date"
+              id="calc-ref-date"
+              name="refDate"
+              aria-label="Calculate Age as on Reference Date"
               value={refDate}
               onChange={(e) => setRefDate(e.target.value)}
               required
@@ -87,7 +93,7 @@ export default function AgeCalculator() {
         <div className="flex gap-3 mt-2">
           <button
             type="submit"
-            className="flex-1 bg-primary hover:bg-primary-hover text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 hover:scale-[1.02]"
+            className="flex-1 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 hover:scale-[1.02]"
           >
             <Sparkles size={16} /> Calculate Age
           </button>
@@ -97,6 +103,7 @@ export default function AgeCalculator() {
             onClick={resetCalculator}
             className="p-3 bg-card-light hover:bg-border-light border border-border text-foreground-muted hover:text-primary rounded-xl transition-all flex items-center justify-center"
             title="Reset"
+            aria-label="Reset Calculator"
           >
             <RefreshCw size={16} />
           </button>
@@ -143,32 +150,6 @@ export default function AgeCalculator() {
           </div>
         </div>
       )}
-
-      <style jsx>{`
-        .glass-calculator {
-          border: 1px solid var(--border);
-          background: var(--card);
-        }
-        .bg-card-light {
-          background: rgba(255, 255, 255, 0.02);
-        }
-        [data-theme='light'] .bg-card-light {
-          background: #f1f5f9;
-        }
-        .animate-fade-in {
-          animation: fadeIn 0.4s ease forwards;
-        }
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(8px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </div>
   );
 }

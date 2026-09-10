@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { Search, Bookmark, BookmarkCheck, Calendar, MapPin, Award, Trash2, ArrowRight, CheckSquare, FileText, ExternalLink, Clock } from 'lucide-react';
 import { getJobStatus, formatDisplayDate } from '@/lib/dateUtils';
@@ -36,36 +36,45 @@ export default function SearchAndGrid({ initialPosts = [] }) {
   };
 
   // Filter posts based on search query
-  const filteredPosts = initialPosts.map(post => {
-    const status = post.status || getJobStatus(post);
-    return { ...post, status };
-  }).filter(post => {
+  const filteredPosts = useMemo(() => {
     const query = searchQuery.toLowerCase().trim();
-    if (!query) return true;
+    return initialPosts.map(post => {
+      const status = post.status || getJobStatus(post);
+      return { ...post, status };
+    }).filter(post => {
+      if (!query) return true;
+      return (
+        post.title?.toLowerCase().includes(query) ||
+        post.description?.toLowerCase().includes(query) ||
+        post.keywords?.toLowerCase().includes(query) ||
+        post.department?.toLowerCase().includes(query) ||
+        (post.states && post.states.some(s => s.toLowerCase().includes(query))) ||
+        (post.qualifications && post.qualifications.some(q => q.toLowerCase().includes(query)))
+      );
+    });
+  }, [initialPosts, searchQuery]);
 
-    return (
-      post.title?.toLowerCase().includes(query) ||
-      post.description?.toLowerCase().includes(query) ||
-      post.keywords?.toLowerCase().includes(query) ||
-      post.department?.toLowerCase().includes(query) ||
-      (post.states && post.states.some(s => s.toLowerCase().includes(query))) ||
-      (post.qualifications && post.qualifications.some(q => q.toLowerCase().includes(query)))
-    );
-  });
-
-  // Categorize posts
-  const results = filteredPosts.filter(p => p.category === 'result');
-  const admitCards = filteredPosts.filter(p => p.category === 'admit-card');
-  const allJobs = filteredPosts.filter(p => p.category === 'job');
-  const answerKeys = filteredPosts.filter(p => p.category === 'answer-key');
-  const syllabus = filteredPosts.filter(p => p.category === 'syllabus');
-  const admissions = filteredPosts.filter(p => p.category === 'admission');
+  // Categorize posts with memoization
+  const { results, admitCards, allJobs, answerKeys, syllabus, admissions } = useMemo(() => {
+    return {
+      results: filteredPosts.filter(p => p.category === 'result'),
+      admitCards: filteredPosts.filter(p => p.category === 'admit-card'),
+      allJobs: filteredPosts.filter(p => p.category === 'job'),
+      answerKeys: filteredPosts.filter(p => p.category === 'answer-key'),
+      syllabus: filteredPosts.filter(p => p.category === 'syllabus'),
+      admissions: filteredPosts.filter(p => p.category === 'admission'),
+    };
+  }, [filteredPosts]);
 
   // Strict outdated filter: outdated jobs are NEVER shown in active job tabs
-  const activeJobs = allJobs.filter(j => !j.status?.isOutdated);
-  const liveJobs = activeJobs;
-  const latestJobs = activeJobs.filter(j => j.status?.isLatest);
-  const expiringJobs = activeJobs.filter(j => j.status?.isExpiringSoon);
+  const { liveJobs, latestJobs, expiringJobs } = useMemo(() => {
+    const activeJobs = allJobs.filter(j => !j.status?.isOutdated);
+    return {
+      liveJobs: activeJobs,
+      latestJobs: activeJobs.filter(j => j.status?.isLatest),
+      expiringJobs: activeJobs.filter(j => j.status?.isExpiringSoon),
+    };
+  }, [allJobs]);
 
   let displayedJobs = liveJobs;
   if (activeJobTab === 'latest') displayedJobs = latestJobs;
@@ -74,7 +83,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
   // Bookmarked posts
   const bookmarkedPosts = initialPosts.filter(p => savedSlugs.includes(p.slug));
 
-  const renderPostList = (postsList, emptyText = 'No active updates') => {
+  const renderPostList = (postsList, emptyText = 'No active updates', limit = 12) => {
     if (postsList.length === 0) {
       return (
         <div className="py-8 text-center text-xs text-foreground-soft font-medium">
@@ -83,9 +92,11 @@ export default function SearchAndGrid({ initialPosts = [] }) {
       );
     }
 
+    const itemsToDisplay = searchQuery ? postsList : postsList.slice(0, limit);
+
     return (
       <ul className="flex flex-col">
-        {postsList.map(post => {
+        {itemsToDisplay.map(post => {
           const isSaved = savedSlugs.includes(post.slug);
           const status = post.status || {};
           const isExpiring = status.isExpiringSoon;
@@ -102,20 +113,20 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap mb-1">
-                      <span className="bg-warning/15 text-warning text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                      <span className="bg-amber-400 text-slate-950 text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5">
                         ⚡ Quick View <ExternalLink size={9} />
                       </span>
                       {isExpiring ? (
-                        <span className="bg-danger/15 text-danger border border-danger/25 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider flex items-center gap-0.5 animate-pulse">
+                        <span className="bg-rose-800 text-white border border-rose-600 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider flex items-center gap-0.5">
                           ⏳ {status.daysLeft === 0 ? 'Today Last Day' : `${status.daysLeft}d left`}
                         </span>
                       ) : isNew ? (
-                        <span className="bg-success/15 text-success text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider animate-pulse">
+                        <span className="bg-emerald-800 text-white border border-emerald-600 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider">
                           🔥 New
                         </span>
                       ) : null}
                       {post.lastDate && (
-                        <span className={`text-[10px] flex items-center gap-0.5 font-medium ${isExpiring ? 'text-danger font-semibold' : 'text-foreground-soft'}`}>
+                        <span className={`text-[10px] flex items-center gap-0.5 font-medium ${isExpiring ? 'text-rose-400 font-semibold' : 'text-foreground-muted'}`}>
                           <Calendar size={10} /> Last Date: {formatDisplayDate(post.lastDate)}
                         </span>
                       )}
@@ -139,25 +150,26 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                         : 'text-foreground-soft hover:text-primary hover:bg-card-light'
                     }`}
                     title={isSaved ? 'Remove Bookmark' : 'Save Job'}
+                    aria-label={isSaved ? 'Remove Bookmark' : 'Save Job'}
                   >
                     {isSaved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
                   </button>
                 </a>
               ) : (
-                <Link href={`/${post.slug}`} className="flex items-center justify-between p-3.5 gap-3 group">
+                <Link prefetch={false} href={`/${post.slug}`} className="flex items-center justify-between p-3.5 gap-3 group">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap mb-1">
                       {isExpiring ? (
-                        <span className="bg-danger/15 text-danger border border-danger/25 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider flex items-center gap-0.5 animate-pulse">
+                        <span className="bg-rose-800 text-white border border-rose-600 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider flex items-center gap-0.5">
                           ⏳ {status.daysLeft === 0 ? 'Today Last Day' : `${status.daysLeft}d left`}
                         </span>
                       ) : isNew ? (
-                        <span className="bg-success/15 text-success text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider animate-pulse">
+                        <span className="bg-emerald-800 text-white border border-emerald-600 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider">
                           🔥 New
                         </span>
                       ) : null}
                       {post.lastDate && (
-                        <span className={`text-[10px] flex items-center gap-0.5 font-medium ${isExpiring ? 'text-danger font-semibold' : 'text-foreground-soft'}`}>
+                        <span className={`text-[10px] flex items-center gap-0.5 font-medium ${isExpiring ? 'text-rose-400 font-semibold' : 'text-foreground-muted'}`}>
                           <Calendar size={10} /> Last Date: {formatDisplayDate(post.lastDate)}
                         </span>
                       )}
@@ -181,6 +193,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                         : 'text-foreground-soft hover:text-primary hover:bg-card-light'
                     }`}
                     title={isSaved ? 'Remove Bookmark' : 'Save Job'}
+                    aria-label={isSaved ? 'Remove Bookmark' : 'Save Job'}
                   >
                     {isSaved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
                   </button>
@@ -204,7 +217,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
             onClick={() => setActiveTab('all')}
             className={`flex-1 md:flex-none text-xs font-bold py-2.5 px-5 rounded-lg transition-all ${
               activeTab === 'all'
-                ? 'bg-primary text-white shadow-sm'
+                ? 'bg-blue-700 text-white shadow-sm'
                 : 'text-foreground-muted hover:text-primary'
             }`}
           >
@@ -214,7 +227,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
             onClick={() => setActiveTab('saved')}
             className={`flex-1 md:flex-none text-xs font-bold py-2.5 px-5 rounded-lg transition-all flex items-center justify-center gap-1.5 ${
               activeTab === 'saved'
-                ? 'bg-primary text-white shadow-sm'
+                ? 'bg-blue-700 text-white shadow-sm'
                 : 'text-foreground-muted hover:text-primary'
             }`}
           >
@@ -228,6 +241,9 @@ export default function SearchAndGrid({ initialPosts = [] }) {
             <Search size={18} className="absolute left-4 text-foreground-soft pointer-events-none" />
             <input
               type="text"
+              id="site-search-input"
+              name="search"
+              aria-label="Search by Exam, Board, State, or Qualification"
               placeholder="Search by Exam, Board, State, or Qualification (e.g. SSC, UPSC, 12th Pass)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -302,7 +318,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                           </h4>
                         </a>
                       ) : (
-                        <Link href={`/${post.slug}`}>
+                        <Link prefetch={false} href={`/${post.slug}`}>
                           <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2 cursor-pointer">
                             {post.title}
                           </h4>
@@ -329,7 +345,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                           ⚡ Quick View <ExternalLink size={12} />
                         </a>
                       ) : (
-                        <Link href={`/${post.slug}`} className="text-xs text-primary font-bold flex items-center gap-1 hover:underline">
+                        <Link prefetch={false} href={`/${post.slug}`} className="text-xs text-primary font-bold flex items-center gap-1 hover:underline">
                           Details & Apply <ArrowRight size={12} />
                         </Link>
                       )}
@@ -359,7 +375,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                 <h3 className="text-[15px] font-bold text-success mb-0 flex items-center gap-1.5">
                   <CheckSquare size={16} /> Latest Results
                 </h3>
-                <Link href="/results" className="text-xs text-success font-bold hover:underline flex items-center gap-0.5">
+                <Link prefetch={false} href="/results" className="text-xs text-success font-bold hover:underline flex items-center gap-0.5">
                   View All <ArrowRight size={12} />
                 </Link>
               </div>
@@ -369,12 +385,12 @@ export default function SearchAndGrid({ initialPosts = [] }) {
             </div>
 
             {/* Column 2: Admit Card */}
-            <div className="card glass-column rounded-2xl overflow-hidden border border-border bg-card shadow-md flex flex-col" id="admit-card">
+            <div className="card glass-column rounded-2xl overflow-hidden border border-border bg-card shadow-md flex flex-col content-auto" id="admit-card">
               <div className="bg-gradient-to-r from-info/10 to-info/5 p-4 border-b border-border flex items-center justify-between">
                 <h3 className="text-[15px] font-bold text-info mb-0 flex items-center gap-1.5">
                   <FileText size={16} /> Admit Cards
                 </h3>
-                <Link href="/admit-card" className="text-xs text-info font-bold hover:underline flex items-center gap-0.5">
+                <Link prefetch={false} href="/admit-card" className="text-xs text-info font-bold hover:underline flex items-center gap-0.5">
                   View All <ArrowRight size={12} />
                 </Link>
               </div>
@@ -384,13 +400,13 @@ export default function SearchAndGrid({ initialPosts = [] }) {
             </div>
 
             {/* Column 3: Latest Jobs (WITH 3 TABS: LIVE, LATEST, EXPIRING SOON) */}
-            <div className="card glass-column rounded-2xl overflow-hidden border border-border bg-card shadow-md flex flex-col" id="jobs">
+            <div className="card glass-column rounded-2xl overflow-hidden border border-border bg-card shadow-md flex flex-col content-auto" id="jobs">
               <div className="bg-gradient-to-r from-primary/10 to-primary/5 p-3.5 border-b border-border flex flex-col gap-2.5">
                 <div className="flex items-center justify-between">
                   <h3 className="text-[15px] font-bold text-primary mb-0 flex items-center gap-1.5">
                     <BookmarkCheck size={16} /> Latest Jobs (Online Forms)
                   </h3>
-                  <Link href="/latest-jobs" className="text-xs text-primary font-bold hover:underline flex items-center gap-0.5">
+                  <Link prefetch={false} href="/latest-jobs" className="text-xs text-primary font-bold hover:underline flex items-center gap-0.5">
                     View All <ArrowRight size={12} />
                   </Link>
                 </div>
@@ -401,7 +417,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                     onClick={() => setActiveJobTab('live')}
                     className={`flex-1 py-1.5 px-2 rounded-lg transition-all flex items-center justify-center gap-1 ${
                       activeJobTab === 'live'
-                        ? 'bg-primary text-white shadow-sm font-bold'
+                        ? 'bg-blue-700 text-white shadow-sm font-bold'
                         : 'text-foreground-muted hover:text-primary'
                     }`}
                     title="All active jobs where application window is open"
@@ -413,7 +429,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                     onClick={() => setActiveJobTab('latest')}
                     className={`flex-1 py-1.5 px-2 rounded-lg transition-all flex items-center justify-center gap-1 ${
                       activeJobTab === 'latest'
-                        ? 'bg-primary text-white shadow-sm font-bold'
+                        ? 'bg-blue-700 text-white shadow-sm font-bold'
                         : 'text-foreground-muted hover:text-primary'
                     }`}
                     title="Jobs released in the last 7 days"
@@ -425,10 +441,10 @@ export default function SearchAndGrid({ initialPosts = [] }) {
                     onClick={() => setActiveJobTab('expiring-soon')}
                     className={`flex-1 py-1.5 px-2 rounded-lg transition-all flex items-center justify-center gap-1 ${
                       activeJobTab === 'expiring-soon'
-                        ? 'bg-danger text-white shadow-sm font-bold'
-                        : 'text-foreground-muted hover:text-danger'
+                        ? 'bg-rose-700 text-white shadow-sm font-bold'
+                        : 'text-foreground-muted hover:text-rose-400'
                     }`}
-                    title="Jobs closing within the next 7 days"
+                    title="Jobs expiring within next 5 days"
                   >
                     <span>⏳</span>
                     Expiry Soon ({expiringJobs.length})
@@ -450,7 +466,7 @@ export default function SearchAndGrid({ initialPosts = [] }) {
           </div>
 
           {/* SECONDARY CATEGORIES */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 content-auto">
             
             {/* Column 1: Answer Key */}
             <div className="card glass-column rounded-2xl overflow-hidden border border-border bg-card shadow-md flex flex-col">
@@ -492,18 +508,6 @@ export default function SearchAndGrid({ initialPosts = [] }) {
 
         </div>
       )}
-
-      <style jsx>{`
-        .bg-card-light {
-          background: rgba(255, 255, 255, 0.02);
-        }
-        [data-theme='light'] .bg-card-light {
-          background: #f1f5f9;
-        }
-        .glass-column {
-          min-height: 380px;
-        }
-      `}</style>
     </section>
   );
 }

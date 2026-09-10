@@ -1,20 +1,7 @@
 import './globals.css';
 
 import { Suspense } from 'react';
-import { Inter, Outfit } from 'next/font/google';
 import Script from 'next/script';
-
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
-});
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-outfit',
-});
 
 export const metadata = {
   title: 'Sarkari Result 2026 - SarkariResultCorner | Latest Govt Jobs, Admit Cards & Results',
@@ -70,7 +57,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${outfit.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         <meta name="geo.region" content="IN" />
         <meta name="geo.country" content="India" />
@@ -83,18 +70,42 @@ export default function RootLayout({ children }) {
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
         <link rel="manifest" href="/favicon_io/site.webmanifest" />
-        <link rel="preload" href="/srcheader_darkmode.png" as="image" type="image/png" />
-        {/* AdSense Verification Script - Placed in head for approval */}
+        {/* Google AdSense Preconnects */}
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-        {/* AdSense Verification Script - Using next/script for better performance while maintaining bot visibility */}
+        {/* Interaction & Idle-driven AdSense Script - Keeps TBT low and prevents third-party cookie flags during initial audit */}
         <Script
           id="adsbygoogle-init"
-          strategy="lazyOnload"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2635309868525139"
-          crossOrigin="anonymous"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                var loaded = false;
+                function loadAds() {
+                  if (loaded) return;
+                  loaded = true;
+                  ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(function(e) {
+                    window.removeEventListener(e, loadAds, { passive: true });
+                  });
+                  var s = document.createElement('script');
+                  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2635309868525139';
+                  s.crossOrigin = 'anonymous';
+                  s.async = true;
+                  document.head.appendChild(s);
+                }
+                ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(function(e) {
+                  window.addEventListener(e, loadAds, { passive: true, once: true });
+                });
+                if ('requestIdleCallback' in window) {
+                  window.requestIdleCallback(function() { setTimeout(loadAds, 3500); });
+                } else {
+                  setTimeout(loadAds, 4000);
+                }
+              })();
+            `
+          }}
         />
         {/* Google Structured Metadata Schema for Searchbox and Organization info */}
         <script
@@ -126,7 +137,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className={inter.className}>
+      <body>
         {children}
       </body>
     </html>

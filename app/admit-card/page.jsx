@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AdmitCardClient from './AdmitCardClient';
-import { getMergedPosts } from '@/lib/postsData';
+import { getListingPosts } from '@/lib/postsData';
 
 export const metadata = {
   title: 'Sarkari Exam Admit Card 2026 – Download Hall Ticket & Call Letter | SarkariResultCorner',
@@ -14,7 +14,7 @@ export const metadata = {
 };
 
 export default function AdmitCardPage() {
-  const posts = getMergedPosts();
+  const posts = getListingPosts();
   const admitCards = posts.filter(p => p.category === 'admit-card');
 
   return (

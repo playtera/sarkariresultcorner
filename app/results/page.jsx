@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ResultsClient from './ResultsClient';
-import { getMergedPosts } from '@/lib/postsData';
+import { getListingPosts } from '@/lib/postsData';
 
 export const metadata = {
   title: 'Sarkari Result 2026 – Check Exam Results, Merit Lists & Cutoff Marks | SarkariResultCorner',
@@ -14,7 +14,7 @@ export const metadata = {
 };
 
 export default function ResultsPage() {
-  const posts = getMergedPosts();
+  const posts = getListingPosts();
   const results = posts.filter(p => p.category === 'result');
 
   return (

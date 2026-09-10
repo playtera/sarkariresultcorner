@@ -127,8 +127,12 @@ export default function ImageResizer() {
           onClick={triggerUpload}
           className="border-2 border-dashed border-border hover:border-primary transition-colors rounded-xl p-8 flex flex-col items-center justify-center gap-3 cursor-pointer bg-card-light group"
         >
+          <label htmlFor="image-file-input" className="sr-only">Select Photo or Signature</label>
           <input
             type="file"
+            id="image-file-input"
+            name="imageFile"
+            aria-label="Select Photo or Signature to Resize"
             ref={fileInputRef}
             onChange={handleFileChange}
             accept="image/png, image/jpeg, image/jpg"
@@ -235,32 +239,6 @@ export default function ImageResizer() {
           )}
         </div>
       )}
-
-      <style jsx>{`
-        .glass-resizer {
-          border: 1px solid var(--border);
-          background: var(--card);
-        }
-        .bg-card-light {
-          background: rgba(255, 255, 255, 0.02);
-        }
-        [data-theme='light'] .bg-card-light {
-          background: #f1f5f9;
-        }
-        .animate-fade-in {
-          animation: fadeIn 0.4s ease forwards;
-        }
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(8px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </div>
   );
 }

@@ -6,20 +6,20 @@
   --font-inter: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-outfit: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Colors */
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --secondary: #64748b;
-  --success: #10b981;
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --info: #0ea5e9;
+  /* Colors (Tailwind 400s in dark mode for > 6:1 contrast ratio on dark backgrounds) */
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --secondary: #94a3b8;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --info: #38bdf8;
 
   /* Default Dark Theme (Clean Sleek Dark) */
   --background: #090d16;
   --foreground: #f8fafc;
-  --foreground-muted: #94a3b8;
-  --foreground-soft: #64748b;
+  --foreground-muted: #cbd5e1;
+  --foreground-soft: #94a3b8;
   --card: #0f172a;
   --card-light: #1e293b;
   --card-foreground: #ffffff;
@@ -27,7 +27,7 @@
   --border-light: rgba(255, 255, 255, 0.04);
 
   /* Glassmorphism */
-  --glass-bg: rgba(15, 23, 42, 0.75);
+  --glass-bg: rgba(15, 23, 42, 0.85);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-blur: 16px;
 
@@ -43,22 +43,34 @@
   --background: #f8fafc;
   --foreground: #0f172a;
   --foreground-muted: #475569;
-  --foreground-soft: #64748b;
+  --foreground-soft: #475569;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --success: #059669;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --info: #0284c7;
   --card: #ffffff;
   --card-light: #f1f5f9;
   --card-foreground: #0f172a;
   --border: #e2e8f0;
   --border-light: #f8fafc;
-  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-bg: rgba(255, 255, 255, 0.9);
   --glass-border: rgba(0, 0, 0, 0.06);
-  --secondary: #64748b;
+  --secondary: #475569;
 }
 
 [data-theme='dark'] {
   --background: #090d16;
   --foreground: #f8fafc;
-  --foreground-muted: #94a3b8;
-  --foreground-soft: #64748b;
+  --foreground-muted: #cbd5e1;
+  --foreground-soft: #94a3b8;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --info: #38bdf8;
   --card: #0f172a;
   --card-light: #1e293b;
   --card-foreground: #ffffff;
@@ -99,7 +111,7 @@
 html,
 body {
   height: 100%;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   color: var(--foreground);
@@ -110,11 +122,15 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-outfit), var(--font-inter), system-ui, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
   color: var(--foreground);
+}
+
+.font-outfit {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* Custom Selection & Scrollbar */
@@ -170,7 +186,7 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--border);
   background: var(--card);
   box-shadow: var(--shadow-sm);
-  contain: layout style;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 @media (min-width: 1024px) {
@@ -335,4 +351,78 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   color: var(--primary);
   user-select: none;
+}
+
+/* Header & Ticker (Pre-compiled to avoid runtime styled-jsx layout shift) */
+.glass-header {
+  position: sticky;
+  top: 0;
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  min-height: 92px;
+}
+.ticker-container {
+  height: 36px;
+}
+.ticker-track {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+.ticker-items {
+  display: inline-block;
+  white-space: nowrap;
+  animation: tickerLoop 35s linear infinite;
+}
+.ticker-items:hover {
+  animation-play-state: paused;
+  cursor: pointer;
+}
+.ticker-item {
+  padding-right: 1.5rem;
+  color: rgba(255, 255, 255, 0.95);
+}
+@keyframes tickerLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Interactive Components & Cards */
+.bg-card-light {
+  background: rgba(255, 255, 255, 0.03);
+}
+[data-theme='light'] .bg-card-light {
+  background: #f1f5f9;
+}
+.glass-column {
+  min-height: 380px;
+}
+.glass-calculator,
+.glass-resizer {
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 400px;
 }

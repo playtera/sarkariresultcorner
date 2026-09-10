@@ -1,14 +1,23 @@
 import React from 'react';
+import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import AgeCalculator from '@/components/AgeCalculator';
-import ImageResizer from '@/components/ImageResizer';
 import SearchAndGrid from '@/components/SearchAndGrid';
-import { getMergedPosts } from '@/lib/postsData';
+import { getListingPosts } from '@/lib/postsData';
 import { ShieldCheck, Users, Zap, Award } from 'lucide-react';
 
+const AgeCalculator = dynamic(() => import('@/components/AgeCalculator'), {
+  ssr: true,
+  loading: () => <div className="h-64 rounded-2xl bg-card border border-border animate-pulse" />
+});
+
+const ImageResizer = dynamic(() => import('@/components/ImageResizer'), {
+  ssr: true,
+  loading: () => <div className="h-64 rounded-2xl bg-card border border-border animate-pulse" />
+});
+
 export default function HomePage() {
-  const posts = getMergedPosts();
+  const posts = getListingPosts();
 
   // Create ticker alerts dynamically from actual job titles
   const tickerItems = posts
@@ -30,7 +39,7 @@ export default function HomePage() {
       <main className="flex-grow container mx-auto px-4 py-8 flex flex-col gap-12">
         
         {/* HERO AREA (Optimized for LCP and visual hierarchy) */}
-        <section className="lcp-hero glass relative overflow-hidden">
+        <section className="lcp-hero relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 via-transparent to-info/5 pointer-events-none" />
           <h1 className="lcp-title font-outfit">
             Sarkari Result 2026
@@ -45,22 +54,22 @@ export default function HomePage() {
             <div className="p-4 rounded-xl border border-border bg-card/40 flex flex-col items-center">
               <ShieldCheck className="text-success mb-1" size={20} />
               <span className="text-lg font-bold font-outfit text-foreground">100%</span>
-              <span className="text-[10px] text-foreground-soft font-semibold uppercase tracking-wider">Verified Info</span>
+              <span className="text-[10px] text-foreground-muted font-semibold uppercase tracking-wider">Verified Info</span>
             </div>
             <div className="p-4 rounded-xl border border-border bg-card/40 flex flex-col items-center">
               <Users className="text-primary mb-1" size={20} />
               <span className="text-lg font-bold font-outfit text-foreground">10L+</span>
-              <span className="text-[10px] text-foreground-soft font-semibold uppercase tracking-wider">Monthly Users</span>
+              <span className="text-[10px] text-foreground-muted font-semibold uppercase tracking-wider">Monthly Users</span>
             </div>
             <div className="p-4 rounded-xl border border-border bg-card/40 flex flex-col items-center">
               <Zap className="text-warning mb-1" size={20} />
               <span className="text-lg font-bold font-outfit text-foreground">Instant</span>
-              <span className="text-[10px] text-foreground-soft font-semibold uppercase tracking-wider">Mobile Alerts</span>
+              <span className="text-[10px] text-foreground-muted font-semibold uppercase tracking-wider">Mobile Alerts</span>
             </div>
             <div className="p-4 rounded-xl border border-border bg-card/40 flex flex-col items-center">
               <Award className="text-info mb-1" size={20} />
               <span className="text-lg font-bold font-outfit text-foreground">Free</span>
-              <span className="text-[10px] text-foreground-soft font-semibold uppercase tracking-wider">Calculator Tools</span>
+              <span className="text-[10px] text-foreground-muted font-semibold uppercase tracking-wider">Calculator Tools</span>
             </div>
           </div>
         </section>
@@ -69,13 +78,13 @@ export default function HomePage() {
         <SearchAndGrid initialPosts={posts} />
 
         {/* 4. SIDE-BY-SIDE INTERACTIVE TOOLS FOR STUDENT STICKINESS */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 my-4" id="tools">
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 my-4 content-auto" id="tools">
           <AgeCalculator />
           <ImageResizer />
         </section>
 
         {/* 5. SEO RICH TEXT PARAGRAPHS FOR SEARCH ENGINE RANKING */}
-        <section className="bg-card p-8 rounded-2xl border border-border shadow-sm select-none">
+        <section className="bg-card p-8 rounded-2xl border border-border shadow-sm select-none content-auto">
           <h2 className="text-xl font-bold text-foreground mb-4">Sarkari Result Corner: The Premium Choice for Aspirants</h2>
           <div className="prose max-w-none text-sm text-foreground-muted space-y-4 leading-relaxed">
             <p>
@@ -100,33 +109,33 @@ export default function HomePage() {
         </section>
 
         {/* 6. DETAILED FAQ WITH ANCHORS */}
-        <section className="faq-section bg-card p-8 rounded-2xl border border-border shadow-sm select-none" id="faq">
+        <section className="faq-section bg-card p-8 rounded-2xl border border-border shadow-sm select-none content-auto" id="faq">
           <h2 className="text-xl font-bold text-foreground mb-6">Frequently Asked Questions (FAQ)</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             <div className="p-4 rounded-xl border border-border bg-card-light/40">
-              <h4 className="text-sm font-bold text-primary mb-2">Q. What is Sarkari Result?</h4>
+              <h3 className="text-sm font-bold text-primary mb-2">Q. What is Sarkari Result?</h3>
               <p className="text-xs text-foreground-muted leading-relaxed">
                 Sarkari Result is a generic term referring to information about central and state government exam results, admit cards, notifications, and application forms. SarkariResultCorner compiles these officially.
               </p>
             </div>
 
             <div className="p-4 rounded-xl border border-border bg-card-light/40">
-              <h4 className="text-sm font-bold text-primary mb-2">Q. How can I download my Exam Admit Card?</h4>
+              <h3 className="text-sm font-bold text-primary mb-2">Q. How can I download my Exam Admit Card?</h3>
               <p className="text-xs text-foreground-muted leading-relaxed">
                 Visit the "Admit Cards" column on our homepage, select your active recruitment, and click the direct download link. You will need your Registration Number and Password (DOB).
               </p>
             </div>
 
             <div className="p-4 rounded-xl border border-border bg-card-light/40">
-              <h4 className="text-sm font-bold text-primary mb-2">Q. Are the resizer and calculator tools free to use?</h4>
+              <h3 className="text-sm font-bold text-primary mb-2">Q. Are the resizer and calculator tools free to use?</h3>
               <p className="text-xs text-foreground-muted leading-relaxed">
                 Yes! All utility tools on SarkariResultCorner.com are 100% free and client-side (they process files inside your browser, meaning your photos never upload to our servers, keeping them completely secure).
               </p>
             </div>
 
             <div className="p-4 rounded-xl border border-border bg-card-light/40">
-              <h4 className="text-sm font-bold text-primary mb-2">Q. How do I get instant notifications on WhatsApp or Telegram?</h4>
+              <h3 className="text-sm font-bold text-primary mb-2">Q. How do I get instant notifications on WhatsApp or Telegram?</h3>
               <p className="text-xs text-foreground-muted leading-relaxed">
                 Click the "Join Telegram Alert Channel" button in our footer to subscribe to our live channel. We broadcast alerts immediately when a result is declared or an admit card goes online.
               </p>

@@ -51,14 +51,14 @@ export default function Header({ tickerItems = [] }) {
   const activeTickerItems = tickerItems.length > 0 ? tickerItems : defaultTicker;
 
   return (
-    <header className="glass-header w-full z-50">
+    <header className="glass-header w-full z-50 min-h-[92px]">
       {/* 1. Breaking News Ticker */}
-      <div className="ticker-container bg-primary text-white text-xs font-semibold py-2 px-4 overflow-hidden flex items-center relative select-none">
+      <div className="ticker-container h-9 bg-primary text-white text-xs font-semibold py-2 px-4 overflow-hidden flex items-center relative select-none">
         <div className="ticker-badge bg-danger px-3 py-0.5 rounded text-[10px] uppercase tracking-wider mr-3 flex-shrink-0 animate-pulse">
           LATEST
         </div>
-        <div className="ticker-track">
-          <div className="ticker-items">
+        <div className="ticker-track flex-1 flex overflow-hidden">
+          <div className="ticker-items inline-block whitespace-nowrap">
             {activeTickerItems.map((item, idx) => (
               <span key={idx} className="ticker-item inline-block mr-12 hover:text-warning transition-colors">
                 {item}
@@ -77,7 +77,7 @@ export default function Header({ tickerItems = [] }) {
       {/* 2. Main Navigation Bar */}
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
+        <Link prefetch={false} href="/" className="flex items-center gap-2 group">
           <div className="relative w-8 h-8 rounded-lg bg-gradient-to-tr from-primary to-info flex items-center justify-center text-white font-extrabold text-lg shadow-md group-hover:scale-105 transition-transform">
             S
           </div>
@@ -88,22 +88,22 @@ export default function Header({ tickerItems = [] }) {
 
         {/* Desktop Navigation Links */}
         <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-foreground-muted">
-          <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
+          <Link prefetch={false} href="/" className="hover:text-primary transition-colors flex items-center gap-1">
             Home
           </Link>
-          <Link href="/latest-jobs" className="hover:text-primary transition-colors flex items-center gap-1">
+          <Link prefetch={false} href="/latest-jobs" className="hover:text-primary transition-colors flex items-center gap-1">
             <Briefcase size={14} /> Jobs
           </Link>
-          <Link href="/admit-card" className="hover:text-primary transition-colors flex items-center gap-1">
+          <Link prefetch={false} href="/admit-card" className="hover:text-primary transition-colors flex items-center gap-1">
             <FileText size={14} /> Admit Cards
           </Link>
-          <Link href="/results" className="hover:text-primary transition-colors flex items-center gap-1">
+          <Link prefetch={false} href="/results" className="hover:text-primary transition-colors flex items-center gap-1">
             <CheckSquare size={14} /> Results
           </Link>
-          <Link href="/#tools" className="hover:text-primary transition-colors flex items-center gap-1">
+          <Link prefetch={false} href="/#tools" className="hover:text-primary transition-colors flex items-center gap-1">
             <Zap size={14} /> Tools
           </Link>
-          <Link href="/#faq" className="hover:text-primary transition-colors flex items-center gap-1">
+          <Link prefetch={false} href="/#faq" className="hover:text-primary transition-colors flex items-center gap-1">
             <HelpCircle size={14} /> FAQ
           </Link>
         </nav>
@@ -111,7 +111,7 @@ export default function Header({ tickerItems = [] }) {
         {/* Action Buttons */}
         <div className="flex items-center gap-3">
           {/* Saved Jobs / Bookmarks count */}
-          <Link href="/#saved" className="relative p-2 text-foreground-muted hover:text-primary transition-colors rounded-full hover:bg-card-light flex items-center" title="Saved Jobs">
+          <Link prefetch={false} href="/#saved" className="relative p-2 text-foreground-muted hover:text-primary transition-colors rounded-full hover:bg-card-light flex items-center" title="Saved Jobs">
             <Bookmark size={20} />
             {savedCount > 0 && (
               <span className="absolute -top-1 -right-1 bg-danger text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center animate-bounce">
@@ -143,67 +143,26 @@ export default function Header({ tickerItems = [] }) {
       {/* 3. Mobile Navigation Menu */}
       {isMenuOpen && (
         <div className="lg:hidden w-full border-t border-border bg-background/95 backdrop-blur-lg px-4 py-4 flex flex-col gap-3 transition-all duration-300">
-          <Link href="/" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light">
+          <Link prefetch={false} href="/" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light">
             Home
           </Link>
-          <Link href="/latest-jobs" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
+          <Link prefetch={false} href="/latest-jobs" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
             <Briefcase size={16} /> Latest Jobs
           </Link>
-          <Link href="/admit-card" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
+          <Link prefetch={false} href="/admit-card" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
             <FileText size={16} /> Admit Cards
           </Link>
-          <Link href="/results" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
+          <Link prefetch={false} href="/results" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
             <CheckSquare size={16} /> Results
           </Link>
-          <Link href="/#tools" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
+          <Link prefetch={false} href="/#tools" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary border-b border-border-light flex items-center gap-2">
             <Zap size={16} /> Calculators & Tools
           </Link>
-          <Link href="/#faq" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary flex items-center gap-2">
+          <Link prefetch={false} href="/#faq" onClick={() => setIsMenuOpen(false)} className="py-2 hover:text-primary flex items-center gap-2">
             <HelpCircle size={16} /> FAQ
           </Link>
         </div>
       )}
-
-      {/* Styled Ticker CSS inline scoped rules to prevent bleed */}
-      <style jsx global>{`
-        .glass-header {
-          position: sticky;
-          top: 0;
-          background: var(--glass-bg);
-          border-bottom: 1px solid var(--glass-border);
-          backdrop-filter: blur(var(--glass-blur));
-          -webkit-backdrop-filter: blur(var(--glass-blur));
-        }
-        .ticker-container {
-          height: 36px;
-        }
-        .ticker-track {
-          flex: 1;
-          display: flex;
-          overflow: hidden;
-        }
-        .ticker-items {
-          display: inline-block;
-          white-space: nowrap;
-          animation: tickerLoop 35s linear infinite;
-        }
-        .ticker-items:hover {
-          animation-play-state: paused;
-          cursor: pointer;
-        }
-        .ticker-item {
-          padding-right: 1.5rem;
-          color: rgba(255, 255, 255, 0.95);
-        }
-        @keyframes tickerLoop {
-          0% {
-            transform: translate3d(0, 0, 0);
-          }
-          100% {
-            transform: translate3d(-50%, 0, 0);
-          }
-        }
-      `}</style>
     </header>
   );
 }

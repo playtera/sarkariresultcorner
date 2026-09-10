@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JobsClient from './JobsClient';
-import { getMergedPosts } from '@/lib/postsData';
+import { getListingPosts } from '@/lib/postsData';
 
 export const metadata = {
   title: 'Latest Govt Jobs 2026 – Online Forms, Sarkari Naukri Notifications | SarkariResultCorner',
@@ -14,7 +14,7 @@ export const metadata = {
 };
 
 export default function LatestJobsPage() {
-  const posts = getMergedPosts();
+  const posts = getListingPosts();
   const jobs = posts.filter(p => p.category === 'job');
 
   return (
