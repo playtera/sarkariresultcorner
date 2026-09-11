@@ -1,13 +1,13 @@
 ---
 title: "UP Azamgarh ECCE Educator Recruitment 2026"
 category: "job"
-slug: "up-azamgarh-ecce-educator-recruitment-2026"
+slug: "up-azamgarh-ecce-educator-2026"
 sourceSlug: "up-azamgarh-ecce-educator-2026"
-date: "2026-09-10"
-sourceLastMod: "2026-09-05T08:03:28+00:00"
+date: "2026-09-11"
+sourceLastMod: "2026-09-11T07:55:07+00:00"
+updatedAt: "2026-09-11"
 startDate: "03 September 2026"
 lastDate: "11 September 2026"
-feeLastDate: "11 September 2026"
 department: "UP Rojgar Sangam (Sewayojan) Portal"
 totalPosts: "220"
 directUrl: "https://sewayojan.up.nic.in/"
@@ -20,34 +20,33 @@ fees:
   general: "₹ 0/-"
   sc_st: "₹ 0/-"
   paymentMode: "Exempted"
-  rawText: "No application fee for any candidate."
+  rawText: "There is no application fee for any candidate."
 ageLimit:
   min: "21"
   max: "40"
   asOn: ""
-  relaxation: "As per rules"
-  rawText: "Minimum 21 Years and Maximum 40 Years. Age relaxation as per rules."
+  relaxation: "As per UP Sewayojan rules"
+  rawText: "Minimum 21 Years and Maximum 40 Years"
 vacancies:
   - postName: "ECCE Educator"
     total: "220"
-    eligibility: "Bachelor’s Degree in Home Science (min 50%) OR 2-year Diploma in NTT/CTT/DPSE or equivalent."
+    eligibility: "Bachelor’s Degree in Home Science (min 50% marks) OR 2-year Diploma in NTT/CTT/DPSE or equivalent recognized by NCTE"
 importantLinks:
   - label: "Apply Online"
     url: "https://sewayojan.up.nic.in/"
-shortDetail: "220 Posts | Bachelor Degree/Diploma Required | Age 21-40 | Apply Online"
+shortDetail: "220 Posts | Bachelor Degree in Home Science or NTT/CTT/DPSE Diploma Required | Age 21-40 | Apply Online"
 isDirectLink: true
 ---
 
 # UP Azamgarh ECCE Educator Recruitment 2026
 
-> **Summary:** 220 Posts | Bachelor Degree/Diploma Required | Age 21-40 | Apply Online
+> **Summary:** 220 Posts | Bachelor Degree in Home Science or NTT/CTT/DPSE Diploma Required | Age 21-40 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
 | Application Start Date | 03 September 2026 |
 | Registration Last Date | **11 September 2026** |
-| Fee Payment Last Date | 11 September 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -61,12 +60,12 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 21 Years |
 | Maximum Age | 40 Years |
-| Age Relaxation | As per rules |
+| Age Relaxation | As per UP Sewayojan rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| ECCE Educator | 220 | Bachelor’s Degree in Home Science (min 50%) OR 2-year Diploma in NTT/CTT/DPSE or equivalent. |
+| ECCE Educator | 220 | Bachelor’s Degree in Home Science (min 50% marks) OR 2-year Diploma in NTT/CTT/DPSE or equivalent recognized by NCTE |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |

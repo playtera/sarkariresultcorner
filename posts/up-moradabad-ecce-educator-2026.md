@@ -1,14 +1,15 @@
 ---
 title: "UP Moradabad ECCE Educator Recruitment 2026"
 category: "job"
-slug: "up-moradabad-ecce-educator-recruitment-2026"
+slug: "up-moradabad-ecce-educator-2026"
 sourceSlug: "up-moradabad-ecce-educator-2026"
-date: "2026-09-10"
-sourceLastMod: "2026-09-05T07:52:32+00:00"
+date: "2026-09-11"
+sourceLastMod: "2026-09-11T07:55:20+00:00"
+updatedAt: "2026-09-11"
 startDate: "03 September 2026"
 lastDate: "11 September 2026"
 feeLastDate: "11 September 2026"
-department: "UP Rojgar Sangam (Sewayojan)"
+department: "UP Rojgar Sangam (Sewayojan) Portal"
 totalPosts: "13"
 directUrl: "https://sewayojan.up.nic.in/"
 officialWebsite: "https://sewayojan.up.nic.in/"
@@ -25,22 +26,22 @@ ageLimit:
   min: "21"
   max: "40"
   asOn: ""
-  relaxation: "As per rules"
-  rawText: "Minimum 21 years and Maximum 40 years as per Sewayojan rules."
+  relaxation: "As per Sewayojan rules"
+  rawText: "21 to 40 years as per Sewayojan rules"
 vacancies:
   - postName: "ECCE Educator"
     total: "13"
-    eligibility: "Bachelor’s Degree in Home Science (50% marks) OR Diploma in NTT, CTT (Nursery), DPSE, or equivalent NCTE recognized qualification."
+    eligibility: "Bachelor’s Degree in Home Science (min 50%) OR 2-year Diploma in NTT/CTT (Nursery)/DPSE recognized by NCTE"
 importantLinks:
   - label: "Apply Online"
     url: "https://sewayojan.up.nic.in/"
-shortDetail: "13 Posts | Bachelor Degree in Home Science or NTT/Diploma | Age 21-40 | Apply Online"
+shortDetail: "13 Posts | Home Science Degree or NTT/CTT/DPSE Diploma Required | Age 21-40 | Apply Online"
 isDirectLink: true
 ---
 
 # UP Moradabad ECCE Educator Recruitment 2026
 
-> **Summary:** 13 Posts | Bachelor Degree in Home Science or NTT/Diploma | Age 21-40 | Apply Online
+> **Summary:** 13 Posts | Home Science Degree or NTT/CTT/DPSE Diploma Required | Age 21-40 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -61,12 +62,12 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 21 Years |
 | Maximum Age | 40 Years |
-| Age Relaxation | As per rules |
+| Age Relaxation | As per Sewayojan rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| ECCE Educator | 13 | Bachelor’s Degree in Home Science (50% marks) OR Diploma in NTT, CTT (Nursery), DPSE, or equivalent NCTE recognized qualification. |
+| ECCE Educator | 13 | Bachelor’s Degree in Home Science (min 50%) OR 2-year Diploma in NTT/CTT (Nursery)/DPSE recognized by NCTE |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
