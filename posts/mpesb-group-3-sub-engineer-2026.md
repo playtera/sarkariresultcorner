@@ -1,10 +1,11 @@
 ---
 title: "MPESB Group 3 Sub Engineer & Other Post Recruitment 2026"
 category: "job"
-slug: "mpesb-group-3-sub-engineer-other-post-recruitment-2026"
+slug: "mpesb-group-3-sub-engineer-2026"
 sourceSlug: "mpesb-group-3-sub-engineer-2026"
-date: "2026-09-09"
-sourceLastMod: "2026-09-07T06:21:41+00:00"
+date: "2026-09-11"
+sourceLastMod: "2026-09-11T04:40:58+00:00"
+updatedAt: "2026-09-11"
 startDate: "29 August 2026"
 lastDate: "12 September 2026"
 feeLastDate: "12 September 2026"
@@ -22,18 +23,18 @@ ageAsOn: "01 January 2026"
 fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
-  paymentMode: "Online"
-  rawText: "General / Other State: ₹ 500/-, SC / ST / OBC: ₹ 250/-. Portal charge extra: ₹ 60/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  paymentMode: "Online mode"
+  rawText: "General/Other State: ₹ 500/-, SC/ST/OBC: ₹ 250/-. Portal charge extra ₹ 60/-."
 ageLimit:
   min: "18"
   max: "45"
   asOn: "01 January 2026"
-  relaxation: "As per regulations"
-  rawText: "Minimum 18 years. Maximum 40 years for General/EWS and 45 years for SC, ST, OBC, PwBD & all Female as on 01 January 2026."
+  relaxation: "As per MPESB rules"
+  rawText: "18-40 Years (General/EWS), 18-45 Years (SC/ST/OBC/PwBD/Female)"
 vacancies:
   - postName: "Group 3 Sub Engineer & Other Post"
     total: "1700"
-    eligibility: "Bachelor’s Degree, ITI & Diploma in any discipline from a university recognized by the Government of India."
+    eligibility: "Bachelor’s Degree, ITI & Diploma in any discipline"
 importantLinks:
   - label: "Apply Online"
     url: "https://esb.mponline.gov.in/Portal/Examinations/Vyapam/examsList.aspx"
@@ -45,13 +46,13 @@ importantLinks:
     url: "https://esb.mp.gov.in/Rulebooks/RB_2026/Group3_SUBENG_RuleBook_2026_17_08_2026.pdf"
   - label: "MPESB Official Website"
     url: "https://esb.mp.gov.in/e_default.html"
-shortDetail: "1700 Posts | Bachelor's/ITI/Diploma Required | Age 18-45 | Apply Online"
+shortDetail: "1700 Posts | Bachelor's Degree/ITI/Diploma | Age 18-45 | Apply Online"
 isDirectLink: true
 ---
 
 # MPESB Group 3 Sub Engineer & Other Post Recruitment 2026
 
-> **Summary:** 1700 Posts | Bachelor's/ITI/Diploma Required | Age 18-45 | Apply Online
+> **Summary:** 1700 Posts | Bachelor's Degree/ITI/Diploma | Age 18-45 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -67,7 +68,7 @@ isDirectLink: true
 | :--- | :--- |
 | General / OBC / EWS | ₹ 500/- |
 | SC / ST / PH | ₹ 250/- |
-| Payment Mode | Online |
+| Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
@@ -75,12 +76,12 @@ isDirectLink: true
 | Minimum Age | 18 Years |
 | Maximum Age | 45 Years |
 | Calculate Age As On | 01 January 2026 |
-| Age Relaxation | As per regulations |
+| Age Relaxation | As per MPESB rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Group 3 Sub Engineer & Other Post | 1700 | Bachelor’s Degree, ITI & Diploma in any discipline from a university recognized by the Government of India. |
+| Group 3 Sub Engineer & Other Post | 1700 | Bachelor’s Degree, ITI & Diploma in any discipline |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |

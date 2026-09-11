@@ -1,10 +1,11 @@
 ---
 title: "MPESB Krashi Vistar Adhikari Admit Card 2026"
 category: "admit-card"
-slug: "mpesb-krashi-vistar-adhikari-admit-card-2026"
+slug: "mpesb-krashi-vistar-adhikari"
 sourceSlug: "mpesb-krashi-vistar-adhikari"
-date: "2026-09-10"
-sourceLastMod: "2026-09-10T13:17:11+00:00"
+date: "2026-09-11"
+sourceLastMod: "2026-09-11T05:06:26+00:00"
+updatedAt: "2026-09-11"
 startDate: "03 July 2026"
 lastDate: "17 July 2026"
 feeLastDate: "17 July 2026"
@@ -23,13 +24,13 @@ fees:
   general: "₹ 560/-"
   sc_st: "₹ 310/-"
   paymentMode: "Online mode"
-  rawText: "For General, Other State: ₹ 560/-; For OBC, SC, ST : ₹ 310/-"
+  rawText: "General/Other State: ₹ 560/- | OBC/SC/ST: ₹ 310/-"
 ageLimit:
   min: "18"
   max: "40"
   asOn: "01 January 2026"
   relaxation: "As per Rules"
-  rawText: "Minimum Age 18 Year, Maximum Age 40 Year as on 01/01/2026"
+  rawText: "18 to 40 years as on 01 January 2026"
 vacancies:
   - postName: "Krashi Vistar Adhikari (Group-2 Sub Group-1)"
     total: "2784"
@@ -45,13 +46,13 @@ importantLinks:
     url: "https://esb.mp.gov.in/Rulebooks/RB_2026/Group2_SG1_RuleBook_2026_02072026.pdf"
   - label: "MPESB Official Website"
     url: "https://esb.mp.gov.in/"
-shortDetail: "2784 Posts | Bachelor’s Degree Required | Age 18-40 | Exam Date 17 Sept 2026"
+shortDetail: "2784 Posts | Bachelor’s Degree Required | Age 18-40 | Admit Card Released"
 isDirectLink: true
 ---
 
 # MPESB Krashi Vistar Adhikari Admit Card 2026
 
-> **Summary:** 2784 Posts | Bachelor’s Degree Required | Age 18-40 | Exam Date 17 Sept 2026
+> **Summary:** 2784 Posts | Bachelor’s Degree Required | Age 18-40 | Admit Card Released
 
 ## 📅 Important Dates
 | Event | Date |
