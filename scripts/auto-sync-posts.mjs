@@ -14,6 +14,7 @@ import fs from 'fs';
 import path from 'path';
 import * as cheerio from 'cheerio';
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { generateJobBanner } from '../lib/bannerGenerator.js';
 
 // 1. Setup paths & environment
 const cwd = process.cwd();
@@ -1155,6 +1156,26 @@ async function main() {
               fs.writeFileSync(item.filePath, fContent, 'utf8');
             }
           } catch (e) {}
+
+          // Ensure WebP banner exists for Long Post (Rule: ONLY for Long Posts!)
+          try {
+            const longPostSlug = item.targetSlug || item.slug;
+            const bannerPath = path.join(cwd, 'public', 'images', 'posts', `${longPostSlug}.webp`);
+            if (!fs.existsSync(bannerPath)) {
+              await generateJobBanner({
+                title: item.existingPost?.title || item.slug,
+                slug: longPostSlug,
+                department: item.existingPost?.department || 'Government of India',
+                totalPosts: item.existingPost?.totalPosts || 'Various Posts',
+                lastDate: item.existingPost?.lastDate || 'Check Notification',
+                category: item.existingPost?.category || 'job',
+                qualification: item.existingPost?.qualification || 'Check Notification'
+              });
+              console.log(`   🎨 Auto-generated WebP banner for Long Post: ${longPostSlug}`);
+            }
+          } catch (e) {
+            console.warn(`   ⚠️ Long post banner check skipped: ${e.message}`);
+          }
         } else {
           console.log(`   [Dry-Run] Would send personal Telegram alert to @ganeshmrxx for: ${item.slug}`);
         }

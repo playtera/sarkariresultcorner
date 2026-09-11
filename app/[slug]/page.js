@@ -10,6 +10,9 @@ import { ArrowLeft } from 'lucide-react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 
+import fs from 'fs';
+import path from 'path';
+
 // Pre-render slugs at build time (exclude direct links without dedicated pages)
 export async function generateStaticParams() {
   const posts = getMergedPosts();
@@ -35,12 +38,37 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const imageUrl = `https://sarkariresultcorner.com/images/posts/${post.slug}.webp`;
+  const imageAlt = post.imageAlt || `${post.title} Notification, Online Form, Eligibility & Exam Date`;
+
   return {
     title: `${post.title} - SarkariResultCorner`,
     description: post.description || `${post.title} details, dates, fee structure, eligibility criteria, mock tests, and syllabus on SarkariResultCorner.com.`,
     keywords: post.keywords || `${post.title}, Govt Jobs 2026, Sarkari Naukri 2026, Latest Online Forms`,
     alternates: {
       canonical: `https://sarkariresultcorner.com/${post.slug}`
+    },
+    openGraph: {
+      title: `${post.title} - SarkariResultCorner`,
+      description: post.description || `${post.title} details, dates, eligibility criteria on SarkariResultCorner.com.`,
+      url: `https://sarkariresultcorner.com/${post.slug}`,
+      siteName: 'Sarkari Result Corner',
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: imageAlt
+        }
+      ],
+      locale: 'en_IN',
+      type: 'article'
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${post.title} - SarkariResultCorner`,
+      description: post.description || `${post.title} details, dates, eligibility criteria on SarkariResultCorner.com.`,
+      images: [imageUrl]
     }
   };
 }
@@ -58,8 +86,38 @@ export default async function PostPage({ params }) {
     redirect(`/apply-online#${post.slug}`);
   }
 
+  // Check if a generated WebP banner exists for this Long Post
+  const imageDiskPath = path.join(process.cwd(), 'public', 'images', 'posts', `${post.slug}.webp`);
+  const hasBanner = fs.existsSync(imageDiskPath);
+  const bannerUrl = `/images/posts/${post.slug}.webp`;
+  const bannerAlt = post.imageAlt || `${post.title} Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner`;
+
+  // Schema.org JobPosting / Article structured data for Google Search & Google Images
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: post.title,
+    description: post.description || post.title,
+    datePosted: post.date || new Date().toISOString().split('T')[0],
+    validThrough: post.lastDate ? new Date(post.lastDate).toISOString() : undefined,
+    image: `https://sarkariresultcorner.com${bannerUrl}`,
+    hiringOrganization: {
+      '@type': 'Organization',
+      name: post.department || 'Government of India',
+      sameAs: post.officialWebsite || 'https://sarkariresultcorner.com'
+    },
+    employmentType: 'FULL_TIME',
+    url: `https://sarkariresultcorner.com/${post.slug}`
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
+      {/* Schema.org Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* Header Navigation */}
       <Header />
 
@@ -76,6 +134,22 @@ export default async function PostPage({ params }) {
 
         {/* Dynamic MDX / Markdown Rendered Body */}
         <div className="bg-card rounded-2xl border border-border shadow-sm p-6 sm:p-8 relative">
+          
+          {/* Featured WebP Banner for Long Posts */}
+          {hasBanner && (
+            <div className="mb-8 overflow-hidden rounded-xl border border-border shadow-sm bg-muted">
+              <img
+                src={bannerUrl}
+                alt={bannerAlt}
+                title={post.title}
+                width={1200}
+                height={630}
+                className="w-full h-auto object-cover rounded-xl"
+                loading="eager"
+              />
+            </div>
+          )}
+
           <article className="sarkari-content-area prose max-w-none text-foreground-muted">
             {post.rawContent ? (
               <MDXRemote 
