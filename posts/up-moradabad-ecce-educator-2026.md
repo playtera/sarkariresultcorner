@@ -3,9 +3,9 @@ title: "UP Moradabad ECCE Educator Recruitment 2026"
 category: "job"
 slug: "up-moradabad-ecce-educator-2026"
 sourceSlug: "up-moradabad-ecce-educator-2026"
-date: "2026-09-11"
-sourceLastMod: "2026-09-11T07:55:20+00:00"
-updatedAt: "2026-09-11"
+date: "2026-09-12"
+sourceLastMod: "2026-09-12T07:22:24+00:00"
+updatedAt: "2026-09-12"
 startDate: "03 September 2026"
 lastDate: "11 September 2026"
 feeLastDate: "11 September 2026"
@@ -26,22 +26,22 @@ ageLimit:
   min: "21"
   max: "40"
   asOn: ""
-  relaxation: "As per Sewayojan rules"
-  rawText: "21 to 40 years as per Sewayojan rules"
+  relaxation: "As per rules"
+  rawText: "Minimum 21 years and Maximum 40 years as per Sewayojan rules."
 vacancies:
   - postName: "ECCE Educator"
     total: "13"
-    eligibility: "Bachelor’s Degree in Home Science (min 50%) OR 2-year Diploma in NTT/CTT (Nursery)/DPSE recognized by NCTE"
+    eligibility: "Bachelor’s Degree in Home Science (min 50%) OR 2-year Diploma in NTT, CTT (Nursery), or DPSE"
 importantLinks:
   - label: "Apply Online"
     url: "https://sewayojan.up.nic.in/"
-shortDetail: "13 Posts | Home Science Degree or NTT/CTT/DPSE Diploma Required | Age 21-40 | Apply Online"
+shortDetail: "13 Posts | Degree/Diploma Required | Age 21-40 | Apply Online"
 isDirectLink: true
 ---
 
 # UP Moradabad ECCE Educator Recruitment 2026
 
-> **Summary:** 13 Posts | Home Science Degree or NTT/CTT/DPSE Diploma Required | Age 21-40 | Apply Online
+> **Summary:** 13 Posts | Degree/Diploma Required | Age 21-40 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -62,12 +62,12 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 21 Years |
 | Maximum Age | 40 Years |
-| Age Relaxation | As per Sewayojan rules |
+| Age Relaxation | As per rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| ECCE Educator | 13 | Bachelor’s Degree in Home Science (min 50%) OR 2-year Diploma in NTT/CTT (Nursery)/DPSE recognized by NCTE |
+| ECCE Educator | 13 | Bachelor’s Degree in Home Science (min 50%) OR 2-year Diploma in NTT, CTT (Nursery), or DPSE |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
