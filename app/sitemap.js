@@ -69,10 +69,10 @@ export default function sitemap() {
     },
   ];
 
-  // Dynamic recruitment posts (exclude short posts / direct links without dedicated pages)
+  // Dynamic recruitment posts (include dedicated Long Posts, exclude standalone quick direct links)
   const posts = getMergedPosts();
   const postPages = posts
-    .filter(post => post.slug && !post.isDirectLink && !post.directUrl)
+    .filter(post => post.slug && (post.isLongPost || (!post.isDirectLink && !post.directUrl)))
     .map(post => ({
       url: `${baseUrl}/${post.slug}`,
       lastModified: new Date(post.publishedAt || post.date || now),

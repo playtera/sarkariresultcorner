@@ -13,11 +13,11 @@ import remarkGfm from 'remark-gfm';
 import fs from 'fs';
 import path from 'path';
 
-// Pre-render slugs at build time (exclude direct links without dedicated pages)
+// Pre-render slugs at build time (include dedicated Long Posts)
 export async function generateStaticParams() {
   const posts = getMergedPosts();
   const valid = posts
-    .filter(post => post.slug && !post.isDirectLink && !post.directUrl)
+    .filter(post => post.slug && (post.isLongPost || (!post.isDirectLink && !post.directUrl)))
     .map(post => ({ slug: post.slug }));
 
   if (valid.length === 0) {
@@ -81,8 +81,8 @@ export default async function PostPage({ params }) {
     notFound();
   }
 
-  // If this is a direct link / short post, redirect to /apply-online#slug
-  if (post.isDirectLink || post.directUrl) {
+  // If this is a direct link / short post and NOT a Long Post, redirect to /apply-online#slug
+  if (!post.isLongPost && (post.isDirectLink || post.directUrl)) {
     redirect(`/apply-online#${post.slug}`);
   }
 
@@ -92,7 +92,7 @@ export default async function PostPage({ params }) {
   const bannerUrl = `/images/posts/${post.slug}.webp`;
   const bannerAlt = post.imageAlt || `${post.title} Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner`;
 
-  // Schema.org JobPosting / Article structured data for Google Search & Google Images
+  // Schema.org JobPosting structured data for Google Search & Google Images
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
@@ -110,13 +110,36 @@ export default async function PostPage({ params }) {
     url: `https://sarkariresultcorner.com/${post.slug}`
   };
 
+  // Parse FAQ questions and answers from markdown for Google FAQPage Rich Snippet Schema
+  const faqMatches = [...(post.rawContent || '').matchAll(/<details>[\s\S]*?<summary>[\s\S]*?(?:<strong>)?(.*?)(?:<\/strong>)?<\/summary>[\s\S]*?<p>(.*?)<\/p>[\s\S]*?<\/details>/gi)];
+  const schemaList = [jsonLd];
+
+  if (faqMatches.length > 0) {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqMatches.map(m => ({
+        '@type': 'Question',
+        name: m[1].replace(/<[^>]+>/g, '').trim(),
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: m[2].replace(/<[^>]+>/g, '').trim()
+        }
+      }))
+    };
+    schemaList.push(faqSchema);
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
-      {/* Schema.org Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {/* Schema.org Structured Data (JobPosting + FAQPage) */}
+      {schemaList.map((schema, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
 
       {/* Header Navigation */}
       <Header />

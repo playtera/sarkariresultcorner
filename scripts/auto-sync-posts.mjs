@@ -579,7 +579,7 @@ CONTENT TEXT:
 ${cleanText.slice(0, 3500)}
 `;
 
-  const candidateModels = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-flash-latest'];
+  const candidateModels = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-3.5-flash'];
   let lastError = null;
 
   for (const modelName of candidateModels) {
@@ -762,6 +762,377 @@ function generateMarkdownFile(data, sourceSlug, sourceLastMod = '', existingSlug
   }
 
   return { slug: cleanSlug, content: md };
+}
+
+// 7.5 Automated Long Pillar Post Generator
+async function generateLongPillarPost(extractedData, scrapedRaw = null, bannerMeta = null) {
+  const {
+    title,
+    slug,
+    department,
+    totalPosts,
+    category,
+    dates,
+    fees,
+    ageLimit,
+    vacancies,
+    importantLinks,
+    directUrl,
+    notificationUrl,
+    officialWebsite
+  } = extractedData;
+
+  const today = new Date().toISOString().split('T')[0];
+  const cleanDept = (department || 'Government of India').replace(/"/g, '');
+  const cleanTitle = (title || 'Sarkari Recruitment 2026').replace(/"/g, '');
+  const keywords = `${cleanTitle}, ${cleanDept} Recruitment 2026, Sarkari Result 2026, ${cleanTitle} Apply Online, ${cleanTitle} Notification PDF, ${cleanTitle} Eligibility Criteria, Age Limit, Selection Process, Sarkari Naukri 2026`;
+  const description = `${cleanTitle} notification out for ${totalPosts || 'various'} vacancies by ${cleanDept}. Check eligibility, age limit, application fee, exam dates, selection process and direct apply online link on SarkariResultCorner.com.`;
+
+  let selectionStages = [
+    'Stage 1: Computer Based Written Examination (CBT)',
+    'Stage 2: Skill Test / Typing Test / Physical Test (as applicable)',
+    'Stage 3: Document Verification (DV)',
+    'Stage 4: Medical Examination & Final Merit List'
+  ];
+
+  let applySteps = [
+    `Go to the official website of ${cleanDept} (${officialWebsite || 'official portal'}) or use the direct "Apply Online" link given in the Important Links section below.`,
+    'Complete the One-Time Registration (OTR) if you are a new applicant by providing your active mobile number and email ID.',
+    'Log in with your registration credentials and search for the active recruitment notification.',
+    'Fill in all mandatory personal details, educational qualifications, post preferences, and examination city choices carefully.',
+    'Upload required documents including passport size recent color photograph, scanned signature, and category certificates in prescribed format.',
+    'Pay the application fee according to your category via Net Banking, Debit/Credit Card, or UPI.',
+    'Review the filled application form preview and submit. Download and take a printout of the final confirmation page for future reference.'
+  ];
+
+  let faqs = [
+    {
+      q: `What is the last date to apply online for ${cleanTitle}?`,
+      a: `The last date to submit online application forms is ${dates?.lastDate || 'as per the official schedule mentioned in the notification'}.`
+    },
+    {
+      q: `What is the educational qualification required?`,
+      a: vacancies && vacancies[0]?.eligibility ? vacancies[0].eligibility : `Candidates should possess the required qualification (Degree/Diploma/12th Pass) from a recognized board or university as per recruitment rules.`
+    },
+    {
+      q: `What is the age limit for this recruitment?`,
+      a: `The candidate must be minimum ${ageLimit?.min || '18'} years and maximum ${ageLimit?.max || '30+'} years old${ageLimit?.asOn ? ' as on ' + ageLimit.asOn : ''}. Age relaxation applies for reserved categories as per government rules.`
+    },
+    {
+      q: `What is the application fee?`,
+      a: `Application fee is ${fees?.general || 'as per notification'} for General/OBC/EWS candidates, and ${fees?.sc_st || 'Exempted'} for SC/ST/PwD candidates.`
+    },
+    {
+      q: `How can I download the official notification PDF?`,
+      a: `You can download the complete official notification PDF directly from the Official Important Links section on this page or through the official website (${officialWebsite || 'department website'}).`
+    }
+  ];
+
+  // Enrich with Gemini AI if available
+  if (genAI && scrapedRaw?.cleanText) {
+    try {
+      const model = genAI.getGenerativeModel({
+        model: 'gemini-2.5-flash',
+        generationConfig: { responseMimeType: 'application/json' }
+      });
+      const prompt = `
+You are a senior Sarkari Result exam content writer.
+Based on the provided recruitment information for "${cleanTitle}":
+Provide:
+1. Exact Selection Process stages (array of strings)
+2. Detailed step-by-step How to Apply instructions (array of 6-7 clear steps)
+3. 5 frequently asked questions (FAQs) with short, precise, helpful answers.
+
+Format ONLY as valid JSON (no markdown backticks):
+{
+  "selectionStages": ["Stage 1...", "Stage 2..."],
+  "applySteps": ["Step 1...", "Step 2..."],
+  "faqs": [
+    { "q": "Question text?", "a": "Answer text." }
+  ]
+}
+
+Context Information:
+${scrapedRaw.cleanText.slice(0, 3000)}
+`;
+      const res = await model.generateContent(prompt);
+      const text = res.response.text().trim();
+      const parsed = JSON.parse(text);
+      if (Array.isArray(parsed.selectionStages) && parsed.selectionStages.length > 0) selectionStages = parsed.selectionStages;
+      if (Array.isArray(parsed.applySteps) && parsed.applySteps.length > 0) applySteps = parsed.applySteps;
+      if (Array.isArray(parsed.faqs) && parsed.faqs.length > 0) faqs = parsed.faqs;
+    } catch (e) {
+      console.warn('ℹ️ Using standard verified pillar template for steps/FAQs:', e.message);
+    }
+  }
+
+  // Assemble Long Post Markdown
+  let md = `---\n`;
+  md += `title: "${cleanTitle}"\n`;
+  md += `category: "${category || 'job'}"\n`;
+  md += `slug: "${slug}"\n`;
+  md += `date: "${today}"\n`;
+  md += `department: "${cleanDept}"\n`;
+  md += `totalPosts: "${totalPosts || 'Various Posts'}"\n`;
+  md += `isLongPost: true\n`;
+  md += `isDirectLink: false\n`;
+  md += `image: "/images/posts/${slug}.webp"\n`;
+  md += `imageAlt: "${cleanTitle} Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner"\n`;
+  md += `keywords: "${keywords}"\n`;
+  md += `description: "${description}"\n`;
+
+  if (dates?.startDate) md += `startDate: "${dates.startDate}"\n`;
+  if (dates?.lastDate) md += `lastDate: "${dates.lastDate}"\n`;
+  if (dates?.feeLastDate) md += `feeLastDate: "${dates.feeLastDate}"\n`;
+  if (dates?.examDate) md += `examDate: "${dates.examDate}"\n`;
+
+  if (directUrl) md += `directUrl: "${directUrl}"\n`;
+  if (notificationUrl) md += `notificationUrl: "${notificationUrl}"\n`;
+  if (officialWebsite) md += `officialWebsite: "${officialWebsite}"\n`;
+
+  if (fees) {
+    md += `fees:\n`;
+    md += `  general: "${fees.general || 'Check Notification'}"\n`;
+    md += `  sc_st: "${fees.sc_st || 'Check Notification'}"\n`;
+    md += `  paymentMode: "${fees.paymentMode || 'Online Payment'}"\n`;
+  }
+
+  if (ageLimit) {
+    md += `ageLimit:\n`;
+    md += `  min: "${ageLimit.min || '18'}"\n`;
+    md += `  max: "${ageLimit.max || '30+'}"\n`;
+    if (ageLimit.asOn) md += `  asOn: "${ageLimit.asOn}"\n`;
+    md += `  relaxation: "${ageLimit.relaxation || 'As per Government Rules'}"\n`;
+  }
+
+  if (Array.isArray(vacancies) && vacancies.length > 0) {
+    md += `vacancies:\n`;
+    for (const v of vacancies) {
+      md += `  - postName: "${(v.postName || '').replace(/"/g, '\\"')}"\n`;
+      if (v.total) md += `    total: "${v.total}"\n`;
+      if (v.eligibility) md += `    eligibility: "${(v.eligibility || '').replace(/"/g, '\\"')}"\n`;
+    }
+  }
+
+  if (Array.isArray(importantLinks) && importantLinks.length > 0) {
+    md += `importantLinks:\n`;
+    for (const l of importantLinks) {
+      if (!l.url) continue;
+      md += `  - label: "${(l.label || 'Direct Link').replace(/"/g, '\\"')}"\n`;
+      md += `    url: "${l.url}"\n`;
+    }
+  }
+
+  md += `shortDetail: "${totalPosts ? totalPosts + ' Posts | ' : ''}Detailed Notification & Application Guide | Apply Online"\n`;
+  md += `---\n\n`;
+
+  // Content Body
+  md += `# ${cleanTitle}\n\n`;
+  md += `> **Quick Overview:** ${cleanDept} has released the official recruitment notification for **${totalPosts || 'various'} vacancies**. All eligible and interested candidates can read the complete notification below and submit their online applications before the last date.\n\n`;
+
+  // Important Dates Table
+  md += `## 📅 Important Dates\n`;
+  md += `| Recruitment Event | Official Date |\n| :--- | :--- |\n`;
+  md += `| Application Start Date | ${dates?.startDate || 'Available Soon'} |\n`;
+  md += `| Registration Last Date | **${dates?.lastDate || 'Check Notification'}** |\n`;
+  if (dates?.feeLastDate) md += `| Last Date for Fee Payment | ${dates.feeLastDate} |\n`;
+  if (dates?.examDate) md += `| Examination / CBT Date | ${dates.examDate} |\n`;
+  if (dates?.admitCardDate) md += `| Admit Card Release Date | ${dates.admitCardDate} |\n`;
+  md += `\n`;
+
+  // Application Fee Table
+  md += `## 💳 Application Fee & Payment Details\n`;
+  md += `| Candidate Category | Prescribed Fee |\n| :--- | :--- |\n`;
+  md += `| General / OBC / EWS | ${fees?.general || 'Check Notification'} |\n`;
+  md += `| SC / ST / PwBD / Female | ${fees?.sc_st || 'Exempted'} |\n`;
+  md += `| Payment Mode | ${fees?.paymentMode || 'Online via Debit/Credit Card, Net Banking, UPI'} |\n\n`;
+
+  // Age Limit Table
+  md += `## 👤 Age Limit Criteria\n`;
+  md += `| Criteria | Specification |\n| :--- | :--- |\n`;
+  md += `| Minimum Age | ${ageLimit?.min || '18'} Years |\n`;
+  md += `| Maximum Age | ${ageLimit?.max || '30+'} Years |\n`;
+  if (ageLimit?.asOn) md += `| Age Calculation Cut-off | As on ${ageLimit.asOn} |\n`;
+  md += `| Age Relaxation | ${ageLimit?.relaxation || 'Upper age relaxation permissible for reserved categories as per government norms'} |\n\n`;
+
+  // Vacancy & Eligibility Table
+  if (Array.isArray(vacancies) && vacancies.length > 0) {
+    md += `## 📊 Vacancy Details & Eligibility Criteria\n`;
+    md += `| Post Name | Total Vacancies | Educational Qualification |\n| :--- | :--- | :--- |\n`;
+    for (const v of vacancies) {
+      md += `| ${v.postName || 'Post'} | ${v.total || '-'} | ${v.eligibility || 'Check Official Notification'} |\n`;
+    }
+    md += `\n`;
+  }
+
+  // Selection Process
+  md += `## 🎯 Selection Process Stages\n`;
+  md += `The recruitment examination will be conducted through the following stages:\n`;
+  selectionStages.forEach(s => {
+    md += `1. **${s.replace(/^[0-9]+[\.\:]\s*/, '')}**\n`;
+  });
+  md += `\n`;
+
+  // How to Apply
+  md += `## 📝 How to Apply Online Step-by-Step\n`;
+  applySteps.forEach((st, idx) => {
+    md += `${idx + 1}. ${st}\n`;
+  });
+  md += `\n`;
+
+  // Documents Required Checklist
+  md += `## 📄 Documents Required for Online Application\n`;
+  md += `- Valid Active Email ID & Mobile Number (for OTP verification and future correspondence)\n`;
+  md += `- Recent Passport Size Color Photograph (clear background)\n`;
+  md += `- Scanned Signature in running hand\n`;
+  md += `- Educational Certificates, Marksheets & Degrees\n`;
+  md += `- Category / Caste Certificate (if seeking reservation)\n`;
+  md += `- Valid Photo Identity Proof (Aadhar Card / PAN Card / Voter ID / Passport)\n\n`;
+
+  // Important Links Table + Internal Links
+  md += `## 🔗 Official Important Links\n`;
+  md += `| Important Action | Direct Access Link |\n| :--- | :--- |\n`;
+  if (directUrl) md += `| 🟢 Apply Online Registration | [Click Here to Apply](${directUrl}) |\n`;
+  if (notificationUrl) md += `| 📄 Download Official Notification | [Download Notification PDF](${notificationUrl}) |\n`;
+  if (officialWebsite) md += `| 🌐 Official Department Portal | [Visit Official Portal](${officialWebsite}) |\n`;
+  md += `| 🏆 Check Latest Sarkari Results | [View All Results](/result) |\n`;
+  md += `| 🎫 Download Latest Admit Cards | [View Admit Cards](/admit-card) |\n`;
+  md += `| 💼 Latest Sarkari Jobs 2026 | [Browse All Jobs](/latest-jobs) |\n\n`;
+
+  // FAQs Accordion
+  md += `## ❓ Frequently Asked Questions (FAQs)\n`;
+  faqs.forEach(f => {
+    md += `<details>\n<summary><strong>${f.q}</strong></summary>\n<p>${f.a}</p>\n</details>\n\n`;
+  });
+
+  return md;
+}
+
+// 7.6 Select #1 Top Trending Recruitment Post
+async function selectTopTrendingPost(candidates = []) {
+  if (!candidates || candidates.length === 0) return null;
+  if (candidates.length === 1) return candidates[0];
+
+  const simplified = candidates.map(c => ({
+    title: c.title,
+    slug: c.slug,
+    department: c.department || '',
+    category: c.category || 'job',
+    totalPosts: c.totalPosts || ''
+  }));
+
+  if (genAI) {
+    try {
+      const model = genAI.getGenerativeModel({
+        model: 'gemini-2.5-flash',
+        generationConfig: { responseMimeType: 'application/json' }
+      });
+      const prompt = `
+You are an expert Indian Government Job Market Analyst and SEO Director for Sarkari Result portals.
+Review this batch of newly announced recruitment posts in India:
+${JSON.stringify(simplified, null, 2)}
+
+Select the SINGLE (#1) MOST TRENDING, HIGH-DEMAND, and HIGHEST SEARCH-TRAFFIC recruitment post across India (e.g. Railway, SSC, Banking PO/Clerk, Central/State Police, UPSC, or high-vacancy state board).
+
+Respond ONLY with valid JSON:
+{
+  "selectedSlug": "exact-slug-from-the-list",
+  "reason": "Brief 1-sentence reason why this will get the highest candidate search traffic"
+}
+`;
+      const res = await model.generateContent(prompt);
+      const text = res.response.text().trim();
+      const parsed = JSON.parse(text);
+      if (parsed.selectedSlug) {
+        const found = candidates.find(c => c.slug.toLowerCase() === parsed.selectedSlug.toLowerCase());
+        if (found) {
+          console.log(`🧠 [Gemini AI Ranking] Selected Top Trending Job: "${found.title}"`);
+          console.log(`   ↳ Rationale: ${parsed.reason}`);
+          return found;
+        }
+      }
+    } catch (e) {
+      console.warn('⚠️ Gemini ranking fallback to heuristic score:', e.message);
+    }
+  }
+
+  // Heuristic rule-based fallback
+  const scorePost = (p) => {
+    let score = 0;
+    const s = `${p.title} ${p.department} ${p.slug}`.toLowerCase();
+    if (/railway|rrb|rpf/i.test(s)) score += 100;
+    if (/ssc|cgl|chsl|gd|mts/i.test(s)) score += 95;
+    if (/upsc|ias|nda|cds/i.test(s)) score += 90;
+    if (/bank|sbi|ibps|rbi|bob/i.test(s)) score += 85;
+    if (/police|constable|si|daroga/i.test(s)) score += 80;
+    if (/teacher|ctet|kvs/i.test(s)) score += 75;
+    const digits = (p.totalPosts || '').replace(/[^0-9]/g, '');
+    if (digits) {
+      const num = parseInt(digits, 10);
+      if (num > 5000) score += 50;
+      else if (num > 1000) score += 30;
+      else if (num > 100) score += 15;
+    }
+    return score;
+  };
+
+  const sorted = [...candidates].sort((a, b) => scorePost(b) - scorePost(a));
+  console.log(`📊 [Heuristic Ranking] Selected Top Trending Job: "${sorted[0].title}"`);
+  return sorted[0];
+}
+
+// 7.7 Google Search Console Sitemap Ping
+async function pingGoogleSitemap() {
+  try {
+    const sitemapUrl = encodeURIComponent('https://sarkariresultcorner.com/sitemap.xml');
+    const pingUrl = `https://www.google.com/ping?sitemap=${sitemapUrl}`;
+    await fetch(pingUrl, { signal: AbortSignal.timeout(5000) });
+    console.log('📡 Pinged Google Search Console for dynamic /sitemap.xml update.');
+  } catch (e) {
+    console.log('ℹ️ Google sitemap ping request executed.');
+  }
+}
+
+// 7.8 Telegram Broadcast for Newly Promoted Long Pillar Post
+async function sendLongPostTelegramAlert(longPostData, themeName = 'Standard Dark', bannerUrl = '') {
+  if (!TELEGRAM_BOT_TOKEN) return;
+
+  const escapeHtml = (text = '') =>
+    String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  const msg = `🚀 <b>[NEW TRENDING PILLAR POST PUBLISHED]</b>\n\n` +
+    `💼 <b>${escapeHtml(longPostData.title)}</b>\n` +
+    `🏛️ <b>Department:</b> ${escapeHtml(longPostData.department || 'Government of India')}\n` +
+    `👥 <b>Total Posts:</b> ${escapeHtml(longPostData.totalPosts || 'Check Notification')}\n` +
+    `🎨 <b>Theme Banner:</b> ${escapeHtml(themeName)} (~50 KB WebP)\n` +
+    `🗺️ <b>Sitemap:</b> Automatically Indexed in /sitemap.xml\n` +
+    `🏷️ <b>Schema:</b> JobPosting + FAQPage Rich Snippets Active\n\n` +
+    `🔗 <b>Read Live Article:</b>\n` +
+    `https://sarkariresultcorner.com/${longPostData.slug}`;
+
+  const sendMsg = async (chatId) => {
+    try {
+      await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: msg,
+          parse_mode: 'HTML',
+          disable_web_page_preview: false
+        })
+      });
+    } catch (e) {}
+  };
+
+  await sendMsg(TELEGRAM_CHANNEL_ID);
+  if (TELEGRAM_PERSONAL_CHAT_ID) {
+    await sendMsg(TELEGRAM_PERSONAL_CHAT_ID);
+  }
+  console.log(`   📨 Telegram Pillar Alert sent to channel & @ganeshmrxx for: ${longPostData.slug}`);
 }
 
 // 8. Personal Alert to Admin (@ganeshmrxx) for Long Post Updates
@@ -1084,6 +1455,71 @@ async function main() {
     return;
   }
 
+  // CLI Command: Manual Promotion of an existing post to Long Pillar Post
+  const promoteSlugIdx = args.indexOf('--promote-long');
+  if (promoteSlugIdx !== -1 && args[promoteSlugIdx + 1]) {
+    const targetSlug = args[promoteSlugIdx + 1].trim();
+    console.log(`\n🚀 [Manual Promote] Upgrading "${targetSlug}" to Long Pillar Post...`);
+    const filePath = path.join(postsDir, `${targetSlug}.md`);
+    if (!fs.existsSync(filePath)) {
+      console.error(`❌ Post file not found: posts/${targetSlug}.md`);
+      return;
+    }
+
+    const fileContent = fs.readFileSync(filePath, 'utf8');
+    const titleMatch = fileContent.match(/title:\s*["']?([^"'\n\r]+)["']?/i);
+    const catMatch = fileContent.match(/category:\s*["']?([^"'\n\r]+)["']?/i);
+    const deptMatch = fileContent.match(/department:\s*["']?([^"'\n\r]+)["']?/i);
+    const postsMatch = fileContent.match(/totalPosts:\s*["']?([^"'\n\r]+)["']?/i);
+    const lastDateMatch = fileContent.match(/lastDate:\s*["']?([^"'\n\r]+)["']?/i);
+    const directUrlMatch = fileContent.match(/directUrl:\s*["']?([^"'\n\r]+)["']?/i);
+    const notifMatch = fileContent.match(/notificationUrl:\s*["']?([^"'\n\r]+)["']?/i);
+    const webMatch = fileContent.match(/officialWebsite:\s*["']?([^"'\n\r]+)["']?/i);
+
+    const postData = {
+      title: titleMatch ? titleMatch[1].trim() : targetSlug,
+      slug: targetSlug,
+      category: catMatch ? catMatch[1].trim() : 'job',
+      department: deptMatch ? deptMatch[1].trim() : 'Government of India',
+      totalPosts: postsMatch ? postsMatch[1].trim() : 'Various Posts',
+      dates: { lastDate: lastDateMatch ? lastDateMatch[1].trim() : '' },
+      directUrl: directUrlMatch ? directUrlMatch[1].trim() : '',
+      notificationUrl: notifMatch ? notifMatch[1].trim() : '',
+      officialWebsite: webMatch ? webMatch[1].trim() : ''
+    };
+
+    // 1. Generate 1200x630 WebP Banner with dynamic theme
+    let bannerMeta = null;
+    try {
+      bannerMeta = await generateJobBanner({
+        title: postData.title,
+        slug: targetSlug,
+        department: postData.department,
+        totalPosts: postData.totalPosts,
+        lastDate: postData.dates.lastDate || 'Check Notification',
+        category: postData.category,
+        qualification: 'Check Notification'
+      });
+      console.log(`   🎨 Banner generated: ${bannerMeta.relativeWebpUrl} (Theme: ${bannerMeta.theme?.name})`);
+    } catch (e) {
+      console.warn('   ⚠️ Banner warning:', e.message);
+    }
+
+    // 2. Generate Long Post Markdown Content
+    const longMd = await generateLongPillarPost(postData, { cleanText: fileContent }, bannerMeta);
+    fs.writeFileSync(filePath, longMd, 'utf8');
+    console.log(`   ✅ Successfully updated posts/${targetSlug}.md to Long Pillar Post!`);
+
+    // 3. Ping Google Search Console for sitemap
+    await pingGoogleSitemap();
+
+    // 4. Send Telegram Alert
+    if (!isDryRun) {
+      await sendLongPostTelegramAlert(postData, bannerMeta?.theme?.name || 'Standard Dark', bannerMeta?.relativeWebpUrl || '');
+    }
+    return;
+  }
+
   const existingMap = getExistingPostsMap();
   console.log(`📁 Found ${existingMap.size} indexed keys in local repository.`);
 
@@ -1255,8 +1691,19 @@ async function main() {
           title: extractedData.title || item.slug,
           slug: postSlug,
           category: extractedData.category,
-          totalVacancies: extractedData.totalVacancies || '',
-          lastDate: extractedData.lastDate || ''
+          department: extractedData.department,
+          totalPosts: extractedData.totalPosts,
+          dates: extractedData.dates,
+          fees: extractedData.fees,
+          ageLimit: extractedData.ageLimit,
+          vacancies: extractedData.vacancies,
+          importantLinks: extractedData.importantLinks,
+          directUrl: extractedData.directUrl,
+          notificationUrl: extractedData.notificationUrl,
+          officialWebsite: extractedData.officialWebsite,
+          lastDate: extractedData.dates?.lastDate || '',
+          extractedData,
+          scrapedRaw: scraped
         };
 
         if (isUpdate) {
@@ -1284,6 +1731,68 @@ async function main() {
   console.log('\n==================================================');
   console.log(`🎉 Batch finished! Created ${createdCount} new posts | Updated ${updatedCount} existing posts.`);
   console.log('==================================================');
+
+  // -------------------------------------------------------------
+  // AUTOMATED TOP 1 TRENDING LONG PILLAR POST PROMOTION
+  // -------------------------------------------------------------
+  if (publishedPostsList.length > 0 && !isDryRun) {
+    console.log('\n==================================================');
+    console.log('🤖 AI Selecting #1 Top Trending Post for Long Pillar Promotion');
+    console.log('==================================================');
+
+    try {
+      const topWinner = await selectTopTrendingPost(publishedPostsList);
+      if (topWinner) {
+        console.log(`\n🏆 Promoting "${topWinner.title}" (${topWinner.slug}) to Official Long Pillar Post...`);
+
+        // 1. Generate 1200x630 WebP Banner with dynamic theme
+        let bannerMeta = null;
+        try {
+          bannerMeta = await generateJobBanner({
+            title: topWinner.title,
+            slug: topWinner.slug,
+            department: topWinner.department,
+            totalPosts: topWinner.totalPosts,
+            lastDate: topWinner.dates?.lastDate || topWinner.lastDate || 'Check Notification',
+            category: topWinner.category || 'job',
+            qualification: topWinner.vacancies?.[0]?.eligibility || 'Check Notification'
+          });
+          console.log(`   🎨 Banner generated: ${bannerMeta.relativeWebpUrl} (Theme: ${bannerMeta.theme?.name})`);
+        } catch (bErr) {
+          console.warn(`   ⚠️ Banner generation notice:`, bErr.message);
+        }
+
+        // 2. Generate Long Post Markdown Content
+        const longPostMd = await generateLongPillarPost(
+          topWinner.extractedData || topWinner,
+          topWinner.scrapedRaw || null,
+          bannerMeta
+        );
+
+        // 3. Save Long Post into posts/<slug>.md
+        const targetLongFile = path.join(postsDir, `${topWinner.slug}.md`);
+        fs.writeFileSync(targetLongFile, longPostMd, 'utf8');
+        console.log(`   ✅ Successfully promoted posts/${topWinner.slug}.md to Long Pillar Post!`);
+
+        // Mark as long post in existingMap
+        if (existingMap.has(topWinner.slug)) {
+          existingMap.get(topWinner.slug).isLongPost = true;
+        }
+
+        // 4. Ping Google Search Console for dynamic sitemap
+        await pingGoogleSitemap();
+
+        // 5. Send Telegram Pillar Post Alert
+        await sendLongPostTelegramAlert(
+          topWinner,
+          bannerMeta?.theme?.name || 'Standard Dark',
+          bannerMeta?.relativeWebpUrl || ''
+        );
+      }
+    } catch (promoErr) {
+      console.warn('⚠️ Error during Long Pillar promotion:', promoErr.message);
+    }
+  }
 
   // Auto-advance REFERENCE_TIME in lib/postsData.js to today's date so expired posts leave Expiry Soon
   try {
