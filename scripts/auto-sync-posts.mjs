@@ -823,15 +823,15 @@ CRITICAL POST_WRITER_PROMPT RULES (MUST FOLLOW STRICTLY):
    - Strictly Banned: Romanized Hinglish (e.g. NEVER write "karna hoga", ALWAYS write "करना होगा").
 2. Word Count: Must be between 1,200 and 1,500 words (AdSense Grade-A standard).
 3. Exact 16-Section Order:
-   1. YAML Frontmatter (title, slug, sourceSlug, date, lastDate, category, department, totalPosts, isLongPost: true, isDirectLink: false, image: "/images/posts/${slug}.webp", imageAlt, keywords, description, shortDetail, directUrl, notificationUrl, officialWebsite)
+   1. YAML Frontmatter (title, slug, sourceSlug, date, lastDate, category, department, totalPosts, jobLocation: "All India", isLongPost: true, isDirectLink: false, image: "/images/posts/${slug}.webp", imageAlt, keywords, description, shortDetail, directUrl, notificationUrl, officialWebsite)
    2. Title (H1) + Intro (2-3 lines clean intro summary)
    3. 📑 Quick Navigation (Jump links with anchors)
    4. 🔄 Status Tracker (Intro + Table with 🟢 Released, 🟢 Active, 🟡 Pending)
    5. ✅❌ Eligibility Checker (Paragraph pehle + Qualification & Age Table with ✅ / ❌)
    6. 📋 Documents Required Checklist (Para + Bullets with photo/sign size 20KB-50KB, marksheets, etc.)
-   7. 🛠️ Job Profile & Duty Hours (Para + Roles, daily responsibilities, working hours, leave policy)
+   7. 🛠️ Job Profile & Duty Hours (Para + Roles, daily responsibilities, working hours, leave policy, posting location)
    8. 🏆 Competition Meter (Para + Metrics Table with estimated applicants, safe target score)
-   9. 💰 Salary Breakdown (Para + In-hand/Pay Scale Table with DA, HRA breakdown)
+   9. 💰 Salary Breakdown (Para + In-hand/Pay Scale Table with explicit numerical currency values like ₹ 48,480 - ₹ 85,920/- for Google baseSalary compliance)
    10. 📊 Previous Year Cutoff Marks (Intro + Category-wise Cutoff Table)
    11. 🎯 Preparation Tips (Para + Bullets)
    12. 📝 Process / Form कैसे भरें (Para + Numbered steps 1. 2. 3.)
@@ -840,11 +840,12 @@ CRITICAL POST_WRITER_PROMPT RULES (MUST FOLLOW STRICTLY):
          title="${cleanTitle} Mock Practice 2026"
          subtitle="General Awareness, Reasoning & Subject Practice — Live Test"
        />
-   14. ❓ Frequently Asked Questions (6 complete FAQs using <details><summary><strong>Question</strong></summary><p>Answer</p></details>)
+   14. ❓ Frequently Asked Questions (6 complete FAQs using <details><summary><strong>Question</strong></summary><p>Answer</p></details> for Google FAQPage schema)
    15. 🔗 Important Links (Table with Apply Online, Notification PDF, Official Website, /latest-jobs, /admit-card, /results)
    16. 💡 Pro Tip (1-2 line concluding advice)
 4. Har major section ke end mein "[⬆️ Back to top](#)" link add karein.
 5. NO TL;DR box. NO Mobile App links. NO standalone duplicate dates table.
+6. GOOGLE SCHEMA COMPLIANCE: Include jobLocation: "All India", lastDate, and numeric salary in frontmatter & salary table to guarantee 100% valid Google Search Console Rich Results.
 
 Raw Source Context:
 ${scrapedRaw.cleanText.slice(0, 3500)}
@@ -877,6 +878,7 @@ ${scrapedRaw.cleanText.slice(0, 3500)}
   md += `category: "${category || 'job'}"\n`;
   md += `department: "${cleanDept}"\n`;
   md += `totalPosts: "${totalPosts || 'Various Posts'}"\n`;
+  md += `jobLocation: "All India"\n`;
   md += `isLongPost: true\n`;
   md += `isDirectLink: false\n`;
   md += `image: "/images/posts/${slug}.webp"\n`;

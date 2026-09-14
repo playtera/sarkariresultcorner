@@ -7,6 +7,7 @@ lastDate: "2026-09-17"
 category: "job"
 department: "Bank of Baroda (BOB)"
 totalPosts: "2482"
+jobLocation: "All India"
 isLongPost: true
 isDirectLink: false
 image: "/images/posts/bank-of-baroda-lbo-recruitment-2026.webp"
