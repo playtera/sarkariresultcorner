@@ -92,22 +92,69 @@ export default async function PostPage({ params }) {
   const bannerUrl = `/images/posts/${post.slug}.webp`;
   const bannerAlt = post.imageAlt || `${post.title} Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner`;
 
-  // Schema.org JobPosting structured data for Google Search & Google Images
+  // Safe date parsing for validThrough
+  let validThrough = undefined;
+  if (post.lastDate) {
+    try {
+      const parsedD = new Date(post.lastDate);
+      if (!isNaN(parsedD.getTime())) {
+        parsedD.setHours(23, 59, 59, 0);
+        validThrough = parsedD.toISOString();
+      }
+    } catch (e) {}
+  }
+
+  // Extract salary range for Schema.org baseSalary
+  let baseSalary = undefined;
+  const salaryMatch = (post.rawContent || '').match(/₹\s*([0-9,]{4,7})\s*(?:-|to)\s*₹?\s*([0-9,]{4,7})/i);
+  if (salaryMatch) {
+    const minVal = parseInt(salaryMatch[1].replace(/,/g, ''), 10);
+    const maxVal = parseInt(salaryMatch[2].replace(/,/g, ''), 10);
+    if (!isNaN(minVal) && !isNaN(maxVal) && minVal > 0) {
+      baseSalary = {
+        '@type': 'MonetaryAmount',
+        currency: 'INR',
+        value: {
+          '@type': 'QuantitativeValue',
+          minValue: minVal,
+          maxValue: maxVal,
+          unitText: 'MONTH'
+        }
+      };
+    }
+  }
+
+  // Schema.org JobPosting structured data for Google Search, Google Jobs & Rich Results
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
     title: post.title,
     description: post.description || post.title,
-    datePosted: post.date || new Date().toISOString().split('T')[0],
-    validThrough: post.lastDate ? new Date(post.lastDate).toISOString() : undefined,
+    datePosted: post.date ? (new Date(post.date).toISOString().split('T')[0]) : new Date().toISOString().split('T')[0],
+    ...(validThrough ? { validThrough } : {}),
     image: `https://sarkariresultcorner.com${bannerUrl}`,
     hiringOrganization: {
       '@type': 'Organization',
       name: post.department || 'Government of India',
       sameAs: post.officialWebsite || 'https://sarkariresultcorner.com'
     },
+    jobLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'All India',
+        addressRegion: 'All India',
+        addressCountry: 'IN'
+      }
+    },
+    applicantLocationRequirements: {
+      '@type': 'Country',
+      name: 'India'
+    },
     employmentType: 'FULL_TIME',
-    url: `https://sarkariresultcorner.com/${post.slug}`
+    directApply: true,
+    url: `https://sarkariresultcorner.com/${post.slug}`,
+    ...(baseSalary ? { baseSalary } : {})
   };
 
   // Parse FAQ questions and answers from markdown for Google FAQPage Rich Snippet Schema
