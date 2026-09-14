@@ -1,16 +1,16 @@
 ---
 title: "UPBOCW Computer Operator Recruitment 2026"
 category: "job"
-slug: "upbocw-computer-operator-recruitment-2026"
+slug: "upbocw-computer-operator-2026-2"
 sourceSlug: "upbocw-computer-operator-2026-2"
-date: "2026-09-12"
-sourceLastMod: "2026-09-12T07:43:53+00:00"
+date: "2026-09-14"
+sourceLastMod: "2026-09-14T07:31:45+00:00"
+updatedAt: "2026-09-14"
 startDate: "07 September 2026"
 lastDate: "15 September 2026"
-feeLastDate: "15 September 2026"
 department: "UP Rojgar Sangam (Sewayojan) Portal"
 totalPosts: "84"
-directUrl: "https://sewayojan.up.nic.in/"
+directUrl: "https://sarkariresult.com.cm/upbocw-computer-operator-2026-2/"
 officialWebsite: "https://sewayojan.up.nic.in/"
 feeGeneral: "Exempted"
 feeScSt: "Exempted"
@@ -25,29 +25,28 @@ ageLimit:
   min: "18"
   max: "40"
   asOn: ""
-  relaxation: "As per Sewayojan rules"
-  rawText: "Minimum 18 years and Maximum 40 years as per Sewayojan rules."
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "For Minimum Age: 18 years. For Maximum Age: 40 years. Age relaxation will be provided as per the rules of UPBOCW Computer Operator Vacancy."
 vacancies:
-  - postName: "Computer Operator"
+  - postName: "UPBOCW Computer Operator"
     total: "84"
-    eligibility: "Bachelor Degree in Any Stream from any recognized university in India + CCC, O Level or equivalent."
+    eligibility: "Candidates who have Bachelor Degree in Any Stream Form Any Recognized University in India will be eligible for this post. Candidates must possess a CCC, O Level or equivalent."
 importantLinks:
-  - label: "Official Website"
+  - label: "Apply Online"
     url: "https://sewayojan.up.nic.in/"
-shortDetail: "84 Posts | Bachelor Degree with CCC/O Level | Age 18-40 | Apply Online"
+shortDetail: "84 Posts | Bachelor Degree, CCC/O Level Required | Age 18-40 | Apply Online"
 isDirectLink: true
 ---
 
 # UPBOCW Computer Operator Recruitment 2026
 
-> **Summary:** 84 Posts | Bachelor Degree with CCC/O Level | Age 18-40 | Apply Online
+> **Summary:** 84 Posts | Bachelor Degree, CCC/O Level Required | Age 18-40 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
 | Application Start Date | 07 September 2026 |
 | Registration Last Date | **15 September 2026** |
-| Fee Payment Last Date | 15 September 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -61,15 +60,15 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 18 Years |
 | Maximum Age | 40 Years |
-| Age Relaxation | As per Sewayojan rules |
+| Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Computer Operator | 84 | Bachelor Degree in Any Stream from any recognized university in India + CCC, O Level or equivalent. |
+| UPBOCW Computer Operator | 84 | Candidates who have Bachelor Degree in Any Stream Form Any Recognized University in India will be eligible for this post. Candidates must possess a CCC, O Level or equivalent. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Official Website | [Click Here to Access](https://sewayojan.up.nic.in/) |
+| Apply Online | [Click Here to Access](https://sewayojan.up.nic.in/) |
 

@@ -1,10 +1,11 @@
 ---
 title: "RSSB Junior Engineer Recruitment 2026"
 category: "job"
-slug: "rssb-junior-engineer-recruitment-2026"
+slug: "rssb-junior-engineer-2026"
 sourceSlug: "rssb-junior-engineer-2026"
 date: "2026-09-14"
-sourceLastMod: "2026-09-14T04:52:39+00:00"
+sourceLastMod: "2026-09-14T11:58:23+00:00"
+updatedAt: "2026-09-14"
 startDate: "16 August 2026"
 lastDate: "14 September 2026"
 feeLastDate: "14 September 2026"
@@ -23,23 +24,23 @@ fees:
   general: "₹ 600/-"
   sc_st: "₹ 400/-"
   paymentMode: "Online mode"
-  rawText: "For General, EWS, OBC (Creamy Layer) : ₹ 600/-. For EWS, OBC (Non Creamy Layer) : ₹ 400/-. For SC, ST, PH : ₹ 400/-. Correction Charge : ₹ 300/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General, EWS, OBC (Creamy Layer) : ₹ 600/-. For EWS, OBC (Non Creamy Layer), SC, ST, PH : ₹ 400/-. Correction Charge : ₹ 300/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "40"
   asOn: "01 January 2027"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years, Maximum Age : 40 Years as on 01 January 2027. RSSB provides age relaxation for the Junior Engineer position as per their regulations."
+  rawText: "Minimum age required is 18 Years & The Maximum Age Is 40 Years as on 01 January 2027. Age relaxation as per rules."
 vacancies:
   - postName: "Junior Engineer"
     total: "874"
     eligibility: "Candidates must have completed their Degree or Diploma in Engineering from a university established by law in India or from a recognized Institution. Practical knowledge of Hindi written in Devanagari script and knowledge of Rajasthani culture. Read Official Notification For Post Wise Qualification."
 importantLinks:
-  - label: "Apply Online Link"
+  - label: "Apply Online"
     url: "https://sso.rajasthan.gov.in/"
-  - label: "Check Official Notification"
+  - label: "Download Notification"
     url: "https://rssb.rajasthan.gov.in/storage/advertisement_item/1786782151.pdf"
-  - label: "RSSB Official Website"
+  - label: "Official Website"
     url: "https://rssb.rajasthan.gov.in/"
 shortDetail: "874 Posts | Degree/Diploma in Engineering Required | Age 18-40 | Apply Online"
 isDirectLink: true
@@ -81,7 +82,7 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online Link | [Click Here to Access](https://sso.rajasthan.gov.in/) |
-| Check Official Notification | [Click Here to Access](https://rssb.rajasthan.gov.in/storage/advertisement_item/1786782151.pdf) |
-| RSSB Official Website | [Click Here to Access](https://rssb.rajasthan.gov.in/) |
+| Apply Online | [Click Here to Access](https://sso.rajasthan.gov.in/) |
+| Download Notification | [Click Here to Access](https://rssb.rajasthan.gov.in/storage/advertisement_item/1786782151.pdf) |
+| Official Website | [Click Here to Access](https://rssb.rajasthan.gov.in/) |
 

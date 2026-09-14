@@ -1,36 +1,36 @@
 ---
 title: "UP Kaushal Vikas Mission Block Program Manager Recruitment 2026"
 category: "job"
-slug: "up-kaushal-vikas-mission-block-program-manager-recruitment-2026"
+slug: "kaushal-vikas-mission-2026"
 sourceSlug: "kaushal-vikas-mission-2026"
-date: "2026-09-12"
-sourceLastMod: "2026-09-12T07:50:45+00:00"
+date: "2026-09-14"
+sourceLastMod: "2026-09-14T07:31:56+00:00"
+updatedAt: "2026-09-14"
 startDate: "08 September 2026"
 lastDate: "16 September 2026"
-feeLastDate: "16 September 2026"
-department: "UP Rojgar Sangam (Sewayojan) Portal"
+department: "UP Kaushal Vikas Mission"
 totalPosts: "275"
-directUrl: "https://sewayojan.up.nic.in/"
+directUrl: "https://sarkariresult.com.cm/kaushal-vikas-mission-2026/"
 officialWebsite: "https://sewayojan.up.nic.in/"
-feeGeneral: "₹ 0/-"
-feeScSt: "₹ 0/-"
+feeGeneral: "Exempted"
+feeScSt: "Exempted"
 minAge: "18"
 maxAge: "50"
 fees:
-  general: "₹ 0/-"
-  sc_st: "₹ 0/-"
+  general: "Exempted"
+  sc_st: "Exempted"
   paymentMode: "Exempted"
   rawText: "There is no application fee for any candidate."
 ageLimit:
   min: "18"
   max: "50"
   asOn: ""
-  relaxation: "As per Sewayojan rules"
-  rawText: "Minimum 18 years and Maximum 50 years"
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "Minimum age 18 years, Maximum age 50 years. Age relaxation will be provided as per rules."
 vacancies:
   - postName: "Block Program Manager"
     total: "275"
-    eligibility: "Bachelor Degree in Any Stream from Any Recognized University in India"
+    eligibility: "Candidates who have Bachelor Degree in Any Stream Form Any Recognized University in India will be eligible for this post."
 importantLinks:
   - label: "Apply Online"
     url: "https://sewayojan.up.nic.in/"
@@ -47,13 +47,12 @@ isDirectLink: true
 | :--- | :--- |
 | Application Start Date | 08 September 2026 |
 | Registration Last Date | **16 September 2026** |
-| Fee Payment Last Date | 16 September 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
-| General / OBC / EWS | ₹ 0/- |
-| SC / ST / PH | ₹ 0/- |
+| General / OBC / EWS | Exempted |
+| SC / ST / PH | Exempted |
 | Payment Mode | Exempted |
 
 ## 👤 Age Limit Criteria
@@ -61,12 +60,12 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 18 Years |
 | Maximum Age | 50 Years |
-| Age Relaxation | As per Sewayojan rules |
+| Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Block Program Manager | 275 | Bachelor Degree in Any Stream from Any Recognized University in India |
+| Block Program Manager | 275 | Candidates who have Bachelor Degree in Any Stream Form Any Recognized University in India will be eligible for this post. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
