@@ -130,7 +130,7 @@ export default async function PostPage({ params }) {
     '@type': 'JobPosting',
     title: post.title,
     description: post.description || post.title,
-    datePosted: post.date ? (new Date(post.date).toISOString().split('T')[0]) : new Date().toISOString().split('T')[0],
+    datePosted: post.date ? (new Date(post.date).toISOString().split('T')[0]) : '2026-09-01',
     ...(validThrough ? { validThrough } : {}),
     image: `https://sarkariresultcorner.com${bannerUrl}`,
     hiringOrganization: {

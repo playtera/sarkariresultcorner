@@ -1,7 +1,7 @@
 ---
 title: "Bank of Baroda LBO Recruitment 2026: Apply Online for 2482 Posts"
 slug: "bank-of-baroda-lbo-recruitment-2026"
-sourceSlug: "bank-of-baroda-lbo-recruitment-2026"
+sourceSlug: "2026-bank-of-baroda-lbo-aug26"
 date: "2026-09-13"
 lastDate: "2026-09-17"
 category: "job"
