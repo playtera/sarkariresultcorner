@@ -8,51 +8,168 @@ export default function InteractiveQuiz({
   badge = "🧠 LIVE PRACTICE TEST",
   questions = [] 
 }) {
-  // 5 Default High-Value Exam Questions (Class 10th / GDS level)
-  const defaultQuestions = [
+  // Banking & Financial Awareness Question Bank (for BOB, Bank PO, Clerk, LBO, IBPS, SBI, RBI)
+  const bankingQuestions = [
     {
       id: 1,
-      sub: "📖 General Knowledge",
-      q: "भारत में पिन कोड (PIN Code) प्रणाली की शुरुआत किस वर्ष हुई थी?",
-      opts: ["1970", "1972", "1980", "1985"],
-      correct: 1,
-      exp: "PIN (Postal Index Number) प्रणाली भारत में 15 August 1972 को डाक संचार को तेज और सटीक बनाने के लिए शुरू की गई थी।"
+      sub: "🏦 Bank of Baroda History",
+      q: "Bank of Baroda (BOB) की स्थापना 20 July 1908 को किस ऐतिहासिक व्यक्तित्व द्वारा की गई थी?",
+      opts: ["Maharaja Sayajirao Gaekwad III", "Maharaja Ranjit Singh", "Ghanshyam Das Birla", "Jamshedji Tata"],
+      correct: 0,
+      exp: "Bank of Baroda की स्थापना 20 July 1908 को Baroda रियासत के महाराजा Sayajirao Gaekwad III द्वारा की गई थी। 19 July 1969 को भारत सरकार द्वारा इसका राष्ट्रीयकरण किया गया था।"
     },
     {
       id: 2,
-      sub: "🔢 Basic Mathematics",
-      q: "If a train travels 60 km in 1.5 hours, what is its average speed?",
-      opts: ["30 km/hr", "40 km/hr", "45 km/hr", "50 km/hr"],
-      correct: 1,
-      exp: "Speed = Distance / Time = 60 / 1.5 = 40 km/hr."
+      sub: "📊 Banking Regulation & NPA",
+      q: "Banking नियमों के अनुसार, किसी ऋण (Loan) को कितने दिनों तक किस्त का भुगतान न होने पर 'NPA' (Non-Performing Asset) घोषित किया जाता है?",
+      opts: ["30 दिन", "60 दिन", "90 दिन", "180 दिन"],
+      correct: 2,
+      exp: "RBI के प्रूडेंशियल नियमों के अनुसार, यदि किसी ऋण खाते में ब्याज या मूलधन की किस्त 90 दिनों से अधिक समय तक अतिदेय (Overdue) रहती है, तो उसे Non-Performing Asset (NPA) के रूप में वर्गीकृत किया जाता है।"
     },
     {
       id: 3,
-      sub: "🌍 General Awareness",
-      q: "विश्व डाक दिवस (World Post Day) प्रत्येक वर्ष किस तारीख को मनाया जाता है?",
-      opts: ["9 October", "15 January", "24 October", "5 September"],
+      sub: "🏛️ RBI & Monetary Policy",
+      q: "भारत में वाणिज्यिक बैंकों के लिए Repo Rate और Reverse Repo Rate का निर्धारण किसके द्वारा किया जाता है?",
+      opts: ["Ministry of Finance", "Monetary Policy Committee (RBI MPC)", "Securities and Exchange Board of India (SEBI)", "State Bank of India (SBI)"],
+      correct: 1,
+      exp: "देश में मुद्रास्फीति (Inflation) नियंत्रण और लिक्विडिटी प्रबंधन के लिए ब्याज दरों (Repo Rate) का निर्धारण Reserve Bank of India की 6-सदस्यीय Monetary Policy Committee (MPC) द्वारा किया जाता है।"
+    },
+    {
+      id: 4,
+      sub: "💳 Payment Systems & Settlements",
+      q: "RTGS (Real Time Gross Settlement) प्रणाली के माध्यम से न्यूनतम (Minimum) फंड ट्रांसफर राशि कितनी निर्धारित है?",
+      opts: ["₹ 50,000/-", "₹ 1,00,000/-", "₹ 2,00,000/-", "कोई न्यूनतम सीमा नहीं"],
+      correct: 2,
+      exp: "RTGS बड़े मूल्य के लेन-देन के लिए 24x7 उपलब्ध प्रणाली है जिसमें न्यूनतम सीमा ₹ 2,00,000/- (दो लाख रुपये) है, जबकि NEFT और UPI में कोई न्यूनतम सीमा नहीं होती है।"
+    },
+    {
+      id: 5,
+      sub: "📜 Priority Sector Lending (PSL)",
+      q: "RBI के नियमों के अनुसार सभी Domestic Commercial Banks को अपने कुल ऋण (ANBC) का कितना प्रतिशत Priority Sector Lending (PSL) में देना अनिवार्य है?",
+      opts: ["25%", "32%", "40%", "50%"],
+      correct: 2,
+      exp: "भारतीय वाणिज्यिक बैंकों के लिए Adjusted Net Bank Credit (ANBC) का न्यूनतम 40% प्राथमिकता प्राप्त क्षेत्रों जैसे कृषि, सूक्ष्म एवं मध्यम उद्योग (MSME), शिक्षा, और किफायती आवास हेतु ऋण देना अनिवार्य होता है।"
+    }
+  ];
+
+  // Railway Exam Question Bank
+  const railwayQuestions = [
+    {
+      id: 1,
+      sub: "🚆 Indian Railways History",
+      q: "भारत में पहली यात्री रेलगाड़ी (Passenger Train) 1853 में किन दो स्टेशनों के मध्य चलाई गई थी?",
+      opts: ["Mumbai (Bori Bunder) से Thane", "Howrah से Hooghly", "Chennai से Arakkonam", "Delhi से Meerut"],
       correct: 0,
-      exp: "World Post Day हर साल 9 October को 1874 में Universal Postal Union (UPU) की स्थापना की याद में मनाया जाता है।"
+      exp: "भारत की पहली यात्री ट्रेन 16 April 1853 को Bori Bunder (Mumbai) से Thane के बीच 34 किलोमीटर की दूरी के लिए चलाई गई थी।"
+    },
+    {
+      id: 2,
+      sub: "⚡ Modern Railways",
+      q: "भारत की पहली स्वदेशी सेमी-हाई स्पीड ट्रेन 'वंदे भारत एक्सप्रेस' का निर्माण किस रेल कोच फैक्ट्री में किया गया था?",
+      opts: ["Integral Coach Factory (ICF), Chennai", "Rail Coach Factory, Kapurthala", "Modern Coach Factory, Raebareli", "Chittaranjan Locomotive Works"],
+      correct: 0,
+      exp: "वंदे भारत एक्सप्रेस (ट्रेन 18) का निर्माण Integral Coach Factory (ICF), Chennai द्वारा मेक इन इंडिया पहल के तहत किया गया था।"
+    },
+    {
+      id: 3,
+      sub: "🔢 Speed & Time Math",
+      q: "यदि 180 मीटर लंबी एक ट्रेन 54 किमी/घंटा की गति से चल रही है, तो वह एक खंभे को कितने सेकंड में पार करेगी?",
+      opts: ["10 सेकंड", "12 सेकंड", "15 सेकंड", "18 सेकंड"],
+      correct: 1,
+      exp: "Speed = 54 × (5/18) = 15 m/s. Time = Distance / Speed = 180 / 15 = 12 सेकंड।"
+    },
+    {
+      id: 4,
+      sub: "🗺️ Railway Geography",
+      q: "भारतीय रेलवे का सबसे लंबा रेलवे प्लेटफॉर्म किस स्टेशन पर स्थित है?",
+      opts: ["Gorakhpur Junction", "Hubballi Junction (Shree Siddharoodha)", "Kollam Junction", "Kharagpur Junction"],
+      correct: 1,
+      exp: "कर्नाटक का Hubballi Junction (1,507 मीटर लंबा) वर्तमान में विश्व और भारत का सबसे लंबा रेलवे प्लेटफॉर्म है।"
+    },
+    {
+      id: 5,
+      sub: "⚙️ General Science",
+      q: "रेल की पटरियों के जोड़ पर थोड़ी खाली जगह (Gap) क्यों छोड़ी जाती है?",
+      opts: ["ध्वनि प्रदूषण कम करने के लिए", "गर्मियों में धातु के उष्मीय प्रसार (Thermal Expansion) के लिए", "ट्रेन की गति बढ़ाने के लिए", "घर्षण घटाने के लिए"],
+      correct: 1,
+      exp: "तापमान बढ़ने पर लोहे में उष्मीय प्रसार (Expansion) होता है; गैप न छोड़ने पर पटरियां टेढ़ी (buckle) हो सकती हैं।"
+    }
+  ];
+
+  // SSC & General Competition Question Bank
+  const generalGovtQuestions = [
+    {
+      id: 1,
+      sub: "📜 Indian Constitution",
+      q: "भारतीय संविधान का कौन सा अनुच्छेद 'विधि के समक्ष समानता' (Equality before Law) का मौलिक अधिकार प्रदान करता है?",
+      opts: ["Article 14", "Article 19", "Article 21", "Article 32"],
+      correct: 0,
+      exp: "भारतीय संविधान का Article 14 भारत के सभी नागरिकों को विधि के समक्ष समानता और विधियों के समान संरक्षण की गारंटी देता है।"
+    },
+    {
+      id: 2,
+      sub: "🌍 Geography",
+      q: "भारत की मुख्य भूमि की तटरेखा (Coastline) की कुल लंबाई लगभग कितनी है?",
+      opts: ["5,422.6 km", "6,100 km", "7,516.6 km", "8,200 km"],
+      correct: 1,
+      exp: "भारत की मुख्य भूमि की तटरेखा 6,100 km है, जबकि द्वीपों (अंडमान व लक्षद्वीप) को मिलाकर कुल तटरेखा 7,516.6 km है।"
+    },
+    {
+      id: 3,
+      sub: "💡 Indian Economy",
+      q: "भारत में वस्तु एवं सेवा कर (GST) आधिकारिक रूप से किस तिथि को लागू हुआ था?",
+      opts: ["1 January 2017", "1 April 2017", "1 July 2017", "8 November 2016"],
+      correct: 2,
+      exp: "भारत में 'एक देश, एक कर' की अवधारणा के साथ 1 July 2017 को 101वें संविधान संशोधन द्वारा GST लागू किया गया था।"
     },
     {
       id: 4,
       sub: "🔢 Basic Mathematics",
-      q: "25% of 400 is equal to which of the following values?",
-      opts: ["50", "75", "100", "125"],
-      correct: 2,
-      exp: "Calculation: (25 / 100) × 400 = 100."
+      q: "यदि किसी वस्तु को ₹ 450 में बेचने पर 10% की हानि होती है, तो उसका क्रय मूल्य (Cost Price) क्या होगा?",
+      opts: ["₹ 490/-", "₹ 500/-", "₹ 520/-", "₹ 550/-"],
+      correct: 1,
+      exp: "Cost Price = Selling Price / (1 - Loss%) = 450 / 0.9 = ₹ 500/-."
     },
     {
       id: 5,
-      sub: "📜 History & Heritage",
-      q: "भारत में सबसे पहला डाकघर (Post Office) किस शहर में खोला गया था?",
-      opts: ["Mumbai", "Delhi", "Chennai", "Kolkata (Calcutta)"],
-      correct: 3,
-      exp: "भारत का पहला आधिकारिक डाकघर East India Company द्वारा 1727 में Kolkata (Calcutta) में स्थापित किया गया था।"
+      sub: "🏛️ Modern Indian History",
+      q: "1942 में महात्मा गांधी द्वारा ऐतिहासिक 'भारत छोड़ो आंदोलन' (Quit India Movement) का आह्वान किस मैदान से किया गया था?",
+      opts: ["Sabarmati Ashram, Ahmedabad", "Gowalia Tank Maidan (August Kranti), Mumbai", "Ram Mandir Grounds, Ayodhya", "Red Fort, Delhi"],
+      correct: 1,
+      exp: "8 August 1942 को बॉम्बे के Gowalia Tank Maidan (अब अगस्त क्रांति मैदान) से गांधीजी ने 'करो या मरो' (Do or Die) के नारे के साथ आंदोलन शुरू किया था।"
     }
   ];
 
-  const quizList = (questions && questions.length > 0) ? questions : defaultQuestions;
+  // Dynamically select the most relevant Question Bank based on the Exam / Post Title
+  const getContextualQuestions = () => {
+    const combinedContext = ((title || "") + " " + (subtitle || "")).toLowerCase();
+    if (
+      combinedContext.includes('bank') ||
+      combinedContext.includes('bob') ||
+      combinedContext.includes('baroda') ||
+      combinedContext.includes('lbo') ||
+      combinedContext.includes('ibps') ||
+      combinedContext.includes('sbi') ||
+      combinedContext.includes('rbi') ||
+      combinedContext.includes('po') ||
+      combinedContext.includes('clerk')
+    ) {
+      return bankingQuestions;
+    }
+    if (
+      combinedContext.includes('railway') ||
+      combinedContext.includes('rrb') ||
+      combinedContext.includes('alp') ||
+      combinedContext.includes('ntpc') ||
+      combinedContext.includes('group d') ||
+      combinedContext.includes('technician')
+    ) {
+      return railwayQuestions;
+    }
+    return generalGovtQuestions;
+  };
+
+  const quizList = (questions && questions.length > 0) ? questions : getContextualQuestions();
 
   // Selected options map: { [questionIndex]: optionIndex }
   const [selectedAnswers, setSelectedAnswers] = useState({});
