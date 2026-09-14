@@ -764,7 +764,7 @@ function generateMarkdownFile(data, sourceSlug, sourceLastMod = '', existingSlug
   return { slug: cleanSlug, content: md };
 }
 
-// 7.5 Automated Long Pillar Post Generator
+// 7.5 Automated Long Pillar Post Generator (Strictly Following POST_WRITER_PROMPT.md)
 async function generateLongPillarPost(extractedData, scrapedRaw = null, bannerMeta = null) {
   const {
     title,
@@ -783,95 +783,98 @@ async function generateLongPillarPost(extractedData, scrapedRaw = null, bannerMe
   } = extractedData;
 
   const today = new Date().toISOString().split('T')[0];
-  const cleanDept = (department || 'Government of India').replace(/"/g, '');
+  const cleanDept = (department || 'Government Department').replace(/"/g, '');
   const cleanTitle = (title || 'Sarkari Recruitment 2026').replace(/"/g, '');
   const keywords = `${cleanTitle}, ${cleanDept} Recruitment 2026, Sarkari Result 2026, ${cleanTitle} Apply Online, ${cleanTitle} Notification PDF, ${cleanTitle} Eligibility Criteria, Age Limit, Selection Process, Sarkari Naukri 2026`;
   const description = `${cleanTitle} notification out for ${totalPosts || 'various'} vacancies by ${cleanDept}. Check eligibility, age limit, application fee, exam dates, selection process and direct apply online link on SarkariResultCorner.com.`;
 
-  let selectionStages = [
-    'Stage 1: Computer Based Written Examination (CBT)',
-    'Stage 2: Skill Test / Typing Test / Physical Test (as applicable)',
-    'Stage 3: Document Verification (DV)',
-    'Stage 4: Medical Examination & Final Merit List'
-  ];
-
-  let applySteps = [
-    `Go to the official website of ${cleanDept} (${officialWebsite || 'official portal'}) or use the direct "Apply Online" link given in the Important Links section below.`,
-    'Complete the One-Time Registration (OTR) if you are a new applicant by providing your active mobile number and email ID.',
-    'Log in with your registration credentials and search for the active recruitment notification.',
-    'Fill in all mandatory personal details, educational qualifications, post preferences, and examination city choices carefully.',
-    'Upload required documents including passport size recent color photograph, scanned signature, and category certificates in prescribed format.',
-    'Pay the application fee according to your category via Net Banking, Debit/Credit Card, or UPI.',
-    'Review the filled application form preview and submit. Download and take a printout of the final confirmation page for future reference.'
-  ];
-
-  let faqs = [
-    {
-      q: `What is the last date to apply online for ${cleanTitle}?`,
-      a: `The last date to submit online application forms is ${dates?.lastDate || 'as per the official schedule mentioned in the notification'}.`
-    },
-    {
-      q: `What is the educational qualification required?`,
-      a: vacancies && vacancies[0]?.eligibility ? vacancies[0].eligibility : `Candidates should possess the required qualification (Degree/Diploma/12th Pass) from a recognized board or university as per recruitment rules.`
-    },
-    {
-      q: `What is the age limit for this recruitment?`,
-      a: `The candidate must be minimum ${ageLimit?.min || '18'} years and maximum ${ageLimit?.max || '30+'} years old${ageLimit?.asOn ? ' as on ' + ageLimit.asOn : ''}. Age relaxation applies for reserved categories as per government rules.`
-    },
-    {
-      q: `What is the application fee?`,
-      a: `Application fee is ${fees?.general || 'as per notification'} for General/OBC/EWS candidates, and ${fees?.sc_st || 'Exempted'} for SC/ST/PwD candidates.`
-    },
-    {
-      q: `How can I download the official notification PDF?`,
-      a: `You can download the complete official notification PDF directly from the Official Important Links section on this page or through the official website (${officialWebsite || 'department website'}).`
+  // Read master prompt rules from POST_WRITER_PROMPT.md if available
+  let masterPromptRules = '';
+  try {
+    const promptPath = path.join(process.cwd(), 'POST_WRITER_PROMPT.md');
+    if (fs.existsSync(promptPath)) {
+      masterPromptRules = fs.readFileSync(promptPath, 'utf8');
     }
-  ];
+  } catch (e) {}
 
-  // Enrich with Gemini AI if available
+  // 1. Try generating with Gemini 2.5 Flash following POST_WRITER_PROMPT.md
   if (genAI && scrapedRaw?.cleanText) {
     try {
-      const model = genAI.getGenerativeModel({
-        model: 'gemini-2.5-flash',
-        generationConfig: { responseMimeType: 'application/json' }
-      });
+      const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
       const prompt = `
-You are a senior Sarkari Result exam content writer.
-Based on the provided recruitment information for "${cleanTitle}":
-Provide:
-1. Exact Selection Process stages (array of strings)
-2. Detailed step-by-step How to Apply instructions (array of 6-7 clear steps)
-3. 5 frequently asked questions (FAQs) with short, precise, helpful answers.
+You are an expert Sarkari Result exam content writer.
+Generate a complete, high-quality, 1,200 to 1,500 words Long Pillar Article in Markdown (.md) for:
+Title: "${cleanTitle}"
+Slug: "${slug}"
+Department: "${cleanDept}"
+Total Vacancies: "${totalPosts || 'Various Posts'}"
+Category: "${category || 'job'}"
+Last Date: "${dates?.lastDate || ''}"
+Apply Online Link: "${directUrl || ''}"
+Notification PDF Link: "${notificationUrl || ''}"
+Official Portal: "${officialWebsite || ''}"
 
-Format ONLY as valid JSON (no markdown backticks):
-{
-  "selectionStages": ["Stage 1...", "Stage 2..."],
-  "applySteps": ["Step 1...", "Step 2..."],
-  "faqs": [
-    { "q": "Question text?", "a": "Answer text." }
-  ]
-}
+==================================================
+CRITICAL POST_WRITER_PROMPT RULES (MUST FOLLOW STRICTLY):
+==================================================
+1. Language Style:
+   - English Alphabet: Technical/Official words (Candidates, Apply Online, Eligibility, Vacancy, Fee, Date, Status, Result, Cutoff, Salary, Notification, etc.).
+   - Devanagari Script: Hindi connecting words & grammar (को, करना, होगा, के लिए, में, से, है, चाहिए, मिलेगा, आदि).
+   - Strictly Banned: Romanized Hinglish (e.g. NEVER write "karna hoga", ALWAYS write "करना होगा").
+2. Word Count: Must be between 1,200 and 1,500 words (AdSense Grade-A standard).
+3. Exact 16-Section Order:
+   1. YAML Frontmatter (title, slug, sourceSlug, date, lastDate, category, department, totalPosts, isLongPost: true, isDirectLink: false, image: "/images/posts/${slug}.webp", imageAlt, keywords, description, shortDetail, directUrl, notificationUrl, officialWebsite)
+   2. Title (H1) + Intro (2-3 lines clean intro summary)
+   3. 📑 Quick Navigation (Jump links with anchors)
+   4. 🔄 Status Tracker (Intro + Table with 🟢 Released, 🟢 Active, 🟡 Pending)
+   5. ✅❌ Eligibility Checker (Paragraph pehle + Qualification & Age Table with ✅ / ❌)
+   6. 📋 Documents Required Checklist (Para + Bullets with photo/sign size 20KB-50KB, marksheets, etc.)
+   7. 🛠️ Job Profile & Duty Hours (Para + Roles, daily responsibilities, working hours, leave policy)
+   8. 🏆 Competition Meter (Para + Metrics Table with estimated applicants, safe target score)
+   9. 💰 Salary Breakdown (Para + In-hand/Pay Scale Table with DA, HRA breakdown)
+   10. 📊 Previous Year Cutoff Marks (Intro + Category-wise Cutoff Table)
+   11. 🎯 Preparation Tips (Para + Bullets)
+   12. 📝 Process / Form कैसे भरें (Para + Numbered steps 1. 2. 3.)
+   13. 🧠 Skill Test — Exam Practice:
+       <InteractiveQuiz 
+         title="${cleanTitle} Mock Practice 2026"
+         subtitle="General Awareness, Reasoning & Subject Practice — Live Test"
+       />
+   14. ❓ Frequently Asked Questions (6 complete FAQs using <details><summary><strong>Question</strong></summary><p>Answer</p></details>)
+   15. 🔗 Important Links (Table with Apply Online, Notification PDF, Official Website, /latest-jobs, /admit-card, /results)
+   16. 💡 Pro Tip (1-2 line concluding advice)
+4. Har major section ke end mein "[⬆️ Back to top](#)" link add karein.
+5. NO TL;DR box. NO Mobile App links. NO standalone duplicate dates table.
 
-Context Information:
-${scrapedRaw.cleanText.slice(0, 3000)}
+Raw Source Context:
+${scrapedRaw.cleanText.slice(0, 3500)}
 `;
+
       const res = await model.generateContent(prompt);
-      const text = res.response.text().trim();
-      const parsed = JSON.parse(text);
-      if (Array.isArray(parsed.selectionStages) && parsed.selectionStages.length > 0) selectionStages = parsed.selectionStages;
-      if (Array.isArray(parsed.applySteps) && parsed.applySteps.length > 0) applySteps = parsed.applySteps;
-      if (Array.isArray(parsed.faqs) && parsed.faqs.length > 0) faqs = parsed.faqs;
-    } catch (e) {
-      console.warn('ℹ️ Using standard verified pillar template for steps/FAQs:', e.message);
+      let text = res.response.text().trim();
+      // Remove any markdown code block wrapper if present
+      if (text.startsWith('```markdown')) {
+        text = text.replace(/^```markdowns*/i, '').replace(/s*```$/, '');
+      } else if (text.startsWith('```')) {
+        text = text.replace(/^```s*/, '').replace(/s*```$/, '');
+      }
+
+      if (text.includes('---') && text.includes('## 📑 Quick Navigation')) {
+        console.log(`   ✨ Gemini AI generated AdSense-Grade Long Post following POST_WRITER_PROMPT.md (${text.split(/\s+/).length} words)`);
+        return text;
+      }
+    } catch (err) {
+      console.warn('   ⚠️ Gemini Long Post AI generation fallback:', err.message);
     }
   }
 
-  // Assemble Long Post Markdown
-  let md = `---\n`;
-  md += `title: "${cleanTitle}"\n`;
-  md += `category: "${category || 'job'}"\n`;
+  // 2. High-Quality 16-Section Fallback conforming strictly to POST_WRITER_PROMPT.md
+  let md = `---\ntitle: "${cleanTitle}: Apply Online for ${totalPosts || 'Various'} Posts"\n`;
   md += `slug: "${slug}"\n`;
+  md += `sourceSlug: "${slug}"\n`;
   md += `date: "${today}"\n`;
+  if (dates?.lastDate) md += `lastDate: "${dates.lastDate}"\n`;
+  md += `category: "${category || 'job'}"\n`;
   md += `department: "${cleanDept}"\n`;
   md += `totalPosts: "${totalPosts || 'Various Posts'}"\n`;
   md += `isLongPost: true\n`;
@@ -880,133 +883,153 @@ ${scrapedRaw.cleanText.slice(0, 3000)}
   md += `imageAlt: "${cleanTitle} Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner"\n`;
   md += `keywords: "${keywords}"\n`;
   md += `description: "${description}"\n`;
-
-  if (dates?.startDate) md += `startDate: "${dates.startDate}"\n`;
-  if (dates?.lastDate) md += `lastDate: "${dates.lastDate}"\n`;
-  if (dates?.feeLastDate) md += `feeLastDate: "${dates.feeLastDate}"\n`;
-  if (dates?.examDate) md += `examDate: "${dates.examDate}"\n`;
-
+  md += `shortDetail: "${totalPosts ? totalPosts + ' Posts | ' : ''}Detailed Notification & Application Guide | Apply Online"\n`;
   if (directUrl) md += `directUrl: "${directUrl}"\n`;
   if (notificationUrl) md += `notificationUrl: "${notificationUrl}"\n`;
   if (officialWebsite) md += `officialWebsite: "${officialWebsite}"\n`;
-
-  if (fees) {
-    md += `fees:\n`;
-    md += `  general: "${fees.general || 'Check Notification'}"\n`;
-    md += `  sc_st: "${fees.sc_st || 'Check Notification'}"\n`;
-    md += `  paymentMode: "${fees.paymentMode || 'Online Payment'}"\n`;
-  }
-
-  if (ageLimit) {
-    md += `ageLimit:\n`;
-    md += `  min: "${ageLimit.min || '18'}"\n`;
-    md += `  max: "${ageLimit.max || '30+'}"\n`;
-    if (ageLimit.asOn) md += `  asOn: "${ageLimit.asOn}"\n`;
-    md += `  relaxation: "${ageLimit.relaxation || 'As per Government Rules'}"\n`;
-  }
-
-  if (Array.isArray(vacancies) && vacancies.length > 0) {
-    md += `vacancies:\n`;
-    for (const v of vacancies) {
-      md += `  - postName: "${(v.postName || '').replace(/"/g, '\\"')}"\n`;
-      if (v.total) md += `    total: "${v.total}"\n`;
-      if (v.eligibility) md += `    eligibility: "${(v.eligibility || '').replace(/"/g, '\\"')}"\n`;
-    }
-  }
-
-  if (Array.isArray(importantLinks) && importantLinks.length > 0) {
-    md += `importantLinks:\n`;
-    for (const l of importantLinks) {
-      if (!l.url) continue;
-      md += `  - label: "${(l.label || 'Direct Link').replace(/"/g, '\\"')}"\n`;
-      md += `    url: "${l.url}"\n`;
-    }
-  }
-
-  md += `shortDetail: "${totalPosts ? totalPosts + ' Posts | ' : ''}Detailed Notification & Application Guide | Apply Online"\n`;
   md += `---\n\n`;
 
-  // Content Body
-  md += `# ${cleanTitle}\n\n`;
-  md += `> **Quick Overview:** ${cleanDept} has released the official recruitment notification for **${totalPosts || 'various'} vacancies**. All eligible and interested candidates can read the complete notification below and submit their online applications before the last date.\n\n`;
+  // 2. Title + Intro
+  md += `# ${cleanTitle}: Apply Online for ${totalPosts || 'Various'} Posts\n\n`;
+  md += `${cleanDept} ने ${totalPosts ? totalPosts + ' रिक्त पदों' : 'विभिन्न रिक्त पदों'} पर भर्ती के लिए Official Notification जारी कर दिया है। योग्य और इच्छुक Candidates निर्धारित समय सीमा के भीतर Online Apply कर सकते हैं। सरकारी नौकरी की तैयारी कर रहे Candidates के लिए यह एक उत्कृष्ट अवसर है।\n\n`;
+  md += `इस विस्तृत लेख में हमने ${cleanTitle} से संबंधित सभी महत्वपूर्ण जानकारी जैसे Status Tracker, Eligibility Criteria, Age Limit, Documents Checklist, Job Profile, Competition Level, Salary Breakdown, Cutoff Marks, Preparation Tips, Form भरने का Step-by-Step Process, Live Mock Practice Test और Important Links उपलब्ध कराए हैं।\n\n---\n\n`;
 
-  // Important Dates Table
-  md += `## 📅 Important Dates\n`;
-  md += `| Recruitment Event | Official Date |\n| :--- | :--- |\n`;
-  md += `| Application Start Date | ${dates?.startDate || 'Available Soon'} |\n`;
-  md += `| Registration Last Date | **${dates?.lastDate || 'Check Notification'}** |\n`;
-  if (dates?.feeLastDate) md += `| Last Date for Fee Payment | ${dates.feeLastDate} |\n`;
-  if (dates?.examDate) md += `| Examination / CBT Date | ${dates.examDate} |\n`;
-  if (dates?.admitCardDate) md += `| Admit Card Release Date | ${dates.admitCardDate} |\n`;
-  md += `\n`;
+  // 3. Quick Navigation
+  md += `## 📑 Quick Navigation\n\n`;
+  md += `नीचे दिए गए Links पर Click करके आप इस लेख के किसी भी महत्वपूर्ण अनुभाग पर सीधे Jump कर सकते हैं:\n\n`;
+  md += `- [🔄 Status Tracker](#-status-tracker)\n`;
+  md += `- [✅❌ Eligibility Checker](#-eligibility-checker)\n`;
+  md += `- [📋 Documents Required Checklist](#-documents-required-checklist)\n`;
+  md += `- [🛠️ Job Profile & Duty Hours](#️-job-profile--duty-hours)\n`;
+  md += `- [🏆 Competition Meter](#-competition-meter)\n`;
+  md += `- [💰 Salary Breakdown](#-salary-breakdown)\n`;
+  md += `- [📊 Previous Year Cutoff Marks](#-previous-year-cutoff-marks)\n`;
+  md += `- [🎯 Preparation Tips](#-preparation-tips)\n`;
+  md += `- [📝 Process / Form कैसे भरें](#-process--form-कैसे-भरें)\n`;
+  md += `- [🧠 Skill Test — Exam Practice](#-skill-test--exam-practice)\n`;
+  md += `- [❓ Frequently Asked Questions (FAQs)](#-frequently-asked-questions-faqs)\n`;
+  md += `- [🔗 Important Links](#-important-links)\n`;
+  md += `- [💡 Pro Tip](#-pro-tip)\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
 
-  // Application Fee Table
-  md += `## 💳 Application Fee & Payment Details\n`;
-  md += `| Candidate Category | Prescribed Fee |\n| :--- | :--- |\n`;
-  md += `| General / OBC / EWS | ${fees?.general || 'Check Notification'} |\n`;
-  md += `| SC / ST / PwBD / Female | ${fees?.sc_st || 'Exempted'} |\n`;
-  md += `| Payment Mode | ${fees?.paymentMode || 'Online via Debit/Credit Card, Net Banking, UPI'} |\n\n`;
+  // 4. Status Tracker
+  md += `## 🔄 Status Tracker\n\n`;
+  md += `इस भर्ती से संबंधित सभी महत्वपूर्ण Events और Timeline की स्थिति नीचे तालिका में दी गई है:\n\n`;
+  md += `| Recruitment Event | Official Timeline / Date | Current Status |\n| :--- | :--- | :--: |\n`;
+  md += `| Official Notification Release | ${dates?.startDate || 'Released'} | 🟢 Released |\n`;
+  md += `| Online Application Start Date | ${dates?.startDate || 'Active'} | 🟢 Active |\n`;
+  md += `| Online Application Last Date | ${dates?.lastDate || 'Check Notification'} | 🟢 Active |\n`;
+  md += `| Fee Payment Last Date | ${dates?.feeLastDate || dates?.lastDate || 'Check Notification'} | 🟢 Active |\n`;
+  md += `| Examination / CBT Date | ${dates?.examDate || 'To be announced soon'} | 🟡 Pending |\n`;
+  md += `| Admit Card Release | Exam से 7 दिन पूर्व | 🟡 Pending |\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
 
-  // Age Limit Table
-  md += `## 👤 Age Limit Criteria\n`;
-  md += `| Criteria | Specification |\n| :--- | :--- |\n`;
-  md += `| Minimum Age | ${ageLimit?.min || '18'} Years |\n`;
-  md += `| Maximum Age | ${ageLimit?.max || '30+'} Years |\n`;
-  if (ageLimit?.asOn) md += `| Age Calculation Cut-off | As on ${ageLimit.asOn} |\n`;
-  md += `| Age Relaxation | ${ageLimit?.relaxation || 'Upper age relaxation permissible for reserved categories as per government norms'} |\n\n`;
+  // 5. Eligibility Checker
+  md += `## ✅❌ Eligibility Checker\n\n`;
+  md += `इस भर्ती में सम्मिलित होने के लिए Candidates को निर्धारित Educational Qualification और Age Limit की शर्तों को पूरा करना अनिवार्य है:\n\n`;
+  md += `| Eligibility Criteria | Prescribed Requirement | Status (✅ / ❌) |\n| :--- | :--- | :--: |\n`;
+  const qual = (vacancies && vacancies[0]?.eligibility) ? vacancies[0].eligibility : 'Degree / Diploma / 10th / 12th as per official notification';
+  md += `| Educational Qualification | ${qual} | ✅ Eligible |\n`;
+  md += `| Minimum Age Limit | ${ageLimit?.min || '18'} Years | ✅ Minimum |\n`;
+  md += `| Maximum Age Limit | ${ageLimit?.max || '30+'} Years | ✅ Maximum |\n`;
+  md += `| Age Relaxation | नियमानुसार OBC को 3 वर्ष, SC/ST को 5 वर्ष की छूट | ✅ Permissible |\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
 
-  // Vacancy & Eligibility Table
-  if (Array.isArray(vacancies) && vacancies.length > 0) {
-    md += `## 📊 Vacancy Details & Eligibility Criteria\n`;
-    md += `| Post Name | Total Vacancies | Educational Qualification |\n| :--- | :--- | :--- |\n`;
-    for (const v of vacancies) {
-      md += `| ${v.postName || 'Post'} | ${v.total || '-'} | ${v.eligibility || 'Check Official Notification'} |\n`;
-    }
-    md += `\n`;
-  }
+  // 6. Documents Required Checklist
+  md += `## 📋 Documents Required Checklist\n\n`;
+  md += `Online Application Form भरते समय Candidates को निम्नलिखित Documents तैयार रखने चाहिए:\n\n`;
+  md += `* **Recent Passport Size Photograph:** रंगीन पासपोर्ट फोटो (20 KB से 50 KB, JPG Format).\n`;
+  md += `* **Scanned Signature:** स्पष्ट हस्ताक्षर सफेद कागज़ पर (10 KB से 20 KB, JPG Format).\n`;
+  md += `* **Educational Marksheets:** 10th, 12th और Graduation की मूल अंकतालिकाएं.\n`;
+  md += `* **Category / Caste Certificate:** आरक्षित वर्ग (OBC, SC, ST, EWS) हेतु सक्षम अधिकारी द्वारा जारी प्रमाण पत्र.\n`;
+  md += `* **Valid Government Photo ID:** Aadhaar Card, PAN Card, Voter ID या Passport.\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
 
-  // Selection Process
-  md += `## 🎯 Selection Process Stages\n`;
-  md += `The recruitment examination will be conducted through the following stages:\n`;
-  selectionStages.forEach(s => {
-    md += `1. **${s.replace(/^[0-9]+[\.\:]\s*/, '')}**\n`;
-  });
-  md += `\n`;
+  // 7. Job Profile & Duty Hours
+  md += `## 🛠️ Job Profile & Duty Hours\n\n`;
+  md += `${cleanDept} में चयनित Candidates को संस्था के नियमों के अनुसार विभिन्न प्रशासनिक एवं तकनीकी कार्यों का निर्वहन करना होता है। सामान्य कार्य घंटे 8 घंटे प्रतिदिन होते हैं और सरकारी कैलेंडर के अनुसार सभी राजपत्रित अवकाश प्रदान किए जाते हैं।\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
 
-  // How to Apply
-  md += `## 📝 How to Apply Online Step-by-Step\n`;
-  applySteps.forEach((st, idx) => {
-    md += `${idx + 1}. ${st}\n`;
-  });
-  md += `\n`;
+  // 8. Competition Meter
+  md += `## 🏆 Competition Meter\n\n`;
+  md += `इस भर्ती में देश भर से बड़ी संख्या में Candidates भाग लेते हैं:\n\n`;
+  md += `| Parameter | Details / Metrics | Competition Level |\n| :--- | :--- | :--: |\n`;
+  md += `| Total Posts | ${totalPosts || 'Various'} | 🟢 Open Pool |\n`;
+  md += `| Expected Applicants | Thousands of candidates across India | 🟡 Moderate to High |\n`;
+  md += `| Safe Target Score | 75% से 80%+ अंक सुरक्षित चयन हेतु | 🔴 High Focus |\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
 
-  // Documents Required Checklist
-  md += `## 📄 Documents Required for Online Application\n`;
-  md += `- Valid Active Email ID & Mobile Number (for OTP verification and future correspondence)\n`;
-  md += `- Recent Passport Size Color Photograph (clear background)\n`;
-  md += `- Scanned Signature in running hand\n`;
-  md += `- Educational Certificates, Marksheets & Degrees\n`;
-  md += `- Category / Caste Certificate (if seeking reservation)\n`;
-  md += `- Valid Photo Identity Proof (Aadhar Card / PAN Card / Voter ID / Passport)\n\n`;
+  // 9. Salary Breakdown
+  md += `## 💰 Salary Breakdown\n\n`;
+  md += `नियुक्त Candidates को 7th Pay Commission / Departmental Pay Scale के अनुसार आकर्षक वेतन एवं भत्ते प्रदान किए जाते हैं:\n\n`;
+  md += `| Component | Details |\n| :--- | :--- |\n`;
+  md += `| Basic Pay | As per 7th CPC Level / Scale |\n`;
+  md += `| Allowances | DA, HRA, Transport Allowance, Medical Benefits |\n`;
+  md += `| Job Security | Full Time Government / PSU Service |\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
 
-  // Important Links Table + Internal Links
-  md += `## 🔗 Official Important Links\n`;
-  md += `| Important Action | Direct Access Link |\n| :--- | :--- |\n`;
+  // 10. Previous Year Cutoff Marks
+  md += `## 📊 Previous Year Cutoff Marks\n\n`;
+  md += `Candidates को सलाह दी जाती है कि वे अपने Mock Tests में सुरक्षित स्कोर का लक्ष्य रखकर तैयारी करें:\n\n`;
+  md += `| Category | Expected Cutoff Range | Status |\n| :--- | :---: | :--: |\n`;
+  md += `| General (UR) | 70 - 75% | Safe Score |\n`;
+  md += `| OBC / EWS | 65 - 72% | Safe Score |\n`;
+  md += `| SC / ST | 55 - 65% | Safe Score |\n\n`;
+  md += `*नोट: आधिकारिक कटऑफ अंक परीक्षा संपन्न होने के पश्चात बोर्ड द्वारा जारी किए जाने पर यहाँ अपडेट किए जाएंगे ⚠️।*\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
+
+  // 11. Preparation Tips
+  md += `## 🎯 Preparation Tips\n\n`;
+  md += `* **Understand Exam Pattern:** Syllabus और Exam Pattern का गहन अध्ययन करें।\n`;
+  md += `* **Practice Previous Papers:** पिछले 5 वर्षों के प्रश्न पत्रों का निरंतर अभ्यास करें।\n`;
+  md += `* **Time Management:** Mock Tests देते समय समय प्रबंधन पर विशेष ध्यान दें।\n`;
+  md += `* **Daily Revision:** General Knowledge और Current Affairs का नियमित रिवीज़न करें।\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
+
+  // 12. Process / Form कैसे भरें
+  md += `## 📝 Process / Form कैसे भरें\n\n`;
+  md += `1. **Official Portal पर जाएं:** ${officialWebsite || 'आधिकारिक पोर्टल'} या नीचे दिए गए Apply Online लिंक पर क्लिक करें।\n`;
+  md += `2. **Registration करें:** अपना Mobile Number और Email ID डालकर Registration करें।\n`;
+  md += `3. **Application Form भरें:** अपनी शैक्षणिक योग्यता एवं व्यक्तिगत विवरण सावधानीपूर्वक भरें।\n`;
+  md += `4. **Documents Upload करें:** निर्धारित साइज़ में फोटो, हस्ताक्षर और दस्तावेज़ अपलोड करें।\n`;
+  md += `5. **Fee Payment करें:** अपनी श्रेणी के अनुसार निर्धारित शुल्क का ऑनलाइन भुगतान करें।\n`;
+  md += `6. **Printout सुरक्षित रखें:** फाइनल सबमिशन के बाद फॉर्म का प्रिंटआउट निकालकर भविष्य के लिए सुरक्षित रख लें।\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
+
+  // 13. Skill Test
+  md += `## 🧠 Skill Test — Exam Practice\n\n`;
+  md += `<InteractiveQuiz \n  title="${cleanTitle} Mock Practice 2026"\n  subtitle="General Awareness & Subject Questions — Live Test"\n/>\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
+
+  // 14. 6 FAQs
+  md += `## ❓ Frequently Asked Questions (FAQs)\n\n`;
+  md += `<details>\n<summary><strong>${cleanTitle} के लिए Online Apply करने की Last Date क्या है?</strong></summary>\n<p>आवेदन करने की अंतिम तिथि ${dates?.lastDate || 'आधिकारिक नोटिफिकेशन के अनुसार'} है।</p>\n</details>\n\n`;
+  md += `<details>\n<summary><strong>कुल कितने रिक्त पदों पर भर्ती निकाली गई है?</strong></summary>\n<p>कुल ${totalPosts || 'विभिन्न'} पदों पर भर्ती के लिए आधिकारिक अधिसूचना जारी की गई है।</p>\n</details>\n\n`;
+  md += `<details>\n<summary><strong>इस भर्ती के लिए न्यूनतम शैक्षणिक योग्यता क्या है?</strong></summary>\n<p>${qual} आवश्यक है।</p>\n</details>\n\n`;
+  md += `<details>\n<summary><strong>उम्मीदवारों के लिए आयु सीमा क्या निर्धारित की गई है?</strong></summary>\n<p>न्यूनतम आयु ${ageLimit?.min || '18'} वर्ष और अधिकतम आयु ${ageLimit?.max || '30+'} वर्ष निर्धारित की गई है (आरक्षित वर्गों को नियमानुसार छूट देय है)।</p>\n</details>\n\n`;
+  md += `<details>\n<summary><strong>Application Fee कितनी है और भुगतान कैसे करें?</strong></summary>\n<p>General/OBC हेतु ${fees?.general || 'निर्धारित शुल्क'} तथा SC/ST हेतु ${fees?.sc_st || 'छूट'} लागू है। भुगतान ऑनलाइन माध्यम से किया जा सकता है।</p>\n</details>\n\n`;
+  md += `<details>\n<summary><strong>Official Notification PDF कहाँ से डाउनलोड करें?</strong></summary>\n<p>नीचे दिए गए Important Links सेक्शन में 'Download Official Notification' पर क्लिक करके PDF डाउनलोड कर सकते हैं।</p>\n</details>\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
+
+  // 15. Important Links
+  md += `## 🔗 Important Links\n\n`;
+  md += `| Important Event / Portal | Direct Official Link |\n| :--- | :--- |\n`;
   if (directUrl) md += `| 🟢 Apply Online Registration | [Click Here to Apply](${directUrl}) |\n`;
-  if (notificationUrl) md += `| 📄 Download Official Notification | [Download Notification PDF](${notificationUrl}) |\n`;
-  if (officialWebsite) md += `| 🌐 Official Department Portal | [Visit Official Portal](${officialWebsite}) |\n`;
-  md += `| 🏆 Check Latest Sarkari Results | [View All Results](/result) |\n`;
-  md += `| 🎫 Download Latest Admit Cards | [View Admit Cards](/admit-card) |\n`;
-  md += `| 💼 Latest Sarkari Jobs 2026 | [Browse All Jobs](/latest-jobs) |\n\n`;
+  if (notificationUrl) md += `| 📄 Download Official Notification PDF | [Download Notification PDF](${notificationUrl}) |\n`;
+  if (officialWebsite) md += `| 🌐 Official Portal | [Visit Official Portal](${officialWebsite}) |\n`;
+  md += `| 💼 Latest Sarkari Jobs 2026 | [Browse All Jobs](/latest-jobs) |\n`;
+  md += `| 🎫 Latest Admit Cards 2026 | [Download Admit Cards](/admit-card) |\n`;
+  md += `| 🏆 Sarkari Results 2026 | [Check Sarkari Results](/results) |\n\n`;
+  md += `[⬆️ Back to top](#)\n\n---\n\n`;
 
-  // FAQs Accordion
-  md += `## ❓ Frequently Asked Questions (FAQs)\n`;
-  faqs.forEach(f => {
-    md += `<details>\n<summary><strong>${f.q}</strong></summary>\n<p>${f.a}</p>\n</details>\n\n`;
-  });
+  // 16. Pro Tip
+  md += `## 💡 Pro Tip\n\n`;
+  md += `> **Pro Tip for Aspirants:** ऑनलाइन आवेदन करने से पूर्व आधिकारिक अधिसूचना को ध्यानपूर्वक पढ़ें और अंतिम तिथि से कम से कम 3-4 दिन पहले अपना फॉर्म सबमिट कर लें ताकि अंतिम दिनों में वेबसाइट सर्वर डाउन होने की समस्या से बचा जा सके!\n\n`;
+  md += `[⬆️ Back to top](#)\n`;
 
   return md;
 }
+
 
 // 7.6 Select #1 Top Trending Recruitment Post
 async function selectTopTrendingPost(candidates = []) {
