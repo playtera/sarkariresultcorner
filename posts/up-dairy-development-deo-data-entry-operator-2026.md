@@ -3,30 +3,30 @@ title: "UP Dairy Development DEO Data Entry Operator Recruitment 2026"
 category: "job"
 slug: "up-dairy-development-deo-data-entry-operator-2026"
 sourceSlug: "up-dairy-development-deo-data-entry-operator-2026"
-date: "2026-09-14"
-sourceLastMod: "2026-09-14T07:32:13+00:00"
-updatedAt: "2026-09-14"
+date: "2026-09-15"
+sourceLastMod: "2026-09-15T10:25:02+00:00"
+updatedAt: "2026-09-15"
 startDate: "10 September 2026"
 lastDate: "18 September 2026"
 department: "UP Dairy Development"
 totalPosts: "42"
 directUrl: "https://sarkariresult.com.cm/up-dairy-development-deo-data-entry-operator-2026/"
 officialWebsite: "https://sewayojan.up.nic.in/"
-feeGeneral: "Exempted"
+feeGeneral: "₹ 0/-"
 feeScSt: "Exempted"
 minAge: "21"
 maxAge: "40"
 fees:
-  general: "Exempted"
+  general: "₹ 0/-"
   sc_st: "Exempted"
   paymentMode: "Exempted"
-  rawText: "No application fee for any candidate."
+  rawText: "There is no application fee for any candidate."
 ageLimit:
   min: "21"
   max: "40"
   asOn: ""
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 21 Years, Maximum Age : 40 Years. Age relaxation will be provided as per the rules of UP Dairy Development."
+  rawText: "Minimum Age : 21 Years Maximum Age : 40 Years Age relaxation will be provided as per the rules of UP Dairy Development."
 vacancies:
   - postName: "Data Entry Operator (DEO)"
     total: "42"
@@ -51,7 +51,7 @@ isDirectLink: true
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
-| General / OBC / EWS | Exempted |
+| General / OBC / EWS | ₹ 0/- |
 | SC / ST / PH | Exempted |
 | Payment Mode | Exempted |
 

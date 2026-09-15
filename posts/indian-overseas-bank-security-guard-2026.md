@@ -1,10 +1,11 @@
 ---
 title: "Indian Overseas Bank Security Guard Recruitment 2026"
 category: "job"
-slug: "indian-overseas-bank-security-guard-recruitment-2026"
+slug: "indian-overseas-bank-security-guard-2026"
 sourceSlug: "indian-overseas-bank-security-guard-2026"
-date: "2026-09-14"
-sourceLastMod: "2026-09-14T04:52:58+00:00"
+date: "2026-09-15"
+sourceLastMod: "2026-09-15T04:53:03+00:00"
+updatedAt: "2026-09-15"
 startDate: "25 August 2026"
 lastDate: "14 September 2026"
 feeLastDate: "14 September 2026"
@@ -23,17 +24,17 @@ fees:
   general: "Exempted"
   sc_st: "Exempted"
   paymentMode: "Exempted"
-  rawText: "No Fee For All Category Candidates"
+  rawText: "No Fee For All Category Candidates."
 ageLimit:
   min: "18"
   max: "26"
   asOn: "01 August 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age required is 18 Years & The Maximum Age 26 Years as on 01 August 2026. IOB provides age relaxation for the Indian Overseas Bank Security Guard position as per their regulations."
+  rawText: "Minimum Age : 18 Years, Maximum Age : 26 Years as on 01 August 2026. Age relaxation as per rules."
 vacancies:
   - postName: "Indian Overseas Bank Security Guard"
     total: "25"
-    eligibility: "10th Highschool Passed in Any Stream in Any Recognized University in India. The candidate should be able to speak, read and write in Tamil language. For Ex-Service Man, Ex-Agniveer (Army / Navy / Airforce) For More Details Read IOB Official Notification."
+    eligibility: "10th Highschool Passed in Any Stream in Any Recognized University in India. The candidate should be able to speak, read and write in Tamil language. For Ex-Service Man, Ex-Agniveer (Army / Navy / Airforce)."
 importantLinks:
   - label: "Apply Online Link"
     url: "https://ibpsreg.ibps.in/iobsgaug26/"
@@ -76,7 +77,7 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Indian Overseas Bank Security Guard | 25 | 10th Highschool Passed in Any Stream in Any Recognized University in India. The candidate should be able to speak, read and write in Tamil language. For Ex-Service Man, Ex-Agniveer (Army / Navy / Airforce) For More Details Read IOB Official Notification. |
+| Indian Overseas Bank Security Guard | 25 | 10th Highschool Passed in Any Stream in Any Recognized University in India. The candidate should be able to speak, read and write in Tamil language. For Ex-Service Man, Ex-Agniveer (Army / Navy / Airforce). |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
