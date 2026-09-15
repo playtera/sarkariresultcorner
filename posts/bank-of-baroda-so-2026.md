@@ -1,10 +1,11 @@
 ---
 title: "Bank of Baroda SO Recruitment 2026"
 category: "job"
-slug: "bank-of-baroda-so-recruitment-2026"
+slug: "bank-of-baroda-so-2026"
 sourceSlug: "bank-of-baroda-so-2026"
-date: "2026-09-10"
-sourceLastMod: "2026-09-05T04:53:13+00:00"
+date: "2026-09-15"
+sourceLastMod: "2026-09-15T05:54:08+00:00"
+updatedAt: "2026-09-15"
 startDate: "04 September 2026"
 lastDate: "24 September 2026"
 feeLastDate: "24 September 2026"
@@ -23,13 +24,13 @@ fees:
   general: "₹ 850/-"
   sc_st: "₹ 175/-"
   paymentMode: "Online mode"
-  rawText: "For General, OBC, EWS: ₹ 850/-, For SC / ST, Women: ₹ 175/-, For PWBD Candidates: ₹ 175/-. Payment through Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General, OBC, EWS : ₹ 850/-, For SC / ST, Women : ₹ 175/-, For PWBD Candidates : ₹ 175/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "21"
   max: "33"
   asOn: "01 September 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age required is 21 – 22 Years Post wise & The Maximum Age Is 32 – 33 Years Post Wise as on 01 September 2026."
+  rawText: "Age Limit as on 01 September 2026: 22 – 32 Years (For Wealth Executive), 21 – 33 Years (For Credit Analyst). Read Post Wise Age Limit & Relaxation On Bank Of Baroda Official Website."
 vacancies:
   - postName: "Wealth Executive (JMG/S-I)"
     total: "1000"
@@ -44,13 +45,13 @@ importantLinks:
     url: "https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-09/Advertisement-WMS-CIC-04-09-2026-03-43.pdf"
   - label: "Bank of Baroda Official Website"
     url: "https://www.bankofbaroda.in/career/current-opportunities"
-shortDetail: "1100 Posts | Graduation / CA Required | Age 21-33 | Apply Online"
+shortDetail: "1100 Posts | Graduation Required | Age 21-33 | Apply Online"
 isDirectLink: true
 ---
 
 # Bank of Baroda SO Recruitment 2026
 
-> **Summary:** 1100 Posts | Graduation / CA Required | Age 21-33 | Apply Online
+> **Summary:** 1100 Posts | Graduation Required | Age 21-33 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
