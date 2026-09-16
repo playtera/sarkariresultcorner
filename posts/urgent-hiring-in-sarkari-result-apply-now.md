@@ -1,22 +1,23 @@
 ---
 title: "Urgent Hiring In Sarkari Result"
 category: "recruitment"
-slug: "urgent-hiring-in-sarkari-result"
+slug: "urgent-hiring-in-sarkari-result-apply-now"
 sourceSlug: "urgent-hiring-in-sarkari-result-apply-now"
 date: "2026-09-16"
-sourceLastMod: "2026-09-16T06:00:32+00:00"
-startDate: "14 April 2026"
-lastDate: "20 April 2026"
-department: "Sarkari Result.com.cm"
-directUrl: "/cdn-cgi/l/email-protection"
+sourceLastMod: "2026-09-16T10:21:42+00:00"
+updatedAt: "2026-09-16"
+startDate: "16 September 2026"
+lastDate: "20 September 2026"
+department: "Sarkari Result"
+directUrl: "mailto:recruitment@sarkariresult.com.cm"
 officialWebsite: "https://sarkariresult.com.cm"
-feeGeneral: "Exempted"
-feeScSt: "Exempted"
+feeGeneral: "₹ 0/-"
+feeScSt: "₹ 0/-"
 minAge: "18"
 maxAge: "25"
 fees:
-  general: "Exempted"
-  sc_st: "Exempted"
+  general: "₹ 0/-"
+  sc_st: "₹ 0/-"
   paymentMode: "Exempted"
   rawText: "No Application Fees For Any Candidates"
 ageLimit:
@@ -32,26 +33,28 @@ vacancies:
     eligibility: "Social Media Platforms का अच्छा knowledge। Basic designing tools Canva / Photoshop आदि का use आना चाहिए। Creativity और Communication skills strong होनी चाहिए। Minimum Qualification : 12th pass / Graduation (Any stream). Good command of English (writing & communication skills must be strong)."
 importantLinks:
   - label: "Send Your CV / Resume"
+    url: "mailto:recruitment@sarkariresult.com.cm"
+  - label: "Send Your CV / Resume"
     url: "mailto:sarkariresult.com.cm@gmail.com"
-shortDetail: "12th Pass / Graduation Required | Age 18-25 | Apply by Email"
+shortDetail: "NA Posts | 12th pass / Graduation | Age 18-25 | Apply by Email | For Varanasi Candidates Only"
 isDirectLink: true
 ---
 
 # Urgent Hiring In Sarkari Result
 
-> **Summary:** 12th Pass / Graduation Required | Age 18-25 | Apply by Email
+> **Summary:** NA Posts | 12th pass / Graduation | Age 18-25 | Apply by Email | For Varanasi Candidates Only
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 14 April 2026 |
-| Registration Last Date | **20 April 2026** |
+| Application Start Date | 16 September 2026 |
+| Registration Last Date | **20 September 2026** |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
-| General / OBC / EWS | Exempted |
-| SC / ST / PH | Exempted |
+| General / OBC / EWS | ₹ 0/- |
+| SC / ST / PH | ₹ 0/- |
 | Payment Mode | Exempted |
 
 ## 👤 Age Limit Criteria
@@ -70,5 +73,6 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Send Your CV / Resume | [Click Here to Access](mailto:recruitment@sarkariresult.com.cm) |
 | Send Your CV / Resume | [Click Here to Access](mailto:sarkariresult.com.cm@gmail.com) |
 
