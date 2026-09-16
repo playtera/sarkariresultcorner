@@ -1,35 +1,36 @@
 ---
 title: "ISRO ICRB Scientist / Engineer Recruitment 2026"
 category: "job"
-slug: "isro-icrb-scientist-engineer-recruitment-2026"
+slug: "isro-icrb-scientist-engineer-2026"
 sourceSlug: "isro-icrb-scientist-engineer-2026"
-date: "2026-09-15"
-sourceLastMod: "2026-09-14T17:05:04+00:00"
+date: "2026-09-16"
+sourceLastMod: "2026-09-16T05:04:07+00:00"
+updatedAt: "2026-09-16"
 startDate: "27 August 2026"
 lastDate: "16 September 2026"
 feeLastDate: "16 September 2026"
 examDate: "Notify Later"
-department: "Indian Space Research Organization (ISRO) ICRB"
+department: "ISRO ICRB"
 totalPosts: "175"
 directUrl: "https://cdn.digialm.com/EForms/configuredHtml/1258/102146/Index.html"
 notificationUrl: "https://g03.tcsion.com//per/g03/pub/726/EForms/image/ImageDocUpload/71161/6/8901101799.pdf"
 officialWebsite: "https://www.isro.gov.in/Careers.html"
 feeGeneral: "₹ 250/-"
-feeScSt: "Exempted"
+feeScSt: "₹ 0/-"
 minAge: "18"
 maxAge: "28"
 ageAsOn: "16 September 2026"
 fees:
   general: "₹ 250/-"
-  sc_st: "Exempted"
+  sc_st: "₹ 0/-"
   paymentMode: "Online mode"
-  rawText: "Initial application fee of ₹750/- for all categories. Refund of ₹750/- for SC/ST/PwBD/Women/ExSM (effective fee ₹0/-) and ₹500/- for others (effective fee ₹250/-). Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "Initial application fee is ₹750/- for all categories. Refund of ₹750/- for SC/ST/PwBD/Women/ExSM and ₹500/- for others, making the final application fee ₹0/- for reserved categories/women and ₹250/- for general/OBC/EWS."
 ageLimit:
   min: "18"
   max: "28"
   asOn: "16 September 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Year, Maximum Age : 28 Year as on 16 September 2026. Age relaxation as per rules."
+  rawText: "Minimum age 18 years, Maximum age 28 years as on 16 September 2026. Age relaxation as per rules."
 vacancies:
   - postName: "Scientist/Engineer ‘SC'(Electronics)"
     total: "100"
@@ -47,13 +48,13 @@ importantLinks:
     url: "https://g03.tcsion.com//per/g03/pub/726/EForms/image/ImageDocUpload/71161/6/8901101799.pdf"
   - label: "ISRO Official Website"
     url: "https://www.isro.gov.in/Careers.html"
-shortDetail: "175 Posts | BE/B.Tech Required | Age 18-28 | Apply Online"
+shortDetail: "175 Posts | BE/ B.Tech Required | Age 18-28 | Apply Online"
 isDirectLink: true
 ---
 
 # ISRO ICRB Scientist / Engineer Recruitment 2026
 
-> **Summary:** 175 Posts | BE/B.Tech Required | Age 18-28 | Apply Online
+> **Summary:** 175 Posts | BE/ B.Tech Required | Age 18-28 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -68,7 +69,7 @@ isDirectLink: true
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 250/- |
-| SC / ST / PH | Exempted |
+| SC / ST / PH | ₹ 0/- |
 | Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
