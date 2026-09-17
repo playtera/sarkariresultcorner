@@ -40,10 +40,35 @@ function injectOrUpdateFrontmatter(markdown, updates = {}) {
   return `---\n${yamlContent.trim()}\n---\n\n${bodyContent.trim()}\n`;
 }
 
-// GET /api/admin/posts - List all posts
-export async function GET() {
+// GET /api/admin/posts - List all posts or fetch single post
+export async function GET(request) {
   try {
     ensurePostsDir();
+
+    const { searchParams } = new URL(request?.url || 'http://localhost/api/admin/posts');
+    const slugQuery = searchParams.get('slug');
+
+    if (slugQuery) {
+      const cleanSlug = slugQuery.replace(/\.mdx?$/, '');
+      const filePath = path.join(postsDir, `${cleanSlug}.md`);
+      if (fs.existsSync(filePath)) {
+        const content = fs.readFileSync(filePath, 'utf-8');
+        const parsed = parseMarkdown(content);
+        const meta = parsed.metadata || {};
+        const isLongPost = Boolean(meta.isLongPost === true || meta.type === 'markdown');
+        return NextResponse.json({
+          success: true,
+          post: {
+            ...meta,
+            slug: cleanSlug,
+            isLongPost,
+            rawContent: content
+          }
+        });
+      }
+      return NextResponse.json({ success: false, error: 'Post not found' }, { status: 404 });
+    }
+
     const files = fs.readdirSync(postsDir);
     const mdFiles = files.filter(f => f.endsWith('.md') || f.endsWith('.mdx'));
 
@@ -56,6 +81,9 @@ export async function GET() {
         const meta = parsed.metadata || {};
         const slug = file.replace(/\.mdx?$/, '');
 
+        const isLongPost = Boolean(meta.isLongPost === true || meta.type === 'markdown');
+        const isDirectLink = isLongPost ? false : Boolean(meta.isDirectLink || meta.directUrl);
+
         posts.push({
           slug,
           filename: file,
@@ -65,7 +93,11 @@ export async function GET() {
           date: meta.date || meta.publishedAt || '',
           lastDate: meta.lastDate || '',
           department: meta.department || '',
-          isDirectLink: Boolean(meta.isDirectLink || meta.directUrl),
+          totalPosts: meta.totalPosts || '',
+          jobLocation: meta.jobLocation || 'All India',
+          isLongPost,
+          isDirectLink,
+          image: meta.image || `/images/posts/${slug}.webp`,
           directUrl: meta.directUrl || null,
           notificationUrl: meta.notificationUrl || null,
           officialWebsite: meta.officialWebsite || null,
@@ -80,7 +112,18 @@ export async function GET() {
     // Sort latest first
     posts.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
 
-    return NextResponse.json({ success: true, posts });
+    const longCount = posts.filter(p => p.isLongPost).length;
+    const shortCount = posts.filter(p => !p.isLongPost).length;
+
+    return NextResponse.json({
+      success: true,
+      posts,
+      stats: {
+        total: posts.length,
+        longCount,
+        shortCount
+      }
+    });
   } catch (error) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
   }

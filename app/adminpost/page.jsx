@@ -21,11 +21,14 @@ import {
   LayoutGrid,
   Radio,
   Clock,
-  CheckCircle2
+  CheckCircle2,
+  Edit3,
+  Eye,
+  Award
 } from 'lucide-react';
 
 export default function AdminPostPage() {
-  const [activeTab, setActiveTab] = useState('scraper'); // 'scraper', 'direct', 'long', 'manage'
+  const [activeTab, setActiveTab] = useState('scraper'); // 'scraper', 'direct', 'long', 'longposts', 'manage'
   const [notification, setNotification] = useState(null);
 
   // Scraper State
@@ -81,6 +84,8 @@ export default function AdminPostPage() {
   const [postsList, setPostsList] = useState([]);
   const [loadingPosts, setLoadingPosts] = useState(false);
   const [searchPostQuery, setSearchPostQuery] = useState('');
+  const [manageTypeFilter, setManageTypeFilter] = useState('all'); // 'all', 'long', 'short'
+  const [searchLongQuery, setSearchLongQuery] = useState('');
 
   const showToast = (msg, type = 'success') => {
     setNotification({ msg, type });
@@ -220,6 +225,31 @@ export default function AdminPostPage() {
       showToast('Error loading posts: ' + e.message, 'error');
     } finally {
       setLoadingPosts(false);
+    }
+  };
+
+  // Load existing long post into MDX editor
+  const handleEditLongPost = async (slug) => {
+    try {
+      showToast(`Loading "${slug}" into MDX editor...`);
+      const res = await fetch(`/api/admin/posts?slug=${encodeURIComponent(slug)}`);
+      const data = await res.json();
+      if (data.success && data.post) {
+        setLongForm({
+          title: data.post.title || '',
+          slug: data.post.slug || slug,
+          sourceSlug: data.post.sourceSlug || '',
+          category: data.post.category || 'job',
+          markdown: data.post.rawContent || ''
+        });
+        setActiveTab('long');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(`Loaded "${slug}" into Long Post editor!`);
+      } else {
+        showToast(data.error || 'Failed to load post content', 'error');
+      }
+    } catch (e) {
+      showToast('Error loading post: ' + e.message, 'error');
     }
   };
 
@@ -393,9 +423,29 @@ export default function AdminPostPage() {
     return true;
   });
 
-  const filteredPostsList = postsList.filter(p => {
-    const q = searchPostQuery.toLowerCase();
+  const longPosts = postsList.filter(p => p.isLongPost);
+  const shortPosts = postsList.filter(p => !p.isLongPost);
+  const longPostsCount = longPosts.length;
+  const shortPostsCount = shortPosts.length;
+
+  const filteredLongPosts = longPosts.filter(p => {
+    const q = searchLongQuery.toLowerCase().trim();
     return (
+      !q ||
+      p.title?.toLowerCase().includes(q) ||
+      p.slug?.toLowerCase().includes(q) ||
+      p.sourceSlug?.toLowerCase().includes(q) ||
+      p.department?.toLowerCase().includes(q)
+    );
+  });
+
+  const filteredPostsList = postsList.filter(p => {
+    if (manageTypeFilter === 'long' && !p.isLongPost) return false;
+    if (manageTypeFilter === 'short' && p.isLongPost) return false;
+
+    const q = searchPostQuery.toLowerCase().trim();
+    return (
+      !q ||
       p.title?.toLowerCase().includes(q) ||
       p.slug?.toLowerCase().includes(q) ||
       p.sourceSlug?.toLowerCase().includes(q) ||
@@ -475,6 +525,20 @@ export default function AdminPostPage() {
             }`}
           >
             <FileText size={15} /> Long SEO Post (Full MDX)
+          </button>
+
+          <button
+            onClick={() => {
+              setActiveTab('longposts');
+              fetchPosts();
+            }}
+            className={`flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-xl transition-all ${
+              activeTab === 'longposts'
+                ? 'bg-amber-500 text-white shadow-sm'
+                : 'text-foreground-muted hover:text-foreground hover:bg-card'
+            }`}
+          >
+            <Sparkles size={15} className={activeTab === 'longposts' ? 'text-white' : 'text-amber-500'} /> 🏆 Long Pillar Posts ({longPostsCount})
           </button>
 
           <button
@@ -1199,6 +1263,191 @@ export default function AdminPostPage() {
         )}
 
         {/* ========================================================================= */}
+        {/* TAB: DEDICATED LONG PILLAR POSTS DIRECTORY */}
+        {/* ========================================================================= */}
+        {activeTab === 'longposts' && (
+          <div className="flex flex-col gap-6">
+            
+            {/* Header with Search & Metrics */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-amber-500/10 via-primary/10 to-transparent p-5 rounded-2xl border border-border">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-xl">🏆</span>
+                  <h2 className="text-lg font-bold text-foreground">Long Pillar Posts Directory</h2>
+                  <span className="bg-amber-500/20 text-amber-500 text-xs font-black px-2.5 py-0.5 rounded-full border border-amber-500/30">
+                    {longPostsCount} Articles
+                  </span>
+                </div>
+                <p className="text-xs text-foreground-muted">
+                  Aapki site par publish huye sabhi 100% AdSense Grade-A Long Pillar Articles. Yahan se kisi bhi post ko direct view karein ya MDX me edit karein.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <div className="relative w-full md:w-64">
+                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground-soft" />
+                  <input
+                    type="text"
+                    placeholder="Search long posts..."
+                    value={searchLongQuery}
+                    onChange={(e) => setSearchLongQuery(e.target.value)}
+                    className="w-full bg-card border border-border rounded-xl pl-9 pr-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary"
+                  />
+                </div>
+
+                <button
+                  onClick={() => setActiveTab('long')}
+                  className="text-xs font-bold px-3.5 py-2 rounded-xl bg-primary text-white hover:opacity-90 transition-opacity flex items-center gap-1.5 whitespace-nowrap shadow-sm"
+                >
+                  <PlusCircle size={14} /> Write New
+                </button>
+
+                <button
+                  onClick={fetchPosts}
+                  disabled={loadingPosts}
+                  className="text-xs font-semibold p-2 rounded-xl border border-border bg-card hover:bg-card-light text-foreground flex items-center"
+                  title="Refresh List"
+                >
+                  <RefreshCw size={14} className={loadingPosts ? 'animate-spin' : ''} />
+                </button>
+              </div>
+            </div>
+
+            {/* Metrics Ribbon */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="bg-card p-4 rounded-xl border border-border">
+                <div className="text-[11px] font-semibold text-foreground-muted uppercase tracking-wider">🏆 Total Long Posts</div>
+                <div className="text-2xl font-black text-amber-500 mt-1">{longPostsCount}</div>
+                <div className="text-[10px] text-foreground-soft mt-0.5">Dedicated SEO URLs</div>
+              </div>
+              <div className="bg-card p-4 rounded-xl border border-border">
+                <div className="text-[11px] font-semibold text-foreground-muted uppercase tracking-wider">⚡ Short / Quick View</div>
+                <div className="text-2xl font-black text-foreground mt-1">{shortPostsCount}</div>
+                <div className="text-[10px] text-foreground-soft mt-0.5">Micro posts</div>
+              </div>
+              <div className="bg-card p-4 rounded-xl border border-border">
+                <div className="text-[11px] font-semibold text-foreground-muted uppercase tracking-wider">📊 Total Repository</div>
+                <div className="text-2xl font-black text-primary mt-1">{postsList.length}</div>
+                <div className="text-[10px] text-foreground-soft mt-0.5">Active recruitments</div>
+              </div>
+              <div className="bg-card p-4 rounded-xl border border-border">
+                <div className="text-[11px] font-semibold text-foreground-muted uppercase tracking-wider">🎯 Pillar Ratio</div>
+                <div className="text-2xl font-black text-emerald-500 mt-1">
+                  {postsList.length > 0 ? ((longPostsCount / postsList.length) * 100).toFixed(1) : 0}%
+                </div>
+                <div className="text-[10px] text-foreground-soft mt-0.5">Pillar content share</div>
+              </div>
+            </div>
+
+            {/* Long Posts Cards & List */}
+            {loadingPosts ? (
+              <div className="py-16 text-center text-xs text-foreground-soft">Loading long pillar posts...</div>
+            ) : filteredLongPosts.length === 0 ? (
+              <div className="py-16 text-center bg-card rounded-2xl border border-border">
+                <p className="text-sm font-semibold text-foreground">No long posts found matching "{searchLongQuery}"</p>
+                <p className="text-xs text-foreground-muted mt-1">Check search query or write a new long post.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {filteredLongPosts.map((post, idx) => (
+                  <div
+                    key={post.slug}
+                    className="bg-card p-5 rounded-2xl border border-border hover:border-primary/50 shadow-sm transition-all flex flex-col justify-between group"
+                  >
+                    <div>
+                      {/* Top Meta Line */}
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[10px] font-bold bg-amber-500/15 text-amber-500 px-2 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1">
+                            🏆 #{idx + 1}
+                          </span>
+                          <span className="text-[10px] font-semibold bg-primary/10 text-primary px-2 py-0.5 rounded uppercase">
+                            {post.category || 'job'}
+                          </span>
+                        </div>
+                        <span className="text-[11px] text-foreground-soft font-mono">
+                          {post.date || 'Active'}
+                        </span>
+                      </div>
+
+                      {/* Post Title */}
+                      <h3 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors leading-snug">
+                        {post.title}
+                      </h3>
+
+                      {/* SEO Slug */}
+                      <div className="mt-2 flex items-center gap-1.5 flex-wrap">
+                        <span className="font-mono text-[11px] bg-card-light text-foreground-muted px-2 py-0.5 rounded border border-border">
+                          /{post.slug}
+                        </span>
+                        {post.department && (
+                          <span className="text-[11px] text-foreground-soft">
+                            • {post.department}
+                          </span>
+                        )}
+                        {post.totalPosts && (
+                          <span className="text-[11px] text-foreground-soft">
+                            • {post.totalPosts} Posts
+                          </span>
+                        )}
+                      </div>
+
+                      {post.shortDetail && (
+                        <p className="text-[11px] text-foreground-muted mt-2 line-clamp-2">
+                          {post.shortDetail}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="pt-4 mt-4 border-t border-border flex items-center justify-between gap-2 flex-wrap">
+                      <a
+                        href={`/${post.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-bold hover:opacity-90 flex items-center gap-1.5 shadow-sm transition-all"
+                        title="Direct Live View on Site"
+                      >
+                        <ExternalLink size={13} /> View Live Post ↗
+                      </a>
+
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={() => handleEditLongPost(post.slug)}
+                          className="px-3 py-1.5 rounded-xl border border-border hover:border-primary text-foreground text-xs font-semibold flex items-center gap-1 transition-colors"
+                          title="Load and edit this markdown content in editor"
+                        >
+                          <Edit3 size={13} /> Edit MDX
+                        </button>
+
+                        <button
+                          onClick={() => {
+                            navigator.clipboard.writeText(`https://sarkariresultcorner.com/${post.slug}`);
+                            showToast(`Copied URL: https://sarkariresultcorner.com/${post.slug}`);
+                          }}
+                          className="p-1.5 rounded-xl border border-border hover:border-foreground text-foreground-soft hover:text-foreground transition-colors"
+                          title="Copy Public URL"
+                        >
+                          <Copy size={13} />
+                        </button>
+
+                        <button
+                          onClick={() => handleDeletePost(post.slug)}
+                          className="p-1.5 rounded-xl border border-border hover:border-danger text-foreground-soft hover:text-danger transition-colors"
+                          title="Delete Post"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ========================================================================= */}
         {/* TAB 4: MANAGE ALL POSTS */}
         {/* ========================================================================= */}
         {activeTab === 'manage' && (
@@ -1207,6 +1456,40 @@ export default function AdminPostPage() {
               <div>
                 <h2 className="text-base font-bold text-foreground">All Live Posts ({postsList.length})</h2>
                 <p className="text-xs text-foreground-muted">Manage your full articles and non-trending direct link posts</p>
+                
+                {/* Filter Pills */}
+                <div className="flex items-center gap-2 flex-wrap mt-3">
+                  <button
+                    onClick={() => setManageTypeFilter('all')}
+                    className={`text-xs font-semibold px-3 py-1 rounded-lg border transition-all ${
+                      manageTypeFilter === 'all'
+                        ? 'bg-primary text-white border-primary shadow-sm'
+                        : 'border-border bg-card text-foreground-muted hover:text-foreground'
+                    }`}
+                  >
+                    All Posts ({postsList.length})
+                  </button>
+                  <button
+                    onClick={() => setManageTypeFilter('long')}
+                    className={`text-xs font-semibold px-3 py-1 rounded-lg border transition-all flex items-center gap-1.5 ${
+                      manageTypeFilter === 'long'
+                        ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+                        : 'border-border bg-card text-foreground-muted hover:text-foreground'
+                    }`}
+                  >
+                    <span>🏆 Long Posts ({longPostsCount})</span>
+                  </button>
+                  <button
+                    onClick={() => setManageTypeFilter('short')}
+                    className={`text-xs font-semibold px-3 py-1 rounded-lg border transition-all flex items-center gap-1.5 ${
+                      manageTypeFilter === 'short'
+                        ? 'bg-warning text-white border-warning shadow-sm'
+                        : 'border-border bg-card text-foreground-muted hover:text-foreground'
+                    }`}
+                  >
+                    <span>⚡ Short Posts ({shortPostsCount})</span>
+                  </button>
+                </div>
               </div>
 
               <div className="flex items-center gap-3">
@@ -1270,9 +1553,13 @@ export default function AdminPostPage() {
                             )}
                           </td>
                           <td className="p-3.5">
-                            {post.isDirectLink ? (
+                            {post.isLongPost ? (
+                              <span className="bg-amber-500/15 text-amber-500 font-bold px-2 py-0.5 rounded text-[10px] flex items-center gap-1 w-max border border-amber-500/30">
+                                🏆 Long Pillar Post
+                              </span>
+                            ) : post.isDirectLink ? (
                               <span className="bg-warning/15 text-warning font-bold px-2 py-0.5 rounded text-[10px] flex items-center gap-1 w-max">
-                                Direct Link <ExternalLink size={10} />
+                                ⚡ Short Post <ExternalLink size={10} />
                               </span>
                             ) : (
                               <span className="bg-primary/15 text-primary font-bold px-2 py-0.5 rounded text-[10px] w-max block">
@@ -1288,7 +1575,26 @@ export default function AdminPostPage() {
                           </td>
                           <td className="p-3.5 text-right">
                             <div className="flex items-center justify-end gap-2">
-                              {post.isDirectLink ? (
+                              {post.isLongPost ? (
+                                <>
+                                  <a
+                                    href={`/${post.slug}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-2.5 py-1 rounded-lg bg-primary/15 text-primary hover:bg-primary hover:text-white font-bold text-[11px] flex items-center gap-1 transition-colors"
+                                    title="View Live Long Post ↗"
+                                  >
+                                    View Post <ExternalLink size={11} />
+                                  </a>
+                                  <button
+                                    onClick={() => handleEditLongPost(post.slug)}
+                                    className="p-1.5 rounded-lg border border-border hover:border-primary text-foreground-soft hover:text-primary transition-colors"
+                                    title="Edit in MDX Editor"
+                                  >
+                                    <Edit3 size={13} />
+                                  </button>
+                                </>
+                              ) : post.isDirectLink ? (
                                 <a
                                   href={`/viewjob#${post.slug}`}
                                   target="_blank"
