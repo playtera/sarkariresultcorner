@@ -1,24 +1,24 @@
-yaml
-title: Indian Army Dental Corps Recruitment 2026
-slug: indian-army-dental-corps-recruitment-2026
-sourceSlug: indian-army-dental-corps-recruitment-2026
-date: 2026-09-14 17:27:00
-lastDate: 2026-10-22
-category: job
-department: Indian Army
-totalPosts: 37
-jobLocation: All India
+---
+title: "Indian Army Dental Corps Recruitment 2026: Apply Online for 37 Posts"
+slug: "indian-army-dental-corp-2026"
+sourceSlug: "indian-army-dental-corp-2026"
+date: "2026-09-14"
+lastDate: "2026-10-22"
+category: "job"
+department: "Indian Army"
+totalPosts: "37"
+jobLocation: "All India"
 isLongPost: true
 isDirectLink: false
-image: /images/posts/indian-army-dental-corps-recruitment-2026.webp
-imageAlt: Indian Army Dental Corps Recruitment 2026 Notification, Apply Online Link, Eligibility, Vacancy Details
-keywords: Indian Army Dental Corps Recruitment 2026, Army Dental Corps Vacancy, AFMS Recruitment, Short Service Commissioned Officer, Dental Corps Jobs, Indian Army Jobs, Dental Officer, NEET MDS, Government Jobs, Sarkari Result, Dental Corps Salary, Indian Army Eligibility
-description: Indian Army Dental Corps Recruitment 2026 के लिए Join Indian Army ने Short Service Commissioned Officer के 37 पदों पर भर्ती के लिए एक महत्वपूर्ण अधिसूचना जारी की है। इच्छुक और योग्य BDS/MDS डिग्री धारक उम्मीदवार 22 सितंबर 2026 से 22 अक्टूबर 2026 तक ऑनलाइन आवेदन कर सकते हैं। इस भर्ती के लिए आवेदन करने से पहले पात्रता मानदंड, चयन प्रक्रिया, वेतनमान और अन्य महत्वपूर्ण विवरणों की विस्तृत जानकारी प्राप्त करें।
-shortDetail: Join Indian Army ने Indian Army Dental Corps Recruitment 2026 के माध्यम से Short Service Commissioned Officer के 37 पदों के लिए आवेदन आमंत्रित किए हैं। आवेदन प्रक्रिया 22 सितंबर 2026 से शुरू होकर 22 अक्टूबर 2026 तक चलेगी। इच्छुक और योग्य उम्मीदवार आधिकारिक वेबसाइट https://join.afms.gov.in/ पर जाकर आवेदन कर सकते हैं। यह भर्ती NEET (MDS) 2026 के स्कोर पर आधारित होगी।
-directUrl: https://join.afms.gov.in/
-notificationUrl: 
-officialWebsite: https://join.afms.gov.in/
-```
+image: "/images/posts/indian-army-dental-corp-2026.webp"
+imageAlt: "Indian Army Dental Corps Recruitment 2026 Notification, Apply Online Link, Eligibility, Vacancy Details - Sarkari Result Corner"
+keywords: "Indian Army Dental Corps Recruitment 2026, Army Dental Corps Vacancy, AFMS Recruitment, Short Service Commissioned Officer, Dental Corps Jobs, Indian Army Jobs, Dental Officer, NEET MDS, Government Jobs, Sarkari Result, Dental Corps Salary, Indian Army Eligibility"
+description: "Indian Army Dental Corps Recruitment 2026 के लिए Join Indian Army ने Short Service Commissioned Officer के 37 पदों पर भर्ती के लिए एक महत्वपूर्ण अधिसूचना जारी की है। इच्छुक और योग्य BDS/MDS डिग्री धारक उम्मीदवार 22 सितंबर 2026 से 22 अक्टूबर 2026 तक ऑनलाइन आवेदन कर सकते हैं।"
+shortDetail: "37 Posts | BDS/MDS with NEET MDS | Apply Online"
+directUrl: "https://join.afms.gov.in/"
+notificationUrl: "https://join.afms.gov.in/"
+officialWebsite: "https://join.afms.gov.in/"
+---
 
 # Indian Army Dental Corps Recruitment 2026: 37 Short Service Commissioned Officer Posts के लिए आवेदन करें
 

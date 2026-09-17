@@ -1,24 +1,24 @@
-yaml
+---
 title: "IBPS Clerk 15th Reserve List 2026"
-slug: "ibps-clerk-15th-reserve-list-2026"
-sourceSlug: "ibps-clerk-15th-recruitment-2025" # This slug refers to the original recruitment post.
-date: 2026-09-15
-lastDate: 2025-08-28
-category: "job"
+slug: "ibps-clerk-csa-xv-2025"
+sourceSlug: "ibps-clerk-csa-xv-2025"
+date: "2026-09-15"
+lastDate: "2025-08-28"
+category: "result"
 department: "IBPS"
-totalPosts: 13533
+totalPosts: "13533"
 jobLocation: "All India"
 isLongPost: true
 isDirectLink: false
-image: "/images/posts/ibps-clerk-15th-reserve-list-2026.webp"
+image: "/images/posts/ibps-clerk-csa-xv-2025.webp"
 imageAlt: "IBPS Clerk 15th Reserve List 2026 Sarkari Result"
 keywords: "IBPS Clerk 15th Reserve List 2026, IBPS Clerk Reserve List, IBPS Clerk 2026, IBPS Clerk 15th Result, IBPS Clerk Allotment, Sarkari Result IBPS Clerk, IBPS Clerk Vacancy, IBPS Clerk Notification"
 description: "IBPS Clerk 15th Reserve List 2026 जारी हो गई है! इंस्टीट्यूट ऑफ बैंकिंग पर्सनेल सिलेक्शन (IBPS) द्वारा कुल 13533 Clerk पदों के लिए यह रिजर्व लिस्ट 15 सितंबर 2026 को घोषित की गई है। उम्मीदवार अपना Reserve List स्टेटस यहाँ चेक कर सकते हैं।"
 shortDetail: "IBPS Clerk 15th Reserve List 2026 घोषित कर दी गई है। जिन उम्मीदवारों ने IBPS Clerk 15th परीक्षा 2025 दी थी, वे अब अपना रिजर्व लिस्ट स्टेटस, कट ऑफ और आगे की प्रक्रिया की जानकारी इस पोस्ट में प्राप्त करें।"
 directUrl: "https://ibpsreg.ibps.in/crpcsaxvjl25/lparla_sep26/login.php?appid=a07edcd1122b783857522c82563b4caf"
-notificationUrl: "" # As per prompt, keep blank if no explicit Reserve List PDF.
+notificationUrl: ""
 officialWebsite: "https://www.ibps.in/"
-```
+---
 
 # IBPS Clerk 15th Reserve List 2026
 

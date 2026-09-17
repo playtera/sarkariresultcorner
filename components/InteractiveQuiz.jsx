@@ -140,6 +140,50 @@ export default function InteractiveQuiz({
     }
   ];
 
+  // Defense, Armed Forces & Medical Question Bank (Army, Navy, Air Force, Dental Corps, AFMS, NDA, CDS)
+  const defenseQuestions = [
+    {
+      id: 1,
+      sub: "🎖️ Armed Forces & Defense",
+      q: "भारतीय सेना (Indian Army) का सर्वोच्च कमांडर (Supreme Commander) कौन होता है?",
+      opts: ["भारत के राष्ट्रपति (President of India)", "प्रधानमंत्री (Prime Minister)", "चीफ ऑफ डिफेंस स्टाफ (CDS)", "रक्षा मंत्री (Defense Minister)"],
+      correct: 0,
+      exp: "भारतीय संविधान के अनुच्छेद 53(2) के तहत भारत के राष्ट्रपति तीनों सशस्त्र सेनाओं (थल सेना, नौसेना, वायु सेना) के सर्वोच्च कमांडर होते हैं।"
+    },
+    {
+      id: 2,
+      sub: "🦷 Dental & Medical Science",
+      q: "मानव शरीर में सबसे कठोर ऊतक (Hardest Substance/Tissue) कौन सा होता है?",
+      opts: ["हड्डी (Bone)", "इनेमल (Tooth Enamel)", "डेंटिन (Dentin)", "कार्टिलेज (Cartilage)"],
+      correct: 1,
+      exp: "दांतों की बाहरी परत 'इनेमल' (Enamel) मानव शरीर का सबसे कठोर पदार्थ है, जिसमें 96% खनिज (मुख्यतः हाइड्रोक्सीएपटाइट) होता है।"
+    },
+    {
+      id: 3,
+      sub: "🛡️ Defense History & Honors",
+      q: "भारत का सर्वोच्च सैन्य वीरता पुरस्कार (Highest Military Gallantry Award) कौन सा है?",
+      opts: ["महावीर चक्र", "परमवीर चक्र", "कीर्ति चक्र", "शौर्य चक्र"],
+      correct: 1,
+      exp: "परमवीर चक्र (PVC) युद्धकाल में असाधारण वीरता और बलिदान के लिए दिया जाने वाला भारत का सर्वोच्च सैन्य सम्मान है।"
+    },
+    {
+      id: 4,
+      sub: "🧬 Human Anatomy & Physiology",
+      q: "वयस्क मानव में स्थायी दांतों (Permanent Teeth) की कुल संख्या कितनी होती है?",
+      opts: ["28", "30", "32", "34"],
+      correct: 2,
+      exp: "एक वयस्क मानव के मुख में कुल 32 स्थायी दांत होते हैं: 8 इनसाइज़र, 4 कैनाइन, 8 प्रीमोलर और 12 मोलर (विजडम टीथ सहित)।"
+    },
+    {
+      id: 5,
+      sub: "🇮🇳 National Security & AFMS",
+      q: "सशस्त्र बल चिकित्सा सेवा (Armed Forces Medical Services - AFMS) का मुख्य ध्येय वाक्य क्या है?",
+      opts: ["सर्वदा विजयी", "सर्वे सन्तु निरामयाः (सब निरोगी हों)", "शं नो वरुणः", "नभः स्पृशं दीप्तम्"],
+      correct: 1,
+      exp: "AFMS का मूल उद्देश्य सशस्त्र सेनाओं के कार्मिकों और उनके परिजनों को समर्पित स्वास्थ्य सेवा प्रदान करना है जिसका आदर्श 'सर्वे सन्तु निरामयाः' है।"
+    }
+  ];
+
   // Dynamically select the most relevant Question Bank based on the Exam / Post Title
   const getContextualQuestions = () => {
     const combinedContext = ((title || "") + " " + (subtitle || "")).toLowerCase();
@@ -165,6 +209,20 @@ export default function InteractiveQuiz({
       combinedContext.includes('technician')
     ) {
       return railwayQuestions;
+    }
+    if (
+      combinedContext.includes('army') ||
+      combinedContext.includes('dental') ||
+      combinedContext.includes('defense') ||
+      combinedContext.includes('defence') ||
+      combinedContext.includes('navy') ||
+      combinedContext.includes('air force') ||
+      combinedContext.includes('afms') ||
+      combinedContext.includes('nda') ||
+      combinedContext.includes('cds') ||
+      combinedContext.includes('agniveer')
+    ) {
+      return defenseQuestions;
     }
     return generalGovtQuestions;
   };
