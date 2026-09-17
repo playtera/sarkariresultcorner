@@ -24,7 +24,7 @@ officialWebsite: "https://upessc.up.gov.in/"
 
 उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC) ने प्राथमिक विद्यालयों में सहायक शिक्षक (Primary Teacher - PRT) के 12405 पदों पर भर्ती के लिए एक विस्तृत अधिसूचना जारी की है। योग्य और इच्छुक उम्मीदवार इस सुनहरे अवसर का लाभ उठा सकते हैं और उत्तर प्रदेश के शिक्षा क्षेत्र में अपना योगदान दे सकते हैं। आवेदन प्रक्रिया 16 सितंबर 2026 से शुरू होगी और 15 अक्टूबर 2026 को समाप्त होगी।
 
-<br>
+<br />
 
 ### 📑 Quick Navigation
 
@@ -46,7 +46,7 @@ officialWebsite: "https://upessc.up.gov.in/"
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### 🔄 Status Tracker
 
@@ -67,7 +67,7 @@ UPESSC PRT Assistant Teacher Recruitment 2026 के लिए आवेदन �
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### ✅❌ Eligibility Checker
 
@@ -77,7 +77,7 @@ UPESSC PRT Assistant Teacher पदों के लिए आवेदन क�
 
 | Post Name                      | Qualification Requirement                                                                                                                                                                                                                                                                                       |
 | :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Assistant Teacher (Primary)    | ✅ Candidates के पास Graduation Degree के साथ BTC, D.El.Ed, B.El.Ed, या Special D.El.Ed qualification होनी चाहिए। <br> ✅ साथ ही, उन्हें STET या CTET (Paper-I) उत्तीर्ण होना चाहिए। <br> **(Assistant Teacher (Attached Primary) के लिए UPTET या CTET (Paper-I) अनिवार्य है)** |
+| Assistant Teacher (Primary)    | ✅ Candidates के पास Graduation Degree के साथ BTC, D.El.Ed, B.El.Ed, या Special D.El.Ed qualification होनी चाहिए। <br /> ✅ साथ ही, उन्हें STET या CTET (Paper-I) उत्तीर्ण होना चाहिए। <br /> **(Assistant Teacher (Attached Primary) के लिए UPTET या CTET (Paper-I) अनिवार्य है)** |
 
 **Age Limit (As On 01 July 2026):**
 
@@ -93,7 +93,7 @@ UPESSC नियमानुसार विभिन्न श्रेणि�
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### 📋 Documents Required Checklist
 
@@ -117,7 +117,7 @@ UPESSC PRT Assistant Teacher Recruitment 2026 के लिए ऑनलाइ�
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### 🛠️ Job Profile & Duty Hours
 
@@ -142,7 +142,7 @@ UPESSC में एक Primary Assistant Teacher के रूप में, �
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### 🏆 Competition Meter
 
@@ -158,7 +158,7 @@ UPESSC PRT Assistant Teacher Recruitment उत्तर प्रदेश म�
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### 💰 Salary Breakdown
 
@@ -181,7 +181,7 @@ UPESSC PRT Assistant Teacher के रूप में चयनित उम�
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### 📊 Previous Year Cutoff Marks
 
@@ -202,7 +202,7 @@ UPESSC PRT Assistant Teacher भर्ती में सफल होने �
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### 🎯 Preparation Tips
 
@@ -220,7 +220,7 @@ UPESSC PRT Assistant Teacher परीक्षा अत्यधिक प्�
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### 📝 Process / Form कैसे भरें
 
@@ -244,7 +244,7 @@ UPESSC PRT Assistant Teacher Recruitment 2026 के लिए ऑनलाइ�
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### 🧠 Skill Test — Exam Practice:
 
@@ -255,7 +255,7 @@ UPESSC PRT Assistant Teacher Recruitment 2026 के लिए ऑनलाइ�
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### ❓ Frequently Asked Questions
 
@@ -293,7 +293,7 @@ UPESSC PRT Assistant Teacher Recruitment 2026 से संबंधित क�
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### 🔗 Important Links
 
@@ -310,7 +310,7 @@ UPESSC PRT Assistant Teacher Recruitment 2026 से संबंधित स�
 
 [⬆️ Back to top](#)
 
-<br>
+<br />
 
 ### 💡 Pro Tip
 

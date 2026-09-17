@@ -1,16 +1,16 @@
 ---
 title: "MPESB Van Rakshak / Jail Prahari PET Schedule 2026: Apply Online for 1679 Posts"
-slug: "undefined"
-sourceSlug: "undefined"
+slug: "mpesb-van-rakshak-jail-prahari-2026"
+sourceSlug: "mpesb-van-rakshak-jail-prahari-2026"
 date: "2026-09-16"
 lastDate: "30 April 2026"
 category: "job"
 department: "Madhya Pradesh Employees Selection Board (MPESB)"
 totalPosts: "1679"
-jobLocation: "All India"
+jobLocation: "Madhya Pradesh"
 isLongPost: true
 isDirectLink: false
-image: "/images/posts/undefined.webp"
+image: "/images/posts/mpesb-van-rakshak-jail-prahari-2026.webp"
 imageAlt: "MPESB Van Rakshak / Jail Prahari PET Schedule 2026 Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner"
 keywords: "MPESB Van Rakshak / Jail Prahari PET Schedule 2026, Madhya Pradesh Employees Selection Board (MPESB) Recruitment 2026, Sarkari Result 2026, MPESB Van Rakshak / Jail Prahari PET Schedule 2026 Apply Online, MPESB Van Rakshak / Jail Prahari PET Schedule 2026 Notification PDF, MPESB Van Rakshak / Jail Prahari PET Schedule 2026 Eligibility Criteria, Age Limit, Selection Process, Sarkari Naukri 2026"
 description: "MPESB Van Rakshak / Jail Prahari PET Schedule 2026 notification out for 1679 vacancies by Madhya Pradesh Employees Selection Board (MPESB). Check eligibility, age limit, application fee, exam dates, selection process and direct apply online link on SarkariResultCorner.com."

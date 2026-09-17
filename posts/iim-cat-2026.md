@@ -67,10 +67,10 @@ CAT 2026 के लिए आवेदन करने से पहले, उ�
 
 | Eligibility Category | Criteria | Status |
 | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: |
-| **Educational Qualification (PGP)** | Candidate must hold a Bachelor’s Degree, with at least 50% marks or equivalent CGPA. <br> **For SC/ST/PwD Categories:** At least 45% marks or equivalent CGPA. <br> Degree must be awarded by any University or educational institution as incorporated by an Act of the Parliament or State legislature in India or declared to be deemed as a University under Section 3 of the UGC Act, 1956, or possess an equivalent qualification recognized by the Ministry of HRD, Government of India. | ✅ |
+| **Educational Qualification (PGP)** | Candidate must hold a Bachelor’s Degree, with at least 50% marks or equivalent CGPA. <br /> **For SC/ST/PwD Categories:** At least 45% marks or equivalent CGPA. <br /> Degree must be awarded by any University or educational institution as incorporated by an Act of the Parliament or State legislature in India or declared to be deemed as a University under Section 3 of the UGC Act, 1956, or possess an equivalent qualification recognized by the Ministry of HRD, Government of India. | ✅ |
 | **Educational Qualification (FPM/PhD)** | Candidate must hold a Bachelor’s Degree with required marks (as above) and generally a Master's degree in a relevant discipline. Specific IIMs may have additional criteria. | ✅ |
 | **Final Year Students** | Candidates appearing for the final year of Bachelor’s degree/equivalent qualification examination and those who have completed degree requirements and are awaiting results can also apply. However, such candidates, if selected, will be allowed to join provisionally only if they submit a certificate from their University/institution (issued on or before the date stipulated by the respective IIM) stating that they have completed all degree requirements. | ✅ |
-| **Age Limit** | **Minimum Age:** N/A <br> **Maximum Age:** N/A (कोई अधिकतम आयु सीमा निर्धारित नहीं है) | ✅ |
+| **Age Limit** | **Minimum Age:** N/A <br /> **Maximum Age:** N/A (कोई अधिकतम आयु सीमा निर्धारित नहीं है) | ✅ |
 
 [⬆️ Back to top](#)
 
@@ -122,7 +122,7 @@ IIM CAT एक उच्च स्तरीय प्रवेश परीक�
 | **Number of IIMs** | 21 (अहमदाबाद, बेंगलुरु, कलकत्ता, इंदौर, लखनऊ, कोझिकोड, आदि) |
 | **Total Seats (Approx.)** | 5,000+ (सभी PGP और FPM कार्यक्रमों के लिए) |
 | **Selection Ratio (Approx.)** | ~2% (टॉप IIMs के लिए) |
-| **Safe Target Percentile** | **टॉप 6 IIMs (A, B, C, L, I, K) के लिए:** 99+ परसेंटाइल <br> **अन्य स्थापित IIMs के लिए:** 95+ परसेंटाइल <br> **नए IIMs के लिए:** 90+ परसेंटाइल |
+| **Safe Target Percentile** | **टॉप 6 IIMs (A, B, C, L, I, K) के लिए:** 99+ परसेंटाइल <br /> **अन्य स्थापित IIMs के लिए:** 95+ परसेंटाइल <br /> **नए IIMs के लिए:** 90+ परसेंटाइल |
 
 [⬆️ Back to top](#)
 
@@ -137,7 +137,7 @@ IIMs में प्लेसमेंट पैकेज कई कारक�
 | **Average Placement Package** | ₹ 25,00,000 - ₹ 35,00,000/- | IIMs के अधिकांश PGP graduates को यह औसत पैकेज मिलता है। यह पैकेज कंसल्टिंग, फाइनेंस, मार्केटिंग, ऑपरेशंस और IT जैसे विभिन्न क्षेत्रों में रोल के लिए हो सकता है। |
 | **Highest Placement Package** | ₹ 60,00,000 - ₹ 1,00,00,000+ /- | कुछ शीर्ष IIMs में कुछ छात्रों को असाधारण रूप से उच्च पैकेज मिलते हैं, विशेष रूप से अंतर्राष्ट्रीय भूमिकाओं, या निवेश बैंकिंग, शीर्ष टियर कंसल्टिंग और उत्पाद प्रबंधन जैसे विशिष्ट क्षेत्रों में। |
 | **Lowest Placement Package** | ₹ 15,00,000 - ₹ 20,00,000/- | यह आमतौर पर फ्रेशर्स या नए IIMs के छात्रों के लिए शुरुआती पैकेज होता है। यह भी भारतीय मानकों के अनुसार एक बहुत ही आकर्षक पैकेज माना जाता है। |
-| **Fellowship Programme (FPM) / PhD** | **Academic Roles:** ₹ 15,00,000 - ₹ 30,00,000/- (सहायक प्रोफेसर के रूप में) <br> **Industry Roles:** ₹ 30,00,000 - ₹ 50,00,000+ /- | FPM graduates अक्सर अकादमिक संस्थानों या अनुसंधान-आधारित उद्योग भूमिकाओं में जाते हैं, जहाँ उन्हें उनकी विशेषज्ञता के लिए अच्छा भुगतान मिलता है। |
+| **Fellowship Programme (FPM) / PhD** | **Academic Roles:** ₹ 15,00,000 - ₹ 30,00,000/- (सहायक प्रोफेसर के रूप में) <br /> **Industry Roles:** ₹ 30,00,000 - ₹ 50,00,000+ /- | FPM graduates अक्सर अकादमिक संस्थानों या अनुसंधान-आधारित उद्योग भूमिकाओं में जाते हैं, जहाँ उन्हें उनकी विशेषज्ञता के लिए अच्छा भुगतान मिलता है। |
 
 **नोट:** ये आंकड़े अनुमानित हैं और वास्तविक प्लेसमेंट पैकेज हर साल और प्रत्येक IIM में भिन्न हो सकते हैं। IIMs का ब्रांड नाम, मजबूत एलुमनाई नेटवर्क और कठोर पाठ्यक्रम छात्रों को उच्च-भुगतान वाली भूमिकाओं के लिए तैयार करता है।
 

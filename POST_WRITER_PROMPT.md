@@ -56,6 +56,7 @@
       subtitle="General Awareness & Subject Questions — Live Test"
     />
     ```
+    *Note for Quiz Relevance:* `<InteractiveQuiz>` ke `title` me hamesha exact Exam Name likhein (e.g. `Bank of Baroda LBO Mock Practice 2026`, `MPESB Van Rakshak Practice 2026`). Questions hamesha usi exam ke syllabus aur domain se 100% relevant hone chahiye (Banking ke liye Banking/Financial Awareness, Railway ke liye Indian Railways/Science, Police/Prahari ke liye State GK/Science/Math, SSC ke liye Constitution/Economy). Kisi dusre field (jaise Post Office) ke irrelevant questions bilkul na dalein.
 14. **❓ FAQ (Google FAQPage Schema Compliant):** 6 complete Question & Answer pairs, formatted strictly with `<details><summary><strong>Question</strong></summary><p>Answer</p></details>` for automatic Google Rich Results extraction.
 15. **🔗 Important Links:** Table with Apply Online, Notification PDF, Official Portal links.
 16. **💡 Pro Tip:** 1-2 line concluding advice.

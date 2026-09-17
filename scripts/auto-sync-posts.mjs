@@ -766,9 +766,13 @@ function generateMarkdownFile(data, sourceSlug, sourceLastMod = '', existingSlug
 
 // 7.5 Automated Long Pillar Post Generator (Strictly Following POST_WRITER_PROMPT.md)
 async function generateLongPillarPost(extractedData, scrapedRaw = null, bannerMeta = null) {
+  const rawSlug = extractedData?.slug || bannerMeta?.slug || extractedData?.sourceSlug;
+  const slug = (rawSlug && rawSlug !== 'undefined' && String(rawSlug).trim() !== '')
+    ? String(rawSlug).trim()
+    : (extractedData?.title ? extractedData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '').slice(0, 65) : 'post');
+
   const {
     title,
-    slug,
     department,
     totalPosts,
     category,
@@ -785,6 +789,20 @@ async function generateLongPillarPost(extractedData, scrapedRaw = null, bannerMe
   const today = new Date().toISOString().split('T')[0];
   const cleanDept = (department || 'Government Department').replace(/"/g, '');
   const cleanTitle = (title || 'Sarkari Recruitment 2026').replace(/"/g, '');
+
+  let jobLocation = extractedData?.jobLocation;
+  if (!jobLocation) {
+    const textToMatch = `${cleanTitle} ${cleanDept} ${slug}`.toLowerCase();
+    if (textToMatch.includes('mpesb') || textToMatch.includes('madhya pradesh') || textToMatch.includes('vyapam')) jobLocation = 'Madhya Pradesh';
+    else if (textToMatch.includes('upsssc') || textToMatch.includes('uppsc') || textToMatch.includes('uttar pradesh')) jobLocation = 'Uttar Pradesh';
+    else if (textToMatch.includes('bpsc') || textToMatch.includes('bihar')) jobLocation = 'Bihar';
+    else if (textToMatch.includes('rpsc') || textToMatch.includes('rajasthan')) jobLocation = 'Rajasthan';
+    else if (textToMatch.includes('hssc') || textToMatch.includes('haryana')) jobLocation = 'Haryana';
+    else if (textToMatch.includes('jssc') || textToMatch.includes('jharkhand')) jobLocation = 'Jharkhand';
+    else if (textToMatch.includes('ukpsc') || textToMatch.includes('uttarakhand')) jobLocation = 'Uttarakhand';
+    else jobLocation = 'All India';
+  }
+
   const keywords = `${cleanTitle}, ${cleanDept} Recruitment 2026, Sarkari Result 2026, ${cleanTitle} Apply Online, ${cleanTitle} Notification PDF, ${cleanTitle} Eligibility Criteria, Age Limit, Selection Process, Sarkari Naukri 2026`;
   const description = `${cleanTitle} notification out for ${totalPosts || 'various'} vacancies by ${cleanDept}. Check eligibility, age limit, application fee, exam dates, selection process and direct apply online link on SarkariResultCorner.com.`;
 
@@ -823,7 +841,7 @@ CRITICAL POST_WRITER_PROMPT RULES (MUST FOLLOW STRICTLY):
    - Strictly Banned: Romanized Hinglish (e.g. NEVER write "karna hoga", ALWAYS write "करना होगा").
 2. Word Count: Must be between 1,200 and 1,500 words (AdSense Grade-A standard).
 3. Exact 16-Section Order:
-   1. YAML Frontmatter (title, slug, sourceSlug, date, lastDate, category, department, totalPosts, jobLocation: "All India", isLongPost: true, isDirectLink: false, image: "/images/posts/${slug}.webp", imageAlt, keywords, description, shortDetail, directUrl, notificationUrl, officialWebsite)
+   1. YAML Frontmatter (title, slug, sourceSlug, date, lastDate, category, department, totalPosts, jobLocation: "${jobLocation}", isLongPost: true, isDirectLink: false, image: "/images/posts/${slug}.webp", imageAlt, keywords, description, shortDetail, directUrl, notificationUrl, officialWebsite)
    2. Title (H1) + Intro (2-3 lines clean intro summary)
    3. 📑 Quick Navigation (Jump links with anchors)
    4. 🔄 Status Tracker (Intro + Table with 🟢 Released, 🟢 Active, 🟡 Pending)
@@ -845,7 +863,7 @@ CRITICAL POST_WRITER_PROMPT RULES (MUST FOLLOW STRICTLY):
    16. 💡 Pro Tip (1-2 line concluding advice)
 4. Har major section ke end mein "[⬆️ Back to top](#)" link add karein.
 5. NO TL;DR box. NO Mobile App links. NO standalone duplicate dates table.
-6. GOOGLE SCHEMA COMPLIANCE: Include jobLocation: "All India", lastDate, and numeric salary in frontmatter & salary table to guarantee 100% valid Google Search Console Rich Results.
+6. GOOGLE SCHEMA COMPLIANCE: Include jobLocation: "${jobLocation}", lastDate, and numeric salary in frontmatter & salary table to guarantee 100% valid Google Search Console Rich Results.
 
 Raw Source Context:
 ${scrapedRaw.cleanText.slice(0, 3500)}
@@ -855,9 +873,9 @@ ${scrapedRaw.cleanText.slice(0, 3500)}
       let text = res.response.text().trim();
       // Remove any markdown code block wrapper if present
       if (text.startsWith('```markdown')) {
-        text = text.replace(/^```markdowns*/i, '').replace(/s*```$/, '');
+        text = text.replace(/^```markdown\s*/i, '').replace(/\s*```$/, '');
       } else if (text.startsWith('```')) {
-        text = text.replace(/^```s*/, '').replace(/s*```$/, '');
+        text = text.replace(/^```\s*/, '').replace(/\s*```$/, '');
       }
 
       if (text.includes('---') && text.includes('## 📑 Quick Navigation')) {
@@ -878,7 +896,7 @@ ${scrapedRaw.cleanText.slice(0, 3500)}
   md += `category: "${category || 'job'}"\n`;
   md += `department: "${cleanDept}"\n`;
   md += `totalPosts: "${totalPosts || 'Various Posts'}"\n`;
-  md += `jobLocation: "All India"\n`;
+  md += `jobLocation: "${jobLocation}"\n`;
   md += `isLongPost: true\n`;
   md += `isDirectLink: false\n`;
   md += `image: "/images/posts/${slug}.webp"\n`;
@@ -1531,7 +1549,7 @@ async function main() {
     }
 
     // 2. Generate Long Post Markdown Content
-    const longMd = await generateLongPillarPost(postData, { cleanText: fileContent }, bannerMeta);
+    const longMd = await generateLongPillarPost({ ...postData, slug: targetSlug }, { cleanText: fileContent }, bannerMeta);
     fs.writeFileSync(filePath, longMd, 'utf8');
     console.log(`   ✅ Successfully updated posts/${targetSlug}.md to Long Pillar Post!`);
 
@@ -1789,7 +1807,7 @@ async function main() {
 
         // 2. Generate Long Post Markdown Content
         const longPostMd = await generateLongPillarPost(
-          topWinner.extractedData || topWinner,
+          { ...(topWinner.extractedData || {}), ...topWinner, slug: topWinner.slug },
           topWinner.scrapedRaw || null,
           bannerMeta
         );
