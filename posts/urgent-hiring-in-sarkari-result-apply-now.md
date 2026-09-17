@@ -3,21 +3,21 @@ title: "Urgent Hiring In Sarkari Result"
 category: "recruitment"
 slug: "urgent-hiring-in-sarkari-result-apply-now"
 sourceSlug: "urgent-hiring-in-sarkari-result-apply-now"
-date: "2026-09-16"
-sourceLastMod: "2026-09-16T10:21:42+00:00"
-updatedAt: "2026-09-16"
+date: "2026-09-17"
+sourceLastMod: "2026-09-17T11:32:20+00:00"
+updatedAt: "2026-09-17"
 startDate: "16 September 2026"
 lastDate: "20 September 2026"
 department: "Sarkari Result"
-directUrl: "mailto:recruitment@sarkariresult.com.cm"
-officialWebsite: "https://sarkariresult.com.cm"
-feeGeneral: "₹ 0/-"
-feeScSt: "₹ 0/-"
+directUrl: "/cdn-cgi/l/email-protection"
+officialWebsite: "https://sarkariresult.com.cm/"
+feeGeneral: "Exempted"
+feeScSt: "Exempted"
 minAge: "18"
 maxAge: "25"
 fees:
-  general: "₹ 0/-"
-  sc_st: "₹ 0/-"
+  general: "Exempted"
+  sc_st: "Exempted"
   paymentMode: "Exempted"
   rawText: "No Application Fees For Any Candidates"
 ageLimit:
@@ -33,16 +33,20 @@ vacancies:
     eligibility: "Social Media Platforms का अच्छा knowledge। Basic designing tools Canva / Photoshop आदि का use आना चाहिए। Creativity और Communication skills strong होनी चाहिए। Minimum Qualification : 12th pass / Graduation (Any stream). Good command of English (writing & communication skills must be strong)."
 importantLinks:
   - label: "Send Your CV / Resume"
+    url: "mailto:sarkariresult.cm@gmail.com"
+  - label: "Official Website"
+    url: "https://sarkariresult.com.cm/"
+  - label: "Send Your CV / Resume"
     url: "mailto:recruitment@sarkariresult.com.cm"
   - label: "Send Your CV / Resume"
     url: "mailto:sarkariresult.com.cm@gmail.com"
-shortDetail: "NA Posts | 12th pass / Graduation | Age 18-25 | Apply by Email | For Varanasi Candidates Only"
+shortDetail: "NA Posts | 12th pass / Graduation Required | Age 18-25 | Apply by Email"
 isDirectLink: true
 ---
 
 # Urgent Hiring In Sarkari Result
 
-> **Summary:** NA Posts | 12th pass / Graduation | Age 18-25 | Apply by Email | For Varanasi Candidates Only
+> **Summary:** NA Posts | 12th pass / Graduation Required | Age 18-25 | Apply by Email
 
 ## 📅 Important Dates
 | Event | Date |
@@ -53,8 +57,8 @@ isDirectLink: true
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
-| General / OBC / EWS | ₹ 0/- |
-| SC / ST / PH | ₹ 0/- |
+| General / OBC / EWS | Exempted |
+| SC / ST / PH | Exempted |
 | Payment Mode | Exempted |
 
 ## 👤 Age Limit Criteria
@@ -73,6 +77,8 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Send Your CV / Resume | [Click Here to Access](mailto:sarkariresult.cm@gmail.com) |
+| Official Website | [Click Here to Access](https://sarkariresult.com.cm/) |
 | Send Your CV / Resume | [Click Here to Access](mailto:recruitment@sarkariresult.com.cm) |
 | Send Your CV / Resume | [Click Here to Access](mailto:sarkariresult.com.cm@gmail.com) |
 
