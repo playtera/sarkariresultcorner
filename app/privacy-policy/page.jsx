@@ -16,8 +16,26 @@ export const metadata = {
 export default function PrivacyPolicyPage() {
   const lastUpdated = 'September 08, 2026';
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Privacy Policy – SarkariResultCorner',
+    description: 'Privacy Policy explaining data handling, cookies, Google AdSense compliance, and candidate privacy.',
+    url: 'https://sarkariresultcorner.com/privacy-policy',
+    inLanguage: 'en-IN',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'Sarkari Result Corner',
+      url: 'https://sarkariresultcorner.com'
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 max-w-4xl flex flex-col gap-8 select-none">
         

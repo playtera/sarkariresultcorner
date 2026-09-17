@@ -14,8 +14,29 @@ export const metadata = {
 };
 
 export default function AboutUsPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About Us – SarkariResultCorner',
+    description: 'Learn about SarkariResultCorner, our mission to provide 100% verified government job alerts, admit cards, results, and free student utility tools.',
+    url: 'https://sarkariresultcorner.com/about-us',
+    mainEntity: {
+      '@type': 'Organization',
+      name: 'Sarkari Result Corner',
+      url: 'https://sarkariresultcorner.com',
+      logo: 'https://sarkariresultcorner.com/icon.svg',
+      sameAs: [
+        'https://t.me/sarkariresultcorner'
+      ]
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8 max-w-4xl flex flex-col gap-8 select-none">
         

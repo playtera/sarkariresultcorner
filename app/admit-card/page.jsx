@@ -17,8 +17,46 @@ export default function AdmitCardPage() {
   const posts = getListingPosts();
   const admitCards = posts.filter(p => p.category === 'admit-card');
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Sarkari Exam Admit Card 2026 – Download Hall Ticket & Call Letter',
+    description: 'Download latest government exam admit card 2026, call letter, and exam city intimation slip for SSC, UPSC, Railway (RRB), Bank, and State level competitive tests.',
+    url: 'https://sarkariresultcorner.com/admit-card',
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://sarkariresultcorner.com'
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Admit Card',
+          item: 'https://sarkariresultcorner.com/admit-card'
+        }
+      ]
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: admitCards.slice(0, 25).map((a, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: a.title,
+        url: `https://sarkariresultcorner.com/${a.slug}`
+      }))
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Header />
       <main className="flex-grow container mx-auto px-4 py-6 max-w-7xl flex flex-col gap-8">
         <AdmitCardClient admitCards={admitCards} />
