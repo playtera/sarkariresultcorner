@@ -1,51 +1,70 @@
 ---
-title: "NTA AIAPGET Answer Key 2026"
-category: "answer-key"
-slug: "nta-aiapget-answer-key-2026"
+title: "NTA AIAPGET Final Answer Key 2026"
+category: "admit-card"
+slug: "nta-aiapget-2026"
 sourceSlug: "nta-aiapget-2026"
-date: "2026-09-12"
-sourceLastMod: "2026-09-04T08:20:34+00:00"
+date: "2026-09-18"
+sourceLastMod: "2026-09-18T11:46:21+00:00"
+updatedAt: "2026-09-18"
 startDate: "10 July 2026"
 lastDate: "30 July 2026"
 feeLastDate: "30 July 2026"
 examDate: "22 August 2026"
 department: "National Testing Agency (NTA)"
 directUrl: "https://examinationservices.nic.in/examsys26part2/root/CandidateLogin.aspx?enc=Ei4cajBkK1gZSfgr53ImFZ+h0MepSUWC4caRGr23rIGxoddmkPhP33EPDwrEMlwi"
-notificationUrl: "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/07/20260710583088132.pdf"
+notificationUrl: "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/2026091832386072.pdf"
 officialWebsite: "https://exams.nta.ac.in/AIAPGET/"
 feeGeneral: "₹ 2700/-"
 feeScSt: "₹ 1800/-"
+ageAsOn: "NTA Rules"
 fees:
   general: "₹ 2700/-"
   sc_st: "₹ 1800/-"
-  paymentMode: "Online mode"
-  rawText: "General: ₹ 2700/-, EWS/OBC NCL: ₹ 2450/-, SC/ST/PH: ₹ 1800/-"
+  paymentMode: "Online"
+  rawText: "For General : ₹ 2700/-
+For EWS / OBC NCL : ₹ 2450/-
+For SC / ST / PH : ₹ 1800/-
+Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: ""
   max: ""
-  asOn: ""
-  relaxation: "As per NTA rules"
-  rawText: "As per NTA rules"
-vacancies:
-  - postName: "MD/ MS/PG DIPLOMA Courses in Ayurveda, Unani, Siddha & Homoeopathy"
-    total: "Not Available"
-    eligibility: "Degree in BAMS, BUMS, BSMS, BHMS, or Graded BHMS from a recognized university"
+  asOn: "NTA Rules"
+  relaxation: "Additional Age Relaxation as per NTA AIAPGET Admission Examination Guidelines"
+  rawText: "As On NTA Rules. Visit Official Website. Additional Age Relaxation as per NTA AIAPGET Admission Examination Guidelines"
 importantLinks:
-  - label: "Download Answer Key"
+  - label: "Download Final Answer Key"
     url: "https://examinationservices.nic.in/examsys26part2/root/CandidateLogin.aspx?enc=Ei4cajBkK1gZSfgr53ImFZ+h0MepSUWC4caRGr23rIGxoddmkPhP33EPDwrEMlwi"
-  - label: "Check Answer Key Notice"
+  - label: "Check Final Answer Key Notice"
+    url: "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/2026091832386072.pdf"
+  - label: "Download Answer Key"
     url: "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/202609031443774661.pdf"
   - label: "Download Admit Card"
     url: "https://examinationservices.nic.in/AdmitCardService/Admitcardview/Login?enc=EU2nJaTepF908NeNySmtkjs0/iPIvXk12Fg+hTlccys="
+  - label: "Check Re-Exam Admit Card Notice"
+    url: "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/08/20260829826070231.pdf"
+  - label: "Check Admit Card Notice"
+    url: "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/08/20260818137536527.pdf"
+  - label: "Download Exam City Details"
+    url: "https://examinationservices.nic.in/AdmitCard/AuthForAdvanceCity/Login?enc=DJ8reokIYhe/x0Hlb6GKa7GQ7IXuVnqaT+Q4s4vV+/s="
+  - label: "Check Exam City Notice"
+    url: "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/08/202608131821925460.pdf"
+  - label: "Check Correction Notice"
+    url: "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/08/202608011180992762.pdf"
   - label: "Apply Online"
     url: "https://examinationservices.nic.in/ExamSys26part2/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFZ+h0MepSUWC4caRGr23rIGxoddmkPhP33EPDwrEMlwi"
-shortDetail: "NTA AIAPGET 2026 Answer Key Released | MD/MS/PG Diploma Courses | Exam Date 22 August 2026"
+  - label: "Download Information Bulletin"
+    url: "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/07/20260710422047595.pdf"
+  - label: "Check Official Notification (Hindi)"
+    url: "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/07/202607101983155019.pdf"
+  - label: "Check Official Notification (English)"
+    url: "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/07/20260710583088132.pdf"
+shortDetail: "NTA AIAPGET Final Answer Key 2026 Released | CBT Exam | Age Limit As Per Rules | Apply Online"
 isDirectLink: true
 ---
 
-# NTA AIAPGET Answer Key 2026
+# NTA AIAPGET Final Answer Key 2026
 
-> **Summary:** NTA AIAPGET 2026 Answer Key Released | MD/MS/PG Diploma Courses | Exam Date 22 August 2026
+> **Summary:** NTA AIAPGET Final Answer Key 2026 Released | CBT Exam | Age Limit As Per Rules | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -61,18 +80,22 @@ isDirectLink: true
 | :--- | :--- |
 | General / OBC / EWS | ₹ 2700/- |
 | SC / ST / PH | ₹ 1800/- |
-| Payment Mode | Online mode |
-
-## 📊 Vacancy Details & Eligibility
-| Post Name | Total Posts | Eligibility Criteria |
-| :--- | :--- | :--- |
-| MD/ MS/PG DIPLOMA Courses in Ayurveda, Unani, Siddha & Homoeopathy | Not Available | Degree in BAMS, BUMS, BSMS, BHMS, or Graded BHMS from a recognized university |
+| Payment Mode | Online |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Download Answer Key | [Click Here to Access](https://examinationservices.nic.in/examsys26part2/root/CandidateLogin.aspx?enc=Ei4cajBkK1gZSfgr53ImFZ+h0MepSUWC4caRGr23rIGxoddmkPhP33EPDwrEMlwi) |
-| Check Answer Key Notice | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/202609031443774661.pdf) |
+| Download Final Answer Key | [Click Here to Access](https://examinationservices.nic.in/examsys26part2/root/CandidateLogin.aspx?enc=Ei4cajBkK1gZSfgr53ImFZ+h0MepSUWC4caRGr23rIGxoddmkPhP33EPDwrEMlwi) |
+| Check Final Answer Key Notice | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/2026091832386072.pdf) |
+| Download Answer Key | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/202609031443774661.pdf) |
 | Download Admit Card | [Click Here to Access](https://examinationservices.nic.in/AdmitCardService/Admitcardview/Login?enc=EU2nJaTepF908NeNySmtkjs0/iPIvXk12Fg+hTlccys=) |
+| Check Re-Exam Admit Card Notice | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/08/20260829826070231.pdf) |
+| Check Admit Card Notice | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/08/20260818137536527.pdf) |
+| Download Exam City Details | [Click Here to Access](https://examinationservices.nic.in/AdmitCard/AuthForAdvanceCity/Login?enc=DJ8reokIYhe/x0Hlb6GKa7GQ7IXuVnqaT+Q4s4vV+/s=) |
+| Check Exam City Notice | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/08/202608131821925460.pdf) |
+| Check Correction Notice | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/08/202608011180992762.pdf) |
 | Apply Online | [Click Here to Access](https://examinationservices.nic.in/ExamSys26part2/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFZ+h0MepSUWC4caRGr23rIGxoddmkPhP33EPDwrEMlwi) |
+| Download Information Bulletin | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/07/20260710422047595.pdf) |
+| Check Official Notification (Hindi) | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/07/202607101983155019.pdf) |
+| Check Official Notification (English) | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/07/20260710583088132.pdf) |
 

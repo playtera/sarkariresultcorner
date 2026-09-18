@@ -1,10 +1,11 @@
 ---
-title: "UP DGMHUP ANM Training Online Registration 2026"
+title: "UP DGMHUP ANM Training Selected Candidate List 2026"
 category: "job"
-slug: "up-dgmhup-anm-training-online-registration-2026"
+slug: "dgmhup-anm-2026"
 sourceSlug: "dgmhup-anm-2026"
-date: "2026-09-11"
-sourceLastMod: "2026-09-11T12:00:00+00:00"
+date: "2026-09-18"
+sourceLastMod: "2026-09-18T07:06:09+00:00"
+updatedAt: "2026-09-18"
 startDate: "01 July 2026"
 lastDate: "31 July 2026"
 feeLastDate: "31 July 2026"
@@ -21,32 +22,34 @@ ageAsOn: "31 December 2025"
 fees:
   general: "₹ 200/-"
   sc_st: "₹ 100/-"
-  paymentMode: "Online mode (Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet)"
-  rawText: "General: ₹ 200/-, OBC/SC/ST: ₹ 100/- via Online Payment"
+  paymentMode: "Online mode"
+  rawText: "Application Fee For General : ₹ 200/-, For OBC/ SC/ ST : ₹ 100/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "17"
   max: "35"
   asOn: "31 December 2025"
-  relaxation: "As per Rules"
-  rawText: "17-35 Years as on 31 December 2025"
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "Minimum Age : 17 Years, Maximum Age : 35 Years as on 31 December 2025. Age relaxation extra as per rules."
 vacancies:
-  - postName: "ANM"
+  - postName: "ANM Training"
     total: "1800"
-    eligibility: "10+2 Intermediate in Any Recognized Board University in India. For Female Candidates Only."
+    eligibility: "10+2 Intermediate in Any Recognized Board University in India. For Female Candidates Only. For More Details Read Official Notification."
 importantLinks:
+  - label: "Download Selected Candidates List"
+    url: "https://training.dgmhup.in/NotificationUpload/16776-2026-Sep-14-19-1-9.pdf"
   - label: "Apply Online"
     url: "https://training.dgmhup.in/Home/Index"
-  - label: "Official Notification"
+  - label: "Download Official Notification"
     url: "https://training.dgmhup.in/NotificationUpload/62103-2026-Jun-26-18-14-20.pdf"
   - label: "Official Website"
     url: "https://training.dgmhup.in/"
-shortDetail: "1800 Posts | 10+2 Intermediate Required | Female Candidates Only | Age 17-35 | Apply Online"
+shortDetail: "1800 Posts | 10+2 Intermediate Required (Female Only) | Age 17-35 | Apply Online"
 isDirectLink: true
 ---
 
-# UP DGMHUP ANM Training Online Registration 2026
+# UP DGMHUP ANM Training Selected Candidate List 2026
 
-> **Summary:** 1800 Posts | 10+2 Intermediate Required | Female Candidates Only | Age 17-35 | Apply Online
+> **Summary:** 1800 Posts | 10+2 Intermediate Required (Female Only) | Age 17-35 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -60,7 +63,7 @@ isDirectLink: true
 | :--- | :--- |
 | General / OBC / EWS | ₹ 200/- |
 | SC / ST / PH | ₹ 100/- |
-| Payment Mode | Online mode (Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet) |
+| Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
@@ -68,17 +71,18 @@ isDirectLink: true
 | Minimum Age | 17 Years |
 | Maximum Age | 35 Years |
 | Calculate Age As On | 31 December 2025 |
-| Age Relaxation | As per Rules |
+| Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| ANM | 1800 | 10+2 Intermediate in Any Recognized Board University in India. For Female Candidates Only. |
+| ANM Training | 1800 | 10+2 Intermediate in Any Recognized Board University in India. For Female Candidates Only. For More Details Read Official Notification. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Download Selected Candidates List | [Click Here to Access](https://training.dgmhup.in/NotificationUpload/16776-2026-Sep-14-19-1-9.pdf) |
 | Apply Online | [Click Here to Access](https://training.dgmhup.in/Home/Index) |
-| Official Notification | [Click Here to Access](https://training.dgmhup.in/NotificationUpload/62103-2026-Jun-26-18-14-20.pdf) |
+| Download Official Notification | [Click Here to Access](https://training.dgmhup.in/NotificationUpload/62103-2026-Jun-26-18-14-20.pdf) |
 | Official Website | [Click Here to Access](https://training.dgmhup.in/) |
 
