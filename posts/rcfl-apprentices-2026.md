@@ -1,10 +1,11 @@
 ---
 title: "RCFL Apprentices Recruitment 2026"
 category: "job"
-slug: "rcfl-apprentices-recruitment-2026"
+slug: "rcfl-apprentices-2026"
 sourceSlug: "rcfl-apprentices-2026"
-date: "2026-09-09"
-sourceLastMod: "2026-09-07T10:56:57+00:00"
+date: "2026-09-19"
+sourceLastMod: "2026-09-19T04:44:25+00:00"
+updatedAt: "2026-09-19"
 startDate: "04 September 2026"
 lastDate: "20 September 2026"
 feeLastDate: "20 September 2026"
@@ -14,22 +15,22 @@ totalPosts: "326"
 directUrl: "https://ors.rcfltd.com/3054/Position/APTREC-2026/ORS/index.php"
 notificationUrl: "https://www.rcfltd.com/files/Apprentice%20Advt%202026-27(%20new).pdf"
 officialWebsite: "https://rcfltd.com/"
-feeGeneral: "₹ 0/-"
+feeGeneral: "Exempted"
 feeScSt: "Exempted"
 minAge: "18"
 maxAge: "25"
 ageAsOn: "01 September 2026"
 fees:
-  general: "₹ 0/-"
+  general: "Exempted"
   sc_st: "Exempted"
-  paymentMode: "Online mode"
+  paymentMode: "Exempted"
   rawText: "No Fee For All Category Candidates"
 ageLimit:
   min: "18"
   max: "25"
   asOn: "01 September 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years, Maximum Age : 25 Years As On 01 September 2026"
+  rawText: "Minimum Age : 18 Years Maximum Age : 25 Years as on 01 September 2026. Age relaxation as per rules."
 vacancies:
   - postName: "Accounts Executive"
     total: "50"
@@ -90,13 +91,13 @@ importantLinks:
     url: "https://www.rcfltd.com/files/Apprentice%20Advt%202026-27(%20new).pdf"
   - label: "RCFL Official Website"
     url: "https://rcfltd.com/"
-shortDetail: "326 Posts | Graduate / Diploma / 12th / BSc Required | Age 18-25 | Apply Online"
+shortDetail: "326 Posts | B.Com / Any Graduate / Diploma / B.Sc. / 12th Pass Required | Age 18-25 | Apply Online"
 isDirectLink: true
 ---
 
 # RCFL Apprentices Recruitment 2026
 
-> **Summary:** 326 Posts | Graduate / Diploma / 12th / BSc Required | Age 18-25 | Apply Online
+> **Summary:** 326 Posts | B.Com / Any Graduate / Diploma / B.Sc. / 12th Pass Required | Age 18-25 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -110,9 +111,9 @@ isDirectLink: true
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
-| General / OBC / EWS | ₹ 0/- |
+| General / OBC / EWS | Exempted |
 | SC / ST / PH | Exempted |
-| Payment Mode | Online mode |
+| Payment Mode | Exempted |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |

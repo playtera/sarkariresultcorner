@@ -1,17 +1,18 @@
 ---
-title: "Bihar Vidhan Parishad LDC / DEO Final Result 2026"
+title: "Bihar Vidhan Parishad PA Score Card 2026"
 category: "result"
-slug: "bihar-vidhan-parishad-ldc-deo-final-result-2026"
+slug: "bihar-vidhan-parishad-pa-deo-ldc-steno-2026"
 sourceSlug: "bihar-vidhan-parishad-pa-deo-ldc-steno-2026"
-date: "2026-09-15"
-sourceLastMod: "2026-09-14T17:09:38+00:00"
+date: "2026-09-19"
+sourceLastMod: "2026-09-19T05:04:32+00:00"
+updatedAt: "2026-09-19"
 startDate: "28 November 2025"
 lastDate: "05 January 2026"
 feeLastDate: "07 January 2026"
 examDate: "10 May 2026"
-department: "Bihar Vidhan Parishad"
+department: "Bihar Vidhan Parishad (BVP)"
 totalPosts: "64"
-directUrl: "https://vidhanparishad.bihar.gov.in/document/Recruitment/2026/DEO_Result.pdf"
+directUrl: "https://blcsrecruitment.com/loginscorecard-pa.aspx"
 officialWebsite: "https://vidhanparishad.bihar.gov.in/"
 feeGeneral: "₹ 100/-"
 feeScSt: "₹ 100/-"
@@ -22,13 +23,13 @@ fees:
   general: "₹ 100/-"
   sc_st: "₹ 100/-"
   paymentMode: "Online mode"
-  rawText: "Application Fee for All Candidates: ₹ 100/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "All Candidates: Rs. 100/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "37"
   asOn: "01 August 2025"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age 18 years for DEO/LDC, 21 years for Steno/PA. Maximum age 37 years for General/EWS Male, 40 years for General/EWS Female, 40 years for BC/EBC, 42 years for SC/ST. Age calculated as on 01 August 2025. Age relaxation applicable as per rules."
+  rawText: "Minimum 18 years (DEO/LDC) / 21 years (Steno/PA). Maximum 37 years for General/EWS Male, 40 years for General/EWS Female & BC/EBC Male & Female, 42 years for SC/ST Male & Female, as on 01 August 2025. Age relaxation as per rules."
 vacancies:
   - postName: "Personal Assistant (PA)"
     total: "07"
@@ -43,6 +44,8 @@ vacancies:
     total: "12"
     eligibility: "Candidate must have Graduate with Hindi Stenography speed of 80 w.p.m. and Hindi/English typing speed of 30 w.p.m. A computer certificate from AICTE/DOEACC/NIELIT or ‘O’ Level is desirable. The pay scale is Level-04 (₹25,500–81,100)."
 importantLinks:
+  - label: "Download PA Score Card"
+    url: "https://blcsrecruitment.com/loginscorecard-pa.aspx"
   - label: "Download DEO Final Result"
     url: "https://vidhanparishad.bihar.gov.in/document/Recruitment/2026/DEO_Result.pdf"
   - label: "Download LDC Final Result"
@@ -77,13 +80,13 @@ importantLinks:
     url: "https://blcsrecruitment.com/main.aspx"
   - label: "Check Date Extend Notice"
     url: "https://vidhanparishad.bihar.gov.in/document/Recruitment/2025/Date_extention_301225.pdf"
-shortDetail: "64 Posts | Intermediate / Degree Required | Age 18-37 | Online Application till 05 Jan 2026"
+shortDetail: "64 Posts | 10+2 / Degree Required | Age 18-37 | Apply Online"
 isDirectLink: true
 ---
 
-# Bihar Vidhan Parishad LDC / DEO Final Result 2026
+# Bihar Vidhan Parishad PA Score Card 2026
 
-> **Summary:** 64 Posts | Intermediate / Degree Required | Age 18-37 | Online Application till 05 Jan 2026
+> **Summary:** 64 Posts | 10+2 / Degree Required | Age 18-37 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -120,6 +123,7 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Download PA Score Card | [Click Here to Access](https://blcsrecruitment.com/loginscorecard-pa.aspx) |
 | Download DEO Final Result | [Click Here to Access](https://vidhanparishad.bihar.gov.in/document/Recruitment/2026/DEO_Result.pdf) |
 | Download LDC Final Result | [Click Here to Access](https://vidhanparishad.bihar.gov.in/document/Recruitment/2026/LDC_Result.pdf) |
 | Download PA Final Result | [Click Here to Access](https://vidhanparishad.bihar.gov.in/document/Recruitment/2026/pa_final.pdf) |
