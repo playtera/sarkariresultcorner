@@ -70,6 +70,8 @@
 - Mobile App download links NAHI daalna.
 - Standalone Duplicate Dates table NAHI daalna.
 - Total word count 1,200 - 1,500 words se kam NAHI hona chahiye (AdSense Grade-A standard).
+- **Heading Anchor IDs (`{#...}`) STRICTLY BANNED:** Headings me kabhi bhi `{#heading-id}` ya `{...}` bracket syntax na lagayein (e.g. `## Status Tracker {#status-tracker}` NAHI likhna, sirf `## 🔄 Status Tracker` likhna hai). Next.js MDX compiler inhe Javascript expression samajhkar crash ho jata hai.
+- **Unclosed HTML tags STRICTLY BANNED:** Kabhi bhi `<br>`, `<hr>`, ya `<img>` bina self-closing slash ke na dalein (hamesha `<br />`, `<hr />`, ya clean markdown line breaks use karein).
 
 ---
 

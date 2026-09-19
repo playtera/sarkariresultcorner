@@ -35,6 +35,9 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: node scripts/auto-sync-posts.mjs --limit 10
 
+      - name: Verify Build Before Commit
+        run: npm run build
+
       - name: Commit and Push New Posts
         run: |
           git config --global user.name "github-actions[bot]"

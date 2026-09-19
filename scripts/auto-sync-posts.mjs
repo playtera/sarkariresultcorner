@@ -56,6 +56,16 @@ const TELEGRAM_BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const TELEGRAM_CHANNEL_ID = (process.env.TELEGRAM_CHANNEL_ID || '-1003985356532').trim();
 const TELEGRAM_PERSONAL_CHAT_ID = (process.env.TELEGRAM_CHAT_ID || '6379930799').replace(/#.*$/, '').trim();
 
+// Helper: Sanitize markdown for 100% Next.js MDX / Acorn safety
+function sanitizeMdx(content) {
+  if (!content) return '';
+  let cleaned = content.replace(/\{#[^\}]+\}/g, '');
+  cleaned = cleaned.replace(/<br\s*>/gi, '<br />');
+  cleaned = cleaned.replace(/<hr\s*>/gi, '<hr />');
+  cleaned = cleaned.replace(/<img([^>]*?)(?<!\/)>/gi, '<img$1 />');
+  return cleaned;
+}
+
 // Helper: Infer Category from slug/title
 function inferCategory(str) {
   const s = (str || '').toLowerCase();
@@ -864,6 +874,7 @@ CRITICAL POST_WRITER_PROMPT RULES (MUST FOLLOW STRICTLY):
 4. Har major section ke end mein "[⬆️ Back to top](#)" link add karein.
 5. NO TL;DR box. NO Mobile App links. NO standalone duplicate dates table.
 6. GOOGLE SCHEMA COMPLIANCE: Include jobLocation: "${jobLocation}", lastDate, and numeric salary in frontmatter & salary table to guarantee 100% valid Google Search Console Rich Results.
+7. MDX SYNTAX SAFETY: NEVER use heading anchor IDs like {#status-tracker}. NEVER use unclosed HTML tags like <br>. Always use clean standard markdown headings (e.g. "## 🔄 Status Tracker").
 
 Raw Source Context:
 ${scrapedRaw.cleanText.slice(0, 3500)}
@@ -880,7 +891,7 @@ ${scrapedRaw.cleanText.slice(0, 3500)}
 
       if (text.includes('---') && text.includes('## 📑 Quick Navigation')) {
         console.log(`   ✨ Gemini AI generated AdSense-Grade Long Post following POST_WRITER_PROMPT.md (${text.split(/\s+/).length} words)`);
-        return text;
+        return sanitizeMdx(text);
       }
     } catch (err) {
       console.warn('   ⚠️ Gemini Long Post AI generation fallback:', err.message);
@@ -1047,7 +1058,7 @@ ${scrapedRaw.cleanText.slice(0, 3500)}
   md += `> **Pro Tip for Aspirants:** ऑनलाइन आवेदन करने से पूर्व आधिकारिक अधिसूचना को ध्यानपूर्वक पढ़ें और अंतिम तिथि से कम से कम 3-4 दिन पहले अपना फॉर्म सबमिट कर लें ताकि अंतिम दिनों में वेबसाइट सर्वर डाउन होने की समस्या से बचा जा सके!\n\n`;
   md += `[⬆️ Back to top](#)\n`;
 
-  return md;
+  return sanitizeMdx(md);
 }
 
 
@@ -1550,7 +1561,7 @@ async function main() {
 
     // 2. Generate Long Post Markdown Content
     const longMd = await generateLongPillarPost({ ...postData, slug: targetSlug }, { cleanText: fileContent }, bannerMeta);
-    fs.writeFileSync(filePath, longMd, 'utf8');
+    fs.writeFileSync(filePath, sanitizeMdx(longMd), 'utf8');
     console.log(`   ✅ Successfully updated posts/${targetSlug}.md to Long Pillar Post!`);
 
     // 3. Ping Google Search Console for sitemap
@@ -1727,7 +1738,7 @@ async function main() {
           continue;
         }
 
-        fs.writeFileSync(targetFile, content, 'utf8');
+        fs.writeFileSync(targetFile, sanitizeMdx(content), 'utf8');
         console.log(`   ✅ ${isUpdate ? 'Updated' : 'Created'}: posts/${postSlug}.md (Category: ${extractedData.category})`);
 
         const postMeta = {
@@ -1814,7 +1825,7 @@ async function main() {
 
         // 3. Save Long Post into posts/<slug>.md
         const targetLongFile = path.join(postsDir, `${topWinner.slug}.md`);
-        fs.writeFileSync(targetLongFile, longPostMd, 'utf8');
+        fs.writeFileSync(targetLongFile, sanitizeMdx(longPostMd), 'utf8');
         console.log(`   ✅ Successfully promoted posts/${topWinner.slug}.md to Long Pillar Post!`);
 
         // Mark as long post in existingMap
