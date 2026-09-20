@@ -3,9 +3,9 @@ title: "RCFL Management Trainee MT Recruitment 2026"
 category: "job"
 slug: "rcfl-management-trainee-2026"
 sourceSlug: "rcfl-management-trainee-2026"
-date: "2026-09-15"
-sourceLastMod: "2026-09-15T05:55:53+00:00"
-updatedAt: "2026-09-15"
+date: "2026-09-20"
+sourceLastMod: "2026-09-20T04:33:55+00:00"
+updatedAt: "2026-09-20"
 startDate: "08 August 2026"
 lastDate: "20 September 2026"
 feeLastDate: "20 September 2026"
@@ -23,47 +23,47 @@ fees:
   general: "₹ 1000/-"
   sc_st: "₹ 00/-"
   paymentMode: "Online mode"
-  rawText: "General / OBC / EWS : ₹ 1000/-. SC / ST / PH / Female : ₹ 00/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "General / OBC / EWS: ₹ 1000/-, SC / ST / PH / Female: ₹ 00/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: ""
   max: "32"
   asOn: "01 February 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : Post Wise. Maximum Age : 27-32 Years (Category Wise). Age relaxation for Management Trainee MT position as per regulations."
+  rawText: "Minimum Age: Post Wise, Maximum Age: 27-32 Years (Category Wise) as on 01 February 2026. Age relaxation as per RCFL regulations."
 vacancies:
   - postName: "Management Trainee (Chemical)"
     total: "32"
-    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for trade-wise eligibility details."
+    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details."
   - postName: "Management Trainee (Boiler)"
     total: "06"
-    eligibility: "Read Official Notification for trade-wise eligibility details."
+    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details."
   - postName: "Management Trainee (Mechanical)"
     total: "04"
-    eligibility: "Read Official Notification for trade-wise eligibility details."
+    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details."
   - postName: "Management Trainee (Electrical)"
     total: "10"
-    eligibility: "Read Official Notification for trade-wise eligibility details."
+    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details."
   - postName: "Management Trainee (Instrumentation)"
     total: "09"
-    eligibility: "Read Official Notification for trade-wise eligibility details."
+    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details."
   - postName: "Management Trainee (Materials)"
     total: "01"
-    eligibility: "Read Official Notification for trade-wise eligibility details."
+    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details."
   - postName: "Management Trainee (Civil)"
     total: "01"
-    eligibility: "Read Official Notification for trade-wise eligibility details."
+    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details."
   - postName: "Management Trainee (Fire)"
     total: "01"
-    eligibility: "Read Official Notification for trade-wise eligibility details."
+    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details."
   - postName: "Management Trainee (CC Lab)"
     total: "01"
-    eligibility: "Read Official Notification for trade-wise eligibility details."
+    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details."
   - postName: "Management Trainee (Industrial Engineering)"
     total: "02"
-    eligibility: "Read Official Notification for trade-wise eligibility details."
+    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details."
   - postName: "Management Trainee (Information Technology)"
     total: "05"
-    eligibility: "Read Official Notification for trade-wise eligibility details."
+    eligibility: "BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details."
   - postName: "Management Trainee (Rajbhasha)"
     total: "02"
     eligibility: "Master’s Degree in Hindi/English as per official Advertisement with 60% Marks in Post Graduation."
@@ -76,17 +76,17 @@ vacancies:
 importantLinks:
   - label: "Apply Online"
     url: "https://ibpsreg.ibps.in/rcfmtfeb26/"
-  - label: "Download Notification"
+  - label: "Check Official Notification"
     url: "https://rcfltd.com/files/MT%202026.pdf"
   - label: "RCFL Official Website"
     url: "https://rcfltd.com/"
-shortDetail: "94 Posts | Degree / PG / MBA Required | Age 27-32 | Apply Online"
+shortDetail: "94 Posts | Degree / PG Required | Age Max 32 | Apply Online"
 isDirectLink: true
 ---
 
 # RCFL Management Trainee MT Recruitment 2026
 
-> **Summary:** 94 Posts | Degree / PG / MBA Required | Age 27-32 | Apply Online
+> **Summary:** 94 Posts | Degree / PG Required | Age Max 32 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -114,17 +114,17 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Management Trainee (Chemical) | 32 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for trade-wise eligibility details. |
-| Management Trainee (Boiler) | 06 | Read Official Notification for trade-wise eligibility details. |
-| Management Trainee (Mechanical) | 04 | Read Official Notification for trade-wise eligibility details. |
-| Management Trainee (Electrical) | 10 | Read Official Notification for trade-wise eligibility details. |
-| Management Trainee (Instrumentation) | 09 | Read Official Notification for trade-wise eligibility details. |
-| Management Trainee (Materials) | 01 | Read Official Notification for trade-wise eligibility details. |
-| Management Trainee (Civil) | 01 | Read Official Notification for trade-wise eligibility details. |
-| Management Trainee (Fire) | 01 | Read Official Notification for trade-wise eligibility details. |
-| Management Trainee (CC Lab) | 01 | Read Official Notification for trade-wise eligibility details. |
-| Management Trainee (Industrial Engineering) | 02 | Read Official Notification for trade-wise eligibility details. |
-| Management Trainee (Information Technology) | 05 | Read Official Notification for trade-wise eligibility details. |
+| Management Trainee (Chemical) | 32 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details. |
+| Management Trainee (Boiler) | 06 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details. |
+| Management Trainee (Mechanical) | 04 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details. |
+| Management Trainee (Electrical) | 10 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details. |
+| Management Trainee (Instrumentation) | 09 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details. |
+| Management Trainee (Materials) | 01 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details. |
+| Management Trainee (Civil) | 01 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details. |
+| Management Trainee (Fire) | 01 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details. |
+| Management Trainee (CC Lab) | 01 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details. |
+| Management Trainee (Industrial Engineering) | 02 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details. |
+| Management Trainee (Information Technology) | 05 | BE / B.Tech Degree in Related Trade / Branch from Any Recognized Institute in India. Read the Advertisement for full details. |
 | Management Trainee (Rajbhasha) | 02 | Master’s Degree in Hindi/English as per official Advertisement with 60% Marks in Post Graduation. |
 | Management Trainee (Finance) | 10 | CA/CMA OR B.Com/BBA/BMS/BAF + MBA/MMS/PGDM/PGDBM (Finance). (M.Com is not eligible) |
 | Management Trainee (Marketing) | 10 | Science / Engineering / Agriculture Graduate + MBA/MMS/PGDM in Marketing / Agri Business / Agriculture. |
@@ -133,6 +133,6 @@ isDirectLink: true
 | Important Link | Direct Official Access |
 | :--- | :--- |
 | Apply Online | [Click Here to Access](https://ibpsreg.ibps.in/rcfmtfeb26/) |
-| Download Notification | [Click Here to Access](https://rcfltd.com/files/MT%202026.pdf) |
+| Check Official Notification | [Click Here to Access](https://rcfltd.com/files/MT%202026.pdf) |
 | RCFL Official Website | [Click Here to Access](https://rcfltd.com/) |
 

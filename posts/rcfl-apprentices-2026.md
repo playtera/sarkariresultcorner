@@ -3,9 +3,9 @@ title: "RCFL Apprentices Recruitment 2026"
 category: "job"
 slug: "rcfl-apprentices-2026"
 sourceSlug: "rcfl-apprentices-2026"
-date: "2026-09-19"
-sourceLastMod: "2026-09-19T04:44:25+00:00"
-updatedAt: "2026-09-19"
+date: "2026-09-20"
+sourceLastMod: "2026-09-20T04:21:03+00:00"
+updatedAt: "2026-09-20"
 startDate: "04 September 2026"
 lastDate: "20 September 2026"
 feeLastDate: "20 September 2026"
@@ -23,14 +23,14 @@ ageAsOn: "01 September 2026"
 fees:
   general: "Exempted"
   sc_st: "Exempted"
-  paymentMode: "Exempted"
-  rawText: "No Fee For All Category Candidates"
+  paymentMode: "Online mode"
+  rawText: "No Fee For All Category Candidates. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "25"
   asOn: "01 September 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years Maximum Age : 25 Years as on 01 September 2026. Age relaxation as per rules."
+  rawText: "Minimum Age: 18 Years, Maximum Age: 25 Years as on 01 September 2026. Age relaxation as per rules."
 vacancies:
   - postName: "Accounts Executive"
     total: "50"
@@ -91,13 +91,13 @@ importantLinks:
     url: "https://www.rcfltd.com/files/Apprentice%20Advt%202026-27(%20new).pdf"
   - label: "RCFL Official Website"
     url: "https://rcfltd.com/"
-shortDetail: "326 Posts | B.Com / Any Graduate / Diploma / B.Sc. / 12th Pass Required | Age 18-25 | Apply Online"
+shortDetail: "326 Posts | Graduation / Diploma / 12th Pass Required | Age 18-25 | Apply Online"
 isDirectLink: true
 ---
 
 # RCFL Apprentices Recruitment 2026
 
-> **Summary:** 326 Posts | B.Com / Any Graduate / Diploma / B.Sc. / 12th Pass Required | Age 18-25 | Apply Online
+> **Summary:** 326 Posts | Graduation / Diploma / 12th Pass Required | Age 18-25 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -113,7 +113,7 @@ isDirectLink: true
 | :--- | :--- |
 | General / OBC / EWS | Exempted |
 | SC / ST / PH | Exempted |
-| Payment Mode | Exempted |
+| Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
