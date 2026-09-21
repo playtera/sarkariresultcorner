@@ -3,11 +3,11 @@ title: "UP Kaushal Vikas Mission Block Program Manager Recruitment 2026"
 category: "job"
 slug: "kaushal-vikas-mission-2026"
 sourceSlug: "kaushal-vikas-mission-2026"
-date: "2026-09-15"
-sourceLastMod: "2026-09-15T10:24:47+00:00"
-updatedAt: "2026-09-15"
-startDate: "08 September 2026"
-lastDate: "16 September 2026"
+date: "2026-09-21"
+sourceLastMod: "2026-09-21T05:57:19+00:00"
+updatedAt: "2026-09-21"
+startDate: "18 September 2026"
+lastDate: "26 September 2026"
 department: "UP Rojgar Sangam (Sewayojan) Portal"
 totalPosts: "275"
 directUrl: "https://sarkariresult.com.cm/kaushal-vikas-mission-2026/"
@@ -26,7 +26,7 @@ ageLimit:
   max: "50"
   asOn: ""
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "For Minimum Age: 18 years For Maximum Age: 50 years Age relaxation will be provided as per the rules of UP Kaushal Vikas Mission Block Program Manager Vacancy."
+  rawText: "Minimum Age: 18 years, Maximum Age: 50 years. Age relaxation will be provided as per rules."
 vacancies:
   - postName: "Block Program Manager"
     total: "275"
@@ -45,8 +45,8 @@ isDirectLink: true
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 08 September 2026 |
-| Registration Last Date | **16 September 2026** |
+| Application Start Date | 18 September 2026 |
+| Registration Last Date | **26 September 2026** |
 
 ## 💳 Application Fee
 | Category | Fee |

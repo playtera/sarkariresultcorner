@@ -3,22 +3,22 @@ title: "UP Siddharth Nagar ECCE Educator Recruitment 2026"
 category: "job"
 slug: "up-siddharth-nagar-ecce-educator-2026"
 sourceSlug: "up-siddharth-nagar-ecce-educator-2026"
-date: "2026-09-15"
-sourceLastMod: "2026-09-15T10:24:11+00:00"
-updatedAt: "2026-09-15"
+date: "2026-09-21"
+sourceLastMod: "2026-09-21T05:54:22+00:00"
+updatedAt: "2026-09-21"
 startDate: "08 September 2026"
 lastDate: "24 September 2026"
 department: "UP Rojgar Sangam (Sewayojan) Portal"
 totalPosts: "140"
 directUrl: "https://sarkariresult.com.cm/up-siddharth-nagar-ecce-educator-2026/"
 officialWebsite: "https://sewayojan.up.nic.in/"
-feeGeneral: "₹ 0/-"
-feeScSt: "₹ 0/-"
+feeGeneral: "Exempted"
+feeScSt: "Exempted"
 minAge: "21"
 maxAge: "40"
 fees:
-  general: "₹ 0/-"
-  sc_st: "₹ 0/-"
+  general: "Exempted"
+  sc_st: "Exempted"
   paymentMode: "Exempted"
   rawText: "There is no application fee for any candidate."
 ageLimit:
@@ -26,7 +26,7 @@ ageLimit:
   max: "40"
   asOn: ""
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "The Minimum age required is 21 Years & The Maximum Age Is 40 Years. Age relaxation will be provided as per the rules of UP Siddharth Nagar ECCE Educator Vacancy."
+  rawText: "The Minimum age required is 21 Years & The Maximum Age Is 40 Years. Age relaxation will be provided as per the rules."
 vacancies:
   - postName: "ECCE Educator"
     total: "140"
@@ -34,13 +34,13 @@ vacancies:
 importantLinks:
   - label: "Apply Online"
     url: "https://sewayojan.up.nic.in/"
-shortDetail: "140 Posts | Bachelor’s Degree in Home Science OR Diploma in NTT/CTT/DPSE Required | Age 21-40 | Apply Online"
+shortDetail: "140 Posts | Bachelor's Degree / Diploma Required | Age 21-40 | Apply Online"
 isDirectLink: true
 ---
 
 # UP Siddharth Nagar ECCE Educator Recruitment 2026
 
-> **Summary:** 140 Posts | Bachelor’s Degree in Home Science OR Diploma in NTT/CTT/DPSE Required | Age 21-40 | Apply Online
+> **Summary:** 140 Posts | Bachelor's Degree / Diploma Required | Age 21-40 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -51,8 +51,8 @@ isDirectLink: true
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
-| General / OBC / EWS | ₹ 0/- |
-| SC / ST / PH | ₹ 0/- |
+| General / OBC / EWS | Exempted |
+| SC / ST / PH | Exempted |
 | Payment Mode | Exempted |
 
 ## 👤 Age Limit Criteria

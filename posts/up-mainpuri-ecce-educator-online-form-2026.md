@@ -1,14 +1,15 @@
 ---
 title: "UP Mainpuri ECCE Educator Recruitment 2026"
 category: "job"
-slug: "up-mainpuri-ecce-educator-recruitment-2026"
+slug: "up-mainpuri-ecce-educator-online-form-2026"
 sourceSlug: "up-mainpuri-ecce-educator-online-form-2026"
-date: "2026-09-17"
-sourceLastMod: "2026-09-17T08:16:24+00:00"
+date: "2026-09-21"
+sourceLastMod: "2026-09-21T05:53:54+00:00"
+updatedAt: "2026-09-21"
 startDate: "14 September 2026"
 lastDate: "22 September 2026"
 department: "UP Rojgar Sangam (Sewayojan) Portal"
-totalPosts: "140"
+totalPosts: "100"
 directUrl: "https://sarkariresult.com.cm/up-mainpuri-ecce-educator-online-form-2026/"
 officialWebsite: "https://sewayojan.up.nic.in/"
 feeGeneral: "Exempted"
@@ -25,7 +26,7 @@ ageLimit:
   max: "40"
   asOn: ""
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "For Minimum Age: 18 years For Maximum Age: 40 years. Age relaxation will be provided as per the rules of UP Mainpuri ECCE Educator Vacancy."
+  rawText: "For Minimum Age: 18 years For Maximum Age: 40 years Age relaxation will be provided as per the rules of UP Mainpuri ECCE Educator Vacancy."
 vacancies:
   - postName: "ECCE Educator"
     total: "100"
@@ -33,13 +34,13 @@ vacancies:
 importantLinks:
   - label: "Official Website"
     url: "https://sewayojan.up.nic.in/"
-shortDetail: "140 Posts | Bachelor's Degree / Diploma Required | Age 18-40 | Apply Online"
+shortDetail: "100 Posts | Bachelor's Degree / Diploma Required | Age 18-40 | Apply Online"
 isDirectLink: true
 ---
 
 # UP Mainpuri ECCE Educator Recruitment 2026
 
-> **Summary:** 140 Posts | Bachelor's Degree / Diploma Required | Age 18-40 | Apply Online
+> **Summary:** 100 Posts | Bachelor's Degree / Diploma Required | Age 18-40 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
