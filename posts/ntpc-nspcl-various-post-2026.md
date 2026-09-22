@@ -1,10 +1,11 @@
 ---
 title: "NTPC NSPCL Various Post Recruitment 2026"
 category: "job"
-slug: "ntpc-nspcl-various-post-recruitment-2026"
+slug: "ntpc-nspcl-various-post-2026"
 sourceSlug: "ntpc-nspcl-various-post-2026"
-date: "2026-09-21"
-sourceLastMod: "2026-09-21T11:27:14+00:00"
+date: "2026-09-22"
+sourceLastMod: "2026-09-22T05:23:18+00:00"
+updatedAt: "2026-09-22"
 startDate: "07 September 2026"
 lastDate: "22 September 2026"
 feeLastDate: "22 September 2026"
@@ -15,19 +16,19 @@ directUrl: "https://nspclregistration.ibtexamination.com/App01NspCL2026/"
 notificationUrl: "https://www.nspcl.co.in/storage/app/public/uploads/careers/NSPCL_website.pdf"
 officialWebsite: "https://www.nspcl.co.in/"
 feeGeneral: "₹ 300/-"
-feeScSt: "Exempted"
-ageAsOn: "As per NTPC Rules"
+feeScSt: "₹ 00/-"
+ageAsOn: "NTPC Rules"
 fees:
   general: "₹ 300/-"
-  sc_st: "Exempted"
-  paymentMode: "Online mode"
-  rawText: "For General / OBC / EWS : ₹ 300/-, For SC / ST / All Female / PH : Exempted. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  sc_st: "₹ 00/-"
+  paymentMode: "Online"
+  rawText: "For General / OBC / EWS : ₹ 300/-, For SC / ST / All Female : ₹ 00/-, For PH : ₹ 00/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: ""
   max: ""
-  asOn: "As per NTPC Rules"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum and Maximum age are Post Wise as per NTPC Rules. Age relaxation applicable as per rules."
+  asOn: "NTPC Rules"
+  relaxation: "As per their regulations"
+  rawText: "Minimum Age : Post Wise, Maximum Age : Post Wise. NTPC provides age relaxation for the NSPCL Various Post position as per their regulations."
 vacancies:
   - postName: "Sr. Assistant Officer (HR)"
     total: "04"
@@ -50,17 +51,17 @@ vacancies:
 importantLinks:
   - label: "Apply Online"
     url: "https://nspclregistration.ibtexamination.com/App01NspCL2026/"
-  - label: "Download Notification"
+  - label: "Check Official Notification"
     url: "https://www.nspcl.co.in/storage/app/public/uploads/careers/NSPCL_website.pdf"
   - label: "NTPC NSPCL Official Website"
     url: "https://www.nspcl.co.in/"
-shortDetail: "17 Posts | Degree / PG Required | Age as per Rules | Apply Online"
+shortDetail: "17 Posts | Graduate/PG Degree/LLB/B.E./B.Tech Required | Age Not Specified | Apply Online"
 isDirectLink: true
 ---
 
 # NTPC NSPCL Various Post Recruitment 2026
 
-> **Summary:** 17 Posts | Degree / PG Required | Age as per Rules | Apply Online
+> **Summary:** 17 Posts | Graduate/PG Degree/LLB/B.E./B.Tech Required | Age Not Specified | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -75,8 +76,8 @@ isDirectLink: true
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 300/- |
-| SC / ST / PH | Exempted |
-| Payment Mode | Online mode |
+| SC / ST / PH | ₹ 00/- |
+| Payment Mode | Online |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
@@ -92,6 +93,6 @@ isDirectLink: true
 | Important Link | Direct Official Access |
 | :--- | :--- |
 | Apply Online | [Click Here to Access](https://nspclregistration.ibtexamination.com/App01NspCL2026/) |
-| Download Notification | [Click Here to Access](https://www.nspcl.co.in/storage/app/public/uploads/careers/NSPCL_website.pdf) |
+| Check Official Notification | [Click Here to Access](https://www.nspcl.co.in/storage/app/public/uploads/careers/NSPCL_website.pdf) |
 | NTPC NSPCL Official Website | [Click Here to Access](https://www.nspcl.co.in/) |
 
