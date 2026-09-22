@@ -3,9 +3,9 @@ title: "Delhi High Court SPA & PA Recruitment 2026"
 category: "job"
 slug: "delhi-high-court-spa-pa-2026"
 sourceSlug: "delhi-high-court-spa-pa-2026"
-date: "2026-09-15"
-sourceLastMod: "2026-09-15T05:52:24+00:00"
-updatedAt: "2026-09-15"
+date: "2026-09-22"
+sourceLastMod: "2026-09-22T11:04:13+00:00"
+updatedAt: "2026-09-22"
 startDate: "15 September 2026"
 lastDate: "05 October 2026"
 feeLastDate: "05 October 2026"
@@ -23,13 +23,13 @@ fees:
   general: "₹ 1500/-"
   sc_st: "₹ 1300/-"
   paymentMode: "Online mode"
-  rawText: "For General, OBC, EWS : ₹ 1500/-, For SC / ST / PwBD / Women : ₹ 1300/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General, OBC, EWS : ₹ 1500/-. For SC / ST / PwBD / Women : ₹ 1300/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "32"
   asOn: "01 January 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years, Maximum Age : 32 Years as on 01 January 2026. Age relaxation as per rules."
+  rawText: "Minimum Age : 18 Years, Maximum Age : 32 Years as on 01 January 2026. Age relaxation is applicable as per rules."
 vacancies:
   - postName: "Senior Personal Assistant (SPA)"
     total: "117"
@@ -42,15 +42,15 @@ importantLinks:
     url: "https://cdn.digialm.com/EForms/configuredHtml/33131/102306/Index.html"
   - label: "Download Notification"
     url: "https://www.delhihighcourt.nic.in/files/2026-09/recuritment/vacancy_circular_for_spa.pdf"
-  - label: "Official Website"
+  - label: "Delhi High Court Official Website"
     url: "https://www.delhihighcourt.nic.in/web/job-openings"
-shortDetail: "150 Posts | Graduation with English Shorthand & Typing | Age 18-32 | Apply Online"
+shortDetail: "150 Posts | Graduation, English Shorthand & Typing Required | Age 18-32 | Apply Online"
 isDirectLink: true
 ---
 
 # Delhi High Court SPA & PA Recruitment 2026
 
-> **Summary:** 150 Posts | Graduation with English Shorthand & Typing | Age 18-32 | Apply Online
+> **Summary:** 150 Posts | Graduation, English Shorthand & Typing Required | Age 18-32 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -85,5 +85,5 @@ isDirectLink: true
 | :--- | :--- |
 | Apply Online | [Click Here to Access](https://cdn.digialm.com/EForms/configuredHtml/33131/102306/Index.html) |
 | Download Notification | [Click Here to Access](https://www.delhihighcourt.nic.in/files/2026-09/recuritment/vacancy_circular_for_spa.pdf) |
-| Official Website | [Click Here to Access](https://www.delhihighcourt.nic.in/web/job-openings) |
+| Delhi High Court Official Website | [Click Here to Access](https://www.delhihighcourt.nic.in/web/job-openings) |
 

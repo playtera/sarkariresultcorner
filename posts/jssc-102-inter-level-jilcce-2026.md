@@ -3,9 +3,9 @@ title: "JSSC 10+2 Inter Level JILCCE Recruitment 2026"
 category: "job"
 slug: "jssc-102-inter-level-jilcce-2026"
 sourceSlug: "jssc-102-inter-level-jilcce-2026"
-date: "2026-09-19"
-sourceLastMod: "2026-09-19T05:57:08+00:00"
-updatedAt: "2026-09-19"
+date: "2026-09-22"
+sourceLastMod: "2026-09-22T10:59:28+00:00"
+updatedAt: "2026-09-22"
 startDate: "19 September 2026"
 lastDate: "29 September 2026"
 feeLastDate: "30 September 2026"
@@ -29,11 +29,11 @@ ageLimit:
   max: "40"
   asOn: ""
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years, Maximum Age : 35 to 40 Years (Category Wise). Age relaxation as per JSSC rules."
+  rawText: "Minimum age 18 Years, Maximum age 35 to 40 Years (Category Wise). Age relaxation as per JSSC rules."
 vacancies:
   - postName: "JSSC 10+2 Inter Level JILCCE"
     total: "326"
-    eligibility: "Candidates must have passed Intermediate (12th Class) from a recognized Board or Institute. For more details, candidates are advised to read the official notification carefully."
+    eligibility: "Candidates must have passed Intermediate (12th Class) from a recognized Board or Institute."
 importantLinks:
   - label: "Apply Online"
     url: "https://jcx26.cbtexam.in/Jssc/index.html"
@@ -79,7 +79,7 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| JSSC 10+2 Inter Level JILCCE | 326 | Candidates must have passed Intermediate (12th Class) from a recognized Board or Institute. For more details, candidates are advised to read the official notification carefully. |
+| JSSC 10+2 Inter Level JILCCE | 326 | Candidates must have passed Intermediate (12th Class) from a recognized Board or Institute. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
