@@ -3,14 +3,15 @@ title: "SBI Junior Associates Clerk Pre Admit Card 2026"
 category: "admit-card"
 slug: "sbi-junior-associates-clerk-2026"
 sourceSlug: "sbi-junior-associates-clerk-2026"
-date: "2026-09-21"
-sourceLastMod: "2026-09-21T07:01:51+00:00"
-updatedAt: "2026-09-21"
+date: "2026-09-22"
+sourceLastMod: "2026-09-22T11:24:20+00:00"
+updatedAt: "2026-09-22"
 startDate: "11 August 2026"
 lastDate: "31 August 2026"
 feeLastDate: "31 August 2026"
 examDate: "26 – 27 September 2026"
 department: "State Bank of India (SBI)"
+totalPosts: "9124"
 directUrl: "https://ibpsreg.ibps.in/sbijajul26/oecla_sep26/login.php?appid=24c6ba07c29762dbe2586e1f533198ec"
 notificationUrl: "https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Detailed_Advt_Eng.pdf"
 officialWebsite: "https://sbi.bank.in/web/careers/current-openings"
@@ -45,13 +46,13 @@ importantLinks:
     url: "https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Detailed_Advt_Eng.pdf"
   - label: "SBI Official Website"
     url: "https://sbi.bank.in/web/careers/current-openings"
-shortDetail: "Pre Admit Card Released | Exam on 26-27 Sep 2026 | Bachelor Degree Required | Age 20-28"
+shortDetail: "9124 Posts | Degree Required | Age 20-28 | Admit Card Available"
 isDirectLink: true
 ---
 
 # SBI Junior Associates Clerk Pre Admit Card 2026
 
-> **Summary:** Pre Admit Card Released | Exam on 26-27 Sep 2026 | Bachelor Degree Required | Age 20-28
+> **Summary:** 9124 Posts | Degree Required | Age 20-28 | Admit Card Available
 
 ## 📅 Important Dates
 | Event | Date |

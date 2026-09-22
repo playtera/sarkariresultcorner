@@ -1,11 +1,11 @@
 ---
-title: "UPSSSC Pharmacist Ayurvedic Admit Card 2026"
+title: "UPSSSC Pharmacist Ayurvedic Answer Key 2026"
 category: "admit-card"
 slug: "upsssc-pharmacist-ayurvedic-2024"
 sourceSlug: "upsssc-pharmacist-ayurvedic-2024"
-date: "2026-09-16"
-sourceLastMod: "2026-09-16T11:52:53+00:00"
-updatedAt: "2026-09-16"
+date: "2026-09-22"
+sourceLastMod: "2026-09-22T11:43:18+00:00"
+updatedAt: "2026-09-22"
 startDate: "12 February 2024"
 lastDate: "03 March 2024"
 feeLastDate: "03 March 2024"
@@ -28,7 +28,7 @@ ageLimit:
   max: "40"
   asOn: "01 July 2024"
   relaxation: "Age Relaxation Extra as per UPSSSC Examination 2026"
-  rawText: "Minimum Age: 18 Years, Maximum Age: 40 Years, as on 01 July 2024. Age Relaxation Extra as per UPSSSC Examination 2026 rules."
+  rawText: "Minimum Age : 18 Years, Maximum Age : 40 Years. Age Relaxation Extra as per UPSSSC Examination 2026."
 vacancies:
   - postName: "Pharmacist Ayurvedic"
     total: "1002"
@@ -36,13 +36,13 @@ vacancies:
 importantLinks:
   - label: "Download Exam City Details"
     url: "https://upsssc.gov.in/"
-shortDetail: "1002 Posts | PET 2023 Score + 10+2 with Biology/Math & Diploma | Age 18-40 | Admit Card Out"
+shortDetail: "1002 Posts | 10+2 & Diploma in Ayurvedic Pharmacy | Age 18-40"
 isDirectLink: true
 ---
 
-# UPSSSC Pharmacist Ayurvedic Admit Card 2026
+# UPSSSC Pharmacist Ayurvedic Answer Key 2026
 
-> **Summary:** 1002 Posts | PET 2023 Score + 10+2 with Biology/Math & Diploma | Age 18-40 | Admit Card Out
+> **Summary:** 1002 Posts | 10+2 & Diploma in Ayurvedic Pharmacy | Age 18-40
 
 ## 📅 Important Dates
 | Event | Date |
