@@ -1,123 +1,115 @@
 ---
 title: "IIT BHU Non Teaching Recruitment 2026"
 category: "job"
-slug: "iit-bhu-non-teaching-recruitment-2026"
+slug: "iit-bhu-non-teaching-2026"
 sourceSlug: "iit-bhu-non-teaching-2026"
-date: "2026-09-13"
-sourceLastMod: "2026-09-02T11:57:19+00:00"
-startDate: "25 August 2026"
-lastDate: "24 September 2026"
-feeLastDate: "24 September 2026"
-examDate: "Notify Later"
-department: "IIT BHU"
+date: "2026-09-24"
+sourceLastMod: "2026-09-24T04:50:47+00:00"
+updatedAt: "2026-09-24"
+startDate: "25-08-2026"
+lastDate: "24-09-2026"
+feeLastDate: "24-09-2026"
+department: "Indian Institute of Technology (BHU)"
 totalPosts: "55"
 directUrl: "https://iitbhunt.samarth.edu.in/index.php/site/login"
 notificationUrl: "https://www.iitbhu.ac.in/contents/institute/2026/alerts/alerts_adv_032026-27.pdf"
 officialWebsite: "https://www.iitbhu.ac.in/recruitment_nf"
-feeGeneral: "₹ 250/- to ₹ 500/-"
+feeGeneral: "₹ 500/-"
 feeScSt: "Exempted"
-minAge: "N/A"
 maxAge: "40"
-ageAsOn: "24 September 2026"
+ageAsOn: "24-09-2026"
 fees:
-  general: "₹ 250/- to ₹ 500/-"
+  general: "₹ 500/-"
   sc_st: "Exempted"
   paymentMode: "Online mode"
-  rawText: "Group B: ₹ 500/- for Gen/OBC/EWS, Group C: ₹ 250/- for Gen/OBC/EWS; SC/ST/PH/Female are exempted."
+  rawText: "For Group B Posts General/OBC/EWS: ₹ 500/-, For Group C Posts General/OBC/EWS: ₹ 250/-, SC/ST/PH/All Female: Exempted."
 ageLimit:
-  min: "N/A"
+  min: ""
   max: "40"
-  asOn: "24 September 2026"
-  relaxation: "As per Rules"
-  rawText: "27 – 40 Years as on 24 September 2026"
+  asOn: "24-09-2026"
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "Minimum Age: N/A, Maximum Age: 27-40 Years (Post Wise) as on 24 September 2026. Age relaxation extra as per rules."
 vacancies:
-  - postName: "Junior Superintendent Group-B"
-    total: "21"
-    eligibility: "Bachelor’s Degree in any discipline with 55% marks + 3/8 years experience"
   - postName: "Assistant Engineer Group-B"
     total: "02"
-    eligibility: "Bachelor’s Degree or Diploma in Civil/Electrical Engineering + Experience"
+    eligibility: "Candidates must have a Bachelor’s Degree or Diploma in Civil/Electrical Engineering with relevant post-qualification experience: Bachelor’s Degree: Minimum 05 years of experience at Level 6 or above. Diploma: Minimum 08 years of experience at Level 6 or above."
   - postName: "Junior Engineer Group-B"
     total: "03"
-    eligibility: "B.E./B.Tech. in Civil Engineering with 55% marks + 2 years experience"
+    eligibility: "Candidates must have a B.E./B.Tech. in Civil Engineering with at least 55% marks or equivalent grade from a recognized University/Institute, along with a minimum of 02 years of post-qualification experience in the relevant field."
   - postName: "Junior Translation Officer Group-B"
     total: "01"
-    eligibility: "Bachelor’s Degree in Hindi + 3 years translation experience"
+    eligibility: "Candidates must have a Bachelor’s Degree in Hindi from a recognized University, along with 03 years of relevant translation experience in English to Hindi and Hindi to English, including technical and non-technical content, after obtaining the qualifying degree in the Central/State Government, Autonomous Bodies, Public Sector Undertakings (PSUs), or Research Organizations."
   - postName: "Junior Technician Group-I Group-C"
     total: "04"
-    eligibility: "Bachelor’s Degree in Science (Chemistry or Physics) with 55% marks"
+    eligibility: "Candidates must have a Bachelor’s Degree in Science with Chemistry or Physics as one of the subjects, with a minimum of 55% marks from a recognized University/Institute. Proficiency in MS Word, Excel, PowerPoint, or equivalent computer office applications is mandatory."
   - postName: "Junior Technician Group-II Group-C"
     total: "11"
-    eligibility: "Bachelor’s Degree in Engineering (Mech/Metallurgical/Ceramic/Materials) with 55% marks"
+    eligibility: "Candidates must have a Bachelor’s Degree in Engineering or equivalent in Mechanical, Metallurgical, Ceramic, or Materials Science Engineering with a minimum of 55% marks from a recognized University/Institute. Proficiency in MS Word, Excel, PowerPoint, or equivalent computer office applications is mandatory."
   - postName: "Junior Technician Group-III Group-C"
     total: "03"
-    eligibility: "Bachelor’s Degree in Engineering (Electrical or Electronics) with 55% marks"
+    eligibility: "Candidates must have a Bachelor’s Degree in Engineering or equivalent in Electrical or Electronics Engineering with a minimum of 55% marks from a recognized University/Institute. Proficiency in MS Word, Excel, PowerPoint, or equivalent computer office applications is mandatory."
   - postName: "Junior Technician Group-IV Group-C"
     total: "04"
-    eligibility: "Bachelor’s Degree in Engineering (Civil/Mining) or B.Arch with 55% marks"
+    eligibility: "Candidates must have a Bachelor’s Degree in Engineering or equivalent in Civil or Mining Engineering, or B.Arch. (Bachelor of Architecture) with a minimum of 55% marks from a recognized University/Institute. Proficiency in MS Word, Excel, PowerPoint, or equivalent computer office applications is mandatory."
   - postName: "Junior Technician Group-V Group-C"
     total: "04"
-    eligibility: "Bachelor’s Degree in Engineering (CS/IT) with 55% marks"
+    eligibility: "Candidates must have a Bachelor’s Degree in Engineering or equivalent in Computer Science or Information Technology with a minimum of 55% marks from a recognized University/Institute. Proficiency in MS Word, Excel, PowerPoint, or equivalent computer office applications is mandatory."
   - postName: "Junior Library Assistant Group-C"
     total: "02"
-    eligibility: "Bachelor’s/Diploma in Library & Information Science with 55% marks"
+    eligibility: "Candidates must have a Bachelor’s Degree in Library & Information Science with 55% marks; OR Diploma in Library & Information Science with 55% marks along with a Bachelor’s Degree in any discipline; OR 2-year M.Lib. & Information Science (Integrated) Degree with 55% marks."
 importantLinks:
-  - label: "Apply Online"
+  - label: "Apply Online Link"
     url: "https://iitbhunt.samarth.edu.in/index.php/site/login"
   - label: "Check Official Notification"
     url: "https://www.iitbhu.ac.in/contents/institute/2026/alerts/alerts_adv_032026-27.pdf"
-  - label: "Official Website"
+  - label: "IIT BHU Official Website"
     url: "https://www.iitbhu.ac.in/recruitment_nf"
-shortDetail: "55 Posts | Graduate/Engineering Degree Required | Age 27-40 | Apply Online"
+shortDetail: "55 Posts | Bachelor's Degree / Diploma Required | Age 27-40 (Post Wise) | Apply Online"
 isDirectLink: true
 ---
 
 # IIT BHU Non Teaching Recruitment 2026
 
-> **Summary:** 55 Posts | Graduate/Engineering Degree Required | Age 27-40 | Apply Online
+> **Summary:** 55 Posts | Bachelor's Degree / Diploma Required | Age 27-40 (Post Wise) | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 25 August 2026 |
-| Registration Last Date | **24 September 2026** |
-| Fee Payment Last Date | 24 September 2026 |
-| Exam Date | Notify Later |
-| Admit Card Available | Before Exam |
+| Application Start Date | 25-08-2026 |
+| Registration Last Date | **24-09-2026** |
+| Fee Payment Last Date | 24-09-2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
-| General / OBC / EWS | ₹ 250/- to ₹ 500/- |
+| General / OBC / EWS | ₹ 500/- |
 | SC / ST / PH | Exempted |
 | Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
 | :--- | :--- |
-| Minimum Age | N/A Years |
 | Maximum Age | 40 Years |
-| Calculate Age As On | 24 September 2026 |
-| Age Relaxation | As per Rules |
+| Calculate Age As On | 24-09-2026 |
+| Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Junior Superintendent Group-B | 21 | Bachelor’s Degree in any discipline with 55% marks + 3/8 years experience |
-| Assistant Engineer Group-B | 02 | Bachelor’s Degree or Diploma in Civil/Electrical Engineering + Experience |
-| Junior Engineer Group-B | 03 | B.E./B.Tech. in Civil Engineering with 55% marks + 2 years experience |
-| Junior Translation Officer Group-B | 01 | Bachelor’s Degree in Hindi + 3 years translation experience |
-| Junior Technician Group-I Group-C | 04 | Bachelor’s Degree in Science (Chemistry or Physics) with 55% marks |
-| Junior Technician Group-II Group-C | 11 | Bachelor’s Degree in Engineering (Mech/Metallurgical/Ceramic/Materials) with 55% marks |
-| Junior Technician Group-III Group-C | 03 | Bachelor’s Degree in Engineering (Electrical or Electronics) with 55% marks |
-| Junior Technician Group-IV Group-C | 04 | Bachelor’s Degree in Engineering (Civil/Mining) or B.Arch with 55% marks |
-| Junior Technician Group-V Group-C | 04 | Bachelor’s Degree in Engineering (CS/IT) with 55% marks |
-| Junior Library Assistant Group-C | 02 | Bachelor’s/Diploma in Library & Information Science with 55% marks |
+| Assistant Engineer Group-B | 02 | Candidates must have a Bachelor’s Degree or Diploma in Civil/Electrical Engineering with relevant post-qualification experience: Bachelor’s Degree: Minimum 05 years of experience at Level 6 or above. Diploma: Minimum 08 years of experience at Level 6 or above. |
+| Junior Engineer Group-B | 03 | Candidates must have a B.E./B.Tech. in Civil Engineering with at least 55% marks or equivalent grade from a recognized University/Institute, along with a minimum of 02 years of post-qualification experience in the relevant field. |
+| Junior Translation Officer Group-B | 01 | Candidates must have a Bachelor’s Degree in Hindi from a recognized University, along with 03 years of relevant translation experience in English to Hindi and Hindi to English, including technical and non-technical content, after obtaining the qualifying degree in the Central/State Government, Autonomous Bodies, Public Sector Undertakings (PSUs), or Research Organizations. |
+| Junior Technician Group-I Group-C | 04 | Candidates must have a Bachelor’s Degree in Science with Chemistry or Physics as one of the subjects, with a minimum of 55% marks from a recognized University/Institute. Proficiency in MS Word, Excel, PowerPoint, or equivalent computer office applications is mandatory. |
+| Junior Technician Group-II Group-C | 11 | Candidates must have a Bachelor’s Degree in Engineering or equivalent in Mechanical, Metallurgical, Ceramic, or Materials Science Engineering with a minimum of 55% marks from a recognized University/Institute. Proficiency in MS Word, Excel, PowerPoint, or equivalent computer office applications is mandatory. |
+| Junior Technician Group-III Group-C | 03 | Candidates must have a Bachelor’s Degree in Engineering or equivalent in Electrical or Electronics Engineering with a minimum of 55% marks from a recognized University/Institute. Proficiency in MS Word, Excel, PowerPoint, or equivalent computer office applications is mandatory. |
+| Junior Technician Group-IV Group-C | 04 | Candidates must have a Bachelor’s Degree in Engineering or equivalent in Civil or Mining Engineering, or B.Arch. (Bachelor of Architecture) with a minimum of 55% marks from a recognized University/Institute. Proficiency in MS Word, Excel, PowerPoint, or equivalent computer office applications is mandatory. |
+| Junior Technician Group-V Group-C | 04 | Candidates must have a Bachelor’s Degree in Engineering or equivalent in Computer Science or Information Technology with a minimum of 55% marks from a recognized University/Institute. Proficiency in MS Word, Excel, PowerPoint, or equivalent computer office applications is mandatory. |
+| Junior Library Assistant Group-C | 02 | Candidates must have a Bachelor’s Degree in Library & Information Science with 55% marks; OR Diploma in Library & Information Science with 55% marks along with a Bachelor’s Degree in any discipline; OR 2-year M.Lib. & Information Science (Integrated) Degree with 55% marks. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online | [Click Here to Access](https://iitbhunt.samarth.edu.in/index.php/site/login) |
+| Apply Online Link | [Click Here to Access](https://iitbhunt.samarth.edu.in/index.php/site/login) |
 | Check Official Notification | [Click Here to Access](https://www.iitbhu.ac.in/contents/institute/2026/alerts/alerts_adv_032026-27.pdf) |
-| Official Website | [Click Here to Access](https://www.iitbhu.ac.in/recruitment_nf) |
+| IIT BHU Official Website | [Click Here to Access](https://www.iitbhu.ac.in/recruitment_nf) |
 
