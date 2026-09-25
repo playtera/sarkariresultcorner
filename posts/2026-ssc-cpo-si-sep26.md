@@ -3,9 +3,9 @@ title: "SSC CPO SI CAPF Recruitment 2026"
 category: "job"
 slug: "2026-ssc-cpo-si-sep26"
 sourceSlug: "2026-ssc-cpo-si-sep26"
-date: "2026-09-23"
-sourceLastMod: "2026-09-23T04:51:07+00:00"
-updatedAt: "2026-09-23"
+date: "2026-09-25"
+sourceLastMod: "2026-09-25T06:16:13+00:00"
+updatedAt: "2026-09-25"
 startDate: "10 September 2026"
 lastDate: "30 September 2026"
 feeLastDate: "01 October 2026"
@@ -17,19 +17,19 @@ notificationUrl: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoa
 officialWebsite: "https://ssc.gov.in/"
 feeGeneral: "₹ 100/-"
 feeScSt: "₹ 0/-"
-minAge: "20"
-maxAge: "25"
+minAge: "18"
+maxAge: "30"
 ageAsOn: "01 August 2026"
 fees:
   general: "₹ 100/-"
   sc_st: "₹ 0/-"
-  paymentMode: "Online mode"
+  paymentMode: "Online"
   rawText: "Application Fee For General/ OBC/ EWS : ₹ 100/- For SC/ ST/ Female : ₹ 0/- For PH Candidates : ₹ 0/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
 ageLimit:
-  min: "20"
-  max: "25"
+  min: "18"
+  max: "30"
   asOn: "01 August 2026"
-  relaxation: "SSC provides age relaxation for the CPO SI position as per their regulations."
+  relaxation: "As per rules"
   rawText: "The minimum age is 18 – 20 Years & the maximum age is 25 – 30 years Post Wise as on 01 August 2026. Minimum Age : 20 Years Maximum Age : 25 Years Age Limit For SI (FIRE) CISF : 18 – 30 Years"
 vacancies:
   - postName: "SSC CPO SI"
@@ -40,13 +40,13 @@ importantLinks:
     url: "https://ssc.gov.in/"
   - label: "Download Official Notification"
     url: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_capf_2026.pdf"
-shortDetail: "1871 Posts | Bachelor’s degree Required | Age 20-25 Years | Apply Online till 30 September 2026"
+shortDetail: "1871 Posts | Bachelor’s Degree Required | Age 18-30 Years | Apply Online"
 isDirectLink: true
 ---
 
 # SSC CPO SI CAPF Recruitment 2026
 
-> **Summary:** 1871 Posts | Bachelor’s degree Required | Age 20-25 Years | Apply Online till 30 September 2026
+> **Summary:** 1871 Posts | Bachelor’s Degree Required | Age 18-30 Years | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -61,15 +61,15 @@ isDirectLink: true
 | :--- | :--- |
 | General / OBC / EWS | ₹ 100/- |
 | SC / ST / PH | ₹ 0/- |
-| Payment Mode | Online mode |
+| Payment Mode | Online |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
 | :--- | :--- |
-| Minimum Age | 20 Years |
-| Maximum Age | 25 Years |
+| Minimum Age | 18 Years |
+| Maximum Age | 30 Years |
 | Calculate Age As On | 01 August 2026 |
-| Age Relaxation | SSC provides age relaxation for the CPO SI position as per their regulations. |
+| Age Relaxation | As per rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |

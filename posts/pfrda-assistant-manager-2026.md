@@ -3,9 +3,9 @@ title: "PFRDA Assistant Manager Recruitment 2026"
 category: "job"
 slug: "pfrda-assistant-manager-2026"
 sourceSlug: "pfrda-assistant-manager-2026"
-date: "2026-09-24"
-sourceLastMod: "2026-09-24T04:49:30+00:00"
-updatedAt: "2026-09-24"
+date: "2026-09-25"
+sourceLastMod: "2026-09-25T05:06:21+00:00"
+updatedAt: "2026-09-25"
 startDate: "03 September 2026"
 lastDate: "24 September 2026"
 feeLastDate: "24 September 2026"
@@ -23,13 +23,13 @@ fees:
   general: "₹ 1000/-"
   sc_st: "₹ 00/-"
   paymentMode: "Online mode"
-  rawText: "For General / OBC / EWS : ₹ 1000/-, For SC/ ST/ PwBD : ₹ 00/-"
+  rawText: "Application Fee For General / OBC / EWS : ₹ 1000/-, For SC/ ST/ PwBD : ₹ 00/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: ""
   max: "30"
   asOn: "31 July 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "The Minimum age is N/A & The Maximum Age Is 30 Years as on 31 July 2026. PFRDA provides age relaxation as per their regulations."
+  relaxation: "As per their regulations"
+  rawText: "Minimum Age: N/A, Maximum Age: 30 Years as on 31 July 2026. PFRDA provides age relaxation for the Assistant Manager Grade A position as per their regulations."
 vacancies:
   - postName: "General"
     total: "25"
@@ -46,17 +46,17 @@ vacancies:
 importantLinks:
   - label: "Apply Online"
     url: "https://ibpsreg.ibps.in/pfrdajul26/"
-  - label: "Download Notification"
+  - label: "Download Official Notification"
     url: "https://pfrda.org.in/documents/33652/212847/Recruitment+of+Officer+Grade+A+%28Assistant+Manager%29-2026.pdf"
-  - label: "Official Website"
+  - label: "PFRDA Official Website"
     url: "https://www.pfrda.org.in/"
-shortDetail: "30 Posts | Master’s Degree/ Engineering/ Law/ CA/ CS/ CMA/ CFA Required | Age Max 30 | Apply Online"
+shortDetail: "30 Posts | Master’s Degree/Equivalent | Age 30 Years | Apply Online"
 isDirectLink: true
 ---
 
 # PFRDA Assistant Manager Recruitment 2026
 
-> **Summary:** 30 Posts | Master’s Degree/ Engineering/ Law/ CA/ CS/ CMA/ CFA Required | Age Max 30 | Apply Online
+> **Summary:** 30 Posts | Master’s Degree/Equivalent | Age 30 Years | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -79,7 +79,7 @@ isDirectLink: true
 | :--- | :--- |
 | Maximum Age | 30 Years |
 | Calculate Age As On | 31 July 2026 |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Age Relaxation | As per their regulations |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
@@ -93,6 +93,6 @@ isDirectLink: true
 | Important Link | Direct Official Access |
 | :--- | :--- |
 | Apply Online | [Click Here to Access](https://ibpsreg.ibps.in/pfrdajul26/) |
-| Download Notification | [Click Here to Access](https://pfrda.org.in/documents/33652/212847/Recruitment+of+Officer+Grade+A+%28Assistant+Manager%29-2026.pdf) |
-| Official Website | [Click Here to Access](https://www.pfrda.org.in/) |
+| Download Official Notification | [Click Here to Access](https://pfrda.org.in/documents/33652/212847/Recruitment+of+Officer+Grade+A+%28Assistant+Manager%29-2026.pdf) |
+| PFRDA Official Website | [Click Here to Access](https://www.pfrda.org.in/) |
 
