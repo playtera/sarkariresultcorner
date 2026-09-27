@@ -155,7 +155,7 @@ export default function AdmitCardClient({ admitCards = [] }) {
                     )}
                   </div>
 
-                  {post.isDirectLink || post.directUrl ? (
+                  {!post.isLongPost && (post.isDirectLink || post.directUrl) ? (
                     <a href={`/apply-online#${post.slug}`} target="_blank" rel="noopener noreferrer">
                       <h3 className="text-[15px] font-bold text-foreground group-hover:text-info transition-colors leading-snug line-clamp-2 cursor-pointer mb-2">
                         {post.title}
@@ -184,7 +184,7 @@ export default function AdmitCardClient({ admitCards = [] }) {
                 </div>
 
                 <div className="flex items-center justify-between pt-3 border-t border-border/50 select-none">
-                  {post.isDirectLink || post.directUrl ? (
+                  {!post.isLongPost && (post.isDirectLink || post.directUrl) ? (
                     <a
                       href={`/apply-online#${post.slug}`}
                       target="_blank"
