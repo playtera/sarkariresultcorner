@@ -3,9 +3,9 @@ title: "Railway RRB Technician Exam City Details 2026"
 category: "admit-card"
 slug: "rrb-technician-2026"
 sourceSlug: "rrb-technician-2026"
-date: "2026-09-27"
-sourceLastMod: "2026-09-27T09:30:09+00:00"
-updatedAt: "2026-09-27"
+date: "2026-09-28"
+sourceLastMod: "2026-09-28T10:26:30+00:00"
+updatedAt: "2026-09-28"
 startDate: "30 June 2026"
 lastDate: "29 July 2026"
 feeLastDate: "29 July 2026"
@@ -24,13 +24,13 @@ fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online mode"
-  rawText: "For General, EWS, OBC: ₹ 500/-. For SC, ST, PH, and All Category Female: ₹ 250/-. Correction Charge: ₹ 250/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General, EWS, OBC : ₹ 500/-, For SC, ST, PH : ₹ 250/-, For All Category Female : ₹ 250/-, Correction Charge : ₹ 250/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "30"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age: 18 Years. Maximum Age: 30 Years (Technician Gr-III) and 33 Years (Technician Gr-I Signal) as on 01 July 2026. Age relaxation applicable as per Railway rules."
+  rawText: "As On 01 July 2026, Minimum Age : 18 Years, Maximum Age : 30 Years (Technician Gr-III), Maximum Age : 33 Years (Technician Gr-I Signal). Age relaxation as per rules."
 vacancies:
   - postName: "Railway RRB Technician"
     total: "6557"
@@ -38,6 +38,8 @@ vacancies:
 importantLinks:
   - label: "Download Exam City Details"
     url: "https://rrb.digialm.com//EForms/configuredHtml/33128/102594/meI2OsGJezsPvhZrvT/login.html"
+  - label: "Check Exam City Notice"
+    url: "https://rrb.indianrailways.gov.in/-/image/1790508076412Notice_regarding_city_intimation_and_help_desk_link_dated_27_09.pdf/examsDocuments"
   - label: "Download Application Status"
     url: "https://www.rrbapply.gov.in/#/auth/home"
   - label: "Check Exam Date Notice"
@@ -48,13 +50,13 @@ importantLinks:
     url: "https://www.rrbthiruvananthapuram.gov.in/assets/pdf/Detailed_CEN_02_20262.pdf"
   - label: "Railway RRB Official Website"
     url: "https://indianrailways.gov.in/"
-shortDetail: "6557 Posts | BE/B.Tech/Diploma/B.Sc/ITI/12th PCM Required | Age 18-30 | Apply Online"
+shortDetail: "6557 Posts | Eligibility: BE/B.Tech/Diploma/B.Sc. Engg. or 10th with ITI / 12th with PCM | Age 18-30 | Apply Online"
 isDirectLink: true
 ---
 
 # Railway RRB Technician Exam City Details 2026
 
-> **Summary:** 6557 Posts | BE/B.Tech/Diploma/B.Sc/ITI/12th PCM Required | Age 18-30 | Apply Online
+> **Summary:** 6557 Posts | Eligibility: BE/B.Tech/Diploma/B.Sc. Engg. or 10th with ITI / 12th with PCM | Age 18-30 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -89,6 +91,7 @@ isDirectLink: true
 | Important Link | Direct Official Access |
 | :--- | :--- |
 | Download Exam City Details | [Click Here to Access](https://rrb.digialm.com//EForms/configuredHtml/33128/102594/meI2OsGJezsPvhZrvT/login.html) |
+| Check Exam City Notice | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1790508076412Notice_regarding_city_intimation_and_help_desk_link_dated_27_09.pdf/examsDocuments) |
 | Download Application Status | [Click Here to Access](https://www.rrbapply.gov.in/#/auth/home) |
 | Check Exam Date Notice | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1789044386892Tentative_schedule_tec_02_2026_ENGLISH.pdf/examsDocuments) |
 | Apply Online Link | [Click Here to Access](https://www.rrbapply.gov.in/#/auth/landing) |
