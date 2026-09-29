@@ -4,13 +4,13 @@ category: "admit-card"
 slug: "rrb-technician-2026"
 sourceSlug: "rrb-technician-2026"
 date: "2026-09-29"
-sourceLastMod: "2026-09-29T07:11:12+00:00"
+sourceLastMod: "2026-09-29T12:10:59+00:00"
 updatedAt: "2026-09-29"
 startDate: "30 June 2026"
 lastDate: "29 July 2026"
 feeLastDate: "29 July 2026"
 examDate: "06 – 09 October 2026"
-department: "Railway Recruitment Board RRB Railway"
+department: "Railway Recruitment Board (RRB)"
 totalPosts: "6557"
 directUrl: "https://rrb.digialm.com//EForms/configuredHtml/33128/102594/meI2OsGJezsPvhZrvT/login.html"
 notificationUrl: "https://www.rrbthiruvananthapuram.gov.in/assets/pdf/Detailed_CEN_02_20262.pdf"
@@ -24,13 +24,13 @@ fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online mode"
-  rawText: "For General, EWS, OBC : ₹ 500/-, For SC, ST, PH : ₹ 250/-, For All Category Female : ₹ 250/-, Correction Charge : ₹ 250/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "₹ 500/- for General, EWS, OBC. ₹ 250/- for SC, ST, PH, and All Category Female. Correction charge ₹ 250/-. Payment via Online mode (Debit Card, Credit Card, Internet Banking, etc.)."
 ageLimit:
   min: "18"
   max: "33"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "As On 01 July 2026. Minimum Age : 18 Years. Maximum Age : 30 Years (Technician Gr-III), 33 Years (Technician Gr-I Signal). Railway provides age relaxation for the RRB Technician position as per their regulations."
+  rawText: "Minimum 18 years. Maximum 30 years for Technician Gr-III and 33 years for Technician Gr-I Signal as on 01 July 2026. Age relaxation as per rules."
 vacancies:
   - postName: "Railway RRB Technician"
     total: "6557"
@@ -50,13 +50,13 @@ importantLinks:
     url: "https://www.rrbthiruvananthapuram.gov.in/assets/pdf/Detailed_CEN_02_20262.pdf"
   - label: "Railway RRB Official Website"
     url: "https://indianrailways.gov.in/"
-shortDetail: "6557 Posts | Engineering Degree/Diploma/B.Sc. or 10th with ITI / 12th PCM Required | Age 18-33 | Apply Online"
+shortDetail: "6557 Posts | Eligibility includes BE/B.Tech/Diploma/B.Sc. Engg. or Class 10th with ITI / Class 12th with PCM | Age 18-33 as on 01 July 2026 | Exam City Details available"
 isDirectLink: true
 ---
 
 # Railway RRB Technician Exam City Details 2026
 
-> **Summary:** 6557 Posts | Engineering Degree/Diploma/B.Sc. or 10th with ITI / 12th PCM Required | Age 18-33 | Apply Online
+> **Summary:** 6557 Posts | Eligibility includes BE/B.Tech/Diploma/B.Sc. Engg. or Class 10th with ITI / Class 12th with PCM | Age 18-33 as on 01 July 2026 | Exam City Details available
 
 ## 📅 Important Dates
 | Event | Date |

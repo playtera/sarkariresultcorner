@@ -4,12 +4,11 @@ category: "job"
 slug: "assam-rifles-technical-tradesman-2026"
 sourceSlug: "assam-rifles-technical-tradesman-2026"
 date: "2026-09-29"
-sourceLastMod: "2026-09-29T04:41:11+00:00"
+sourceLastMod: "2026-09-29T11:55:08+00:00"
 updatedAt: "2026-09-29"
 startDate: "28 September 2026"
 lastDate: "28 October 2026"
 feeLastDate: "28 October 2026"
-examDate: "Notify Later"
 department: "Assam Rifles"
 totalPosts: "354"
 directUrl: "https://www.assamrifles.gov.in/onlineapp/Default.aspx"
@@ -23,13 +22,13 @@ fees:
   general: "₹ 100/-"
   sc_st: "₹ 100/-"
   paymentMode: "Online mode"
-  rawText: "Application Fee For All Candidates Candidates : ₹ 100/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
+  rawText: "Application Fee For All Candidates : ₹ 100/-. Payment can be made using Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "30"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years Maximum Age : 30 Years as on 01 July 2026. Read Post Wise Age Limit & Relaxation On Assam Rifles Technical / Tradesman Official Website."
+  rawText: "Minimum Age : 18 Years, Maximum Age : 30 Years as on 01 July 2026. Age Relaxation Extra as per Rules."
 vacancies:
   - postName: "Warrant Officer (Cipher)"
     total: "124"
@@ -83,17 +82,17 @@ vacancies:
     total: "02"
     eligibility: "Candidates must have passed Class 12th and hold a minimum 2-year Diploma in Physiotherapy. They must also have at least 1 year of work experience as a Physiotherapist in a recognized hospital or physiotherapy centre with a minimum capacity of 50 beds."
 importantLinks:
-  - label: "Apply Online Link"
+  - label: "Apply Online"
     url: "https://www.assamrifles.gov.in/onlineapp/Default.aspx"
   - label: "Assam Rifles Official Website"
     url: "https://www.assamrifles.gov.in/"
-shortDetail: "354 Posts | Class 10th/12th + ITI/Diploma Required | Age 18-30 | Apply Online"
+shortDetail: "354 Posts | Class 10th / 12th / ITI / Diploma Required | Age 18-30 | Apply Online"
 isDirectLink: true
 ---
 
 # Assam Rifles Technical / Tradesman Recruitment 2026
 
-> **Summary:** 354 Posts | Class 10th/12th + ITI/Diploma Required | Age 18-30 | Apply Online
+> **Summary:** 354 Posts | Class 10th / 12th / ITI / Diploma Required | Age 18-30 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -101,7 +100,6 @@ isDirectLink: true
 | Application Start Date | 28 September 2026 |
 | Registration Last Date | **28 October 2026** |
 | Fee Payment Last Date | 28 October 2026 |
-| Exam Date | Notify Later |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -142,6 +140,6 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online Link | [Click Here to Access](https://www.assamrifles.gov.in/onlineapp/Default.aspx) |
+| Apply Online | [Click Here to Access](https://www.assamrifles.gov.in/onlineapp/Default.aspx) |
 | Assam Rifles Official Website | [Click Here to Access](https://www.assamrifles.gov.in/) |
 
