@@ -3,9 +3,9 @@ title: "JSSC 10+2 Inter Level JILCCE Recruitment 2026"
 category: "job"
 slug: "jssc-102-inter-level-jilcce-2026"
 sourceSlug: "jssc-102-inter-level-jilcce-2026"
-date: "2026-09-22"
-sourceLastMod: "2026-09-22T10:59:28+00:00"
-updatedAt: "2026-09-22"
+date: "2026-09-29"
+sourceLastMod: "2026-09-29T04:28:13+00:00"
+updatedAt: "2026-09-29"
 startDate: "19 September 2026"
 lastDate: "29 September 2026"
 feeLastDate: "30 September 2026"
@@ -18,18 +18,18 @@ officialWebsite: "https://jssc.jharkhand.gov.in/"
 feeGeneral: "₹ 100/-"
 feeScSt: "₹ 50/-"
 minAge: "18"
-maxAge: "40"
+maxAge: "35 to 40"
 fees:
   general: "₹ 100/-"
   sc_st: "₹ 50/-"
   paymentMode: "Online mode"
-  rawText: "For General/ EBC/ BC/ EWS Candidates : ₹ 100/-, For SC/ ST of JH : ₹ 50/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General/ EBC/ BC/ EWS Candidates : ₹ 100/-. For SC/ ST of JH : ₹ 50/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
-  max: "40"
+  max: "35 to 40"
   asOn: ""
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age 18 Years, Maximum age 35 to 40 Years (Category Wise). Age relaxation as per JSSC rules."
+  rawText: "Minimum Age : 18 Years. Maximum Age : 35 to 40 Years (Category Wise). Age relaxation is provided as per JSSC regulations."
 vacancies:
   - postName: "JSSC 10+2 Inter Level JILCCE"
     total: "326"
@@ -45,13 +45,13 @@ importantLinks:
     url: "https://jssc.jharkhand.gov.in/sites/default/files/Brochure%20JILCCE-2026.pdf"
   - label: "JSSC Official Website"
     url: "https://jssc.jharkhand.gov.in/"
-shortDetail: "326 Posts | Intermediate (12th Class) Required | Age 18-40 | Apply Online"
+shortDetail: "326 Posts | 12th Pass | Age 18-35/40 | Apply Online"
 isDirectLink: true
 ---
 
 # JSSC 10+2 Inter Level JILCCE Recruitment 2026
 
-> **Summary:** 326 Posts | Intermediate (12th Class) Required | Age 18-40 | Apply Online
+> **Summary:** 326 Posts | 12th Pass | Age 18-35/40 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -73,7 +73,7 @@ isDirectLink: true
 | Criteria | Details |
 | :--- | :--- |
 | Minimum Age | 18 Years |
-| Maximum Age | 40 Years |
+| Maximum Age | 35 to 40 Years |
 | Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility

@@ -1,15 +1,16 @@
 ---
 title: "UKPSC Upper PCS Recruitment 2026"
 category: "job"
-slug: "ukpsc-upper-pcs-recruitment-2026"
+slug: "ukpsc-upper-pcs-2026"
 sourceSlug: "ukpsc-upper-pcs-2026"
-date: "2026-09-10"
-sourceLastMod: "2026-09-10T12:12:08+00:00"
+date: "2026-09-29"
+sourceLastMod: "2026-09-29T04:27:52+00:00"
+updatedAt: "2026-09-29"
 startDate: "09 September 2026"
 lastDate: "29 September 2026"
 feeLastDate: "29 September 2026"
 examDate: "Notified Soon"
-department: "Uttarakhand Public Service Commission (UKPSC)"
+department: "UKPSC"
 totalPosts: "67"
 directUrl: "https://pscuk.net.in/notification?postid=eyJpdiI6ImxxVjU4ZjJzRXZ4Ty84SUoiLCJ2YWx1ZSI6Im5PY0NteTg9IiwibWFjIjoiIiwidGFnIjoicU0yNXhZTkthbzR4TVhmZkI1QmEzQT09In0="
 notificationUrl: "https://pscuk.net.in/public/advertisements/1788950135_6aa1367703eefPCS%20Advertisement%202026%20real.pdf"
@@ -23,23 +24,23 @@ fees:
   general: "₹ 166.36/-"
   sc_st: "₹ 76.36/-"
   paymentMode: "Online mode"
-  rawText: "General/OBC/EWS: ₹ 166.36/-, SC/ST: ₹ 76.36/-, PH Candidates: ₹ 16.36/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General / OBC / EWS : ₹ 166.36/-, For SC / ST : ₹ 76.36/-, For PH Candidates : ₹ 16.36/-. Payment accepted via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "21"
   max: "42"
   asOn: "01 July 2026"
-  relaxation: "As per Rules"
-  rawText: "Minimum 21 Years, Maximum 42 Years as on 01 July 2026"
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "Minimum age: 21 Years, Maximum age: 42 Years as on 01 July 2026. Age relaxation applicable as per rules."
 vacancies:
   - postName: "UKPSC Upper PCS"
     total: "67"
-    eligibility: "Bachelor & Master degree in the relevant field"
+    eligibility: "Candidates must have a Bachelor & Master degree in the relevant field."
 importantLinks:
   - label: "Apply Online"
     url: "https://pscuk.net.in/notification?postid=eyJpdiI6ImxxVjU4ZjJzRXZ4Ty84SUoiLCJ2YWx1ZSI6Im5PY0NteTg9IiwibWFjIjoiIiwidGFnIjoicU0yNXhZTkthbzR4TVhmZkI1QmEzQT09In0="
-  - label: "Official Notification"
+  - label: "Download Notification"
     url: "https://pscuk.net.in/public/advertisements/1788950135_6aa1367703eefPCS%20Advertisement%202026%20real.pdf"
-  - label: "Official Website"
+  - label: "UKPSC Official Website"
     url: "https://psc.uk.gov.in/"
 shortDetail: "67 Posts | Bachelor & Master Degree Required | Age 21-42 | Apply Online"
 isDirectLink: true
@@ -71,17 +72,17 @@ isDirectLink: true
 | Minimum Age | 21 Years |
 | Maximum Age | 42 Years |
 | Calculate Age As On | 01 July 2026 |
-| Age Relaxation | As per Rules |
+| Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| UKPSC Upper PCS | 67 | Bachelor & Master degree in the relevant field |
+| UKPSC Upper PCS | 67 | Candidates must have a Bachelor & Master degree in the relevant field. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
 | Apply Online | [Click Here to Access](https://pscuk.net.in/notification?postid=eyJpdiI6ImxxVjU4ZjJzRXZ4Ty84SUoiLCJ2YWx1ZSI6Im5PY0NteTg9IiwibWFjIjoiIiwidGFnIjoicU0yNXhZTkthbzR4TVhmZkI1QmEzQT09In0=) |
-| Official Notification | [Click Here to Access](https://pscuk.net.in/public/advertisements/1788950135_6aa1367703eefPCS%20Advertisement%202026%20real.pdf) |
-| Official Website | [Click Here to Access](https://psc.uk.gov.in/) |
+| Download Notification | [Click Here to Access](https://pscuk.net.in/public/advertisements/1788950135_6aa1367703eefPCS%20Advertisement%202026%20real.pdf) |
+| UKPSC Official Website | [Click Here to Access](https://psc.uk.gov.in/) |
 
