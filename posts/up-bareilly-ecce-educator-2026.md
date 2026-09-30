@@ -1,15 +1,16 @@
 ---
 title: "UP Bareilly ECCE Educator Recruitment 2026"
 category: "job"
-slug: "up-bareilly-ecce-educator-recruitment-2026"
+slug: "up-bareilly-ecce-educator-2026"
 sourceSlug: "up-bareilly-ecce-educator-2026"
-date: "2026-09-25"
-sourceLastMod: "2026-09-25T11:54:54+00:00"
+date: "2026-09-30"
+sourceLastMod: "2026-09-30T05:44:46+00:00"
+updatedAt: "2026-09-30"
 startDate: "23 September 2026"
 lastDate: "01 October 2026"
 department: "UP Rojgar Sangam (Sewayojan) Portal"
 totalPosts: "122"
-directUrl: "https://sewayojan.up.nic.in/"
+directUrl: "https://sarkariresult.com.cm/up-bareilly-ecce-educator-2026/"
 officialWebsite: "https://sewayojan.up.nic.in/"
 feeGeneral: "Exempted"
 feeScSt: "Exempted"
@@ -24,8 +25,8 @@ ageLimit:
   min: "21"
   max: "40"
   asOn: ""
-  relaxation: "Age relaxation will be provided as per the rules of UP Bareilly ECCE Educator Vacancy."
-  rawText: "For Minimum Age: 21 years For Maximum Age: 40 years. Age relaxation will be provided as per the rules."
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "For Minimum Age: 21 years For Maximum Age: 40 years Age relaxation will be provided as per the rules of UP Bareilly ECCE Educator Vacancy."
 vacancies:
   - postName: "ECCE Educator"
     total: "122"
@@ -33,13 +34,13 @@ vacancies:
 importantLinks:
   - label: "Apply Online"
     url: "https://sewayojan.up.nic.in/"
-shortDetail: "122 Posts | Bachelor's Degree / Diploma Required | Age 21-40 | Apply Online"
+shortDetail: "122 Posts | Degree/Diploma Required | Age 21-40 | Apply Online"
 isDirectLink: true
 ---
 
 # UP Bareilly ECCE Educator Recruitment 2026
 
-> **Summary:** 122 Posts | Bachelor's Degree / Diploma Required | Age 21-40 | Apply Online
+> **Summary:** 122 Posts | Degree/Diploma Required | Age 21-40 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -59,7 +60,7 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 21 Years |
 | Maximum Age | 40 Years |
-| Age Relaxation | Age relaxation will be provided as per the rules of UP Bareilly ECCE Educator Vacancy. |
+| Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |

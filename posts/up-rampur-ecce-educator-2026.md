@@ -1,10 +1,10 @@
 ---
 title: "UP Rampur ECCE Educator Recruitment 2026"
 category: "job"
-slug: "up-rampur-ecce-educator-recruitment-2026"
+slug: "up-rampur-ecce-educator-2026"
 sourceSlug: "up-rampur-ecce-educator-2026"
-date: "2026-09-25"
-sourceLastMod: "2026-09-25T11:50:26+00:00"
+date: "2026-09-30"
+sourceLastMod: "2026-09-30T05:44:59+00:00"
 startDate: "22 September 2026"
 lastDate: "08 October 2026"
 department: "UP Rojgar Sangam (Sewayojan) Portal"
@@ -25,18 +25,19 @@ ageLimit:
   max: "40"
   asOn: ""
   relaxation: "Age relaxation will be provided as per the rules of UP Rampur ECCE Educator Vacancy."
-  rawText: "Minimum Age: 21 years, Maximum Age: 40 years. Age relaxation as per rules."
+  rawText: "Minimum Age: 21 years, Maximum Age: 40 years"
 vacancies:
   - postName: "ECCE Educator"
     total: "122"
-    eligibility: "Candidates must have passed a Bachelor’s Degree in Home Science as the main subject with a minimum of 50% marks from a university established by law and recognized by the University Grants Commission (UGC). Candidates belonging to reserved categories will be eligible for a 5% relaxation in minimum qualifying marks as per government rules. OR Candidates must possess a Diploma of at least two years duration in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or an equivalent qualification recognized by the National Council for Teacher Education (NCTE)."
-shortDetail: "122 Posts | Bachelor's Degree / Diploma Required | Age 21-40 | Apply Online"
+    eligibility: "Bachelor’s Degree in Home Science with a minimum of 50% marks OR Diploma of at least two years duration in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or an equivalent qualification recognized by the NCTE."
+importantLinks:
+shortDetail: "122 Posts | Bachelor’s Degree/Diploma Required | Age 21-40 | Apply Online by 08 October 2026"
 isDirectLink: true
 ---
 
 # UP Rampur ECCE Educator Recruitment 2026
 
-> **Summary:** 122 Posts | Bachelor's Degree / Diploma Required | Age 21-40 | Apply Online
+> **Summary:** 122 Posts | Bachelor’s Degree/Diploma Required | Age 21-40 | Apply Online by 08 October 2026
 
 ## 📅 Important Dates
 | Event | Date |
@@ -61,5 +62,9 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| ECCE Educator | 122 | Candidates must have passed a Bachelor’s Degree in Home Science as the main subject with a minimum of 50% marks from a university established by law and recognized by the University Grants Commission (UGC). Candidates belonging to reserved categories will be eligible for a 5% relaxation in minimum qualifying marks as per government rules. OR Candidates must possess a Diploma of at least two years duration in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or an equivalent qualification recognized by the National Council for Teacher Education (NCTE). |
+| ECCE Educator | 122 | Bachelor’s Degree in Home Science with a minimum of 50% marks OR Diploma of at least two years duration in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or an equivalent qualification recognized by the NCTE. |
+
+## 🔗 Official Important Links
+| Important Link | Direct Official Access |
+| :--- | :--- |
 
