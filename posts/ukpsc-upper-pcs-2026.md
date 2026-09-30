@@ -3,14 +3,14 @@ title: "UKPSC Upper PCS Recruitment 2026"
 category: "job"
 slug: "ukpsc-upper-pcs-2026"
 sourceSlug: "ukpsc-upper-pcs-2026"
-date: "2026-09-29"
-sourceLastMod: "2026-09-29T11:54:09+00:00"
-updatedAt: "2026-09-29"
+date: "2026-09-30"
+sourceLastMod: "2026-09-30T04:47:18+00:00"
+updatedAt: "2026-09-30"
 startDate: "09 September 2026"
 lastDate: "29 September 2026"
 feeLastDate: "29 September 2026"
 examDate: "Notified Soon"
-department: "Uttarakhand Public Service Commission (UKPSC)"
+department: "UKPSC"
 totalPosts: "67"
 directUrl: "https://pscuk.net.in/notification?postid=eyJpdiI6ImxxVjU4ZjJzRXZ4Ty84SUoiLCJ2YWx1ZSI6Im5PY0NteTg9IiwibWFjIjoiIiwidGFnIjoicU0yNXhZTkthbzR4TVhmZkI1QmEzQT09In0="
 notificationUrl: "https://pscuk.net.in/public/advertisements/1788950135_6aa1367703eefPCS%20Advertisement%202026%20real.pdf"
@@ -30,11 +30,11 @@ ageLimit:
   max: "42"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age required is 21 Years & Maximum Age Is 42 Years as on 01 July 2026. Age relaxation as per UKPSC regulations."
+  rawText: "Minimum Age: 21 Years, Maximum Age: 42 Years as on 01 July 2026. Age relaxation is provided as per UKPSC regulations."
 vacancies:
   - postName: "UKPSC Upper PCS"
     total: "67"
-    eligibility: "Candidates must have a Bachelor & Master degree in the relevant field. For More Details Check Official Notification."
+    eligibility: "Candidates must have a Bachelor & Master degree in the relevant field."
 importantLinks:
   - label: "Apply Online Link"
     url: "https://pscuk.net.in/notification?postid=eyJpdiI6ImxxVjU4ZjJzRXZ4Ty84SUoiLCJ2YWx1ZSI6Im5PY0NteTg9IiwibWFjIjoiIiwidGFnIjoicU0yNXhZTkthbzR4TVhmZkI1QmEzQT09In0="
@@ -77,7 +77,7 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| UKPSC Upper PCS | 67 | Candidates must have a Bachelor & Master degree in the relevant field. For More Details Check Official Notification. |
+| UKPSC Upper PCS | 67 | Candidates must have a Bachelor & Master degree in the relevant field. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
