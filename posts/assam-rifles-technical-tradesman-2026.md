@@ -4,11 +4,12 @@ category: "job"
 slug: "assam-rifles-technical-tradesman-2026"
 sourceSlug: "assam-rifles-technical-tradesman-2026"
 date: "2026-10-01"
-sourceLastMod: "2026-10-01T06:19:11+00:00"
+sourceLastMod: "2026-10-01T11:11:55+00:00"
 updatedAt: "2026-10-01"
 startDate: "28 September 2026"
 lastDate: "28 October 2026"
 feeLastDate: "28 October 2026"
+examDate: "Notify Later"
 department: "Assam Rifles"
 totalPosts: "354"
 directUrl: "https://www.assamrifles.gov.in/onlineapp/Default.aspx"
@@ -28,11 +29,8 @@ ageLimit:
   max: "30"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years, Maximum Age : 30 Years as on 01 July 2026. Read Post Wise Age Limit & Relaxation On Assam Rifles Technical / Tradesman Official Website."
+  rawText: "Minimum Age : 18 Years & Maximum Age : 30 Years as on 01 July 2026. Age Relaxation Extra as per Rules."
 vacancies:
-  - postName: "Warrant Officer (Cipher)"
-    total: "124"
-    eligibility: "Candidates must have passed Class 12th in Science with Physics, Mathematics, and English, along with a 2-year ITI course (NSQF Level 4 or above) in ICT, IT, Electronics Engineering, Computer Science, Computer Engineering, Electrical Engineering, or Instrumentation Technology."
   - postName: "Rifleman (Lineman Field)"
     total: "21"
     eligibility: "Candidates must have passed Class 10th with 2 years of technical training from ITI. Alternatively, candidates can have a 2 or 3-year Diploma in Electronics Engineering, Electronics Mechanic, Electrical Engineering, Electrician Power Distribution, Electrician, Instrumentation Technology, Instrument Mechanic, Technician Power Electronic System, Technician Electronic System Design & Repair, Fibre to Home Technician, or OFC Technician."
@@ -86,13 +84,13 @@ importantLinks:
     url: "https://www.assamrifles.gov.in/onlineapp/Default.aspx"
   - label: "Assam Rifles Official Website"
     url: "https://www.assamrifles.gov.in/"
-shortDetail: "354 Posts | Class 10th/12th/ITI/Diploma Required | Age 18-30 | Apply Online"
+shortDetail: "354 Posts | Class 10th/12th / ITI / Diploma Required | Age 18-30 | Apply Online"
 isDirectLink: true
 ---
 
 # Assam Rifles Technical / Tradesman Recruitment 2026
 
-> **Summary:** 354 Posts | Class 10th/12th/ITI/Diploma Required | Age 18-30 | Apply Online
+> **Summary:** 354 Posts | Class 10th/12th / ITI / Diploma Required | Age 18-30 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -100,6 +98,8 @@ isDirectLink: true
 | Application Start Date | 28 September 2026 |
 | Registration Last Date | **28 October 2026** |
 | Fee Payment Last Date | 28 October 2026 |
+| Exam Date | Notify Later |
+| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -119,7 +119,6 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Warrant Officer (Cipher) | 124 | Candidates must have passed Class 12th in Science with Physics, Mathematics, and English, along with a 2-year ITI course (NSQF Level 4 or above) in ICT, IT, Electronics Engineering, Computer Science, Computer Engineering, Electrical Engineering, or Instrumentation Technology. |
 | Rifleman (Lineman Field) | 21 | Candidates must have passed Class 10th with 2 years of technical training from ITI. Alternatively, candidates can have a 2 or 3-year Diploma in Electronics Engineering, Electronics Mechanic, Electrical Engineering, Electrician Power Distribution, Electrician, Instrumentation Technology, Instrument Mechanic, Technician Power Electronic System, Technician Electronic System Design & Repair, Fibre to Home Technician, or OFC Technician. |
 | Rifleman (Engineer Equipment Mechanic) | 10 | Candidates msut have passed Class 10th with 2 years of technical training from ITI in Power Electric Systems Mechanic or Mechanic Diesel. Alternatively, candidates can have a 2 or 3-year Diploma in Engineering Equipment Mechanic from a recognized institution. |
 | Rifleman (Electrician Motor Vehicle) | 22 | Candidates msut have passed Class 10th with 2 years of technical training from ITI. Alternatively, candidates can have a 2 or 3-year Diploma in Electrician, Electrical Engineering, Technical, Power Electronics, or Communication System from a recognized institution. |
