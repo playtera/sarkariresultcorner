@@ -3,9 +3,9 @@ title: "IIT BHU Non Teaching Recruitment 2026"
 category: "job"
 slug: "iit-bhu-non-teaching-2026"
 sourceSlug: "iit-bhu-non-teaching-2026"
-date: "2026-09-25"
-sourceLastMod: "2026-09-25T06:17:32+00:00"
-updatedAt: "2026-09-25"
+date: "2026-10-01"
+sourceLastMod: "2026-10-01T04:40:43+00:00"
+updatedAt: "2026-10-01"
 startDate: "25 August 2026"
 lastDate: "01 October 2026"
 feeLastDate: "01 October 2026"
@@ -15,21 +15,21 @@ totalPosts: "55"
 directUrl: "https://iitbhunt.samarth.edu.in/index.php/site/login"
 notificationUrl: "https://www.iitbhu.ac.in/contents/institute/2026/alerts/alerts_adv_032026-27.pdf"
 officialWebsite: "https://www.iitbhu.ac.in/recruitment_nf"
-feeGeneral: "₹ 500/- (Group B), ₹ 250/- (Group C)"
-feeScSt: "Exempted"
-maxAge: "40"
+feeGeneral: "₹ 500/- (Group B) / ₹ 250/- (Group C)"
+feeScSt: "₹ 00/-"
+maxAge: "27-40 Years"
 ageAsOn: "24 September 2026"
 fees:
-  general: "₹ 500/- (Group B), ₹ 250/- (Group C)"
-  sc_st: "Exempted"
-  paymentMode: "Online mode"
-  rawText: "Application Fee For Group B Posts For General/ OBC/ EWS : ₹ 500/-. For SC/ ST/ PH / All Female : ₹ 00/-. For Group C Posts For General/ OBC/ EWS : ₹ 250/-. For SC/ ST/ PH / All Female : ₹ 00/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  general: "₹ 500/- (Group B) / ₹ 250/- (Group C)"
+  sc_st: "₹ 00/-"
+  paymentMode: "Online"
+  rawText: "Application Fee For Group B Posts For General/ OBC/ EWS : ₹ 500/- For SC/ ST/ PH / All Female : ₹ 00/- For Group C Posts For General/ OBC/ EWS : ₹ 250/- For SC/ ST/ PH / All Female : ₹ 00/-"
 ageLimit:
   min: ""
-  max: "40"
+  max: "27-40 Years"
   asOn: "24 September 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : N/A. Maximum Age : 27 – 40 Years (Post Wise) as on 24 September 2026. IIT BHU provides age relaxation for the Non-Teaching Various position as per their regulations."
+  relaxation: "As per regulations"
+  rawText: "Minimum Age : N/A Maximum Age : 27 – 40 Years (Post Wise) as on 24 September 2026. IIT BHU provides age relaxation for the Non-Teaching Various position as per their regulations."
 vacancies:
   - postName: "Junior Superintendent Group-B"
     total: "21"
@@ -70,13 +70,13 @@ importantLinks:
     url: "https://www.iitbhu.ac.in/contents/institute/2026/alerts/alerts_adv_032026-27.pdf"
   - label: "IIT BHU Official Website"
     url: "https://www.iitbhu.ac.in/recruitment_nf"
-shortDetail: "55 Posts | Bachelor's Degree / Diploma Required | Age 27-40 (Post Wise) | Apply Online"
+shortDetail: "55 Posts | Graduate Passed in Any Stream | Age 27-40 Years | Apply Online"
 isDirectLink: true
 ---
 
 # IIT BHU Non Teaching Recruitment 2026
 
-> **Summary:** 55 Posts | Bachelor's Degree / Diploma Required | Age 27-40 (Post Wise) | Apply Online
+> **Summary:** 55 Posts | Graduate Passed in Any Stream | Age 27-40 Years | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -85,21 +85,20 @@ isDirectLink: true
 | Registration Last Date | **01 October 2026** |
 | Fee Payment Last Date | 01 October 2026 |
 | Exam Date | Notify Later |
-| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
-| General / OBC / EWS | ₹ 500/- (Group B), ₹ 250/- (Group C) |
-| SC / ST / PH | Exempted |
-| Payment Mode | Online mode |
+| General / OBC / EWS | ₹ 500/- (Group B) / ₹ 250/- (Group C) |
+| SC / ST / PH | ₹ 00/- |
+| Payment Mode | Online |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
 | :--- | :--- |
-| Maximum Age | 40 Years |
+| Maximum Age | 27-40 Years Years |
 | Calculate Age As On | 24 September 2026 |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Age Relaxation | As per regulations |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |

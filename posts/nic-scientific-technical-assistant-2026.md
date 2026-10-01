@@ -3,9 +3,9 @@ title: "NIC Scientific / Technical Assistant Recruitment 2026"
 category: "job"
 slug: "nic-scientific-technical-assistant-2026"
 sourceSlug: "nic-scientific-technical-assistant-2026"
-date: "2026-09-30"
-sourceLastMod: "2026-09-30T04:49:32+00:00"
-updatedAt: "2026-09-30"
+date: "2026-10-01"
+sourceLastMod: "2026-10-01T04:37:37+00:00"
+updatedAt: "2026-10-01"
 startDate: "01 September 2026"
 lastDate: "30 September 2026"
 feeLastDate: "30 September 2026"
@@ -16,20 +16,21 @@ directUrl: "https://examinationservices.nic.in/RecSys2026/root/Home.aspx?enc=Ei4
 notificationUrl: "https://recruitment.nic.in/DetailedSTA.pdf"
 officialWebsite: "https://www.nic.gov.in/"
 feeGeneral: "₹ 800/-"
-feeScSt: "₹ 00/-"
-maxAge: "35"
+feeScSt: "₹ 0/-"
+minAge: "18"
+maxAge: "30"
 ageAsOn: "30 September 2026"
 fees:
   general: "₹ 800/-"
-  sc_st: "₹ 00/-"
-  paymentMode: "Online"
-  rawText: "For General, OBC, EWS : Rs. 800/- For SC / ST/ PH: Rs. 00/- Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet"
+  sc_st: "₹ 0/-"
+  paymentMode: "Online mode"
+  rawText: "For General, OBC, EWS : Rs. 800/-. For SC / ST/ PH: Rs. 00/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS Cash Card / Mobile Wallet."
 ageLimit:
-  min: ""
-  max: "35"
+  min: "18"
+  max: "30"
   asOn: "30 September 2026"
-  relaxation: "As per their regulations"
-  rawText: "Minimum Age : N/A Maximum Age : 30 Years (General, EWS) Maximum Age : 33 Years (OBC / Non Creamy Layer) Maximum Age : 35 Years (SC / ST) as on 30 September 2026. NIC provides age relaxation for the Scientific / Technical Assistant as per their regulations."
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "Minimum Age : 18 Years. Maximum Age : 30 Years (General, EWS), 33 Years (OBC / Non Creamy Layer), 35 Years (SC / ST) as on 30 September 2026. Age relaxation as per rules."
 vacancies:
   - postName: "Computer Sciences & Information Technology"
     total: "300"
@@ -47,13 +48,13 @@ importantLinks:
     url: "https://recruitment.nic.in/DetailedSTA.pdf"
   - label: "NIC Official Website"
     url: "https://www.nic.gov.in/"
-shortDetail: "376 Posts | M.Sc./MS/MCA/B.E./B.Tech. with GATE | Age 30-35 Years | Apply Online by 30 Sep 2026"
+shortDetail: "376 Posts | M.Sc./MS/MCA/B.E./B.Tech. with GATE qualified | Age 18-30 | Apply Online"
 isDirectLink: true
 ---
 
 # NIC Scientific / Technical Assistant Recruitment 2026
 
-> **Summary:** 376 Posts | M.Sc./MS/MCA/B.E./B.Tech. with GATE | Age 30-35 Years | Apply Online by 30 Sep 2026
+> **Summary:** 376 Posts | M.Sc./MS/MCA/B.E./B.Tech. with GATE qualified | Age 18-30 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -62,20 +63,22 @@ isDirectLink: true
 | Registration Last Date | **30 September 2026** |
 | Fee Payment Last Date | 30 September 2026 |
 | Exam Date | Notify Later |
+| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 800/- |
-| SC / ST / PH | ₹ 00/- |
-| Payment Mode | Online |
+| SC / ST / PH | ₹ 0/- |
+| Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
 | :--- | :--- |
-| Maximum Age | 35 Years |
+| Minimum Age | 18 Years |
+| Maximum Age | 30 Years |
 | Calculate Age As On | 30 September 2026 |
-| Age Relaxation | As per their regulations |
+| Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
