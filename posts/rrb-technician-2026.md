@@ -1,18 +1,18 @@
 ---
-title: "Railway RRB Technician Exam City Details 2026"
+title: "Railway RRB Technician Grade-I Exam City Details 2026"
 category: "admit-card"
 slug: "rrb-technician-2026"
 sourceSlug: "rrb-technician-2026"
-date: "2026-09-29"
-sourceLastMod: "2026-09-29T12:10:59+00:00"
-updatedAt: "2026-09-29"
+date: "2026-10-02"
+sourceLastMod: "2026-10-02T06:37:53+00:00"
+updatedAt: "2026-10-02"
 startDate: "30 June 2026"
 lastDate: "29 July 2026"
 feeLastDate: "29 July 2026"
 examDate: "06 – 09 October 2026"
-department: "Railway Recruitment Board (RRB)"
+department: "Railway Recruitment Board RRB"
 totalPosts: "6557"
-directUrl: "https://rrb.digialm.com//EForms/configuredHtml/33128/102594/meI2OsGJezsPvhZrvT/login.html"
+directUrl: "https://rrb.digialm.com//EForms/loginAction.do?subAction=ViewLoginPage&formId=102593&ERRORCODE=ecUWwoXOjuEPOpWN0xg5jgcUrU%2BFKxjp7KODJfEaeTRrkJtOLDX0f98mfGz1Q6n%2FGI9aihjkos4H%0Ak3c%2BOpEjeO5m%2F8b7luKnGN4xfJO%2Fpig%3D&orgId=33128"
 notificationUrl: "https://www.rrbthiruvananthapuram.gov.in/assets/pdf/Detailed_CEN_02_20262.pdf"
 officialWebsite: "https://indianrailways.gov.in/"
 feeGeneral: "₹ 500/-"
@@ -24,19 +24,19 @@ fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online mode"
-  rawText: "₹ 500/- for General, EWS, OBC. ₹ 250/- for SC, ST, PH, and All Category Female. Correction charge ₹ 250/-. Payment via Online mode (Debit Card, Credit Card, Internet Banking, etc.)."
+  rawText: "For General, EWS, OBC: ₹ 500/-; For SC, ST, PH, and All Category Female: ₹ 250/-. Correction Charge: ₹ 250/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "33"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum 18 years. Maximum 30 years for Technician Gr-III and 33 years for Technician Gr-I Signal as on 01 July 2026. Age relaxation as per rules."
+  rawText: "Minimum Age: 18 Years. Maximum Age: 30 Years (Technician Gr-III) and 33 Years (Technician Gr-I Signal) as on 01 July 2026. Age relaxation applicable as per Railway rules."
 vacancies:
   - postName: "Railway RRB Technician"
     total: "6557"
     eligibility: "Candidates must have a BE/B.Tech, Engineering Diploma, or B.Sc. in Engineering. For Technician Gr-III (Open Line, Workshop & PUs), candidates must have passed Class 10th with an ITI certificate in the relevant trade or Class 12th with PCM subjects."
 importantLinks:
-  - label: "Download Exam City Details"
+  - label: "Download Grade-III Exam City Details"
     url: "https://rrb.digialm.com//EForms/configuredHtml/33128/102594/meI2OsGJezsPvhZrvT/login.html"
   - label: "Check Exam City Notice"
     url: "https://rrb.indianrailways.gov.in/-/image/1790508076412Notice_regarding_city_intimation_and_help_desk_link_dated_27_09.pdf/examsDocuments"
@@ -50,13 +50,13 @@ importantLinks:
     url: "https://www.rrbthiruvananthapuram.gov.in/assets/pdf/Detailed_CEN_02_20262.pdf"
   - label: "Railway RRB Official Website"
     url: "https://indianrailways.gov.in/"
-shortDetail: "6557 Posts | Eligibility includes BE/B.Tech/Diploma/B.Sc. Engg. or Class 10th with ITI / Class 12th with PCM | Age 18-33 as on 01 July 2026 | Exam City Details available"
+shortDetail: "6557 Posts | BE/B.Tech/Diploma/B.Sc/10th+ITI/12th+PCM Required | Age 18-33 | Check Exam City Details"
 isDirectLink: true
 ---
 
-# Railway RRB Technician Exam City Details 2026
+# Railway RRB Technician Grade-I Exam City Details 2026
 
-> **Summary:** 6557 Posts | Eligibility includes BE/B.Tech/Diploma/B.Sc. Engg. or Class 10th with ITI / Class 12th with PCM | Age 18-33 as on 01 July 2026 | Exam City Details available
+> **Summary:** 6557 Posts | BE/B.Tech/Diploma/B.Sc/10th+ITI/12th+PCM Required | Age 18-33 | Check Exam City Details
 
 ## 📅 Important Dates
 | Event | Date |
@@ -90,7 +90,7 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Download Exam City Details | [Click Here to Access](https://rrb.digialm.com//EForms/configuredHtml/33128/102594/meI2OsGJezsPvhZrvT/login.html) |
+| Download Grade-III Exam City Details | [Click Here to Access](https://rrb.digialm.com//EForms/configuredHtml/33128/102594/meI2OsGJezsPvhZrvT/login.html) |
 | Check Exam City Notice | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1790508076412Notice_regarding_city_intimation_and_help_desk_link_dated_27_09.pdf/examsDocuments) |
 | Download Application Status | [Click Here to Access](https://www.rrbapply.gov.in/#/auth/home) |
 | Check Exam Date Notice | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1789044386892Tentative_schedule_tec_02_2026_ENGLISH.pdf/examsDocuments) |

@@ -1,18 +1,17 @@
 ---
-title: "IBPS Clerk (CSA) 16th PET Admit Card 2026"
+title: "IBPS Clerk (CSA) 16th Pre Admit Card 2026"
 category: "admit-card"
 slug: "ibps-clerk-16th-2026"
 sourceSlug: "ibps-clerk-16th-2026"
-date: "2026-09-29"
-sourceLastMod: "2026-09-29T07:10:33+00:00"
-updatedAt: "2026-09-29"
+date: "2026-10-02"
+sourceLastMod: "2026-10-02T06:35:16+00:00"
+updatedAt: "2026-10-02"
 startDate: "01 August 2026"
 lastDate: "28 August 2026"
 feeLastDate: "28 August 2026"
-examDate: "03 October 2026"
-department: "Institute of Banking Personnel Selection (IBPS)"
-totalPosts: "11403"
-directUrl: "https://ibpsonline.ibps.in/csaxvipet/login.php?appid=d81384ba4299f8955ab6cf03b3cc92a6"
+examDate: "11 October 2026"
+department: "IBPS"
+directUrl: "https://ibpsreg.ibps.in/csaxvijul26/oecla_sep26/login.php?appid=948c445571d2f4e9f8749da0111eee4b"
 notificationUrl: "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf"
 officialWebsite: "https://www.ibps.in/"
 feeGeneral: "₹ 850/-"
@@ -24,18 +23,20 @@ fees:
   general: "₹ 850/-"
   sc_st: "₹ 175/-"
   paymentMode: "Online mode"
-  rawText: "For General, OBC, EWS : ₹ 850/-, For SC, ST, ESM, DESM & PH Candidates : ₹ 175/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General, OBC, EWS : ₹ 850/-; For SC, ST, ESM & DESM, PH Candidates : ₹ 175/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "20"
   max: "28"
   asOn: "01 August 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 20 Years, Maximum Age : 28 Years. Age calculated as on 01 August 2026. Age relaxation as per IBPS regulations."
+  rawText: "Minimum Age : 20 Years, Maximum Age : 28 Years as on 01 August 2026. Age relaxation as per IBPS rules."
 vacancies:
-  - postName: "Clerk CSA XV"
+  - postName: "Clerk CSA"
     total: "11403"
-    eligibility: "Bachelor Degree in Any Stream from any recognized University in India. Computer Literacy: Operating and Working Knowledge in Computer Systems is Mandatory (Certificate/ Diploma/ Degree in Computer Operations/ Language/ Studied Computer / Information Technology as one of the subjects in High School/ College/ Institute)."
+    eligibility: "Bachelor Degree in Any Stream from any recognized University in India. Computer Literacy: Operating And Working Knowledge In Computer Systems is Mandatory i.e. Candidates Should Have Certificate/ Diploma/ Degree in Computer Operations/ Language/ Should Have Studied Computer / Information Technology As One of the Subjects In The High School/ College/ Institute."
 importantLinks:
+  - label: "Download Pre Admit Card"
+    url: "https://ibpsreg.ibps.in/csaxvijul26/oecla_sep26/login.php?appid=948c445571d2f4e9f8749da0111eee4b"
   - label: "Download PET Admit Card"
     url: "https://ibpsonline.ibps.in/csaxvipet/login.php?appid=d81384ba4299f8955ab6cf03b3cc92a6"
   - label: "Online Correction Link"
@@ -48,13 +49,13 @@ importantLinks:
     url: "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf"
   - label: "IBPS Official Website"
     url: "https://www.ibps.in/"
-shortDetail: "11403 Posts | Bachelor Degree Required | Age 20-28 | PET Admit Card Released"
+shortDetail: "Bachelor Degree Required | Age 20-28 | Admit Card Available"
 isDirectLink: true
 ---
 
-# IBPS Clerk (CSA) 16th PET Admit Card 2026
+# IBPS Clerk (CSA) 16th Pre Admit Card 2026
 
-> **Summary:** 11403 Posts | Bachelor Degree Required | Age 20-28 | PET Admit Card Released
+> **Summary:** Bachelor Degree Required | Age 20-28 | Admit Card Available
 
 ## 📅 Important Dates
 | Event | Date |
@@ -62,8 +63,8 @@ isDirectLink: true
 | Application Start Date | 01 August 2026 |
 | Registration Last Date | **28 August 2026** |
 | Fee Payment Last Date | 28 August 2026 |
-| Exam Date | 03 October 2026 |
-| Admit Card Available | 28 September 2026 |
+| Exam Date | 11 October 2026 |
+| Admit Card Available | 01 October 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -83,11 +84,12 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Clerk CSA XV | 11403 | Bachelor Degree in Any Stream from any recognized University in India. Computer Literacy: Operating and Working Knowledge in Computer Systems is Mandatory (Certificate/ Diploma/ Degree in Computer Operations/ Language/ Studied Computer / Information Technology as one of the subjects in High School/ College/ Institute). |
+| Clerk CSA | 11403 | Bachelor Degree in Any Stream from any recognized University in India. Computer Literacy: Operating And Working Knowledge In Computer Systems is Mandatory i.e. Candidates Should Have Certificate/ Diploma/ Degree in Computer Operations/ Language/ Should Have Studied Computer / Information Technology As One of the Subjects In The High School/ College/ Institute. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Download Pre Admit Card | [Click Here to Access](https://ibpsreg.ibps.in/csaxvijul26/oecla_sep26/login.php?appid=948c445571d2f4e9f8749da0111eee4b) |
 | Download PET Admit Card | [Click Here to Access](https://ibpsonline.ibps.in/csaxvipet/login.php?appid=d81384ba4299f8955ab6cf03b3cc92a6) |
 | Online Correction Link | [Click Here to Access](https://ibpsreg.ibps.in/csaxvijul26/) |
 | Check Date Extend Notice | [Click Here to Access](https://www.ibps.in/wp-content/uploads/Corrigendum-for-extension_CRP_CSA_XVI.pdf) |
