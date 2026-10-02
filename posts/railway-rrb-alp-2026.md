@@ -4,7 +4,7 @@ category: "result"
 slug: "railway-rrb-alp-2026"
 sourceSlug: "railway-rrb-alp-2026"
 date: "2026-10-02"
-sourceLastMod: "2026-10-02T06:32:46+00:00"
+sourceLastMod: "2026-10-02T12:03:17+00:00"
 updatedAt: "2026-10-02"
 startDate: "12 April 2025"
 lastDate: "19 May 2025"
@@ -24,20 +24,20 @@ fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online"
-  rawText: "For General/ OBC Candidates : ₹ 500/-, For SC/ ST/ PwBD Ex-Serviceman Candidates : ₹ 250/-"
+  rawText: "Application Fee For General/ OBC Candidates : ₹ 500/- For SC/ ST/ PwBD Ex-Serviceman Candidates : ₹ 250/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
 ageLimit:
   min: "18"
   max: "30"
   asOn: "01 July 2025"
-  relaxation: "As per rules"
+  relaxation: "As per Rules"
   rawText: "As On 01 July 2025 Minimum Age : 18 Years Maximum Age : 30 Years Railway provides age relaxation for the Railway RRB ALP position as per their regulations."
 vacancies:
   - postName: "Assistant Loco Pilot (ALP)"
-    total: "10970"
+    total: "10,970"
     eligibility: "Candidates must have passed 10th grade along with an ITI certificate in the relevant trade or hold a Diploma/Degree in Engineering in the respective field. For Zone-wise eligibility, check the official notification."
 importantLinks:
   - label: "RRB ALP CBT-II Result 2026"
-    url: "https://rrb.indianrailways.gov.in/-/image/1790856810199Publishing_report_CBT-II_01_2025_ALP_01.10.2026_Call_for_CBAT.pdf/examsDocuments"
+    url: "https://rrb.indianrailways.gov.in/-/image/1790863326151cbt2result_01_2025.pdf/examsDocuments"
   - label: "Download CBT-II Score Card"
     url: "https://rrb.digialm.com/EForms/loginAction.do?subAction=ViewLoginPage&formId=97789&orgId=33128"
   - label: "Check CBAT Exam Date Notice"
@@ -62,14 +62,16 @@ importantLinks:
     url: "https://cdn4.digialm.com/OnlineAssessment/index.html?33128@@M211"
   - label: "Check Application Status"
     url: "https://www.rrbapply.gov.in/#/auth/home"
-  - label: "Check Application Status Notice (English)"
-    url: "https://rrbsecunderabad.gov.in/wp-content/uploads/2025/12/CEN-01-2025ALP__Application_StatuS__English-Notice.pdf"
   - label: "Apply Online"
     url: "https://www.rrbapply.gov.in/#/auth/landing"
   - label: "Check Official Notification (English)"
     url: "https://www.rrbkolkata.gov.in/file/Revised_CEN_01-2025_ALP.pdf"
   - label: "Railway RRB ALP Official Website"
     url: "https://www.rrbapply.gov.in"
+  - label: "RRB ALP CBT-II Result 2026"
+    url: "https://rrb.indianrailways.gov.in/-/image/1790856810199Publishing_report_CBT-II_01_2025_ALP_01.10.2026_Call_for_CBAT.pdf/examsDocuments"
+  - label: "Check Application Status Notice (English)"
+    url: "https://rrbsecunderabad.gov.in/wp-content/uploads/2025/12/CEN-01-2025ALP__Application_StatuS__English-Notice.pdf"
   - label: "RRB Muzaffarpur (Result)"
     url: "https://rrb.indianrailways.gov.in/-/image/1790856513411ALP_CBT_2_result.pdf/examsDocuments"
   - label: "RRB Muzaffarpur (Cutoff)"
@@ -96,13 +98,13 @@ importantLinks:
     url: "https://rrbsecunderabad.gov.in/wp-content/uploads/2025/12/CEN-01-2025ALP_Application_Status_Hindi-Notice.pdf"
   - label: "Check Official Notification (Hindi)"
     url: "https://rrbbhopal.gov.in/Final_CEN_01_2025_ALP%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80.pdf"
-shortDetail: "10970 Posts | 10th+ITI/Diploma/Degree | Age 18-30 | Apply Online"
+shortDetail: "10970 Posts | 10th+ITI/Diploma/Degree | Age 18-30 | Apply Online / CBT-II Result Out"
 isDirectLink: true
 ---
 
 # RRB ALP CBT-II Result 2026
 
-> **Summary:** 10970 Posts | 10th+ITI/Diploma/Degree | Age 18-30 | Apply Online
+> **Summary:** 10970 Posts | 10th+ITI/Diploma/Degree | Age 18-30 | Apply Online / CBT-II Result Out
 
 ## 📅 Important Dates
 | Event | Date |
@@ -126,17 +128,17 @@ isDirectLink: true
 | Minimum Age | 18 Years |
 | Maximum Age | 30 Years |
 | Calculate Age As On | 01 July 2025 |
-| Age Relaxation | As per rules |
+| Age Relaxation | As per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Assistant Loco Pilot (ALP) | 10970 | Candidates must have passed 10th grade along with an ITI certificate in the relevant trade or hold a Diploma/Degree in Engineering in the respective field. For Zone-wise eligibility, check the official notification. |
+| Assistant Loco Pilot (ALP) | 10,970 | Candidates must have passed 10th grade along with an ITI certificate in the relevant trade or hold a Diploma/Degree in Engineering in the respective field. For Zone-wise eligibility, check the official notification. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| RRB ALP CBT-II Result 2026 | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1790856810199Publishing_report_CBT-II_01_2025_ALP_01.10.2026_Call_for_CBAT.pdf/examsDocuments) |
+| RRB ALP CBT-II Result 2026 | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1790863326151cbt2result_01_2025.pdf/examsDocuments) |
 | Download CBT-II Score Card | [Click Here to Access](https://rrb.digialm.com/EForms/loginAction.do?subAction=ViewLoginPage&formId=97789&orgId=33128) |
 | Check CBAT Exam Date Notice | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1790854888697Tentative_dates_CEN__01-2025(ALP)_CBAT-English.pdf/examsDocuments) |
 | Download CBT-II Answer Key | [Click Here to Access](https://rrb.digialm.com//EForms/configuredHtml/33128/97789/login.html) |
@@ -149,10 +151,11 @@ isDirectLink: true
 | Check Exam Date Notice (English) | [Click Here to Access](https://rrbsecunderabad.gov.in/wp-content/uploads/2026/01/Tentative-dates_CEN-01-2025ALP.pdf) |
 | Online Mock Test Link | [Click Here to Access](https://cdn4.digialm.com/OnlineAssessment/index.html?33128@@M211) |
 | Check Application Status | [Click Here to Access](https://www.rrbapply.gov.in/#/auth/home) |
-| Check Application Status Notice (English) | [Click Here to Access](https://rrbsecunderabad.gov.in/wp-content/uploads/2025/12/CEN-01-2025ALP__Application_StatuS__English-Notice.pdf) |
 | Apply Online | [Click Here to Access](https://www.rrbapply.gov.in/#/auth/landing) |
 | Check Official Notification (English) | [Click Here to Access](https://www.rrbkolkata.gov.in/file/Revised_CEN_01-2025_ALP.pdf) |
 | Railway RRB ALP Official Website | [Click Here to Access](https://www.rrbapply.gov.in) |
+| RRB ALP CBT-II Result 2026 | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1790856810199Publishing_report_CBT-II_01_2025_ALP_01.10.2026_Call_for_CBAT.pdf/examsDocuments) |
+| Check Application Status Notice (English) | [Click Here to Access](https://rrbsecunderabad.gov.in/wp-content/uploads/2025/12/CEN-01-2025ALP__Application_StatuS__English-Notice.pdf) |
 | RRB Muzaffarpur (Result) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1790856513411ALP_CBT_2_result.pdf/examsDocuments) |
 | RRB Muzaffarpur (Cutoff) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1790856591596ALP_CBT2_cut_off.pdf/examsDocuments) |
 | RRB Bilaspur (Result) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/179085631960830-BILASPUR-RRB_ALP_CBT2_Publishing_report-v1.0_(1).pdf/examsDocuments) |

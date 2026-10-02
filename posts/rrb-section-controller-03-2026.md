@@ -1,11 +1,11 @@
 ---
-title: "RRB Section Controller Application Status 2026"
-category: "job"
+title: "RRB Section Controller Exam City Details 2026"
+category: "admit-card"
 slug: "rrb-section-controller-03-2026"
 sourceSlug: "rrb-section-controller-03-2026"
-date: "2026-09-22"
-sourceLastMod: "2026-09-22T11:22:32+00:00"
-updatedAt: "2026-09-22"
+date: "2026-10-02"
+sourceLastMod: "2026-10-02T10:17:02+00:00"
+updatedAt: "2026-10-02"
 startDate: "15 July 2026"
 lastDate: "14 August 2026"
 feeLastDate: "16 August 2026"
@@ -22,28 +22,40 @@ ageAsOn: "01 July 2026"
 fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
-  paymentMode: "Online mode"
-  rawText: "For General / OBC / EWS : ₹ 500/-, For SC / ST / EBC / All Category female : ₹ 250/-. After Appearing in CBT-I Exam, fee refund for UR / OBC / EWS is Rs. 400/- and for SC / ST / PH & Female is Rs. 250/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  paymentMode: "Online"
+  rawText: "For General / OBC / EWS : ₹ 500/-. For SC / ST / EBC : ₹ 250/-. For All Category female : ₹ 250/-. After Appearing in CBT-I Exam UR / OBC / EWS Fee Refund : Rs. 400/- SC / ST / PH & Female Refund : Rs. 250/-."
 ageLimit:
   min: "20"
   max: "33"
   asOn: "01 July 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 20 Years, Maximum Age : 33 Years as on 01 July 2026. Age relaxation is provided as per RRB regulations."
+  relaxation: "As per rules"
+  rawText: "Minimum Age : 20 Years, Maximum Age : 33 Years As On 01 July 2026"
 vacancies:
   - postName: "Section Controller"
-    total: "119"
+    total: "50"
+    eligibility: "Candidates must be a Graduate in any discipline from a recognized university."
+  - postName: "Section Controller"
+    total: "09"
+    eligibility: "Candidates must be a Graduate in any discipline from a recognized university."
+  - postName: "Section Controller"
+    total: "29"
+    eligibility: "Candidates must be a Graduate in any discipline from a recognized university."
+  - postName: "Section Controller"
+    total: "19"
+    eligibility: "Candidates must be a Graduate in any discipline from a recognized university."
+  - postName: "Section Controller"
+    total: "12"
     eligibility: "Candidates must be a Graduate in any discipline from a recognized university."
 importantLinks:
   - label: "Official Website"
     url: "https://indianrailways.gov.in/"
-shortDetail: "119 Posts | Graduate Required | Age 20-33 | Exam Date 12-13 October 2026"
+shortDetail: "119 Posts | Graduate Required | Age 20-33 | Apply Online 15 July to 14 August 2026"
 isDirectLink: true
 ---
 
-# RRB Section Controller Application Status 2026
+# RRB Section Controller Exam City Details 2026
 
-> **Summary:** 119 Posts | Graduate Required | Age 20-33 | Exam Date 12-13 October 2026
+> **Summary:** 119 Posts | Graduate Required | Age 20-33 | Apply Online 15 July to 14 August 2026
 
 ## 📅 Important Dates
 | Event | Date |
@@ -52,14 +64,13 @@ isDirectLink: true
 | Registration Last Date | **14 August 2026** |
 | Fee Payment Last Date | 16 August 2026 |
 | Exam Date | 12 – 13 October 2026 |
-| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 500/- |
 | SC / ST / PH | ₹ 250/- |
-| Payment Mode | Online mode |
+| Payment Mode | Online |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
@@ -67,12 +78,16 @@ isDirectLink: true
 | Minimum Age | 20 Years |
 | Maximum Age | 33 Years |
 | Calculate Age As On | 01 July 2026 |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Age Relaxation | As per rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Section Controller | 119 | Candidates must be a Graduate in any discipline from a recognized university. |
+| Section Controller | 50 | Candidates must be a Graduate in any discipline from a recognized university. |
+| Section Controller | 09 | Candidates must be a Graduate in any discipline from a recognized university. |
+| Section Controller | 29 | Candidates must be a Graduate in any discipline from a recognized university. |
+| Section Controller | 19 | Candidates must be a Graduate in any discipline from a recognized university. |
+| Section Controller | 12 | Candidates must be a Graduate in any discipline from a recognized university. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |

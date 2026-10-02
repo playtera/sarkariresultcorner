@@ -3,9 +3,9 @@ title: "CONCOR MT, Assistant Officer Recruitment 2026"
 category: "job"
 slug: "concor-mt-assistant-officer-2026"
 sourceSlug: "concor-mt-assistant-officer-2026"
-date: "2026-09-30"
-sourceLastMod: "2026-09-30T04:49:50+00:00"
-updatedAt: "2026-09-30"
+date: "2026-10-02"
+sourceLastMod: "2026-10-01T04:37:17+00:00"
+updatedAt: "2026-10-02"
 startDate: "31 August 2026"
 lastDate: "30 September 2026"
 feeLastDate: "30 September 2026"
@@ -15,21 +15,21 @@ totalPosts: "77"
 directUrl: "https://rrb.digialm.com/EForms/configuredHtml/1181/101565/Index.html"
 notificationUrl: "https://cms.concorindia.co.in:8000/uploads/cms/pdf/Asf6Xc3Mnw5BWdp_FinalAdvertisement-18thAug2026(Published).pdf"
 officialWebsite: "https://www.concorindia.co.in/recruitment-notice?lang=hi"
-feeGeneral: "₹ 750/- (for MT), ₹ 500/- (for AO)"
-feeScSt: "₹ 0/-"
+feeGeneral: "₹ 750/- (MT) / ₹ 500/- (AO)"
+feeScSt: "Exempted"
 minAge: "18"
 maxAge: "32"
 ageAsOn: "31 August 2026"
 fees:
-  general: "₹ 750/- (for MT), ₹ 500/- (for AO)"
-  sc_st: "₹ 0/-"
+  general: "₹ 750/- (MT) / ₹ 500/- (AO)"
+  sc_st: "Exempted"
   paymentMode: "Online mode"
   rawText: "Application Fee For General, OBC, EWS : Rs. 750/- (For MT) For General, OBC, EWS : Rs. 500/- (For AO) For SC / ST/ PH: Rs. 00/- Plus GST Extra."
 ageLimit:
   min: "18"
   max: "32"
   asOn: "31 August 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
+  relaxation: "As per their regulations"
   rawText: "Minimum age required is 18 Years & The Maximum Age Is 28 – 32 Years Post Wise as on 31 August 2026."
 vacancies:
   - postName: "Management Trainee (Commercial & Operations)"
@@ -37,7 +37,7 @@ vacancies:
     eligibility: "Candidates must have a Graduate with (55% Marks) and 02 Years MBA or Equivalent PG Degree or Diploma with specialization in Marketing/ International Business/ Operations/ Logistics/ Supply Chain Management with (60% Marks)."
   - postName: "Management Trainee (Accounts)/Compliance"
     total: "09"
-    eligibility: "Candidates must have a Graduate with (55% Marks) and qualified Chartered Accountant OR qualified Company Secretary."
+    eligibility: "Candidates must have a Graduate with (55% Marks) and qualified Chartered Accountant. / Candidates must have a Graduate with (55% Marks) and qualified Company Secretary."
   - postName: "Management Trainee (Technical)"
     total: "04"
     eligibility: "Candidates must have a Bachelor’s Degree in Engineering in Mechanical / Electrical/ Electronics with (60% Marks)."
@@ -72,13 +72,13 @@ importantLinks:
     url: "https://cms.concorindia.co.in:8000/uploads/cms/pdf/Asf6Xc3Mnw5BWdp_FinalAdvertisement-18thAug2026(Published).pdf"
   - label: "CONCOR Official Website"
     url: "https://www.concorindia.co.in/recruitment-notice?lang=hi"
-shortDetail: "77 Posts | Graduate/MBA/Engg Degree/Diploma Required | Age 18-32 | Apply Online"
+shortDetail: "77 Posts | Bachelor's Degree Required | Age 18-32 | Apply Online"
 isDirectLink: true
 ---
 
 # CONCOR MT, Assistant Officer Recruitment 2026
 
-> **Summary:** 77 Posts | Graduate/MBA/Engg Degree/Diploma Required | Age 18-32 | Apply Online
+> **Summary:** 77 Posts | Bachelor's Degree Required | Age 18-32 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -87,13 +87,12 @@ isDirectLink: true
 | Registration Last Date | **30 September 2026** |
 | Fee Payment Last Date | 30 September 2026 |
 | Exam Date | Notify Later |
-| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
-| General / OBC / EWS | ₹ 750/- (for MT), ₹ 500/- (for AO) |
-| SC / ST / PH | ₹ 0/- |
+| General / OBC / EWS | ₹ 750/- (MT) / ₹ 500/- (AO) |
+| SC / ST / PH | Exempted |
 | Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
@@ -102,13 +101,13 @@ isDirectLink: true
 | Minimum Age | 18 Years |
 | Maximum Age | 32 Years |
 | Calculate Age As On | 31 August 2026 |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Age Relaxation | As per their regulations |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
 | Management Trainee (Commercial & Operations) | 25 | Candidates must have a Graduate with (55% Marks) and 02 Years MBA or Equivalent PG Degree or Diploma with specialization in Marketing/ International Business/ Operations/ Logistics/ Supply Chain Management with (60% Marks). |
-| Management Trainee (Accounts)/Compliance | 09 | Candidates must have a Graduate with (55% Marks) and qualified Chartered Accountant OR qualified Company Secretary. |
+| Management Trainee (Accounts)/Compliance | 09 | Candidates must have a Graduate with (55% Marks) and qualified Chartered Accountant. / Candidates must have a Graduate with (55% Marks) and qualified Company Secretary. |
 | Management Trainee (Technical) | 04 | Candidates must have a Bachelor’s Degree in Engineering in Mechanical / Electrical/ Electronics with (60% Marks). |
 | Management Trainee (MIS) | 03 | Candidates must have a B.E /B.Tech (Computer Engg./ Computer Science)/ MCA/ M.Sc(IT) / M.Sc (Computer Science)/ DOEACC B Level (60% Marks). |
 | Management Trainee (Civil) | 02 | Candidates must have a Bachelor’s Degree in Civil Engineering with (60% Marks). |
