@@ -1,10 +1,10 @@
 ---
 title: "UP Basic Shiksha Vibhag Computer Operator Recruitment 2026"
 category: "job"
-slug: "up-basic-shiksha-vibhag-computer-operator-recruitment-2026"
+slug: "up-basic-shiksha-vibhag-computer-operator-2026"
 sourceSlug: "up-basic-shiksha-vibhag-computer-operator-2026"
-date: "2026-10-02"
-sourceLastMod: "2026-10-02T11:07:48+00:00"
+date: "2026-10-03"
+sourceLastMod: "2026-10-03T05:55:08+00:00"
 startDate: "25 September 2026"
 lastDate: "03 October 2026"
 department: "UP Basic Shiksha Vibhag"
@@ -24,19 +24,20 @@ ageLimit:
   min: "21"
   max: "40"
   asOn: ""
-  relaxation: "As per Sewayojan Rules"
+  relaxation: "As per rules of UP Basic Shiksha Vibhag Computer Operator Vacancy"
   rawText: "Minimum Age: 21 years, Maximum Age: 40 years. Age relaxation will be provided as per the rules of UP Basic Shiksha Vibhag Computer Operator Vacancy."
 vacancies:
-  - postName: "Computer Operator"
+  - postName: "UP Basic Shiksha Vibhag Computer Operator"
     total: "01"
-    eligibility: "12th (HSC/Intermediate Level) from any recognized board"
-shortDetail: "01 Post | 12th Pass | Age 21-40 Years | Apply Online from 25 Sep to 03 Oct 2026"
+    eligibility: "12th (HSC/Intermediate Level) examination from any recognized board"
+importantLinks:
+shortDetail: "01 Posts | 12th Pass | Age 21-40 Years | Apply Online"
 isDirectLink: true
 ---
 
 # UP Basic Shiksha Vibhag Computer Operator Recruitment 2026
 
-> **Summary:** 01 Post | 12th Pass | Age 21-40 Years | Apply Online from 25 Sep to 03 Oct 2026
+> **Summary:** 01 Posts | 12th Pass | Age 21-40 Years | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -56,10 +57,14 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 21 Years |
 | Maximum Age | 40 Years |
-| Age Relaxation | As per Sewayojan Rules |
+| Age Relaxation | As per rules of UP Basic Shiksha Vibhag Computer Operator Vacancy |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Computer Operator | 01 | 12th (HSC/Intermediate Level) from any recognized board |
+| UP Basic Shiksha Vibhag Computer Operator | 01 | 12th (HSC/Intermediate Level) examination from any recognized board |
+
+## 🔗 Official Important Links
+| Important Link | Direct Official Access |
+| :--- | :--- |
 

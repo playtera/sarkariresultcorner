@@ -3,34 +3,31 @@ title: "UPSC 11/2026 Various Posts Recruitment 2026"
 category: "job"
 slug: "upsc-11-2026-posts"
 sourceSlug: "upsc-11-2026-posts"
-date: "2026-10-02"
-sourceLastMod: "2026-10-02T04:54:46+00:00"
-updatedAt: "2026-10-02"
+date: "2026-10-03"
+sourceLastMod: "2026-10-03T04:32:21+00:00"
+updatedAt: "2026-10-03"
 startDate: "12 September 2026"
 lastDate: "02 October 2026"
 examDate: "Notify Later"
 department: "Union Public Service Commission (UPSC)"
 totalPosts: "212"
-directUrl: "https://upsconline.nic.in/candidate/realms/candidate-portal/login-actions/authenticate?client_id=account&tab_id=X1Xa5OxHdxo&client_data=eyJydSI6Imh0dHBzOi8vdXBzY29ubGluZS5uaWMuYmluL2NhbmRpZGF0ZS9yZWFsbXMvc2FuZGlkYXRlLXBvcnRhbC9hY2NvdW50L2xvZ2luLXJlZGlyZWN0IiwicnQiOiJjb2RlIiwic3QiOiIwLzE3Yjc4NWM0LTg1MzctMzMyNi0yMmU1LTZkZDZkZjRhNjA5OSJ9"
+directUrl: "https://upsconline.nic.in/candidate/realms/candidate-portal/login-actions/authenticate?client_id=account&tab_id=X1Xa5OxHdxo&client_data=eyJydSI6Imh0dHBzOi8vdXBzY29ubGluZS5uaWMuaW4vY2FuZGlkYXRlL3JlYWxtcy9jYW5kaWRhdGUtcG9ydGFsL2FjY291bnQvbG9naW4tcmVkaXJlY3QiLCJydCI6ImNvZGUiLCJzdCI6IjAvMTdiNzg1YzQtODUzNy0zMzI2LTIyZTUtNmRkNmRmNGE2MDk5In0"
 notificationUrl: "https://www.upsc.gov.in/sites/default/files/AdvtNo-11-2026-Engl-100926.pdf"
 officialWebsite: "https://upsc.gov.in/"
 feeGeneral: "₹ 25/-"
-feeScSt: "₹ 0/-"
+feeScSt: "₹ 00/-"
 ageAsOn: "02 October 2026"
 fees:
   general: "₹ 25/-"
-  sc_st: "₹ 0/-"
-  paymentMode: "Online mode"
-  rawText: "Application Fee For General / OBC / EWS : ₹ 25/-
-For SC / ST / All Female :₹ 00/-
-For PH : ₹ 00/-
-Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
+  sc_st: "₹ 00/-"
+  paymentMode: "Online"
+  rawText: "Application Fee For General / OBC / EWS : ₹ 25/-, For SC / ST / All Female : ₹ 00/-, For PH : ₹ 00/-"
 ageLimit:
   min: ""
   max: ""
   asOn: "02 October 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "UPSC 11/2026 Various Posts Notification 2026 : Age Limits As On 02 October 2026 Minimum Age : Post Wise Maximum Age : Post Wise Check Notification…Click Here UPSC provides age relaxation for the 11/2026 Various position as per their regulations."
+  relaxation: "As per their regulations"
+  rawText: "Minimum Age : Post Wise, Maximum Age : Post Wise, As On 02 October 2026"
 vacancies:
   - postName: "Specialist Grade III Assistant Professor (Anatomy)"
     total: "04"
@@ -54,21 +51,23 @@ vacancies:
     total: "04"
     eligibility: "Candidates must have a Bachelor’s Degree in Law (LLB) from a recognized institution. In addition, candidates must have 02 years of experience practicing at the Bar and must possess Ladakh Domicile."
 importantLinks:
-  - label: "Apply Online Link"
-    url: "https://upsconline.nic.in/candidate/realms/candidate-portal/login-actions/authenticate?client_id=account&tab_id=X1Xa5OxHdxo&client_data=eyJydSI6Imh0dHBzOi8vdXBzY29ubGluZS5uaWMuYmluL2NhbmRpZGF0ZS9yZWFsbXMvc2FuZGlkYXRlLXBvcnRhbC9hY2NvdW50L2xvZ2luLXJlZGlyZWN0IiwicnQiOiJjb2RlIiwic3QiOiIwLzE3Yjc4NWM0LTg1MzctMzMyNi0yMmU1LTZkZDZkZjRhNjA5OSJ9"
+  - label: "Apply Online"
+    url: "https://upsconline.nic.in/candidate/realms/candidate-portal/login-actions/authenticate?client_id=account&tab_id=X1Xa5OxHdxo&client_data=eyJydSI6Imh0dHBzOi8vdXBzY29ubGluZS5uaWMuaW4vY2FuZGlkYXRlL3JlYWxtcy9jYW5kaWRhdGUtcG9ydGFsL2FjY291bnQvbG9naW4tcmVkaXJlY3QiLCJydCI6ImNvZGUiLCJzdCI6IjAvMTdiNzg1YzQtODUzNy0zMzI2LTIyZTUtNmRkNmRmNGE2MDk5In0"
   - label: "Check Official Notification"
     url: "https://www.upsc.gov.in/sites/default/files/AdvtNo-11-2026-Engl-100926.pdf"
   - label: "UPSC Official Website"
     url: "https://upsc.gov.in/"
+  - label: "Apply Online Link"
+    url: "https://upsconline.nic.in/candidate/realms/candidate-portal/login-actions/authenticate?client_id=account&tab_id=X1Xa5OxHdxo&client_data=eyJydSI6Imh0dHBzOi8vdXBzY29ubGluZS5uaWMuYmluL2NhbmRpZGF0ZS9yZWFsbXMvc2FuZGlkYXRlLXBvcnRhbC9hY2NvdW50L2xvZ2luLXJlZGlyZWN0IiwicnQiOiJjb2RlIiwic3QiOiIwLzE3Yjc4NWM0LTg1MzctMzMyNi0yMmU1LTZkZDZkZjRhNjA5OSJ9"
   - label: "Apply Online"
     url: "https://upsconline.nic.in/"
-shortDetail: "212 Posts | Various Degrees/PG Required | Age as per Notification | Apply Online"
+shortDetail: "212 Posts | Degree Required | Age Post Wise | Apply Online"
 isDirectLink: true
 ---
 
 # UPSC 11/2026 Various Posts Recruitment 2026
 
-> **Summary:** 212 Posts | Various Degrees/PG Required | Age as per Notification | Apply Online
+> **Summary:** 212 Posts | Degree Required | Age Post Wise | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -82,8 +81,8 @@ isDirectLink: true
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 25/- |
-| SC / ST / PH | ₹ 0/- |
-| Payment Mode | Online mode |
+| SC / ST / PH | ₹ 00/- |
+| Payment Mode | Online |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
@@ -99,8 +98,9 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online Link | [Click Here to Access](https://upsconline.nic.in/candidate/realms/candidate-portal/login-actions/authenticate?client_id=account&tab_id=X1Xa5OxHdxo&client_data=eyJydSI6Imh0dHBzOi8vdXBzY29ubGluZS5uaWMuYmluL2NhbmRpZGF0ZS9yZWFsbXMvc2FuZGlkYXRlLXBvcnRhbC9hY2NvdW50L2xvZ2luLXJlZGlyZWN0IiwicnQiOiJjb2RlIiwic3QiOiIwLzE3Yjc4NWM0LTg1MzctMzMyNi0yMmU1LTZkZDZkZjRhNjA5OSJ9) |
+| Apply Online | [Click Here to Access](https://upsconline.nic.in/candidate/realms/candidate-portal/login-actions/authenticate?client_id=account&tab_id=X1Xa5OxHdxo&client_data=eyJydSI6Imh0dHBzOi8vdXBzY29ubGluZS5uaWMuaW4vY2FuZGlkYXRlL3JlYWxtcy9jYW5kaWRhdGUtcG9ydGFsL2FjY291bnQvbG9naW4tcmVkaXJlY3QiLCJydCI6ImNvZGUiLCJzdCI6IjAvMTdiNzg1YzQtODUzNy0zMzI2LTIyZTUtNmRkNmRmNGE2MDk5In0) |
 | Check Official Notification | [Click Here to Access](https://www.upsc.gov.in/sites/default/files/AdvtNo-11-2026-Engl-100926.pdf) |
 | UPSC Official Website | [Click Here to Access](https://upsc.gov.in/) |
+| Apply Online Link | [Click Here to Access](https://upsconline.nic.in/candidate/realms/candidate-portal/login-actions/authenticate?client_id=account&tab_id=X1Xa5OxHdxo&client_data=eyJydSI6Imh0dHBzOi8vdXBzY29ubGluZS5uaWMuYmluL2NhbmRpZGF0ZS9yZWFsbXMvc2FuZGlkYXRlLXBvcnRhbC9hY2NvdW50L2xvZ2luLXJlZGlyZWN0IiwicnQiOiJjb2RlIiwic3QiOiIwLzE3Yjc4NWM0LTg1MzctMzMyNi0yMmU1LTZkZDZkZjRhNjA5OSJ9) |
 | Apply Online | [Click Here to Access](https://upsconline.nic.in/) |
 

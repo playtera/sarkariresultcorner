@@ -1,43 +1,45 @@
 ---
 title: "UP Ghaziabad ECCE Educator Recruitment 2026"
 category: "job"
-slug: "up-ghaziabad-ecce-educator-recruitment-2026"
+slug: "up-ghaziabad-ecce-educator-2026"
 sourceSlug: "up-ghaziabad-ecce-educator-2026"
-date: "2026-10-02"
-sourceLastMod: "2026-10-02T10:28:44+00:00"
+date: "2026-10-03"
+sourceLastMod: "2026-10-03T05:55:31+00:00"
 startDate: "25 September 2026"
 lastDate: "03 October 2026"
 department: "UP Rojgar Sangam (Sewayojan) Portal"
 totalPosts: "43"
-directUrl: "https://sarkariresult.com.cm/up-ghaziabad-ecce-educator-2026/"
+directUrl: "https://sewayojan.up.nic.in/"
 officialWebsite: "https://sewayojan.up.nic.in/"
-feeGeneral: "₹ 0/-"
-feeScSt: "₹ 0/-"
+feeGeneral: "Exempted"
+feeScSt: "Exempted"
 minAge: "21"
 maxAge: "40"
 fees:
-  general: "₹ 0/-"
-  sc_st: "₹ 0/-"
+  general: "Exempted"
+  sc_st: "Exempted"
   paymentMode: "Exempted"
   rawText: "There is no application fee for any candidate."
 ageLimit:
   min: "21"
   max: "40"
   asOn: ""
-  relaxation: "As per rules"
-  rawText: "The Minimum age required is 21 Years & The Maximum Age Is 40 Years. Age relaxation will be provided as per the rules of UP Ghaziabad ECCE Educator Vacancy."
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "For Minimum Age: 21 years For Maximum Age: 40 years. Age relaxation will be provided as per the rules of UP Ghaziabad ECCE Educator Vacancy."
 vacancies:
   - postName: "ECCE Educator"
     total: "43"
-    eligibility: "Bachelor’s Degree in Home Science (min 50% marks) OR Diploma (min 2 years) in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or equivalent recognized by NCTE."
+    eligibility: "Candidates must have passed a Bachelor’s Degree in Home Science as the main subject with a minimum of 50% marks from a university established by law and recognized by the University Grants Commission (UGC). Candidates belonging to reserved categories will be eligible for a 5% relaxation in minimum qualifying marks as per government rules. OR Candidates must possess a Diploma of at least two years duration in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or an equivalent qualification recognized by the National Council for Teacher Education (NCTE)."
 importantLinks:
-shortDetail: "43 ECCE Educator Posts | Bachelor’s Degree/Diploma Required | Age 21-40 Years | Apply Online"
+  - label: "Apply Online"
+    url: "https://sewayojan.up.nic.in/"
+shortDetail: "43 Posts | Bachelor's Degree / Diploma Required | Age 21-40 | Apply Online"
 isDirectLink: true
 ---
 
 # UP Ghaziabad ECCE Educator Recruitment 2026
 
-> **Summary:** 43 ECCE Educator Posts | Bachelor’s Degree/Diploma Required | Age 21-40 Years | Apply Online
+> **Summary:** 43 Posts | Bachelor's Degree / Diploma Required | Age 21-40 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -48,8 +50,8 @@ isDirectLink: true
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
-| General / OBC / EWS | ₹ 0/- |
-| SC / ST / PH | ₹ 0/- |
+| General / OBC / EWS | Exempted |
+| SC / ST / PH | Exempted |
 | Payment Mode | Exempted |
 
 ## 👤 Age Limit Criteria
@@ -57,14 +59,15 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 21 Years |
 | Maximum Age | 40 Years |
-| Age Relaxation | As per rules |
+| Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| ECCE Educator | 43 | Bachelor’s Degree in Home Science (min 50% marks) OR Diploma (min 2 years) in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or equivalent recognized by NCTE. |
+| ECCE Educator | 43 | Candidates must have passed a Bachelor’s Degree in Home Science as the main subject with a minimum of 50% marks from a university established by law and recognized by the University Grants Commission (UGC). Candidates belonging to reserved categories will be eligible for a 5% relaxation in minimum qualifying marks as per government rules. OR Candidates must possess a Diploma of at least two years duration in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or an equivalent qualification recognized by the National Council for Teacher Education (NCTE). |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Apply Online | [Click Here to Access](https://sewayojan.up.nic.in/) |
 

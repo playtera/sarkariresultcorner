@@ -1,16 +1,17 @@
 ---
 title: "DSSSB Delhi District Court Various Post Recruitment 2026"
 category: "job"
-slug: "dsssb-delhi-district-court-various-post-recruitment-2026"
+slug: "delhi-district-court-various-post-2026"
 sourceSlug: "delhi-district-court-various-post-2026"
-date: "2026-10-01"
-sourceLastMod: "2026-10-01T11:17:14+00:00"
+date: "2026-10-03"
+sourceLastMod: "2026-10-03T04:38:45+00:00"
+updatedAt: "2026-10-03"
 startDate: "06 October 2026"
 lastDate: "04 November 2026"
 feeLastDate: "04 November 2026"
 department: "Delhi Subordinate Services Selection Board (DSSSB)"
 totalPosts: "641"
-directUrl: "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_adv_1.pdf"
+directUrl: "https://dsssb.delhi.gov.in/"
 notificationUrl: "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_adv_1.pdf"
 officialWebsite: "https://dsssb.delhi.gov.in/"
 feeGeneral: "₹ 100/-"
@@ -21,14 +22,14 @@ ageAsOn: "01 June 2026"
 fees:
   general: "₹ 100/-"
   sc_st: "₹ 00/-"
-  paymentMode: "Online mode"
-  rawText: "For General, OBC, EWS : ₹ 100/-. For SC / ST, PH, Women : ₹ 00/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  paymentMode: "Online"
+  rawText: "Application Fee For General, OBC, EWS : ₹ 100/- For SC / ST, PH, Women : ₹ 00/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
 ageLimit:
   min: "18"
   max: "37"
   asOn: "01 June 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age is 18 Years and Maximum age is 37 Years as on 01 June 2026. Age relaxation is applicable as per DSSSB regulations."
+  relaxation: "DSSSB provides age relaxation for the Various position as per their regulations."
+  rawText: "Minimum Age : 18 Years Maximum Age : 37 Years As On 01 June 2026. DSSSB provides age relaxation for the Delhi District Court Various position as per their regulations."
 vacancies:
   - postName: "Senior Personal Assistant"
     total: "27"
@@ -50,13 +51,13 @@ importantLinks:
     url: "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_adv_1.pdf"
   - label: "DSSSB Official Website"
     url: "https://dsssb.delhi.gov.in/"
-shortDetail: "641 Posts | Graduate/10th Pass Required | Age 18-37 | Apply Online"
+shortDetail: "641 Posts | Graduate/ 10th Pass | Age 18-37 Yrs | Apply Online 06 Oct - 04 Nov 2026"
 isDirectLink: true
 ---
 
 # DSSSB Delhi District Court Various Post Recruitment 2026
 
-> **Summary:** 641 Posts | Graduate/10th Pass Required | Age 18-37 | Apply Online
+> **Summary:** 641 Posts | Graduate/ 10th Pass | Age 18-37 Yrs | Apply Online 06 Oct - 04 Nov 2026
 
 ## 📅 Important Dates
 | Event | Date |
@@ -70,7 +71,7 @@ isDirectLink: true
 | :--- | :--- |
 | General / OBC / EWS | ₹ 100/- |
 | SC / ST / PH | ₹ 00/- |
-| Payment Mode | Online mode |
+| Payment Mode | Online |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
@@ -78,7 +79,7 @@ isDirectLink: true
 | Minimum Age | 18 Years |
 | Maximum Age | 37 Years |
 | Calculate Age As On | 01 June 2026 |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Age Relaxation | DSSSB provides age relaxation for the Various position as per their regulations. |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
