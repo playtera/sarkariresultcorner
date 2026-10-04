@@ -3,13 +3,13 @@ title: "Railway RRB Technician Admit Card 2026"
 category: "admit-card"
 slug: "rrb-technician-2026"
 sourceSlug: "rrb-technician-2026"
-date: "2026-10-02"
-sourceLastMod: "2026-10-02T10:38:44+00:00"
-updatedAt: "2026-10-02"
-startDate: "30 June 2026"
-lastDate: "29 July 2026"
-feeLastDate: "29 July 2026"
-examDate: "06 – 09 October 2026"
+date: "2026-10-04"
+sourceLastMod: "2026-10-04T04:19:29+00:00"
+updatedAt: "2026-10-04"
+startDate: "30/06/2026"
+lastDate: "29/07/2026"
+feeLastDate: "29/07/2026"
+examDate: "06 - 09 October 2026"
 department: "Railway Recruitment Board (RRB)"
 totalPosts: "6557"
 directUrl: "https://rrb.digialm.com//EForms/configuredHtml/33128/102594/meI2OsGJezsPvhZrvT/login.html"
@@ -19,22 +19,22 @@ feeGeneral: "₹ 500/-"
 feeScSt: "₹ 250/-"
 minAge: "18"
 maxAge: "33"
-ageAsOn: "01 July 2026"
+ageAsOn: "01/07/2026"
 fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online mode"
-  rawText: "For General, EWS, OBC : ₹ 500/-; For SC, ST, PH : ₹ 250/-; For All Category Female : ₹ 250/-; Correction Charge : ₹ 250/-"
+  rawText: "General, EWS, OBC: ₹ 500/-; SC, ST, PH, All Category Female: ₹ 250/-; Correction Charge: ₹ 250/-"
 ageLimit:
   min: "18"
   max: "33"
-  asOn: "01 July 2026"
-  relaxation: "As per their regulations"
-  rawText: "As On 01 July 2026: Minimum Age : 18 Years, Maximum Age : 30 Years (Technician Gr-III), Maximum Age : 33 Years (Technician Gr-I Signal)"
+  asOn: "01/07/2026"
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "Minimum Age: 18 Years; Maximum Age: 30 Years (Technician Gr-III), 33 Years (Technician Gr-I Signal) as on 01/07/2026"
 vacancies:
   - postName: "Railway RRB Technician"
     total: "6557"
-    eligibility: "BE/B.Tech, Engineering Diploma, or B.Sc. in Engineering. For Technician Gr-III (Open Line, Workshop & PUs), candidates must have passed Class 10th with an ITI certificate in the relevant trade or Class 12th with PCM subjects."
+    eligibility: "Candidates must have a BE/B.Tech, Engineering Diploma, or B.Sc. in Engineering. For Technician Gr-III (Open Line, Workshop & PUs), candidates must have passed Class 10th with an ITI certificate in the relevant trade or Class 12th with PCM subjects."
 importantLinks:
   - label: "Download Admit Card"
     url: "https://rrb.digialm.com//EForms/configuredHtml/33128/102594/meI2OsGJezsPvhZrvT/login.html"
@@ -52,22 +52,22 @@ importantLinks:
     url: "https://www.rrbthiruvananthapuram.gov.in/assets/pdf/Detailed_CEN_02_20262.pdf"
   - label: "Railway RRB Official Website"
     url: "https://indianrailways.gov.in/"
-shortDetail: "6557 Posts | Eligibility: BE/B.Tech, Diploma, B.Sc. OR 10th ITI / 12th PCM | Age: 18-33 Yrs | Admit Card: 02 Oct 2026"
+shortDetail: "6557 Posts | ITI / 10+2 PCM / Diploma / B.E / B.Tech / B.Sc | Age 18-33 | Download Admit Card"
 isDirectLink: true
 ---
 
 # Railway RRB Technician Admit Card 2026
 
-> **Summary:** 6557 Posts | Eligibility: BE/B.Tech, Diploma, B.Sc. OR 10th ITI / 12th PCM | Age: 18-33 Yrs | Admit Card: 02 Oct 2026
+> **Summary:** 6557 Posts | ITI / 10+2 PCM / Diploma / B.E / B.Tech / B.Sc | Age 18-33 | Download Admit Card
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 30 June 2026 |
-| Registration Last Date | **29 July 2026** |
-| Fee Payment Last Date | 29 July 2026 |
-| Exam Date | 06 – 09 October 2026 |
-| Admit Card Available | 02 October 2026 |
+| Application Start Date | 30/06/2026 |
+| Registration Last Date | **29/07/2026** |
+| Fee Payment Last Date | 29/07/2026 |
+| Exam Date | 06 - 09 October 2026 |
+| Admit Card Available | 02/10/2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -81,13 +81,13 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 18 Years |
 | Maximum Age | 33 Years |
-| Calculate Age As On | 01 July 2026 |
-| Age Relaxation | As per their regulations |
+| Calculate Age As On | 01/07/2026 |
+| Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Railway RRB Technician | 6557 | BE/B.Tech, Engineering Diploma, or B.Sc. in Engineering. For Technician Gr-III (Open Line, Workshop & PUs), candidates must have passed Class 10th with an ITI certificate in the relevant trade or Class 12th with PCM subjects. |
+| Railway RRB Technician | 6557 | Candidates must have a BE/B.Tech, Engineering Diploma, or B.Sc. in Engineering. For Technician Gr-III (Open Line, Workshop & PUs), candidates must have passed Class 10th with an ITI certificate in the relevant trade or Class 12th with PCM subjects. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
