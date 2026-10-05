@@ -3,13 +3,13 @@ title: "Railway RRB Technician Admit Card 2026"
 category: "admit-card"
 slug: "rrb-technician-2026"
 sourceSlug: "rrb-technician-2026"
-date: "2026-10-04"
-sourceLastMod: "2026-10-04T04:19:29+00:00"
-updatedAt: "2026-10-04"
-startDate: "30/06/2026"
-lastDate: "29/07/2026"
-feeLastDate: "29/07/2026"
-examDate: "06 - 09 October 2026"
+date: "2026-10-05"
+sourceLastMod: "2026-10-05T05:03:39+00:00"
+updatedAt: "2026-10-05"
+startDate: "30 June 2026"
+lastDate: "29 July 2026"
+feeLastDate: "29 July 2026"
+examDate: "06 – 09 October 2026"
 department: "Railway Recruitment Board (RRB)"
 totalPosts: "6557"
 directUrl: "https://rrb.digialm.com//EForms/configuredHtml/33128/102594/meI2OsGJezsPvhZrvT/login.html"
@@ -19,18 +19,18 @@ feeGeneral: "₹ 500/-"
 feeScSt: "₹ 250/-"
 minAge: "18"
 maxAge: "33"
-ageAsOn: "01/07/2026"
+ageAsOn: "01 July 2026"
 fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online mode"
-  rawText: "General, EWS, OBC: ₹ 500/-; SC, ST, PH, All Category Female: ₹ 250/-; Correction Charge: ₹ 250/-"
+  rawText: "For General, EWS, OBC : ₹ 500/-, For SC, ST, PH : ₹ 250/-, For All Category Female : ₹ 250/-, Correction Charge : ₹ 250/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "33"
-  asOn: "01/07/2026"
+  asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age: 18 Years; Maximum Age: 30 Years (Technician Gr-III), 33 Years (Technician Gr-I Signal) as on 01/07/2026"
+  rawText: "Minimum Age: 18 Years. Maximum Age: 30 Years (Technician Gr-III) and 33 Years (Technician Gr-I Signal). Age calculated as on 01 July 2026. Age relaxation is applicable as per Railway regulations."
 vacancies:
   - postName: "Railway RRB Technician"
     total: "6557"
@@ -52,22 +52,22 @@ importantLinks:
     url: "https://www.rrbthiruvananthapuram.gov.in/assets/pdf/Detailed_CEN_02_20262.pdf"
   - label: "Railway RRB Official Website"
     url: "https://indianrailways.gov.in/"
-shortDetail: "6557 Posts | ITI / 10+2 PCM / Diploma / B.E / B.Tech / B.Sc | Age 18-33 | Download Admit Card"
+shortDetail: "Admit Card Available | 6557 Posts | BE/B.Tech/Diploma/B.Sc Engg or ITI/PCM Required | Exam 06-09 October 2026"
 isDirectLink: true
 ---
 
 # Railway RRB Technician Admit Card 2026
 
-> **Summary:** 6557 Posts | ITI / 10+2 PCM / Diploma / B.E / B.Tech / B.Sc | Age 18-33 | Download Admit Card
+> **Summary:** Admit Card Available | 6557 Posts | BE/B.Tech/Diploma/B.Sc Engg or ITI/PCM Required | Exam 06-09 October 2026
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 30/06/2026 |
-| Registration Last Date | **29/07/2026** |
-| Fee Payment Last Date | 29/07/2026 |
-| Exam Date | 06 - 09 October 2026 |
-| Admit Card Available | 02/10/2026 |
+| Application Start Date | 30 June 2026 |
+| Registration Last Date | **29 July 2026** |
+| Fee Payment Last Date | 29 July 2026 |
+| Exam Date | 06 – 09 October 2026 |
+| Admit Card Available | 02 October 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -81,7 +81,7 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 18 Years |
 | Maximum Age | 33 Years |
-| Calculate Age As On | 01/07/2026 |
+| Calculate Age As On | 01 July 2026 |
 | Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility

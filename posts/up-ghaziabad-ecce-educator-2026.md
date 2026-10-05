@@ -3,13 +3,14 @@ title: "UP Ghaziabad ECCE Educator Recruitment 2026"
 category: "job"
 slug: "up-ghaziabad-ecce-educator-2026"
 sourceSlug: "up-ghaziabad-ecce-educator-2026"
-date: "2026-10-03"
-sourceLastMod: "2026-10-03T05:55:31+00:00"
+date: "2026-10-05"
+sourceLastMod: "2026-10-05T05:07:04+00:00"
+updatedAt: "2026-10-05"
 startDate: "25 September 2026"
 lastDate: "03 October 2026"
 department: "UP Rojgar Sangam (Sewayojan) Portal"
-totalPosts: "43"
-directUrl: "https://sewayojan.up.nic.in/"
+totalPosts: "43 Posts"
+directUrl: "https://sarkariresult.com.cm/up-ghaziabad-ecce-educator-2026/"
 officialWebsite: "https://sewayojan.up.nic.in/"
 feeGeneral: "Exempted"
 feeScSt: "Exempted"
@@ -25,21 +26,21 @@ ageLimit:
   max: "40"
   asOn: ""
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "For Minimum Age: 21 years For Maximum Age: 40 years. Age relaxation will be provided as per the rules of UP Ghaziabad ECCE Educator Vacancy."
+  rawText: "For Minimum Age: 21 years For Maximum Age: 40 years Age relaxation will be provided as per the rules of UP Ghaziabad ECCE Educator Vacancy."
 vacancies:
   - postName: "ECCE Educator"
     total: "43"
-    eligibility: "Candidates must have passed a Bachelor’s Degree in Home Science as the main subject with a minimum of 50% marks from a university established by law and recognized by the University Grants Commission (UGC). Candidates belonging to reserved categories will be eligible for a 5% relaxation in minimum qualifying marks as per government rules. OR Candidates must possess a Diploma of at least two years duration in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or an equivalent qualification recognized by the National Council for Teacher Education (NCTE)."
+    eligibility: "Candidates must have passed a Bachelor’s Degree in Home Science as the main subject with a minimum of 50% marks from a university established by law and recognized by the University Grants Commission (UGC). Candidates belonging to reserved categories will be eligible for a 5% relaxation in minimum qualifying marks as per government rules. OR Candidates must possess a Diploma of at least two years duration in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or an equivalent qualification recognized by the National Council for Teacher Education (NCTE). All candidates must read the official information completely before applying."
 importantLinks:
   - label: "Apply Online"
     url: "https://sewayojan.up.nic.in/"
-shortDetail: "43 Posts | Bachelor's Degree / Diploma Required | Age 21-40 | Apply Online"
+shortDetail: "43 Posts | Bachelor’s Degree / Diploma Required | Age 21-40 | Apply Online"
 isDirectLink: true
 ---
 
 # UP Ghaziabad ECCE Educator Recruitment 2026
 
-> **Summary:** 43 Posts | Bachelor's Degree / Diploma Required | Age 21-40 | Apply Online
+> **Summary:** 43 Posts | Bachelor’s Degree / Diploma Required | Age 21-40 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -64,7 +65,7 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| ECCE Educator | 43 | Candidates must have passed a Bachelor’s Degree in Home Science as the main subject with a minimum of 50% marks from a university established by law and recognized by the University Grants Commission (UGC). Candidates belonging to reserved categories will be eligible for a 5% relaxation in minimum qualifying marks as per government rules. OR Candidates must possess a Diploma of at least two years duration in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or an equivalent qualification recognized by the National Council for Teacher Education (NCTE). |
+| ECCE Educator | 43 | Candidates must have passed a Bachelor’s Degree in Home Science as the main subject with a minimum of 50% marks from a university established by law and recognized by the University Grants Commission (UGC). Candidates belonging to reserved categories will be eligible for a 5% relaxation in minimum qualifying marks as per government rules. OR Candidates must possess a Diploma of at least two years duration in Teacher Nursery Training (NTT), CTT (Nursery), DPSE, or an equivalent qualification recognized by the National Council for Teacher Education (NCTE). All candidates must read the official information completely before applying. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
