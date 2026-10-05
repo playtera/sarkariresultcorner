@@ -4,7 +4,7 @@ category: "admit-card"
 slug: "ssc-cgl-2026"
 sourceSlug: "ssc-cgl-2026"
 date: "2026-10-05"
-sourceLastMod: "2026-10-05T05:03:26+00:00"
+sourceLastMod: "2026-10-05T11:30:11+00:00"
 updatedAt: "2026-10-05"
 startDate: "21 May 2026"
 lastDate: "25 June 2026"
@@ -12,30 +12,39 @@ feeLastDate: "26 June 2026"
 examDate: "30 September 2026 to 30 October 2026"
 department: "Staff Selection Commission (SSC)"
 totalPosts: "12,256"
-directUrl: "https://ssc.gov.in/"
+directUrl: "https://sarkariresult.com.cm/ssc-cgl-2026/"
 officialWebsite: "https://ssc.gov.in/"
 feeGeneral: "₹ 100/-"
-feeScSt: "₹ 0/-"
 minAge: "18"
 maxAge: "32"
 ageAsOn: "01 August 2026"
 fees:
   general: "₹ 100/-"
-  sc_st: "₹ 0/-"
+  sc_st: "Exempted"
   paymentMode: "Online mode"
-  rawText: "For General/ OBC/ EWS : ₹ 100/- For Category Female Candidates : ₹ 0/- For PH Candidates : ₹ 0/-"
+  rawText: "For General/ OBC/ EWS : ₹ 100/- For Category Female Candidates : ₹ 0/- For PH Candidates : ₹ 0/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
 ageLimit:
   min: "18"
   max: "32"
   asOn: "01 August 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years Maximum Age : 32 Years As On 01 August 2026. Age relaxation as per rules."
+  rawText: "Minimum Age : 18 Years Maximum Age : 32 Years As On 01 August 2026. SSC provides age relaxation for the CGL position as per their regulations."
 vacancies:
   - postName: "Assistant Audit Officer (Central Cadre)"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Assistant Audit Officer (State Cadre)"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Assistant Accounts Officer (State Cadre)"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Assistant Section Officer"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Assistant Section Officer"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Assistant Section Officer"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Assistant Section Officer"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Assistant Section Officer"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Assistant Section Officer"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
@@ -57,11 +66,15 @@ vacancies:
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Inspector"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Assistant / Assistant Section Officer"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Executive Assistant"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Research Assistant"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Divisional Accountant"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Sub Inspector"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Sub-Inspector/ Junior Intelligence Officer"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
@@ -75,6 +88,12 @@ vacancies:
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Auditor"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Auditor"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Auditor"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Accountant"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Accountant"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Accountant/ Junior Accountant"
@@ -86,6 +105,10 @@ vacancies:
   - postName: "Senior Administrative Assistant"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Tax Assistant"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Tax Assistant"
+    eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
+  - postName: "Sub-Inspector"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
 importantLinks:
   - label: "Download Tier-I Admit Card"
@@ -111,7 +134,7 @@ isDirectLink: true
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 100/- |
-| SC / ST / PH | ₹ 0/- |
+| SC / ST / PH | Exempted |
 | Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
@@ -129,6 +152,11 @@ isDirectLink: true
 | Assistant Audit Officer (State Cadre) | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Assistant Accounts Officer (State Cadre) | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Assistant Section Officer | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Assistant Section Officer | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Assistant Section Officer | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Assistant Section Officer | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Assistant Section Officer | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Assistant Section Officer | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Assistant / Assistant Section Officer | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Inspector of Income Tax | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Inspector, (Central Excise) | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
@@ -138,21 +166,28 @@ isDirectLink: true
 | Sub Inspector | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Inspector Posts | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Inspector | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Assistant / Assistant Section Officer | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Executive Assistant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Research Assistant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Divisional Accountant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Sub Inspector | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Sub-Inspector/ Junior Intelligence Officer | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Junior Statistical Officer | - | Candidates must have a Bachelor’s degree in any stream with at least 60% marks in Mathematics at the 12th standard level, or they should have a Bachelor’s degree with Statistics as one of the subjects. Read Official Notification Before Applying. |
 | Statistical Investigator Grade-II | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Office Superintendent | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Section Head | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Auditor | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Auditor | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Auditor | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Accountant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Accountant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Accountant/ Junior Accountant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Postal Assistant/ Sorting Assistant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Senior Secretariat Assistant/ Upper Division Clerks | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Senior Administrative Assistant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Tax Assistant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Tax Assistant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
+| Sub-Inspector | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |

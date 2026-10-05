@@ -1,17 +1,17 @@
 ---
-title: "RPSC APO Result 2026"
+title: "RPSC APO Marks 2026"
 category: "result"
 slug: "rpsc-apo-2026"
 sourceSlug: "rpsc-apo-2026"
-date: "2026-10-01"
-sourceLastMod: "2026-10-01T12:21:42+00:00"
-updatedAt: "2026-10-01"
+date: "2026-10-05"
+sourceLastMod: "2026-10-05T12:05:08+00:00"
+updatedAt: "2026-10-05"
 startDate: "08 June 2026"
 lastDate: "07 July 2026"
 feeLastDate: "07 July 2026"
 examDate: "02 September 2026"
 department: "Rajasthan Public Service Commission (RPSC)"
-directUrl: "https://rpsc.rajasthan.gov.in/results"
+directUrl: "https://rpsc.rajasthan.gov.in/resultsearch?Frm=TYPE1B&Pie=APO_PRE_2026_05102026"
 notificationUrl: "https://rpsc.rajasthan.gov.in/Static/RecruitmentAdvertisements/3ABD11DA80374279A39F1BF78AAB0950.pdf"
 officialWebsite: "https://rpsc.rajasthan.gov.in/home"
 feeGeneral: "₹ 600/-"
@@ -23,18 +23,20 @@ fees:
   general: "₹ 600/-"
   sc_st: "₹ 400/-"
   paymentMode: "Online mode"
-  rawText: "For General, (BC, EBC Creamy Layer) & Other State : ₹ 600/-. For SC / ST, (OBC, EBC Non Creamy Layer) / PH : ₹ 400/-. Correction Charge : ₹ 500/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General, (BC, EBC Creamy Layer) & Other State : ₹ 600/-; For SC / ST, (OBC, EBC Non Creamy Layer) / PH : ₹ 400/-; For Correction Charge : ₹ 500/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "21"
   max: "40"
   asOn: "01 January 2027"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 21 Years, Maximum Age : 40 Years As On 01 January 2027. Age Relaxation Extra as per Rules."
+  rawText: "Minimum Age : 21 Years, Maximum Age : 40 Years as on 01 January 2027. Age relaxation as per RPSC regulations."
 vacancies:
   - postName: "Assistant Prosecution Officer APO"
-    total: "371"
-    eligibility: "Bachelor Degree in Law (LLB) of a University Established by Law. Working knowledge of Hindi written in Devnagari Script and knowledge of Rajasthani culture."
+    total: "371 Posts"
+    eligibility: "Bachelor Degree in Law (LLB) of a University Established by Law. Working knowledge of Hindi written in Devnagari Script and knowledge of Rajasthani culture. All candidates must read the official information completely before applying."
 importantLinks:
+  - label: "Download Final Answer Key"
+    url: "https://rpsc.rajasthan.gov.in/Static/AnswerKeys/28221967-BFFD-4D76-95EE-F780D67F0775.pdf"
   - label: "Download Result"
     url: "https://rpsc.rajasthan.gov.in/results"
   - label: "Download Answer Key"
@@ -57,13 +59,13 @@ importantLinks:
     url: "https://rpsc.rajasthan.gov.in/Static/RecruitmentAdvertisements/3ABD11DA80374279A39F1BF78AAB0950.pdf"
   - label: "RPSC Official Website"
     url: "https://rpsc.rajasthan.gov.in/home"
-shortDetail: "371 Posts | LLB Degree Required | Age 21-40 | Result Declared"
+shortDetail: "Marks Available | Law Degree Required | Age 21-40"
 isDirectLink: true
 ---
 
-# RPSC APO Result 2026
+# RPSC APO Marks 2026
 
-> **Summary:** 371 Posts | LLB Degree Required | Age 21-40 | Result Declared
+> **Summary:** Marks Available | Law Degree Required | Age 21-40
 
 ## 📅 Important Dates
 | Event | Date |
@@ -92,11 +94,12 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Assistant Prosecution Officer APO | 371 | Bachelor Degree in Law (LLB) of a University Established by Law. Working knowledge of Hindi written in Devnagari Script and knowledge of Rajasthani culture. |
+| Assistant Prosecution Officer APO | 371 Posts | Bachelor Degree in Law (LLB) of a University Established by Law. Working knowledge of Hindi written in Devnagari Script and knowledge of Rajasthani culture. All candidates must read the official information completely before applying. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Download Final Answer Key | [Click Here to Access](https://rpsc.rajasthan.gov.in/Static/AnswerKeys/28221967-BFFD-4D76-95EE-F780D67F0775.pdf) |
 | Download Result | [Click Here to Access](https://rpsc.rajasthan.gov.in/results) |
 | Download Answer Key | [Click Here to Access](https://rpsc.rajasthan.gov.in/Static/AnswerKeys/2A391A07-19AD-4A3D-8E8F-33C0B79C48E1.pdf) |
 | Check Answer Key Notice | [Click Here to Access](https://rpsc.rajasthan.gov.in/Static/PressNotes/FA7C2C7D-B9CE-4108-A45D-7C4F8A8B5FC2.pdf) |
