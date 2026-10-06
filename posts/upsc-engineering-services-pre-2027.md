@@ -1,10 +1,11 @@
 ---
 title: "UPSC Engineering Services Pre Recruitment 2027"
 category: "job"
-slug: "upsc-engineering-services-pre-recruitment-2027"
+slug: "upsc-engineering-services-pre-2027"
 sourceSlug: "upsc-engineering-services-pre-2027"
-date: "2026-09-16"
-sourceLastMod: "2026-09-16T16:51:57+00:00"
+date: "2026-10-06"
+sourceLastMod: "2026-10-06T04:53:28+00:00"
+updatedAt: "2026-10-06"
 startDate: "16 September 2026"
 lastDate: "06 October 2026"
 feeLastDate: "06 October 2026"
@@ -23,13 +24,13 @@ fees:
   general: "₹ 200/-"
   sc_st: "₹ 0/-"
   paymentMode: "Online mode"
-  rawText: "For General / OBC : Rs. 200/-. For SC / ST / PH / Female Candidates : Rs. 00/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "Application Fee For General / OBC : Rs. 200/- For SC / ST Candidates : Rs. 00/- For PH / Female Candidates : Rs. 00/-"
 ageLimit:
   min: "21"
   max: "30"
   asOn: "01 January 2027"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 21 Years. Maximum Age : 30 Years. Age calculated as on 01 January 2027. Age Relaxation Extra as per Rules."
+  rawText: "Minimum Age : 21 Year Maximum Age : 30 Years as on 01 January 2027. UPSC provides age relaxation for the Engineering Services Pre as per their regulations."
 vacancies:
   - postName: "UPSC Engineering Services"
     total: "480"
@@ -41,13 +42,13 @@ importantLinks:
     url: "https://www.upsc.gov.in/sites/default/files/Notif-ESEP-2027-Engl-160926.pdf"
   - label: "UPSC Official Website"
     url: "http://www.upsc.gov.in/"
-shortDetail: "480 Posts | Degree Required | Age 21-30 | Apply Online"
+shortDetail: "480 Posts | Degree in Engineering Required | Age 21-30 | Apply Online"
 isDirectLink: true
 ---
 
 # UPSC Engineering Services Pre Recruitment 2027
 
-> **Summary:** 480 Posts | Degree Required | Age 21-30 | Apply Online
+> **Summary:** 480 Posts | Degree in Engineering Required | Age 21-30 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -56,7 +57,6 @@ isDirectLink: true
 | Registration Last Date | **06 October 2026** |
 | Fee Payment Last Date | 06 October 2026 |
 | Exam Date | 31 January 2027 |
-| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
