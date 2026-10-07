@@ -3,40 +3,40 @@ title: "UKSSSC Group C Various Post Recruitment 2026"
 category: "job"
 slug: "uksssc-group-c-2026"
 sourceSlug: "uksssc-group-c-2026"
-date: "2026-09-16"
-sourceLastMod: "2026-09-16T10:59:58+00:00"
-updatedAt: "2026-09-16"
+date: "2026-10-07"
+sourceLastMod: "2026-10-07T04:46:55+00:00"
+updatedAt: "2026-10-07"
 startDate: "08 September 2026"
 lastDate: "07 October 2026"
 feeLastDate: "07 October 2026"
 examDate: "15 November 2026"
-department: "Uttarakhand Subordinate Service Selection Commission (UKSSSC)"
+department: "UKSSSC"
 totalPosts: "553"
 directUrl: "https://ukssscrecruitment.in/UKSSSC_PAGES/Advertisements.aspx"
 notificationUrl: "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311041608906.pdf"
 officialWebsite: "https://sssc.uk.gov.in/"
 feeGeneral: "₹ 300/-"
 feeScSt: "₹ 150/-"
-minAge: "18"
-maxAge: "42"
+minAge: "18 Years"
+maxAge: "42 Years"
 ageAsOn: "01 July 2026"
 fees:
   general: "₹ 300/-"
   sc_st: "₹ 150/-"
-  paymentMode: "Online Mode"
-  rawText: "Application Fee For General/ OBC : ₹ 300/- For SC/ ST/ EWS : ₹ 150/- Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  paymentMode: "Online mode"
+  rawText: "For General/ OBC : ₹ 300/-, For SC/ ST/ EWS : ₹ 150/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
-  min: "18"
-  max: "42"
+  min: "18 Years"
+  max: "42 Years"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "The Minimum age required is 18 – 21 Years & The Maximum Age Is 42 Years as on 01 July 2026. UKSSSC provides age relaxation for the Group C Various positions as per their regulations."
+  rawText: "Minimum age required is 18 – 21 Years & the maximum age is 42 years as of 01 July 2026. Age relaxation as per rules."
 vacancies:
   - postName: "UKSSSC Group C Various Post"
     total: "553"
-    eligibility: "Candidates must have a Intermediate (10+2) passed from any recognized Board in India."
+    eligibility: "Intermediate (10+2) passed from any recognized Board in India."
 importantLinks:
-  - label: "Apply Online Link"
+  - label: "Apply Online"
     url: "https://ukssscrecruitment.in/UKSSSC_PAGES/Advertisements.aspx"
   - label: "Download Official Notification"
     url: "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311041608906.pdf"
@@ -64,25 +64,25 @@ isDirectLink: true
 | :--- | :--- |
 | General / OBC / EWS | ₹ 300/- |
 | SC / ST / PH | ₹ 150/- |
-| Payment Mode | Online Mode |
+| Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
 | :--- | :--- |
-| Minimum Age | 18 Years |
-| Maximum Age | 42 Years |
+| Minimum Age | 18 Years Years |
+| Maximum Age | 42 Years Years |
 | Calculate Age As On | 01 July 2026 |
 | Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| UKSSSC Group C Various Post | 553 | Candidates must have a Intermediate (10+2) passed from any recognized Board in India. |
+| UKSSSC Group C Various Post | 553 | Intermediate (10+2) passed from any recognized Board in India. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online Link | [Click Here to Access](https://ukssscrecruitment.in/UKSSSC_PAGES/Advertisements.aspx) |
+| Apply Online | [Click Here to Access](https://ukssscrecruitment.in/UKSSSC_PAGES/Advertisements.aspx) |
 | Download Official Notification | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/08/202608311041608906.pdf) |
 | UKSSSC Official Website | [Click Here to Access](https://sssc.uk.gov.in/) |
 
