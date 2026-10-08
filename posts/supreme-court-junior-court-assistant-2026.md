@@ -1,0 +1,87 @@
+---
+title: "Supreme Court of India Junior Court Assistant Recruitment 2026"
+category: "job"
+slug: "supreme-court-junior-court-assistant-2026"
+sourceSlug: "supreme-court-junior-court-assistant-2026"
+date: "2026-10-07"
+sourceLastMod: "2026-10-07T06:22:52+00:00"
+updatedAt: "2026-10-07"
+startDate: "07 October 2026"
+lastDate: "28 October 2026"
+feeLastDate: "28 October 2026"
+examDate: "20 November 2026"
+department: "Supreme Court of India (SCI)"
+totalPosts: "250"
+directUrl: "https://cdn3.digialm.com//EForms/configuredHtml/32912/100521/Index.html"
+notificationUrl: "https://cdnbbsr.s3waas.gov.in/s3ec0490f1f4972d133619a60c30f3559e/uploads/2026/09/2026093036.pdf"
+officialWebsite: "https://www.sci.gov.in/recruitments/"
+feeGeneral: "₹ 1500/-"
+feeScSt: "₹ 750/-"
+minAge: "18"
+maxAge: "30"
+ageAsOn: "01 September 2026"
+fees:
+  general: "₹ 1500/-"
+  sc_st: "₹ 750/-"
+  paymentMode: "Online"
+  rawText: "Application Fee For General/Unreserved : ₹ 1500/- For SC, ST, OBC – NCL, PwBD Candidates : ₹ 750/-"
+ageLimit:
+  min: "18"
+  max: "30"
+  asOn: "01 September 2026"
+  relaxation: "As per regulations"
+  rawText: "Minimum Age : 18 Years. Maximum Age : 30 Years as on 01 September 2026"
+vacancies:
+  - postName: "Junior Court Assistant"
+    total: "250"
+    eligibility: "Bachelor’s degree of a recognized University in India. Knowledge of Computer operation with a typing speed of 35 w.p.m. in computer."
+importantLinks:
+  - label: "Apply Online Link"
+    url: "https://cdn3.digialm.com//EForms/configuredHtml/32912/100521/Index.html"
+  - label: "Check Official Notification"
+    url: "https://cdnbbsr.s3waas.gov.in/s3ec0490f1f4972d133619a60c30f3559e/uploads/2026/09/2026093036.pdf"
+  - label: "Supreme Court Of India Official Website"
+    url: "https://www.sci.gov.in/recruitments/"
+shortDetail: "250 Posts | Bachelor’s Degree | Age 18-30 Years | Apply Online from 07 Oct to 28 Oct 2026"
+isDirectLink: true
+---
+
+# Supreme Court of India Junior Court Assistant Recruitment 2026
+
+> **Summary:** 250 Posts | Bachelor’s Degree | Age 18-30 Years | Apply Online from 07 Oct to 28 Oct 2026
+
+## 📅 Important Dates
+| Event | Date |
+| :--- | :--- |
+| Application Start Date | 07 October 2026 |
+| Registration Last Date | **28 October 2026** |
+| Fee Payment Last Date | 28 October 2026 |
+| Exam Date | 20 November 2026 |
+
+## 💳 Application Fee
+| Category | Fee |
+| :--- | :--- |
+| General / OBC / EWS | ₹ 1500/- |
+| SC / ST / PH | ₹ 750/- |
+| Payment Mode | Online |
+
+## 👤 Age Limit Criteria
+| Criteria | Details |
+| :--- | :--- |
+| Minimum Age | 18 Years |
+| Maximum Age | 30 Years |
+| Calculate Age As On | 01 September 2026 |
+| Age Relaxation | As per regulations |
+
+## 📊 Vacancy Details & Eligibility
+| Post Name | Total Posts | Eligibility Criteria |
+| :--- | :--- | :--- |
+| Junior Court Assistant | 250 | Bachelor’s degree of a recognized University in India. Knowledge of Computer operation with a typing speed of 35 w.p.m. in computer. |
+
+## 🔗 Official Important Links
+| Important Link | Direct Official Access |
+| :--- | :--- |
+| Apply Online Link | [Click Here to Access](https://cdn3.digialm.com//EForms/configuredHtml/32912/100521/Index.html) |
+| Check Official Notification | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s3ec0490f1f4972d133619a60c30f3559e/uploads/2026/09/2026093036.pdf) |
+| Supreme Court Of India Official Website | [Click Here to Access](https://www.sci.gov.in/recruitments/) |
+

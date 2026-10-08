@@ -3,12 +3,12 @@ title: "JSSC 10+2 Inter Level JILCCE Recruitment 2026"
 category: "job"
 slug: "jssc-102-inter-level-jilcce-2026"
 sourceSlug: "jssc-102-inter-level-jilcce-2026"
-date: "2026-09-22"
-sourceLastMod: "2026-09-22T10:59:28+00:00"
-updatedAt: "2026-09-22"
-startDate: "19 September 2026"
-lastDate: "29 September 2026"
-feeLastDate: "30 September 2026"
+date: "2026-09-30"
+sourceLastMod: "2026-09-30T04:47:39+00:00"
+updatedAt: "2026-09-30"
+startDate: "05 August 2026"
+lastDate: "04 September 2026"
+feeLastDate: "05 September 2026"
 examDate: "Notify Later"
 department: "Jharkhand Staff Selection Commission (JSSC)"
 totalPosts: "326"
@@ -18,18 +18,19 @@ officialWebsite: "https://jssc.jharkhand.gov.in/"
 feeGeneral: "₹ 100/-"
 feeScSt: "₹ 50/-"
 minAge: "18"
-maxAge: "40"
+maxAge: "35 to 40"
+ageAsOn: "JSSC Rules"
 fees:
   general: "₹ 100/-"
   sc_st: "₹ 50/-"
   paymentMode: "Online mode"
-  rawText: "For General/ EBC/ BC/ EWS Candidates : ₹ 100/-, For SC/ ST of JH : ₹ 50/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General/ EBC/ BC/ EWS Candidates : ₹ 100/-, For SC/ ST of JH : ₹ 50/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
-  max: "40"
-  asOn: ""
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age 18 Years, Maximum age 35 to 40 Years (Category Wise). Age relaxation as per JSSC rules."
+  max: "35 to 40"
+  asOn: "JSSC Rules"
+  relaxation: "As per Rules"
+  rawText: "The Minimum age is 18 Years & The Maximum Age Is 35 to 40 Years (Category Wise)."
 vacancies:
   - postName: "JSSC 10+2 Inter Level JILCCE"
     total: "326"
@@ -45,22 +46,21 @@ importantLinks:
     url: "https://jssc.jharkhand.gov.in/sites/default/files/Brochure%20JILCCE-2026.pdf"
   - label: "JSSC Official Website"
     url: "https://jssc.jharkhand.gov.in/"
-shortDetail: "326 Posts | Intermediate (12th Class) Required | Age 18-40 | Apply Online"
+shortDetail: "326 Posts | Intermediate (12th Class) | Age 18-40 Years | Apply Online"
 isDirectLink: true
 ---
 
 # JSSC 10+2 Inter Level JILCCE Recruitment 2026
 
-> **Summary:** 326 Posts | Intermediate (12th Class) Required | Age 18-40 | Apply Online
+> **Summary:** 326 Posts | Intermediate (12th Class) | Age 18-40 Years | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 19 September 2026 |
-| Registration Last Date | **29 September 2026** |
-| Fee Payment Last Date | 30 September 2026 |
+| Application Start Date | 05 August 2026 |
+| Registration Last Date | **04 September 2026** |
+| Fee Payment Last Date | 05 September 2026 |
 | Exam Date | Notify Later |
-| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -73,8 +73,9 @@ isDirectLink: true
 | Criteria | Details |
 | :--- | :--- |
 | Minimum Age | 18 Years |
-| Maximum Age | 40 Years |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Maximum Age | 35 to 40 Years |
+| Calculate Age As On | JSSC Rules |
+| Age Relaxation | As per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |

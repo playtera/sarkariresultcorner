@@ -3,14 +3,14 @@ title: "MP High Court Assistant Grade III Recruitment 2026"
 category: "job"
 slug: "mp-high-court-assistant-grade-iii-2026"
 sourceSlug: "mp-high-court-assistant-grade-iii-2026"
-date: "2026-09-22"
-sourceLastMod: "2026-09-22T11:04:02+00:00"
-updatedAt: "2026-09-22"
+date: "2026-10-02"
+sourceLastMod: "2026-10-01T04:36:59+00:00"
+updatedAt: "2026-10-02"
 startDate: "17 August 2026"
 lastDate: "30 September 2026"
 feeLastDate: "30 September 2026"
 examDate: "Notify Soon"
-department: "Madhya Pradesh High Court MPHC"
+department: "Madhya Pradesh High Court MPHC, Jabalpur"
 totalPosts: "1174"
 directUrl: "https://cdn.digialm.com//EForms/configuredHtml/772/101789/Registration.html"
 notificationUrl: "https://portal.mphc.gov.in/PDF/web_pdf/ME/Advertisement%20AG-III%20District%20Court-2026.pdf"
@@ -18,18 +18,18 @@ officialWebsite: "https://mphc.gov.in/"
 feeGeneral: "₹ 943.40/-"
 feeScSt: "₹ 743.40/-"
 minAge: "18"
-maxAge: "40-45"
+maxAge: "45"
 ageAsOn: "01 January 2026"
 fees:
   general: "₹ 943.40/-"
   sc_st: "₹ 743.40/-"
   paymentMode: "Online"
-  rawText: "Application Fee For General/ Other State : ₹ 943.40/-, For SC/ ST/ OBC/ EWS : ₹ 743.40/-"
+  rawText: "Application Fee For General/ Other State : ₹ 943.40/- For SC/ ST/ OBC/ EWS : ₹ 743.40/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
 ageLimit:
   min: "18"
-  max: "40-45"
+  max: "45"
   asOn: "01 January 2026"
-  relaxation: "As per their regulations"
+  relaxation: "As per rules"
   rawText: "The Minimum age is 18 Years & The Maximum Age Is 40 – 45 Years as on 01 January 2026."
 vacancies:
   - postName: "High Court Assistant Grade III"
@@ -46,13 +46,13 @@ importantLinks:
     url: "https://portal.mphc.gov.in/PDF/web_pdf/ME/Advertisement%20AG-III%20District%20Court-2026.pdf"
   - label: "MPHC Official Website"
     url: "https://mphc.gov.in/"
-shortDetail: "1174 Posts | Graduation + CPCT + DCA Required | Age 18-40/45 | Apply Online"
+shortDetail: "1174 Posts | Graduation + CPCT + DCA Required | Age 18-45 Years | Apply Online"
 isDirectLink: true
 ---
 
 # MP High Court Assistant Grade III Recruitment 2026
 
-> **Summary:** 1174 Posts | Graduation + CPCT + DCA Required | Age 18-40/45 | Apply Online
+> **Summary:** 1174 Posts | Graduation + CPCT + DCA Required | Age 18-45 Years | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -73,9 +73,9 @@ isDirectLink: true
 | Criteria | Details |
 | :--- | :--- |
 | Minimum Age | 18 Years |
-| Maximum Age | 40-45 Years |
+| Maximum Age | 45 Years |
 | Calculate Age As On | 01 January 2026 |
-| Age Relaxation | As per their regulations |
+| Age Relaxation | As per rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |

@@ -3,9 +3,9 @@ title: "SBI Trade Finance Officer Recruitment 2026"
 category: "job"
 slug: "sbi-tfo-specialist-cadre-2026"
 sourceSlug: "sbi-tfo-specialist-cadre-2026"
-date: "2026-09-22"
-sourceLastMod: "2026-09-22T11:00:03+00:00"
-updatedAt: "2026-09-22"
+date: "2026-09-29"
+sourceLastMod: "2026-09-29T04:25:35+00:00"
+updatedAt: "2026-09-29"
 startDate: "29 August 2026"
 lastDate: "28 September 2026"
 feeLastDate: "28 September 2026"
@@ -16,28 +16,28 @@ directUrl: "https://recruitment.sbi.bank.in/crpd-sco-2026-27-15/apply"
 notificationUrl: "https://sbi.bank.in/documents/77530/57941334/29082026_FINAL+ADVT+TFO+IBG_SCO+15.pdf/222db64b-91da-cbe8-c439-9af6b1dd06b2?t=1787986916149"
 officialWebsite: "https://bank.sbi/web/careers/current-openings"
 feeGeneral: "₹ 750/-"
-feeScSt: "₹ 00/-"
+feeScSt: "₹ 0/-"
 minAge: "21"
 maxAge: "32"
 ageAsOn: "31 July 2026"
 fees:
   general: "₹ 750/-"
-  sc_st: "₹ 00/-"
+  sc_st: "₹ 0/-"
   paymentMode: "Online mode"
-  rawText: "For General, OBC, EWS : ₹ 750/-. For SC / ST, PwBD : ₹ 00/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General, OBC, EWS: ₹ 750/-. For SC / ST, PwBD: ₹ 00/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "21"
   max: "32"
   asOn: "31 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age required is 21-23 Years & Maximum Age Is 30-32 Years as on 31 July 2026. Age relaxation extra as per Rules."
+  rawText: "Minimum age required is 21 – 23 Years & The Maximum Age Is 30 – 32 Years as on 31 July 2026. Age relaxation extra as per rules."
 vacancies:
   - postName: "IBG (TFO-IBG)-JMGS-I"
     total: "14"
-    eligibility: "Candidates must have a graduation degree in any field from a recognized university. A certification in Forex from IIBF or another accredited institution is required. Preference will be given to those with additional certifications, such as CDCS, Certificate in Trade Finance, or International Banking. Candidates must have a minimum of 1 / 3 years of post-qualification experience in Trade Finance processing in a supervisory or official role in any Scheduled Commercial Bank."
+    eligibility: "Candidates must have a graduation degree in any field from a recognized university. A certification in Forex from IIBF or another accredited institution is required. Preference will be given to those with additional certifications, such as CDCS, Certificate in Trade Finance, or International Banking. Candidates must have a minimum of 1 year of post-qualification experience in Trade Finance processing in a supervisory or official role in any Scheduled Commercial Bank."
   - postName: "IBG(TFO-IBG) / MMGS II"
     total: "21"
-    eligibility: "Candidates must have a graduation degree in any field from a recognized university. A certification in Forex from IIBF or another accredited institution is required. Preference will be given to those with additional certifications, such as CDCS, Certificate in Trade Finance, or International Banking. Candidates must have a minimum of 1 / 3 years of post-qualification experience in Trade Finance processing in a supervisory or official role in any Scheduled Commercial Bank."
+    eligibility: "Candidates must have a graduation degree in any field from a recognized university. A certification in Forex from IIBF or another accredited institution is required. Preference will be given to those with additional certifications, such as CDCS, Certificate in Trade Finance, or International Banking. Candidates must have a minimum of 3 years of post-qualification experience in Trade Finance processing in a supervisory or official role in any Scheduled Commercial Bank."
 importantLinks:
   - label: "Apply Online Link"
     url: "https://recruitment.sbi.bank.in/crpd-sco-2026-27-15/apply"
@@ -47,13 +47,13 @@ importantLinks:
     url: "https://bank.sbi/web/careers/current-openings"
   - label: "SBI Trade Finance Official Website"
     url: "https://bank.sbi/"
-shortDetail: "35 Posts | Graduation Degree + Forex Certification + Experience Required | Age 21-32 | Apply Online"
+shortDetail: "35 Posts | Graduation Degree & Forex Certification Required | Age 21-32 | Apply Online"
 isDirectLink: true
 ---
 
 # SBI Trade Finance Officer Recruitment 2026
 
-> **Summary:** 35 Posts | Graduation Degree + Forex Certification + Experience Required | Age 21-32 | Apply Online
+> **Summary:** 35 Posts | Graduation Degree & Forex Certification Required | Age 21-32 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -68,7 +68,7 @@ isDirectLink: true
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 750/- |
-| SC / ST / PH | ₹ 00/- |
+| SC / ST / PH | ₹ 0/- |
 | Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
@@ -82,8 +82,8 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| IBG (TFO-IBG)-JMGS-I | 14 | Candidates must have a graduation degree in any field from a recognized university. A certification in Forex from IIBF or another accredited institution is required. Preference will be given to those with additional certifications, such as CDCS, Certificate in Trade Finance, or International Banking. Candidates must have a minimum of 1 / 3 years of post-qualification experience in Trade Finance processing in a supervisory or official role in any Scheduled Commercial Bank. |
-| IBG(TFO-IBG) / MMGS II | 21 | Candidates must have a graduation degree in any field from a recognized university. A certification in Forex from IIBF or another accredited institution is required. Preference will be given to those with additional certifications, such as CDCS, Certificate in Trade Finance, or International Banking. Candidates must have a minimum of 1 / 3 years of post-qualification experience in Trade Finance processing in a supervisory or official role in any Scheduled Commercial Bank. |
+| IBG (TFO-IBG)-JMGS-I | 14 | Candidates must have a graduation degree in any field from a recognized university. A certification in Forex from IIBF or another accredited institution is required. Preference will be given to those with additional certifications, such as CDCS, Certificate in Trade Finance, or International Banking. Candidates must have a minimum of 1 year of post-qualification experience in Trade Finance processing in a supervisory or official role in any Scheduled Commercial Bank. |
+| IBG(TFO-IBG) / MMGS II | 21 | Candidates must have a graduation degree in any field from a recognized university. A certification in Forex from IIBF or another accredited institution is required. Preference will be given to those with additional certifications, such as CDCS, Certificate in Trade Finance, or International Banking. Candidates must have a minimum of 3 years of post-qualification experience in Trade Finance processing in a supervisory or official role in any Scheduled Commercial Bank. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |

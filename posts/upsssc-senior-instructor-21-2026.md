@@ -3,14 +3,14 @@ title: "UPSSSC Senior Instructor Recruitment 2026"
 category: "job"
 slug: "upsssc-senior-instructor-21-2026"
 sourceSlug: "upsssc-senior-instructor-21-2026"
-date: "2026-09-18"
-sourceLastMod: "2026-09-18T07:53:19+00:00"
-updatedAt: "2026-09-18"
+date: "2026-10-06"
+sourceLastMod: "2026-10-06T04:51:40+00:00"
+updatedAt: "2026-10-06"
 startDate: "14 September 2026"
 lastDate: "05 October 2026"
 feeLastDate: "05 October 2026"
 examDate: "Notify Later"
-department: "UPSSSC"
+department: "UPSSSC (Uttar Pradesh Subordinate Services Selection Commission)"
 totalPosts: "132"
 directUrl: "https://upsssc.gov.in/AllNotifications.aspx"
 notificationUrl: "https://upsssc.gov.in/ViewPdf.aspx?tNvBgZ+yjQmqFNjufVqIZyUYRzsOqzXGey/v8e79hqs="
@@ -24,13 +24,13 @@ fees:
   general: "₹ 25/-"
   sc_st: "₹ 25/-"
   paymentMode: "Online mode"
-  rawText: "For General, OBC, EWS : ₹ 25/-, For SC / ST : ₹ 25/-, For PH Candidates : ₹ 25/-. Payment can be made via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General, OBC, EWS, SC, ST, PH Candidates: ₹ 25/-. Payment can be made via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "21"
   max: "40"
   asOn: "01 July 2026"
-  relaxation: "Age Relaxation Extra as per UPSSSC Examination 2026"
-  rawText: "Minimum age required is 21 Years & The Maximum Age Is 40 Years as on 01 July 2026. Age Relaxation Extra as per Rules."
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "Minimum age 21 years, Maximum age 40 years as on 01 July 2026. Age relaxation applicable as per rules."
 vacancies:
   - postName: "Senior Instructor (Agricultural Engineering)"
     total: "30"
@@ -73,17 +73,17 @@ vacancies:
 importantLinks:
   - label: "Apply Online"
     url: "https://upsssc.gov.in/AllNotifications.aspx"
-  - label: "Check Official Notification"
+  - label: "Download Notification"
     url: "https://upsssc.gov.in/ViewPdf.aspx?tNvBgZ+yjQmqFNjufVqIZyUYRzsOqzXGey/v8e79hqs="
   - label: "UPSSSC Official Website"
     url: "https://upsssc.gov.in/"
-shortDetail: "132 Posts | Degree / Diploma Required | Age 21-40 | Apply Online"
+shortDetail: "132 Posts | Degree Required | Age 21-40 | Apply Online"
 isDirectLink: true
 ---
 
 # UPSSSC Senior Instructor Recruitment 2026
 
-> **Summary:** 132 Posts | Degree / Diploma Required | Age 21-40 | Apply Online
+> **Summary:** 132 Posts | Degree Required | Age 21-40 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -107,7 +107,7 @@ isDirectLink: true
 | Minimum Age | 21 Years |
 | Maximum Age | 40 Years |
 | Calculate Age As On | 01 July 2026 |
-| Age Relaxation | Age Relaxation Extra as per UPSSSC Examination 2026 |
+| Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
@@ -130,6 +130,6 @@ isDirectLink: true
 | Important Link | Direct Official Access |
 | :--- | :--- |
 | Apply Online | [Click Here to Access](https://upsssc.gov.in/AllNotifications.aspx) |
-| Check Official Notification | [Click Here to Access](https://upsssc.gov.in/ViewPdf.aspx?tNvBgZ+yjQmqFNjufVqIZyUYRzsOqzXGey/v8e79hqs=) |
+| Download Notification | [Click Here to Access](https://upsssc.gov.in/ViewPdf.aspx?tNvBgZ+yjQmqFNjufVqIZyUYRzsOqzXGey/v8e79hqs=) |
 | UPSSSC Official Website | [Click Here to Access](https://upsssc.gov.in/) |
 

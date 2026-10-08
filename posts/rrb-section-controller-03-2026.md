@@ -1,11 +1,11 @@
 ---
-title: "RRB Section Controller Application Status 2026"
-category: "job"
+title: "RRB Section Controller Exam City Details 2026"
+category: "admit-card"
 slug: "rrb-section-controller-03-2026"
 sourceSlug: "rrb-section-controller-03-2026"
-date: "2026-09-22"
-sourceLastMod: "2026-09-22T11:22:32+00:00"
-updatedAt: "2026-09-22"
+date: "2026-10-04"
+sourceLastMod: "2026-10-04T05:43:39+00:00"
+updatedAt: "2026-10-04"
 startDate: "15 July 2026"
 lastDate: "14 August 2026"
 feeLastDate: "16 August 2026"
@@ -23,13 +23,13 @@ fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online mode"
-  rawText: "For General / OBC / EWS : ₹ 500/-, For SC / ST / EBC / All Category female : ₹ 250/-. After Appearing in CBT-I Exam, fee refund for UR / OBC / EWS is Rs. 400/- and for SC / ST / PH & Female is Rs. 250/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General / OBC / EWS : ₹ 500/-; For SC / ST / EBC / All Category female : ₹ 250/-. Fee refund available after CBT-I Exam."
 ageLimit:
   min: "20"
   max: "33"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 20 Years, Maximum Age : 33 Years as on 01 July 2026. Age relaxation is provided as per RRB regulations."
+  rawText: "Minimum 20 Years, Maximum 33 Years as on 01 July 2026. Age relaxation as per rules."
 vacancies:
   - postName: "Section Controller"
     total: "119"
@@ -37,13 +37,13 @@ vacancies:
 importantLinks:
   - label: "Official Website"
     url: "https://indianrailways.gov.in/"
-shortDetail: "119 Posts | Graduate Required | Age 20-33 | Exam Date 12-13 October 2026"
+shortDetail: "119 Posts | Graduate Required | Age 20-33 | Exam City Details Available"
 isDirectLink: true
 ---
 
-# RRB Section Controller Application Status 2026
+# RRB Section Controller Exam City Details 2026
 
-> **Summary:** 119 Posts | Graduate Required | Age 20-33 | Exam Date 12-13 October 2026
+> **Summary:** 119 Posts | Graduate Required | Age 20-33 | Exam City Details Available
 
 ## 📅 Important Dates
 | Event | Date |
@@ -52,7 +52,7 @@ isDirectLink: true
 | Registration Last Date | **14 August 2026** |
 | Fee Payment Last Date | 16 August 2026 |
 | Exam Date | 12 – 13 October 2026 |
-| Admit Card Available | Before Exam |
+| Admit Card Available | 02 October 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |

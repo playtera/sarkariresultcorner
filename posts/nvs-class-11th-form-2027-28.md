@@ -1,13 +1,13 @@
 ---
 title: "NVS Class 11th Admission Form 2027-28"
 category: "admission"
-slug: "nvs-class-11th-admission-form-2027-28"
+slug: "nvs-class-11th-form-2027-28"
 sourceSlug: "nvs-class-11th-form-2027-28"
-date: "2026-09-13"
-sourceLastMod: "2026-09-02T10:41:35+00:00"
+date: "2026-10-01"
+sourceLastMod: "2026-10-01T04:53:53+00:00"
+updatedAt: "2026-10-01"
 startDate: "02 September 2026"
-lastDate: "30 September 2026"
-feeLastDate: "Not Applicable"
+lastDate: "15 October 2026"
 examDate: "10 April 2027"
 department: "Navodaya Vidyalaya Samiti (NVS)"
 directUrl: "https://cbseitms.nic.in/2026/nvsxi_11"
@@ -15,6 +15,7 @@ notificationUrl: "https://cbseitms.nic.in/2026/nvsxi_11/assets/pdf/FINAL_CLASS_X
 officialWebsite: "https://cbseitms.rcil.gov.in/nvs/"
 feeGeneral: "Exempted"
 feeScSt: "Exempted"
+ageAsOn: "NVS Rules"
 fees:
   general: "Exempted"
   sc_st: "Exempted"
@@ -23,13 +24,9 @@ fees:
 ageLimit:
   min: ""
   max: ""
-  asOn: ""
-  relaxation: "As per NVS regulations"
+  asOn: "NVS Rules"
+  relaxation: "As per their regulations"
   rawText: "Candidates must be born between 01 June 2010 and 31 July 2012"
-vacancies:
-  - postName: "Class 11th Admission"
-    total: "Not Mentioned"
-    eligibility: "Passed 10th grade from a government or government-recognized school in the district of residence."
 importantLinks:
   - label: "Apply Online"
     url: "https://cbseitms.nic.in/2026/nvsxi_11"
@@ -37,20 +34,19 @@ importantLinks:
     url: "https://cbseitms.nic.in/2026/nvsxi_11/assets/pdf/FINAL_CLASS_XI_PROSPECTUS_2027.pdf"
   - label: "NVS Official Website"
     url: "https://cbseitms.rcil.gov.in/nvs/"
-shortDetail: "NVS Class 11th Admission 2027-28 | 10th Pass Required | Born between 2010-2012 | Apply Online"
+shortDetail: "NVS Class 11th Admission Form 2027-28 | Apply Online 02 September - 15 October 2026 | Eligibility: Passed 10th Grade"
 isDirectLink: true
 ---
 
 # NVS Class 11th Admission Form 2027-28
 
-> **Summary:** NVS Class 11th Admission 2027-28 | 10th Pass Required | Born between 2010-2012 | Apply Online
+> **Summary:** NVS Class 11th Admission Form 2027-28 | Apply Online 02 September - 15 October 2026 | Eligibility: Passed 10th Grade
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
 | Application Start Date | 02 September 2026 |
-| Registration Last Date | **30 September 2026** |
-| Fee Payment Last Date | Not Applicable |
+| Registration Last Date | **15 October 2026** |
 | Exam Date | 10 April 2027 |
 | Admit Card Available | November 2026 |
 
@@ -60,11 +56,6 @@ isDirectLink: true
 | General / OBC / EWS | Exempted |
 | SC / ST / PH | Exempted |
 | Payment Mode | Exempted |
-
-## 📊 Vacancy Details & Eligibility
-| Post Name | Total Posts | Eligibility Criteria |
-| :--- | :--- | :--- |
-| Class 11th Admission | Not Mentioned | Passed 10th grade from a government or government-recognized school in the district of residence. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |

@@ -1,10 +1,11 @@
 ---
 title: "CONCOR MT, Assistant Officer Recruitment 2026"
 category: "job"
-slug: "concor-mt-assistant-officer-recruitment-2026"
+slug: "concor-mt-assistant-officer-2026"
 sourceSlug: "concor-mt-assistant-officer-2026"
-date: "2026-09-10"
-sourceLastMod: "2026-09-05T04:52:40+00:00"
+date: "2026-10-02"
+sourceLastMod: "2026-10-01T04:37:17+00:00"
+updatedAt: "2026-10-02"
 startDate: "31 August 2026"
 lastDate: "30 September 2026"
 feeLastDate: "30 September 2026"
@@ -23,47 +24,47 @@ fees:
   general: "₹ 750/- (MT) / ₹ 500/- (AO)"
   sc_st: "Exempted"
   paymentMode: "Online mode"
-  rawText: "General/OBC/EWS: ₹ 750 (MT) / ₹ 500 (AO); SC/ST/PH: Exempted. Plus GST Extra."
+  rawText: "Application Fee For General, OBC, EWS : Rs. 750/- (For MT) For General, OBC, EWS : Rs. 500/- (For AO) For SC / ST/ PH: Rs. 00/- Plus GST Extra."
 ageLimit:
   min: "18"
   max: "32"
   asOn: "31 August 2026"
-  relaxation: "As per regulations"
-  rawText: "Minimum 18 Years, Maximum 28 Years (MT) and 32 Years (AO)"
+  relaxation: "As per their regulations"
+  rawText: "Minimum age required is 18 Years & The Maximum Age Is 28 – 32 Years Post Wise as on 31 August 2026."
 vacancies:
   - postName: "Management Trainee (Commercial & Operations)"
     total: "25"
-    eligibility: "Graduate (55%) + 2 Years MBA/PG Degree/Diploma in relevant field (60%)"
+    eligibility: "Candidates must have a Graduate with (55% Marks) and 02 Years MBA or Equivalent PG Degree or Diploma with specialization in Marketing/ International Business/ Operations/ Logistics/ Supply Chain Management with (60% Marks)."
   - postName: "Management Trainee (Accounts)/Compliance"
     total: "09"
-    eligibility: "Graduate (55%) + Qualified Chartered Accountant/Company Secretary"
+    eligibility: "Candidates must have a Graduate with (55% Marks) and qualified Chartered Accountant. / Candidates must have a Graduate with (55% Marks) and qualified Company Secretary."
   - postName: "Management Trainee (Technical)"
     total: "04"
-    eligibility: "Bachelor’s Degree in Mech/Elec/Electronics Engg. (60%)"
+    eligibility: "Candidates must have a Bachelor’s Degree in Engineering in Mechanical / Electrical/ Electronics with (60% Marks)."
   - postName: "Management Trainee (MIS)"
     total: "03"
-    eligibility: "B.E/B.Tech/MCA/M.Sc (IT/CS)/DOEACC B Level (60%)"
+    eligibility: "Candidates must have a B.E /B.Tech (Computer Engg./ Computer Science)/ MCA/ M.Sc(IT) / M.Sc (Computer Science)/ DOEACC B Level (60% Marks)."
   - postName: "Management Trainee (Civil)"
     total: "02"
-    eligibility: "Bachelor’s Degree in Civil Engineering (60%)"
+    eligibility: "Candidates must have a Bachelor’s Degree in Civil Engineering with (60% Marks)."
   - postName: "Management Trainee (Personnel & Administration)"
     total: "02"
-    eligibility: "Graduate (55%) + 2 Years MBA/MSW/Equivalent (60%) in HRM/IR"
+    eligibility: "Candidates must have a Graduate with (55% Marks) and 02 Years MBA/MSW or Equivalent PG Degree or Diploma with specialization in HRM/ Personnel Management/ Industrial Relations with (60% Marks)."
   - postName: "Assistant Officer (Commercial & Operations)"
     total: "20"
-    eligibility: "Graduate (50%) + Experience"
+    eligibility: "Candidates must have a Graduate with (50% Marks) and 04 Years Experience OR 2 Years (for candidates having Institute of Rail Transport Diploma in multi modal transport or any other special course of minimum one year in shipping/logistics/ Trade along with qualification as mentioned above)."
   - postName: "Assistant Officer (Accounts)"
     total: "02"
-    eligibility: "B.Com (50%) + Experience"
+    eligibility: "Candidates must have a B. Com with (50% Marks) and 04 Years Experience OR 2 Years (for candidates qualified in CA(Inter)/CMA (Inter) along with qualification as mentioned above."
   - postName: "Assistant Officer (Technical)"
     total: "04"
-    eligibility: "Diploma/Bachelor’s Degree in Engg (50%) + Experience"
+    eligibility: "Candidates must have a Diploma/Bachelor’s Degree in Mechanical/ Electrical/ Electronics with (50% Marks) and 3 Years Experience for candidates having diploma OR 1 Year (for candidates having Bachelor’s Degree in Engineering in Mechanical/ Electrical/Civil/Electronics with minimum 50% marks in aggregate from any university or institute duly approved by Govt / recognized by AICTE/ UGC)."
   - postName: "Assistant Officer (MIS)"
     total: "02"
-    eligibility: "Graduate/PGDCA/BCA/B.Sc/MCA/B.Tech (50%) + Experience"
+    eligibility: "Candidates must have a Graduate with PGDCA or BCA or B.Sc (Hons) in Computer Science or DOEACC ‘A’ Level with (50% Marks) and 3 Years Experience (in IT support, software applications in reputed company), OR 1 Year (for candidates having MCA Degree/B.Tech/ BE (Computer Science/Computer Engg.)/ M.Sc (IT)/ M.Sc (Computer Science)/ DOEACC B level with minimum 50% marks)."
   - postName: "Assistant Officer (Civil)"
     total: "04"
-    eligibility: "Bachelor’s Degree/Diploma in Civil Engineering (50%) + Experience"
+    eligibility: "Candidates must have a Bachelor’s Degree / Diploma in Civil Engineering with (50% Marks) and 1 Year Experience for candidates having Bachelor’s Degree in Civil Engineering & 3 Years for candidates having Diploma in Civil Engineering."
 importantLinks:
   - label: "Apply Online"
     url: "https://rrb.digialm.com/EForms/configuredHtml/1181/101565/Index.html"
@@ -71,13 +72,13 @@ importantLinks:
     url: "https://cms.concorindia.co.in:8000/uploads/cms/pdf/Asf6Xc3Mnw5BWdp_FinalAdvertisement-18thAug2026(Published).pdf"
   - label: "CONCOR Official Website"
     url: "https://www.concorindia.co.in/recruitment-notice?lang=hi"
-shortDetail: "77 Posts | Degree/PG/CA Required | Age 18-32 | Apply Online"
+shortDetail: "77 Posts | Bachelor's Degree Required | Age 18-32 | Apply Online"
 isDirectLink: true
 ---
 
 # CONCOR MT, Assistant Officer Recruitment 2026
 
-> **Summary:** 77 Posts | Degree/PG/CA Required | Age 18-32 | Apply Online
+> **Summary:** 77 Posts | Bachelor's Degree Required | Age 18-32 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -86,7 +87,6 @@ isDirectLink: true
 | Registration Last Date | **30 September 2026** |
 | Fee Payment Last Date | 30 September 2026 |
 | Exam Date | Notify Later |
-| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -101,22 +101,22 @@ isDirectLink: true
 | Minimum Age | 18 Years |
 | Maximum Age | 32 Years |
 | Calculate Age As On | 31 August 2026 |
-| Age Relaxation | As per regulations |
+| Age Relaxation | As per their regulations |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Management Trainee (Commercial & Operations) | 25 | Graduate (55%) + 2 Years MBA/PG Degree/Diploma in relevant field (60%) |
-| Management Trainee (Accounts)/Compliance | 09 | Graduate (55%) + Qualified Chartered Accountant/Company Secretary |
-| Management Trainee (Technical) | 04 | Bachelor’s Degree in Mech/Elec/Electronics Engg. (60%) |
-| Management Trainee (MIS) | 03 | B.E/B.Tech/MCA/M.Sc (IT/CS)/DOEACC B Level (60%) |
-| Management Trainee (Civil) | 02 | Bachelor’s Degree in Civil Engineering (60%) |
-| Management Trainee (Personnel & Administration) | 02 | Graduate (55%) + 2 Years MBA/MSW/Equivalent (60%) in HRM/IR |
-| Assistant Officer (Commercial & Operations) | 20 | Graduate (50%) + Experience |
-| Assistant Officer (Accounts) | 02 | B.Com (50%) + Experience |
-| Assistant Officer (Technical) | 04 | Diploma/Bachelor’s Degree in Engg (50%) + Experience |
-| Assistant Officer (MIS) | 02 | Graduate/PGDCA/BCA/B.Sc/MCA/B.Tech (50%) + Experience |
-| Assistant Officer (Civil) | 04 | Bachelor’s Degree/Diploma in Civil Engineering (50%) + Experience |
+| Management Trainee (Commercial & Operations) | 25 | Candidates must have a Graduate with (55% Marks) and 02 Years MBA or Equivalent PG Degree or Diploma with specialization in Marketing/ International Business/ Operations/ Logistics/ Supply Chain Management with (60% Marks). |
+| Management Trainee (Accounts)/Compliance | 09 | Candidates must have a Graduate with (55% Marks) and qualified Chartered Accountant. / Candidates must have a Graduate with (55% Marks) and qualified Company Secretary. |
+| Management Trainee (Technical) | 04 | Candidates must have a Bachelor’s Degree in Engineering in Mechanical / Electrical/ Electronics with (60% Marks). |
+| Management Trainee (MIS) | 03 | Candidates must have a B.E /B.Tech (Computer Engg./ Computer Science)/ MCA/ M.Sc(IT) / M.Sc (Computer Science)/ DOEACC B Level (60% Marks). |
+| Management Trainee (Civil) | 02 | Candidates must have a Bachelor’s Degree in Civil Engineering with (60% Marks). |
+| Management Trainee (Personnel & Administration) | 02 | Candidates must have a Graduate with (55% Marks) and 02 Years MBA/MSW or Equivalent PG Degree or Diploma with specialization in HRM/ Personnel Management/ Industrial Relations with (60% Marks). |
+| Assistant Officer (Commercial & Operations) | 20 | Candidates must have a Graduate with (50% Marks) and 04 Years Experience OR 2 Years (for candidates having Institute of Rail Transport Diploma in multi modal transport or any other special course of minimum one year in shipping/logistics/ Trade along with qualification as mentioned above). |
+| Assistant Officer (Accounts) | 02 | Candidates must have a B. Com with (50% Marks) and 04 Years Experience OR 2 Years (for candidates qualified in CA(Inter)/CMA (Inter) along with qualification as mentioned above. |
+| Assistant Officer (Technical) | 04 | Candidates must have a Diploma/Bachelor’s Degree in Mechanical/ Electrical/ Electronics with (50% Marks) and 3 Years Experience for candidates having diploma OR 1 Year (for candidates having Bachelor’s Degree in Engineering in Mechanical/ Electrical/Civil/Electronics with minimum 50% marks in aggregate from any university or institute duly approved by Govt / recognized by AICTE/ UGC). |
+| Assistant Officer (MIS) | 02 | Candidates must have a Graduate with PGDCA or BCA or B.Sc (Hons) in Computer Science or DOEACC ‘A’ Level with (50% Marks) and 3 Years Experience (in IT support, software applications in reputed company), OR 1 Year (for candidates having MCA Degree/B.Tech/ BE (Computer Science/Computer Engg.)/ M.Sc (IT)/ M.Sc (Computer Science)/ DOEACC B level with minimum 50% marks). |
+| Assistant Officer (Civil) | 04 | Candidates must have a Bachelor’s Degree / Diploma in Civil Engineering with (50% Marks) and 1 Year Experience for candidates having Bachelor’s Degree in Civil Engineering & 3 Years for candidates having Diploma in Civil Engineering. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
