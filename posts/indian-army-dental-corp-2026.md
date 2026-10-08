@@ -34,7 +34,7 @@ officialWebsite: "https://join.afms.gov.in/"
 *   [✅❌ Eligibility Checker](#eligibility-checker)
 *   [📋 Documents Required Checklist](#documents-required-checklist)
 *   [🛠️ Job Profile & Duty Hours](#job-profile-duty-hours)
-*   [🏆 Competition Meter](#competition-meter)
+*   [📊 Selection Overview](#selection-overview)
 *   [💰 Salary Breakdown](#salary-breakdown)
 *   [📊 Previous Year Cutoff Marks](#previous-year-cutoff-marks)
 *   [🎯 Preparation Tips](#preparation-tips)
@@ -127,21 +127,13 @@ Indian Army में डेंटल कॉर्प्स के अधिक�
 
 [⬆️ Back to top](#)
 
-### 🏆 Competition Meter
+### 📊 Selection Overview
 
-Indian Army Dental Corps Recruitment 2026 में केवल 37 रिक्तियों के साथ, प्रतियोगिता का स्तर निस्संदेह बहुत उच्च होगा। BDS और MDS योग्यता वाले उम्मीदवारों की संख्या अधिक है और NEET (MDS) स्कोर के आधार पर चयन प्रक्रिया इसे और अधिक प्रतिस्पर्धी बनाती है। इस प्रकार के पदों के लिए अक्सर हजारों आवेदन प्राप्त होते हैं, जिससे चयन अनुपात काफी कम हो जाता है।
+Indian Army Dental Corps Recruitment 2026: Apply Online for 37 Posts में चयन प्रक्रिया आधिकारिक आयोग के नियमों के अनुसार पारदर्शी एवं योग्यता-आधारित (Merit-Based) पद्धति से संपन्न होती है। 
 
-| Metric | Details |
-| :----- | :------ |
-| **Total Vacancies** | 37 |
-| **Estimated Applicants** | 10,000 - 15,000 (लगभग) |
-| **Competition Level** | Extremely High |
-| **Selection Ratio** | लगभग 1:300 से 1:400 |
-| **Safe Target Score (NEET MDS)** | 75% - 85% से ऊपर (अनुमानित) |
-| **Interview Importance** | उच्च (NEET MDS स्कोर के बाद) |
-
-यह महत्वपूर्ण है कि उम्मीदवार न केवल NEET (MDS) में उच्च स्कोर प्राप्त करें, बल्कि साक्षात्कार (Interview) और मेडिकल परीक्षा (Medical Examination) में भी उत्कृष्ट प्रदर्शन करें। कड़ी प्रतिस्पर्धा को देखते हुए, उम्मीदवारों को अपनी तैयारी में कोई कसर नहीं छोड़नी चाहिए।
-
+* **पारदर्शिता व मेरिट:** अंतिम चयन आधिकारिक परीक्षा एवं निर्धारित पात्रता मानकों पर आधारित होता है।
+* **तैयारी की रणनीति:** अभ्यर्थियों को सलाह दी जाती है कि वे आधिकारिक पाठ्यक्रम (Syllabus) और परीक्षा पैटर्न का गहराई से अध्ययन करें।
+* **आधिकारिक दिशानिर्देश:** किसी भी प्रकार के अनधिकृत चयन-अनुमान या भ्रामक दावों से दूर रहें और केवल आयोग की आधिकारिक वेबसाइट के निर्देशों का पालन करें।
 [⬆️ Back to top](#)
 
 ### 💰 Salary Breakdown

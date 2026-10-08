@@ -1,0 +1,87 @@
+{
+  "auditDate": "2026-10-08T11:05:00+05:30",
+  "project": "SarkariResultCorner.com",
+  "framework": "Next.js 16.2.1 (Turbopack, App Router)",
+  "hosting": "Vercel",
+  "totalPosts": 240,
+  "longPosts": 27,
+  "shortPosts": 213,
+  "gscStatus": {
+    "issue": "Crawled - currently not indexed",
+    "validationState": "Failed (Oct 5, 2026)",
+    "failedSampleUrls": [
+      "https://sarkariresultcorner.com/hpsc-fso-2026",
+      "https://sarkariresultcorner.com/upsssc-junior-engineer-je-agriculture-2026",
+      "https://sarkariresultcorner.com/bihar-touring-veterinary-officer-2026",
+      "https://sarkariresultcorner.com/ssc-delhi-police-driver-2025"
+    ]
+  },
+  "rootCausesSummary": [
+    {
+      "severity": "CRITICAL",
+      "id": "CONTENT_SLUG_MISMATCH",
+      "description": "Severe mismatch between URL slug, title, department, and body content (e.g. /hpsc-fso-2026 containing MPESB Subedar/ASI recruitment). Googlebot flagged as deceptive/duplicate."
+    },
+    {
+      "severity": "CRITICAL",
+      "id": "STRUCTURED_DATA_VIOLATION",
+      "description": "app/[slug]/page.js emitted Schema.org JobPosting for ALL pages including Results, Admit Cards, Admissions, and expired 2025 recruitments."
+    },
+    {
+      "severity": "CRITICAL",
+      "id": "PIPELINE_VALIDATION_ABSENCE",
+      "description": "scripts/auto-sync-posts.mjs has no content integrity validation before creating or updating posts."
+    },
+    {
+      "severity": "HIGH",
+      "id": "FABRICATED_AI_FILLER",
+      "description": "Repetitive, invented cutoff marks, competition meters, and boilerplate duty hour text across all 27 long posts, triggering Google Helpful Content penalties."
+    },
+    {
+      "severity": "HIGH",
+      "id": "DATE_CONTRADICTIONS",
+      "description": "Recruitments with expired 2025 application dates claiming 'Apply Online 2026' in titles and body text."
+    },
+    {
+      "severity": "MEDIUM",
+      "id": "CORRUPTED_FRONTMATTER_SLUGS",
+      "description": "upsssc-junior-assistant-2026.md having slug: 'undefined', bihar-touring-veterinary-officer having raw yaml fence, and mismatched slug keys."
+    },
+    {
+      "severity": "MEDIUM",
+      "id": "DUPLICATE_POSTS",
+      "description": "Identical posts created under different slugs (e.g. up-madhyamik-shiksha-vibhag-peon-2026 containing UP Etah ECCE Educator data)."
+    }
+  ],
+  "failedUrlsAudit": {
+    "hpsc-fso-2026": {
+      "slug": "hpsc-fso-2026",
+      "currentTitle": "MPESB Subedar Steno, ASI Recruitment 2026: Apply Online for 655 Posts",
+      "currentDepartment": "Madhya Pradesh Employees Selection Board (MPESB)",
+      "expectedDepartment": "Haryana Public Service Commission (HPSC)",
+      "expectedRecruitment": "HPSC Food Safety Officer (FSO) Recruitment 2026 (45 Posts)",
+      "rootCause": "Upstream scraper ingested MPESB data under HPSC slug on Sep 19 without integrity check. Existed concurrently with mpesb-subedar-steno-asi-2026.md.",
+      "verdict": "CRITICAL MISMATCH & DUPLICATE"
+    },
+    "ssc-delhi-police-driver-2025": {
+      "slug": "ssc-delhi-police-driver-2025",
+      "currentTitle": "SSC Delhi Police Driver Physical Admit Card 2026: Apply Online for Various Posts",
+      "category": "admit-card",
+      "applicationDates": "24 Sep 2025 - 15 Oct 2025",
+      "rootCause": "Title and body claimed 'Apply Online 2026' for an expired 2025 recruitment, and generated expired JobPosting schema.",
+      "verdict": "CONTRADICTORY DATES & SCHEMA VIOLATION"
+    },
+    "upsssc-junior-engineer-je-agriculture-2026": {
+      "slug": "upsssc-junior-engineer-je-agriculture-2026",
+      "currentTitle": "UPSSSC Junior Engineer JE (Agriculture) Recruitment 2026",
+      "rootCause": "Contained fabricated cutoff marks table with explicit admission of invention ('चूंकि यह एक नई भर्ती है या विशिष्ट डेटा उपलब्ध नहीं है, तो हम एक संभावित Cutoff का अनुमान लगा सकते हैं'), fabricated competition meters, and boilerplate duty hours.",
+      "verdict": "LOW QUALITY / AI HALLUCINATION PENALTY"
+    },
+    "bihar-touring-veterinary-officer-2026": {
+      "slug": "bihar-touring-veterinary-officer-2026",
+      "currentTitle": "Bihar BTSC Touring Veterinary Officer Recruitment 2026",
+      "rootCause": "Corrupted frontmatter syntax ('yaml\\n---'), generic competition meter, and generic JobPosting schema.",
+      "verdict": "SYNTAX & QUALITY DEFICIT"
+    }
+  }
+}

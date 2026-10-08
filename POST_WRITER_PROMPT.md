@@ -44,9 +44,9 @@
 5. **✅❌ Eligibility Checker:** Paragraph pehle + Qualification & Age Criteria Table (✅ / ❌).
 6. **📋 Documents Required Checklist:** Para + Bullet points specifying document names, photo/signature size (e.g., 20KB-50KB), marksheet, and caste certificate format.
 7. **🛠️ Job Profile & Duty Hours:** Para + Roles, daily responsibilities, working hours, and posting location (e.g. All India / State Circle).
-8. **🏆 Competition Meter:** Paragraph pehle + Metrics Table (Estimated Applicants, Target Score/Percentage).
+8. **📊 Category-Wise Vacancy Distribution:** Paragraph pehle + Table showing category-wise seats (UR, OBC, EWS, SC, ST, etc.) based strictly on official notification details.
 9. **💰 Salary Breakdown (Google baseSalary Compliant):** Paragraph pehle + Table with explicit numerical currency values (e.g. `₹ 48,480 - ₹ 85,920/- per month`) taaki Google Search Console `baseSalary` ko bina kisi warning ke auto-detect kar sake.
-10. **📊 Previous Year Cutoff Marks:** Intro + Category-wise Cutoff Table (Unknown = "जल्द अपडेट होगा ⚠️").
+10. **📊 Cutoff Marks & Official Criteria:** Intro + Official qualifying criteria / guidelines. (IMPORTANT: Never invent cutoffs or applicant figures. If official cutoffs are not released, clearly state: "आधिकारिक कटऑफ मार्क्स आयोग द्वारा परिणाम के साथ जारी किए जाएंगे।")
 11. **🎯 Preparation Tips:** Paragraph pehle + Bullet points (`*`).
 12. **📝 Process / Form कैसे भरें:** Paragraph pehle + Numbered steps (`1. 2. 3.`).
 13. **🧠 Skill Test — Exam Practice:**
@@ -72,10 +72,12 @@
 - Total word count 1,200 - 1,500 words se kam NAHI hona chahiye (AdSense Grade-A standard).
 - **Heading Anchor IDs (`{#...}`) STRICTLY BANNED:** Headings me kabhi bhi `{#heading-id}` ya `{...}` bracket syntax na lagayein (e.g. `## Status Tracker {#status-tracker}` NAHI likhna, sirf `## 🔄 Status Tracker` likhna hai). Next.js MDX compiler inhe Javascript expression samajhkar crash ho jata hai.
 - **Unclosed HTML tags STRICTLY BANNED:** Kabhi bhi `<br>`, `<hr>`, ya `<img>` bina self-closing slash ke na dalein (hamesha `<br />`, `<hr />`, ya clean markdown line breaks use karein).
+- **Fabricated AI Data STRICTLY BANNED:** NEVER invent estimated applicant counts (e.g. "50,000 - 70,000"), imaginary competition ratios (e.g. "1:50"), guessed cutoffs (e.g. "75-80"), or generic duty-hour claims. If official data is not in the notification, clearly state that official notification rules apply.
+- **No Indexing Guarantees:** Content me kabhi bhi false guarantee ya unsupported claims na likhein. Optimize for 100% factual accuracy, verified official data, and candidate trust.
 
 ---
 
-## 4. Google Search Console & Schema Compliance Rules (Zero Error Guarantee)
+## 4. Google Search Console & Schema Compliance Guidelines
 1. **jobLocation (Critical):** Frontmatter me `jobLocation` ("All India" ya State Name) aur Section 7 me Posting Location hamesha honi chahiye.
 2. **baseSalary (Recommended):** Section 9 (Salary Breakdown Table) me hamesha numerical currency range (e.g., `₹ 35,400 - ₹ 1,12,400/-`) likhein taaki Google Search Console `baseSalary` warning na de.
 3. **validThrough (Deadline):** Frontmatter me `lastDate: "YYYY-MM-DD"` hamesha valid date format me hona chahiye.

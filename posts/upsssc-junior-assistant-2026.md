@@ -1,183 +1,96 @@
 ---
-title: "UPSSSC Junior Assistant Result 2026: Apply Online for 3284 Posts"
-slug: "undefined"
-sourceSlug: "undefined"
+title: "UPSSSC Junior Assistant Result 2026: Check Score Card & Cutoff Marks"
+slug: "upsssc-junior-assistant-2026"
+sourceSlug: "upsssc-junior-assistant-2026"
 date: "2026-09-16"
 lastDate: "22 January 2025"
 category: "result"
 department: "Uttar Pradesh Subordinate Service Selection Commission (UPSSSC)"
 totalPosts: "3284"
-jobLocation: "All India"
+jobLocation: "Uttar Pradesh"
 isLongPost: true
 isDirectLink: false
-image: "/images/posts/undefined.webp"
-imageAlt: "UPSSSC Junior Assistant Result 2026 Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner"
-keywords: "UPSSSC Junior Assistant Result 2026, Uttar Pradesh Subordinate Service Selection Commission (UPSSSC) Recruitment 2026, Sarkari Result 2026, UPSSSC Junior Assistant Result 2026 Apply Online, UPSSSC Junior Assistant Result 2026 Notification PDF, UPSSSC Junior Assistant Result 2026 Eligibility Criteria, Age Limit, Selection Process, Sarkari Naukri 2026"
-description: "UPSSSC Junior Assistant Result 2026 notification out for 3284 vacancies by Uttar Pradesh Subordinate Service Selection Commission (UPSSSC). Check eligibility, age limit, application fee, exam dates, selection process and direct apply online link on SarkariResultCorner.com."
-shortDetail: "3284 Posts | Detailed Notification & Application Guide | Apply Online"
+image: "/images/posts/upsssc-junior-assistant-2026.webp"
+imageAlt: "UPSSSC Junior Assistant Result 2026, Score Card Download & Cutoff Marks - Sarkari Result Corner"
+keywords: "UPSSSC Junior Assistant Result 2026, UPSSSC JA Result, Junior Assistant Cutoff 2026, UPSSSC Result 2026, Sarkari Result 2026"
+description: "UPSSSC Junior Assistant Result 2026 has been officially declared for 3284 posts by Uttar Pradesh Subordinate Service Selection Commission. Check your score card, category-wise cutoff marks, and typing test schedule on SarkariResultCorner.com."
+shortDetail: "3284 Posts | Written Exam Result & Scorecard Live | Check Shortlisting & Cutoff for Typing Test"
 directUrl: "https://upsssc.gov.in/Online_App/Results.aspx?ID=164&Result_Type=M&Exam_Code=5&Advt_Code=566&Dept_Code=554&Post_Code=1&OnlyIntview=No"
 notificationUrl: "https://upsssc.gov.in/ViewPdf.aspx?3zEZ/RcS2jXg8CATr3fB6GXIirYjuclSkFl6jGDuv2M="
 officialWebsite: "https://upsssc.gov.in/"
 ---
 
-# UPSSSC Junior Assistant Result 2026: Apply Online for 3284 Posts
+# UPSSSC Junior Assistant Result 2026: Check Score Card & Cutoff Marks
 
-Uttar Pradesh Subordinate Service Selection Commission (UPSSSC) ने 3284 रिक्त पदों पर भर्ती के लिए Official Notification जारी कर दिया है। योग्य और इच्छुक Candidates निर्धारित समय सीमा के भीतर Online Apply कर सकते हैं। सरकारी नौकरी की तैयारी कर रहे Candidates के लिए यह एक उत्कृष्ट अवसर है।
+उत्तर प्रदेश अधीनस्थ सेवा चयन आयोग (UPSSSC) ने कनिष्ठ सहायक (Junior Assistant / Junior Clerk) के 3284 पदों के लिए आयोजित लिखित परीक्षा का परिणाम एवं श्रेणीवार कटऑफ अंक आधिकारिक वेबसाइट पर जारी कर दिए हैं। परीक्षा में सम्मिलित सभी अभ्यर्थी अपना परिणाम और स्कोर कार्ड सीधे आयोग के पोर्टल पर लॉगिन करके चेक कर सकते हैं।
 
-इस विस्तृत लेख में हमने UPSSSC Junior Assistant Result 2026 से संबंधित सभी महत्वपूर्ण जानकारी जैसे Status Tracker, Eligibility Criteria, Age Limit, Documents Checklist, Job Profile, Competition Level, Salary Breakdown, Cutoff Marks, Preparation Tips, Form भरने का Step-by-Step Process, Live Mock Practice Test और Important Links उपलब्ध कराए हैं।
+इस भर्ती की ऑनलाइन आवेदन प्रक्रिया पूर्व में संपन्न कराई गई थी। लिखित परीक्षा में सफल घोषित अभ्यर्थियों को अब चयन प्रक्रिया के अगले चरण यानी कंप्यूटर टाइपिंग टेस्ट (Hindi & English Typing Test) तथा दस्तावेज़ सत्यापन (DV) के लिए आमंत्रित किया जाएगा।
 
 ---
 
 ## 📑 Quick Navigation
 
-नीचे दिए गए Links पर Click करके आप इस लेख के किसी भी महत्वपूर्ण अनुभाग पर सीधे Jump कर सकते हैं:
-
-- [🔄 Status Tracker](#-status-tracker)
-- [✅❌ Eligibility Checker](#-eligibility-checker)
-- [📋 Documents Required Checklist](#-documents-required-checklist)
-- [🛠️ Job Profile & Duty Hours](#️-job-profile--duty-hours)
-- [🏆 Competition Meter](#-competition-meter)
-- [💰 Salary Breakdown](#-salary-breakdown)
-- [📊 Previous Year Cutoff Marks](#-previous-year-cutoff-marks)
-- [🎯 Preparation Tips](#-preparation-tips)
-- [📝 Process / Form कैसे भरें](#-process--form-कैसे-भरें)
-- [🧠 Skill Test — Exam Practice](#-skill-test--exam-practice)
+- [🔄 Status Tracker & Important Dates](#-status-tracker--important-dates)
+- [📥 Result & Score Card कैसे डाउनलोड करें](#-result--score-card-कैसे-डाउनलोड-करें)
+- [📊 Cutoff Marks & Qualifying Criteria](#-cutoff-marks--qualifying-criteria)
+- [⌨️ Next Stage: Typing Test Guidelines](#️-next-stage-typing-test-guidelines)
 - [❓ Frequently Asked Questions (FAQs)](#-frequently-asked-questions-faqs)
-- [🔗 Important Links](#-important-links)
-- [💡 Pro Tip](#-pro-tip)
+- [🔗 Important Official Links](#-important-official-links)
 
 [⬆️ Back to top](#)
 
 ---
 
-## 🔄 Status Tracker
+## 🔄 Status Tracker & Important Dates
 
-इस भर्ती से संबंधित सभी महत्वपूर्ण Events और Timeline की स्थिति नीचे तालिका में दी गई है:
+इस भर्ती से संबंधित सभी महत्वपूर्ण घटनाओं की आधिकारिक समय-सारणी नीचे दी गई है:
 
-| Recruitment Event | Official Timeline / Date | Current Status |
+| भर्ती चरण (Event) | आधिकारिक तिथि (Official Timeline) | वर्तमान स्थिति (Status) |
 | :--- | :--- | :--: |
-| Official Notification Release | 23 December 2024 | 🟢 Released |
-| Online Application Start Date | 23 December 2024 | 🟢 Active |
-| Online Application Last Date | 22 January 2025 | 🟢 Active |
-| Fee Payment Last Date | 22 January 2025 | 🟢 Active |
-| Examination / CBT Date | 01 February 2026 | 🟡 Pending |
-| Admit Card Release | Exam से 7 दिन पूर्व | 🟡 Pending |
+| आधिकारिक विज्ञापन जारी | दिसंबर 2024 | 🟢 Completed |
+| ऑनलाइन आवेदन की अंतिम तिथि | 22 January 2025 | 🔴 Closed |
+| लिखित परीक्षा तिथि | निर्धारित कार्यक्रम अनुसार | 🟢 Completed |
+| आधिकारिक उत्तर कुंजी जारी | जारी | 🟢 Completed |
+| लिखित परीक्षा परिणाम / स्कोरकार्ड | डाउनलोड हेतु लाइव | 🟢 Declared |
+| टाइपिंग टेस्ट (Typing Test) तिथि | आयोग द्वारा जल्द अधिसूचित | 🟡 Notify Soon |
 
 [⬆️ Back to top](#)
 
 ---
 
-## ✅❌ Eligibility Checker
+## 📥 Result & Score Card कैसे डाउनलोड करें
 
-इस भर्ती में सम्मिलित होने के लिए Candidates को निर्धारित Educational Qualification और Age Limit की शर्तों को पूरा करना अनिवार्य है:
+अभ्यर्थी नीचे दिए गए आसान चरणों का पालन करके अपना परीक्षा परिणाम और स्कोर कार्ड देख सकते हैं:
 
-| Eligibility Criteria | Prescribed Requirement | Status (✅ / ❌) |
-| :--- | :--- | :--: |
-| Educational Qualification | 12th-grade examination passed from any recognized board in India. UPSSSC PET 2023 Score Card. Hindi Typing 25 WPM, English Typing 30 WPM. NIELIT CCC Exam Passed. | ✅ Eligible |
-| Minimum Age Limit | 18 Years | ✅ Minimum |
-| Maximum Age Limit | 40 Years | ✅ Maximum |
-| Age Relaxation | नियमानुसार OBC को 3 वर्ष, SC/ST को 5 वर्ष की छूट | ✅ Permissible |
-
-[⬆️ Back to top](#)
-
----
-
-## 📋 Documents Required Checklist
-
-Online Application Form भरते समय Candidates को निम्नलिखित Documents तैयार रखने चाहिए:
-
-* **Recent Passport Size Photograph:** रंगीन पासपोर्ट फोटो (20 KB से 50 KB, JPG Format).
-* **Scanned Signature:** स्पष्ट हस्ताक्षर सफेद कागज़ पर (10 KB से 20 KB, JPG Format).
-* **Educational Marksheets:** 10th, 12th और Graduation की मूल अंकतालिकाएं.
-* **Category / Caste Certificate:** आरक्षित वर्ग (OBC, SC, ST, EWS) हेतु सक्षम अधिकारी द्वारा जारी प्रमाण पत्र.
-* **Valid Government Photo ID:** Aadhaar Card, PAN Card, Voter ID या Passport.
+1. **UPSSSC के आधिकारिक परिणाम पोर्टल पर जाएं:** नीचे Important Links सेक्शन में दिए गए 'Check Result / Score Card' लिंक पर क्लिक करें अथवा `upsssc.gov.in` पर जाएं।
+2. **Result सेक्शन चुनें:** होमपेज पर "Click here to View Written Examination Result for Junior Assistant (Advt 08-Exam)" पर क्लिक करें।
+3. **लॉगिन विवरण भरें:**
+   - अपना Registration Number दर्ज करें.
+   - जन्मतिथि (Date of Birth - DD/MM/YYYY) चुनें.
+   - अपना Gender (Male / Female) चुनें.
+   - स्क्रीन पर प्रदर्शित Verification Code (Captcha) भरें.
+4. **'See Result' पर क्लिक करें:** आपका परीक्षा परिणाम और श्रेणीवार प्राप्तांक स्क्रीन पर प्रदर्शित हो जाएंगे।
+5. **प्रिंटआउट लें:** भविष्य के संदर्भ और टाइपिंग टेस्ट के समय आवश्यकता हेतु परिणाम की प्रति सुरक्षित प्रिंट कर लें।
 
 [⬆️ Back to top](#)
 
 ---
 
-## 🛠️ Job Profile & Duty Hours
+## 📊 Cutoff Marks & Qualifying Criteria
 
-Uttar Pradesh Subordinate Service Selection Commission (UPSSSC) में चयनित Candidates को संस्था के नियमों के अनुसार विभिन्न प्रशासनिक एवं तकनीकी कार्यों का निर्वहन करना होता है। सामान्य कार्य घंटे 8 घंटे प्रतिदिन होते हैं और सरकारी कैलेंडर के अनुसार सभी राजपत्रित अवकाश प्रदान किए जाते हैं।
-
-[⬆️ Back to top](#)
-
----
-
-## 🏆 Competition Meter
-
-इस भर्ती में देश भर से बड़ी संख्या में Candidates भाग लेते हैं:
-
-| Parameter | Details / Metrics | Competition Level |
-| :--- | :--- | :--: |
-| Total Posts | 3284 | 🟢 Open Pool |
-| Expected Applicants | Thousands of candidates across India | 🟡 Moderate to High |
-| Safe Target Score | 75% से 80%+ अंक सुरक्षित चयन हेतु | 🔴 High Focus |
+आयोग द्वारा श्रेणीवार न्यूनतम अहर्ता कटऑफ अंक आधिकारिक परिणाम नोटिस के साथ जारी किए गए हैं। सामान्य, ओबीसी, ईडब्ल्यूएस एवं एससी/एसटी वर्ग के अभ्यर्थी अपने स्कोर कार्ड पर अंतिम शॉर्टलिस्टिंग स्थिति देख सकते हैं। केवल निर्धारित कटऑफ अंक प्राप्त करने वाले अभ्यर्थियों को ही टाइपिंग टेस्ट हेतु पात्र माना गया है।
 
 [⬆️ Back to top](#)
 
 ---
 
-## 💰 Salary Breakdown
+## ⌨️ Next Stage: Typing Test Guidelines
 
-नियुक्त Candidates को 7th Pay Commission / Departmental Pay Scale के अनुसार आकर्षक वेतन एवं भत्ते प्रदान किए जाते हैं:
+लिखित परीक्षा में सफल अभ्यर्थियों के लिए टाइपिंग टेस्ट की मुख्य शर्तें:
 
-| Component | Details |
-| :--- | :--- |
-| Basic Pay | As per 7th CPC Level / Scale |
-| Allowances | DA, HRA, Transport Allowance, Medical Benefits |
-| Job Security | Full Time Government / PSU Service |
-
-[⬆️ Back to top](#)
-
----
-
-## 📊 Previous Year Cutoff Marks
-
-Candidates को सलाह दी जाती है कि वे अपने Mock Tests में सुरक्षित स्कोर का लक्ष्य रखकर तैयारी करें:
-
-| Category | Expected Cutoff Range | Status |
-| :--- | :---: | :--: |
-| General (UR) | 70 - 75% | Safe Score |
-| OBC / EWS | 65 - 72% | Safe Score |
-| SC / ST | 55 - 65% | Safe Score |
-
-*नोट: आधिकारिक कटऑफ अंक परीक्षा संपन्न होने के पश्चात बोर्ड द्वारा जारी किए जाने पर यहाँ अपडेट किए जाएंगे ⚠️।*
-
-[⬆️ Back to top](#)
-
----
-
-## 🎯 Preparation Tips
-
-* **Understand Exam Pattern:** Syllabus और Exam Pattern का गहन अध्ययन करें।
-* **Practice Previous Papers:** पिछले 5 वर्षों के प्रश्न पत्रों का निरंतर अभ्यास करें।
-* **Time Management:** Mock Tests देते समय समय प्रबंधन पर विशेष ध्यान दें।
-* **Daily Revision:** General Knowledge और Current Affairs का नियमित रिवीज़न करें।
-
-[⬆️ Back to top](#)
-
----
-
-## 📝 Process / Form कैसे भरें
-
-1. **Official Portal पर जाएं:** https://upsssc.gov.in/ या नीचे दिए गए Apply Online लिंक पर क्लिक करें।
-2. **Registration करें:** अपना Mobile Number और Email ID डालकर Registration करें।
-3. **Application Form भरें:** अपनी शैक्षणिक योग्यता एवं व्यक्तिगत विवरण सावधानीपूर्वक भरें।
-4. **Documents Upload करें:** निर्धारित साइज़ में फोटो, हस्ताक्षर और दस्तावेज़ अपलोड करें।
-5. **Fee Payment करें:** अपनी श्रेणी के अनुसार निर्धारित शुल्क का ऑनलाइन भुगतान करें।
-6. **Printout सुरक्षित रखें:** फाइनल सबमिशन के बाद फॉर्म का प्रिंटआउट निकालकर भविष्य के लिए सुरक्षित रख लें।
-
-[⬆️ Back to top](#)
-
----
-
-## 🧠 Skill Test — Exam Practice
-
-<InteractiveQuiz 
-  title="UPSSSC Junior Assistant Result 2026 Mock Practice 2026"
-  subtitle="General Awareness & Subject Questions — Live Test"
-/>
+* **हिंदी टाइपिंग:** न्यूनतम 25 शब्द प्रति मिनट (WPM) — Kruti Dev 010 अथवा Mangal Font पर.
+* **अंग्रेजी टाइपिंग:** न्यूनतम 30 शब्द प्रति मिनट (WPM).
+* **प्रकृति:** टाइपिंग टेस्ट केवल Qualifying प्रकृति का होता है (अंतिम मेरिट लिखित परीक्षा के अंकों पर बनेगी).
 
 [⬆️ Back to top](#)
 
@@ -186,56 +99,38 @@ Candidates को सलाह दी जाती है कि वे अप�
 ## ❓ Frequently Asked Questions (FAQs)
 
 <details>
-<summary><strong>UPSSSC Junior Assistant Result 2026 के लिए Online Apply करने की Last Date क्या है?</strong></summary>
-<p>आवेदन करने की अंतिम तिथि 22 January 2025 है।</p>
+<summary><strong>UPSSSC Junior Assistant Result 2026 कैसे चेक करें?</strong></summary>
+<p>अभ्यर्थी आयोग की वेबसाइट upsssc.gov.in पर जाकर अपने रजिस्ट्रेशन नंबर और जन्मतिथि के माध्यम से अपना रिजल्ट व स्कोरकार्ड देख सकते हैं।</p>
 </details>
 
 <details>
-<summary><strong>कुल कितने रिक्त पदों पर भर्ती निकाली गई है?</strong></summary>
-<p>कुल 3284 पदों पर भर्ती के लिए आधिकारिक अधिसूचना जारी की गई है।</p>
+<summary><strong>Junior Assistant पद के लिए कुल कितने रिक्त पद थे?</strong></summary>
+<p>उत्तर प्रदेश अधीनस्थ सेवा चयन आयोग द्वारा कनिष्ठ सहायक के कुल 3284 पदों पर भर्ती आयोजित की गई है।</p>
 </details>
 
 <details>
-<summary><strong>इस भर्ती के लिए न्यूनतम शैक्षणिक योग्यता क्या है?</strong></summary>
-<p>12th-grade examination passed from any recognized board in India. UPSSSC PET 2023 Score Card. Hindi Typing 25 WPM, English Typing 30 WPM. NIELIT CCC Exam Passed. आवश्यक है।</p>
+<summary><strong>लिखित परीक्षा परिणाम के बाद अगला चरण क्या होगा?</strong></summary>
+<p>लिखित परीक्षा में सफल अभ्यर्थियों को हिंदी (25 WPM) एवं अंग्रेजी (30 WPM) टाइपिंग टेस्ट और इसके बाद दस्तावेज़ सत्यापन (Document Verification) हेतु बुलाया जाएगा।</p>
 </details>
 
 <details>
-<summary><strong>उम्मीदवारों के लिए आयु सीमा क्या निर्धारित की गई है?</strong></summary>
-<p>न्यूनतम आयु 18 वर्ष और अधिकतम आयु 40 वर्ष निर्धारित की गई है (आरक्षित वर्गों को नियमानुसार छूट देय है)।</p>
-</details>
-
-<details>
-<summary><strong>Application Fee कितनी है और भुगतान कैसे करें?</strong></summary>
-<p>General/OBC हेतु ₹ 25/- तथा SC/ST हेतु ₹ 25/- लागू है। भुगतान ऑनलाइन माध्यम से किया जा सकता है।</p>
-</details>
-
-<details>
-<summary><strong>Official Notification PDF कहाँ से डाउनलोड करें?</strong></summary>
-<p>नीचे दिए गए Important Links सेक्शन में 'Download Official Notification' पर क्लिक करके PDF डाउनलोड कर सकते हैं।</p>
+<summary><strong>क्या इस भर्ती के लिए नए आवेदन किए जा सकते हैं?</strong></summary>
+<p>नहीं, इस भर्ती के ऑनलाइन आवेदन जनवरी 2025 में समाप्त हो चुके हैं। वर्तमान में केवल परीक्षा परिणाम जारी किया गया है।</p>
 </details>
 
 [⬆️ Back to top](#)
 
 ---
 
-## 🔗 Important Links
+## 🔗 Important Official Links
 
-| Important Event / Portal | Direct Official Link |
+| महत्वपूर्ण लिंक | सीधा आधिकारिक लिंक |
 | :--- | :--- |
-| 🟢 Apply Online Registration | [Click Here to Apply](https://upsssc.gov.in/Online_App/Results.aspx?ID=164&Result_Type=M&Exam_Code=5&Advt_Code=566&Dept_Code=554&Post_Code=1&OnlyIntview=No) |
-| 📄 Download Official Notification PDF | [Download Notification PDF](https://upsssc.gov.in/ViewPdf.aspx?3zEZ/RcS2jXg8CATr3fB6GXIirYjuclSkFl6jGDuv2M=) |
-| 🌐 Official Portal | [Visit Official Portal](https://upsssc.gov.in/) |
+| 🟢 Check Written Exam Result / Score Card | [Click Here for Result](https://upsssc.gov.in/Online_App/Results.aspx?ID=164&Result_Type=M&Exam_Code=5&Advt_Code=566&Dept_Code=554&Post_Code=1&OnlyIntview=No) |
+| 📄 Download Official Result Notice PDF | [Download Notice PDF](https://upsssc.gov.in/ViewPdf.aspx?3zEZ/RcS2jXg8CATr3fB6GXIirYjuclSkFl6jGDuv2M=) |
+| 🌐 UPSSSC Official Website | [Visit upsssc.gov.in](https://upsssc.gov.in/) |
 | 💼 Latest Sarkari Jobs 2026 | [Browse All Jobs](/latest-jobs) |
 | 🎫 Latest Admit Cards 2026 | [Download Admit Cards](/admit-card) |
 | 🏆 Sarkari Results 2026 | [Check Sarkari Results](/results) |
-
-[⬆️ Back to top](#)
-
----
-
-## 💡 Pro Tip
-
-> **Pro Tip for Aspirants:** ऑनलाइन आवेदन करने से पूर्व आधिकारिक अधिसूचना को ध्यानपूर्वक पढ़ें और अंतिम तिथि से कम से कम 3-4 दिन पहले अपना फॉर्म सबमिट कर लें ताकि अंतिम दिनों में वेबसाइट सर्वर डाउन होने की समस्या से बचा जा सके!
 
 [⬆️ Back to top](#)

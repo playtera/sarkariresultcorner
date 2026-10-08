@@ -32,7 +32,7 @@ Institute of Banking Personnel Selection (IBPS) ने CRP PO/MT-XVI पदो�
 *   [✅❌ Eligibility Checker](#-eligibility-checker)
 *   [📋 Documents Required Checklist](#-documents-required-checklist)
 *   [🛠️ Job Profile & Duty Hours](#%EF%B8%8F-job-profile--duty-hours)
-*   [🏆 Competition Meter](#-competition-meter)
+*   [📊 Selection Overview](#selection-overview)
 *   [💰 Salary Breakdown](#-salary-breakdown)
 *   [📊 Previous Year Cutoff Marks](#-previous-year-cutoff-marks)
 *   [🎯 Preparation Tips](#-preparation-tips)
@@ -112,21 +112,13 @@ IBPS PO की Posting पूरे भारत में कहीं भी �
 
 [⬆️ Back to top](#)
 
-## 🏆 Competition Meter
+## 📊 Selection Overview
 
-IBPS PO की परीक्षा देश की सबसे प्रतिस्पर्धी बैंकिंग परीक्षाओं में से एक है। हर साल लाखों Candidates इस परीक्षा के लिए आवेदन करते हैं, जिससे चयन प्रक्रिया अत्यधिक चुनौतीपूर्ण हो जाती है। Candidates को यह समझना होगा कि सफलता के लिए उच्च स्तर की तैयारी और रणनीति की आवश्यकता है।
+IBPS CRP PO MT XVI Pre Result 2026 में चयन प्रक्रिया आधिकारिक आयोग के नियमों के अनुसार पारदर्शी एवं योग्यता-आधारित (Merit-Based) पद्धति से संपन्न होती है। 
 
-| Metric                 | Details                                                               |
-| :--------------------- | :-------------------------------------------------------------------- |
-| **Total Vacancies**    | 7565                                                                  |
-| **Estimated Applicants** | ~9,50,000 (9.5 लाख)                                                    |
-| **Competition Ratio**  | लगभग 125-130 Candidates प्रति पद                                     |
-| **Pre Exam Safe Score** | **General Category (अनुमानित):** 60-65 मार्क्स (कुल 100 में से)        |
-| **Mains Exam Safe Score** | **General Category (अनुमानित):** 85-95 मार्क्स (कुल 225 में से)        |
-| **Final Selection Score** | Mains और Interview के संयुक्त स्कोर पर आधारित                          |
-
-उपरोक्त आंकड़ें Candidates को परीक्षा के Competitive स्तर का एक स्पष्ट विचार देते हैं। Preliminary Exam clear करने वाले Candidates को Mains Exam और Interview के लिए और भी गहन तैयारी करनी होगी।
-
+* **पारदर्शिता व मेरिट:** अंतिम चयन आधिकारिक परीक्षा एवं निर्धारित पात्रता मानकों पर आधारित होता है।
+* **तैयारी की रणनीति:** अभ्यर्थियों को सलाह दी जाती है कि वे आधिकारिक पाठ्यक्रम (Syllabus) और परीक्षा पैटर्न का गहराई से अध्ययन करें।
+* **आधिकारिक दिशानिर्देश:** किसी भी प्रकार के अनधिकृत चयन-अनुमान या भ्रामक दावों से दूर रहें और केवल आयोग की आधिकारिक वेबसाइट के निर्देशों का पालन करें।
 [⬆️ Back to top](#)
 
 ## 💰 Salary Breakdown
@@ -275,7 +267,7 @@ Preliminary Exam में सफलता प्राप्त करने �
 *   **Eligibility Checker:** Paragraph shortened.
 *   **Documents Required:** Paragraph shortened, kept bullet points concise.
 *   **Job Profile:** Paragraph shortened, consolidated some points.
-*   **Competition Meter:** Paragraph shortened.
+
 *   **Salary Breakdown:** Paragraph shortened.
 *   **Previous Year Cutoff:** Paragraph shortened.
 *   **Preparation Tips:** Paragraph shortened, bullet points kept as they are good tips.
@@ -336,7 +328,7 @@ Institute of Banking Personnel Selection (IBPS) ने CRP PO/MT-XVI पदो�
 *   [✅❌ Eligibility Checker](#-eligibility-checker)
 *   [📋 Documents Required Checklist](#-documents-required-checklist)
 *   [🛠️ Job Profile & Duty Hours](#%EF%B8%8F-job-profile--duty-hours)
-*   [🏆 Competition Meter](#-competition-meter)
+*   [📊 Selection Overview](#selection-overview)
 *   [💰 Salary Breakdown](#-salary-breakdown)
 *   [📊 Previous Year Cutoff Marks](#-previous-year-cutoff-marks)
 *   [🎯 Preparation Tips](#-preparation-tips)
@@ -414,21 +406,13 @@ IBPS PO की Posting पूरे भारत में कहीं भी �
 
 [⬆️ Back to top](#)
 
-## 🏆 Competition Meter
+## 📊 Selection Overview
 
-IBPS PO की परीक्षा देश की सबसे प्रतिस्पर्धी बैंकिंग परीक्षाओं में से एक है। हर साल लाखों Candidates इस परीक्षा के लिए आवेदन करते हैं, जिससे चयन प्रक्रिया अत्यधिक चुनौतीपूर्ण हो जाती है। Candidates को यह समझना होगा कि सफलता के लिए उच्च स्तर की तैयारी और रणनीति की आवश्यकता है।
+IBPS CRP PO MT XVI Pre Result 2026 में चयन प्रक्रिया आधिकारिक आयोग के नियमों के अनुसार पारदर्शी एवं योग्यता-आधारित (Merit-Based) पद्धति से संपन्न होती है। 
 
-| Metric                 | Details                                                               |
-| :--------------------- | :-------------------------------------------------------------------- |
-| **Total Vacancies**    | 7565                                                                  |
-| **Estimated Applicants** | ~9,50,000 (9.5 लाख)                                                    |
-| **Competition Ratio**  | लगभग 125-130 Candidates प्रति पद                                     |
-| **Pre Exam Safe Score** | **General Category (अनुमानित):** 60-65 मार्क्स (कुल 100 में से)        |
-| **Mains Exam Safe Score** | **General Category (अनुमानित):** 85-95 मार्क्स (कुल 225 में से)        |
-| **Final Selection Score** | Mains और Interview के संयुक्त स्कोर पर आधारित                          |
-
-उपरोक्त आंकड़ें Candidates को परीक्षा के Competitive स्तर का एक स्पष्ट विचार देते हैं। Preliminary Exam clear करने वाले Candidates को Mains Exam और Interview के लिए और भी गहन तैयारी करनी होगी।
-
+* **पारदर्शिता व मेरिट:** अंतिम चयन आधिकारिक परीक्षा एवं निर्धारित पात्रता मानकों पर आधारित होता है।
+* **तैयारी की रणनीति:** अभ्यर्थियों को सलाह दी जाती है कि वे आधिकारिक पाठ्यक्रम (Syllabus) और परीक्षा पैटर्न का गहराई से अध्ययन करें।
+* **आधिकारिक दिशानिर्देश:** किसी भी प्रकार के अनधिकृत चयन-अनुमान या भ्रामक दावों से दूर रहें और केवल आयोग की आधिकारिक वेबसाइट के निर्देशों का पालन करें।
 [⬆️ Back to top](#)
 
 ## 💰 Salary Breakdown

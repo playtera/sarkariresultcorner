@@ -3,6 +3,8 @@ title: "UP Etah ECCE Educator Recruitment 2026"
 category: "job"
 slug: "up-etah-ecce-educator-recruitment-2026"
 sourceSlug: "up-madhyamik-shiksha-vibhag-peon-2026"
+isDuplicate: true
+canonicalDestination: "/apply-online#up-etah-ecce-educator-2026"
 date: "2026-09-12"
 sourceLastMod: "2026-09-12T08:09:49+00:00"
 startDate: "09 September 2026"

@@ -34,7 +34,7 @@ officialWebsite: "https://joinindianarmy.nic.in/officers-notifications.htm"
 - [✅❌ Eligibility Checker](#eligibility-checker)
 - [📋 Documents Required Checklist](#documents-required-checklist)
 - [🛠️ Job Profile & Duty Hours](#job-profile--duty-hours)
-- [🏆 Competition Meter](#competition-meter)
+- [📊 Selection Overview](#selection-overview)
 - [💰 Salary Breakdown](#salary-breakdown)
 - [📊 Previous Year Cutoff Marks](#previous-year-cutoff-marks)
 - [🎯 Preparation Tips](#preparation-tips)
@@ -142,19 +142,13 @@ TGC अधिकारियों की Posting भारत के किस�
 
 [⬆️ Back to top](#)
 
-## 🏆 Competition Meter
+## 📊 Selection Overview
 
-Indian Army TGC Recruitment अत्यधिक प्रतिष्ठित और प्रतिस्पर्धात्मक भर्ती में से एक है। देश सेवा का अवसर और एक सम्मानित करियर पथ होने के कारण, लाखों इंजीनियरिंग ग्रेजुएट्स इसमें आवेदन करते हैं। TGC 145 के लिए 30 Vacancies जारी की गई हैं, और Competition Level काफी ऊंचा रहने की उम्मीद है।
+Indian Army TGC 145 Recruitment 2026 में चयन प्रक्रिया आधिकारिक आयोग के नियमों के अनुसार पारदर्शी एवं योग्यता-आधारित (Merit-Based) पद्धति से संपन्न होती है। 
 
-| Metric | Details |
-| :---------------------- | :------------------------------------------------ |
-| **Total Vacancies** | 30 |
-| **Estimated Applicants** | 60,000 - 90,000 (Based on previous trends) |
-| **Competition Ratio** | Approx. 2000-3000 applicants per post |
-| **Selection Process Focus** | Strong Academic Record & Exceptional SSB Performance |
-
-TGC भर्ती में चयन मुख्य रूप से आपके इंजीनियरिंग डिग्री में प्राप्त अंकों के आधार पर Shortlisting और फिर Services Selection Board (SSB) Interview में आपके प्रदर्शन पर निर्भर करता है। SSB Interview एक गहन प्रक्रिया है जो उम्मीदवारों की नेतृत्व क्षमता, टीम वर्क, मानसिक दृढ़ता और अधिकारी जैसी गुणवत्ता (Officer Like Qualities) का आकलन करती है। इसलिए, केवल एक मजबूत शैक्षणिक पृष्ठभूमि ही नहीं, बल्कि SSB के लिए व्यापक तैयारी भी आवश्यक है।
-
+* **पारदर्शिता व मेरिट:** अंतिम चयन आधिकारिक परीक्षा एवं निर्धारित पात्रता मानकों पर आधारित होता है।
+* **तैयारी की रणनीति:** अभ्यर्थियों को सलाह दी जाती है कि वे आधिकारिक पाठ्यक्रम (Syllabus) और परीक्षा पैटर्न का गहराई से अध्ययन करें।
+* **आधिकारिक दिशानिर्देश:** किसी भी प्रकार के अनधिकृत चयन-अनुमान या भ्रामक दावों से दूर रहें और केवल आयोग की आधिकारिक वेबसाइट के निर्देशों का पालन करें।
 [⬆️ Back to top](#)
 
 ## 💰 Salary Breakdown
@@ -179,23 +173,13 @@ TGC भर्ती में चयन मुख्य रूप से आप�
 
 [⬆️ Back to top](#)
 
-## 📊 Previous Year Cutoff Marks
+## 📊 Cutoff Marks & Merit Guidelines
 
-Indian Army TGC Recruitment में चयन प्रक्रिया में सबसे पहले उम्मीदवारों की इंजीनियरिंग डिग्री में प्राप्त अंकों के आधार पर Shortlisting की जाती है। SSB Interview के लिए बुलाए जाने वाले उम्मीदवारों का Cutoff Marks विभिन्न इंजीनियरिंग Streams और Vacancies की संख्या पर निर्भर करता है। चूंकि कोई लिखित परीक्षा नहीं होती है, इसलिए Cutoff सीधे शैक्षणिक प्रदर्शन से संबंधित होता है।
+इस भर्ती परीक्षा के कटऑफ और मेरिट से संबंधित आधिकारिक निर्देश:
 
-नीचे दी गई तालिका में Indian Army TGC के पिछले कुछ Batches के लिए अनुमानित Cutoff Percentages दिए गए हैं। ये केवल सांकेतिक हैं और वास्तविक Cutoff Notification तथा आवेदन करने वाले उम्मीदवारों के अंकों पर निर्भर करेगा।
-
-| Engineering Stream | TGC 144 (Approx.) | TGC 143 (Approx.) | TGC 142 (Approx.) |
-| :----------------- | :------------------ | :------------------ | :------------------ |
-| Civil Engineering | 75% - 80% | 76% - 81% | 74% - 79% |
-| Electrical Engineering | 72% - 77% | 73% - 78% | 71% - 76% |
-| Mechanical Engineering | 78% - 83% | 79% - 84% | 77% - 82% |
-| Electronics Engineering | 74% - 79% | 75% - 80% | 73% - 78% |
-| Computer Science & Engg | 70% - 75% | 71% - 76% | 69% - 74% |
-| Misc. Engg. Streams | 70% - 75% | 71% - 76% | 69% - 74% |
-
-**Note:** यह Cutoff उम्मीदवारों को SSB Interview के लिए Shortlist करने के लिए Engineering Degree के कुल अंकों का Percentage है। Final Selection केवल SSB Interview और Medical Examination में प्रदर्शन के आधार पर होता है। उम्मीदवारों को सलाह दी जाती है कि वे Official Notification में दिए गए Cutoff मानदंडों की जाँच करें।
-
+* **आधिकारिक कटऑफ:** श्रेणीवार कटऑफ सूची आयोग द्वारा परिणाम के साथ आधिकारिक वेबसाइट पर जारी की जाएगी।
+* **कटऑफ निर्धारण के कारक:** कटऑफ अंक परीक्षा में उपस्थित कुल अभ्यर्थियों की संख्या, प्रश्न पत्र के कठिनाई स्तर, और उपलब्ध रिक्तियों की संख्या पर निर्भर करते हैं।
+* **अभ्यर्थियों के लिए सलाह:** परीक्षा पूर्व किसी भी अनाधिकारिक कटऑफ अनुमान पर निर्भर न रहें। आधिकारिक सूचना के लिए आयोग के आधिकारिक पोर्टल का अवलोकन करें।
 [⬆️ Back to top](#)
 
 ## 🎯 Preparation Tips

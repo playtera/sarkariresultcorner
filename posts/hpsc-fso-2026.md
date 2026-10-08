@@ -1,47 +1,45 @@
 ---
-title: "MPESB Subedar Steno, ASI Recruitment 2026: Apply Online for 655 Posts"
+title: "HPSC Food Safety Officer (FSO) Recruitment 2026: Apply Online for 45 Posts"
 slug: "hpsc-fso-2026"
 sourceSlug: "hpsc-fso-2026"
-date: "2026-09-19"
-lastDate: "08 October 2026"
+date: "2026-09-28"
+lastDate: "2026-10-19"
 category: "job"
-department: "Madhya Pradesh Employees Selection Board (MPESB)"
-totalPosts: "655"
-jobLocation: "Madhya Pradesh"
+department: "Haryana Public Service Commission (HPSC)"
+totalPosts: "45"
+jobLocation: "Haryana"
 isLongPost: true
 isDirectLink: false
 image: "/images/posts/hpsc-fso-2026.webp"
-imageAlt: "MPESB Subedar Steno, ASI Recruitment 2026 Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner"
-keywords: "MPESB Subedar Steno, ASI Recruitment 2026, Madhya Pradesh Employees Selection Board (MPESB) Recruitment 2026, Sarkari Result 2026, MPESB Subedar Steno, ASI Recruitment 2026 Apply Online, MPESB Subedar Steno, ASI Recruitment 2026 Notification PDF, MPESB Subedar Steno, ASI Recruitment 2026 Eligibility Criteria, Age Limit, Selection Process, Sarkari Naukri 2026"
-description: "MPESB Subedar Steno, ASI Recruitment 2026 notification out for 655 vacancies by Madhya Pradesh Employees Selection Board (MPESB). Check eligibility, age limit, application fee, exam dates, selection process and direct apply online link on SarkariResultCorner.com."
-shortDetail: "655 Posts | Detailed Notification & Application Guide | Apply Online"
-directUrl: "https://esb.mp.gov.in/Rulebooks/RB_2026/Steno_ASI_2026_Rulebook_17092026.pdf"
-notificationUrl: "https://esb.mp.gov.in/Rulebooks/RB_2026/Steno_ASI_2026_Rulebook_17092026.pdf"
-officialWebsite: "https://esb.mp.gov.in/e_default.html"
+imageAlt: "HPSC Food Safety Officer (FSO) Recruitment 2026 Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner"
+keywords: "HPSC Food Safety Officer Recruitment 2026, HPSC FSO Vacancy 2026, Haryana Food Safety Officer Online Form, HPSC Advt 25 2026, Food Safety Officer Eligibility, HPSC FSO Salary, Sarkari Result 2026"
+description: "HPSC Food Safety Officer (FSO) Recruitment 2026: Haryana Public Service Commission (HPSC) has released Advt No. 25/2026 for 45 Group-B Food Safety Officer posts in Food & Drugs Administration Dept. Apply online from 28 September to 19 October 2026."
+shortDetail: "45 Posts | Degree in Food Tech / Dairy / Biotech / Agri / Medicine Required | Age 18-42 | Apply Online by 19 Oct 2026"
+directUrl: "https://regn.hpsc.gov.in/frontend/"
+notificationUrl: "https://hpsc.gov.in/Portals/0/Advt_25_2026_FSO_18_09_2026.pdf"
+officialWebsite: "https://hpsc.gov.in/en-us/"
 ---
 
-# MPESB Subedar Steno, ASI Recruitment 2026: Apply Online for 655 Posts
+# HPSC Food Safety Officer (FSO) Recruitment 2026: Apply Online for 45 Posts
 
-Madhya Pradesh Employees Selection Board (MPESB) ने 655 रिक्त पदों पर भर्ती के लिए Official Notification जारी कर दिया है। योग्य और इच्छुक Candidates निर्धारित समय सीमा के भीतर Online Apply कर सकते हैं। सरकारी नौकरी की तैयारी कर रहे Candidates के लिए यह एक उत्कृष्ट अवसर है।
+हरियाणा लोक सेवा आयोग (HPSC) ने खाद्य एवं औषधि प्रशासन विभाग (Food and Drugs Administration Department, Haryana) में Food Safety Officer (FSO) Group-B के 45 रिक्त पदों पर भर्ती हेतु आधिकारिक विज्ञापन संख्या 25/2026 जारी किया है। योग्य एवं इच्छुक उम्मीदवार HPSC के आधिकारिक पोर्टल पर 28 सितंबर 2026 से 19 अक्टूबर 2026 तक ऑनलाइन आवेदन कर सकते हैं।
 
-इस विस्तृत लेख में हमने MPESB Subedar Steno, ASI Recruitment 2026 से संबंधित सभी महत्वपूर्ण जानकारी जैसे Status Tracker, Eligibility Criteria, Age Limit, Documents Checklist, Job Profile, Competition Level, Salary Breakdown, Cutoff Marks, Preparation Tips, Form भरने का Step-by-Step Process, Live Mock Practice Test और Important Links उपलब्ध कराए हैं।
+इस विस्तृत लेख में हमने HPSC Food Safety Officer (FSO) Recruitment 2026 से संबंधित सभी महत्वपूर्ण एवं आधिकारिक विवरण जैसे महत्वपूर्ण तिथियाँ, पात्रता मानदंड (Educational Qualification & Age Limit), श्रेणीवार पद विवरण, आवेदन शुल्क, चयन प्रक्रिया, परीक्षा प्रारूप और आधिकारिक आवेदन लिंक्स उपलब्ध कराए हैं।
 
 ---
 
 ## 📑 Quick Navigation
 
-नीचे दिए गए Links पर Click करके आप इस लेख के किसी भी महत्वपूर्ण अनुभाग पर सीधे Jump कर सकते हैं:
+नीचे दिए गए लिंक्स पर क्लिक करके आप इस लेख के किसी भी महत्वपूर्ण अनुभाग पर सीधे जा सकते हैं:
 
 - [🔄 Status Tracker](#-status-tracker)
 - [✅❌ Eligibility Checker](#-eligibility-checker)
+- [📊 Category Wise Vacancy Details](#-category-wise-vacancy-details)
 - [📋 Documents Required Checklist](#-documents-required-checklist)
-- [🛠️ Job Profile & Duty Hours](#️-job-profile--duty-hours)
-- [🏆 Competition Meter](#-competition-meter)
+- [🛠️ Job Profile & Responsibilities](#️-job-profile--responsibilities)
 - [💰 Salary Breakdown](#-salary-breakdown)
-- [📊 Previous Year Cutoff Marks](#-previous-year-cutoff-marks)
-- [🎯 Preparation Tips](#-preparation-tips)
+- [🎯 Selection Process & Exam Pattern](#-selection-process--exam-pattern)
 - [📝 Process / Form कैसे भरें](#-process--form-कैसे-भरें)
-- [🧠 Skill Test — Exam Practice](#-skill-test--exam-practice)
 - [❓ Frequently Asked Questions (FAQs)](#-frequently-asked-questions-faqs)
 - [🔗 Important Links](#-important-links)
 - [💡 Pro Tip](#-pro-tip)
@@ -52,16 +50,16 @@ Madhya Pradesh Employees Selection Board (MPESB) ने 655 रिक्त प�
 
 ## 🔄 Status Tracker
 
-इस भर्ती से संबंधित सभी महत्वपूर्ण Events और Timeline की स्थिति नीचे तालिका में दी गई है:
+इस भर्ती से संबंधित सभी महत्वपूर्ण आधिकारिक तिथियों की स्थिति नीचे तालिका में दी गई है:
 
-| Recruitment Event | Official Timeline / Date | Current Status |
+| भर्ती कार्यक्रम (Event) | आधिकारिक तिथि (Official Timeline) | वर्तमान स्थिति (Status) |
 | :--- | :--- | :--: |
-| Official Notification Release | 24 September 2026 | 🟢 Released |
-| Online Application Start Date | 24 September 2026 | 🟢 Active |
-| Online Application Last Date | 08 October 2026 | 🟢 Active |
-| Fee Payment Last Date | 08 October 2026 | 🟢 Active |
-| Examination / CBT Date | Notify Later | 🟡 Pending |
-| Admit Card Release | Exam से 7 दिन पूर्व | 🟡 Pending |
+| आधिकारिक विज्ञापन जारी (Advt No. 25/2026) | 18 September 2026 | 🟢 Released |
+| ऑनलाइन आवेदन प्रारंभ तिथि | 28 September 2026 | 🟢 Active |
+| ऑनलाइन आवेदन की अंतिम तिथि | 19 October 2026 (11:55 PM) | 🟢 Active |
+| आवेदन शुल्क भुगतान की अंतिम तिथि | 19 October 2026 (11:55 PM) | 🟢 Active |
+| स्क्रीनिंग टेस्ट / परीक्षा तिथि | आयोग द्वारा पृथक से सूचित की जाएगी | 🟡 Notify Soon |
+| प्रवेश पत्र (Admit Card) | परीक्षा से पूर्व उपलब्ध होगा | 🟡 Pending |
 
 [⬆️ Back to top](#)
 
@@ -69,14 +67,32 @@ Madhya Pradesh Employees Selection Board (MPESB) ने 655 रिक्त प�
 
 ## ✅❌ Eligibility Checker
 
-इस भर्ती में सम्मिलित होने के लिए Candidates को निर्धारित Educational Qualification और Age Limit की शर्तों को पूरा करना अनिवार्य है:
+इस भर्ती में सम्मिलित होने के लिए उम्मीदवारों को आधिकारिक विज्ञापन में निर्धारित शैक्षणिक योग्यता एवं आयु सीमा की शर्तों को पूरा करना अनिवार्य है:
 
-| Eligibility Criteria | Prescribed Requirement | Status (✅ / ❌) |
+| पात्रता मानदंड (Criteria) | निर्धारित आवश्यकता (Prescribed Requirement) | स्थिति |
 | :--- | :--- | :--: |
-| Educational Qualification | Candidates who have passed their 10+2 Level (Higher Secondary Level) of Examination from any recognized board will be considered for this recruitment. ITI / Diploma in Hindi Stenography with 100 WPM Hindi Typing Speed. MP CPCT Qualified. DOEACC Diploma / ITI COPA Certificate / Computer Diploma. | ✅ Eligible |
-| Minimum Age Limit | 18 Years | ✅ Minimum |
-| Maximum Age Limit | 33 Years | ✅ Maximum |
-| Age Relaxation | नियमानुसार OBC को 3 वर्ष, SC/ST को 5 वर्ष की छूट | ✅ Permissible |
+| **शैक्षणिक योग्यता (Educational Qualification)** | मान्यता प्राप्त विश्वविद्यालय से Food Technology, Dairy Technology, Biotechnology, Oil Technology, Agricultural Science, Veterinary Sciences, Biochemistry, Microbiology में स्नातक/परास्नातक डिग्री, अथवा Chemistry में Master's Degree, अथवा Degree in Medicine (MBBS / BDS / BAMS / BHMS आदि)। | ✅ Eligible |
+| **भाषा अनिवार्यता (Language Requirement)** | मैट्रिक (10th) स्तर अथवा उच्चतर शिक्षा में हिंदी या संस्कृत एक विषय के रूप में अनिवार्य है। | ✅ Mandatory |
+| **न्यूनतम आयु (Minimum Age)** | 18 वर्ष (19 अक्टूबर 2026 को) | ✅ Minimum |
+| **अधिकतम आयु (Maximum Age)** | 42 वर्ष (19 अक्टूबर 2026 को) | ✅ Maximum |
+| **आयु सीमा में छूट (Age Relaxation)** | हरियाणा सरकार के नियमानुसार आरक्षित श्रेणियों (SC, BCA, BCB, EWS, दिव्यांगजन) को अधिकतम आयु में 5 वर्ष की छूट अनुमन्य है। | ✅ As per Rules |
+
+[⬆️ Back to top](#)
+
+---
+
+## 📊 Category Wise Vacancy Details
+
+विज्ञापन संख्या 25/2026 के अंतर्गत कुल 45 पदों का श्रेणीवार वर्गीकरण निम्नानुसार है:
+
+| श्रेणी (Category) | कुल पद (Total Posts) |
+| :--- | :--: |
+| General / Unreserved (UR) | 25 |
+| Scheduled Castes (SC) of Haryana | 09 |
+| Backward Classes - Block A (BCA) of Haryana | 05 |
+| Backward Classes - Block B (BCB) of Haryana | 02 |
+| Economically Weaker Section (EWS) of Haryana | 04 |
+| **कुल पद (Total Vacancies)** | **45** |
 
 [⬆️ Back to top](#)
 
@@ -84,35 +100,27 @@ Madhya Pradesh Employees Selection Board (MPESB) ने 655 रिक्त प�
 
 ## 📋 Documents Required Checklist
 
-Online Application Form भरते समय Candidates को निम्नलिखित Documents तैयार रखने चाहिए:
+ऑनलाइन आवेदन पत्र भरते समय उम्मीदवारों को निम्नलिखित दस्तावेज़ तैयार रखने चाहिए:
 
-* **Recent Passport Size Photograph:** रंगीन पासपोर्ट फोटो (20 KB से 50 KB, JPG Format).
-* **Scanned Signature:** स्पष्ट हस्ताक्षर सफेद कागज़ पर (10 KB से 20 KB, JPG Format).
-* **Educational Marksheets:** 10th, 12th और Graduation की मूल अंकतालिकाएं.
-* **Category / Caste Certificate:** आरक्षित वर्ग (OBC, SC, ST, EWS) हेतु सक्षम अधिकारी द्वारा जारी प्रमाण पत्र.
-* **Valid Government Photo ID:** Aadhaar Card, PAN Card, Voter ID या Passport.
-
-[⬆️ Back to top](#)
-
----
-
-## 🛠️ Job Profile & Duty Hours
-
-Madhya Pradesh Employees Selection Board (MPESB) में चयनित Candidates को संस्था के नियमों के अनुसार विभिन्न प्रशासनिक एवं तकनीकी कार्यों का निर्वहन करना होता है। सामान्य कार्य घंटे 8 घंटे प्रतिदिन होते हैं और सरकारी कैलेंडर के अनुसार सभी राजपत्रित अवकाश प्रदान किए जाते हैं।
+* **पासपोर्ट साइज फोटो:** हाल ही की रंगीन फोटोग्राफ (JPG/JPEG प्रारूप में).
+* **स्कैन किए गए हस्ताक्षर:** सफेद कागज़ पर स्पष्ट हस्ताक्षर.
+* **शैक्षणिक प्रमाण पत्र:** 10वीं की अंकतालिका (जन्मतिथि प्रमाण हेतु), 12वीं, एवं संबंधित विषय की Degree/Mark Sheet.
+* **श्रेणी/जाति प्रमाण पत्र:** हरियाणा के आरक्षित वर्ग (SC/BCA/BCB/EWS) हेतु सक्षम प्राधिकारी द्वारा जारी वैध प्रमाण पत्र.
+* **हरियाणा निवास प्रमाण पत्र (Domicile):** आरक्षण लाभ प्राप्त करने हेतु Haryana Resident Certificate.
+* **पहचान प्रमाण पत्र:** आधार कार्ड, वोटर आईडी, पैन कार्ड अथवा पासपोर्ट.
 
 [⬆️ Back to top](#)
 
 ---
 
-## 🏆 Competition Meter
+## 🛠️ Job Profile & Responsibilities
 
-इस भर्ती में देश भर से बड़ी संख्या में Candidates भाग लेते हैं:
+HPSC Food Safety Officer (FSO) का पद राज्य के खाद्य सुरक्षा मानकों को लागू करने में अत्यंत महत्वपूर्ण भूमिका निभाता है:
 
-| Parameter | Details / Metrics | Competition Level |
-| :--- | :--- | :--: |
-| Total Posts | 655 | 🟢 Open Pool |
-| Expected Applicants | Thousands of candidates across India | 🟡 Moderate to High |
-| Safe Target Score | 75% से 80%+ अंक सुरक्षित चयन हेतु | 🔴 High Focus |
+* **खाद्य निरीक्षण (Food Inspection):** विभिन्न खाद्य विनिर्माण इकाइयों, रेस्तरां, गोदामों और खुदरा दुकानों का नियमित निरीक्षण करना.
+* **नमूना संग्रहण (Sample Collection):** खाद्य सुरक्षा एवं मानक अधिनियम (FSSAI) के प्रावधानों के तहत खाद्य पदार्थों के विधिक नमूने एकत्र कर परीक्षण हेतु खाद्य विश्लेषक प्रयोगशाला को भेजना.
+* **लाइसेंस एवं पंजीकरण सत्यापन:** खाद्य कारोबारियों (FBOs) के खाद्य लाइसेंस एवं पंजीकरण की वैधता की जांच करना.
+* **विधिक कार्रवाई:** मिलावटी अथवा असुरक्षित खाद्य सामग्री पाए जाने पर सक्षम न्यायालय में अभियोजन दायर करना.
 
 [⬆️ Back to top](#)
 
@@ -120,40 +128,32 @@ Madhya Pradesh Employees Selection Board (MPESB) में चयनित Candi
 
 ## 💰 Salary Breakdown
 
-नियुक्त Candidates को 7th Pay Commission / Departmental Pay Scale के अनुसार आकर्षक वेतन एवं भत्ते प्रदान किए जाते हैं:
+नियुक्त उम्मीदवारों को 7th Pay Commission के अनुसार हरियाणा सरकार के Group-B वेतनमान के अंतर्गत आकर्षक वेतन एवं भत्ते प्रदान किए जाते हैं:
 
-| Component | Details |
+| घटक (Component) | विवरण (Details) |
 | :--- | :--- |
-| Basic Pay | As per 7th CPC Level / Scale |
-| Allowances | DA, HRA, Transport Allowance, Medical Benefits |
-| Job Security | Full Time Government / PSU Service |
+| Pay Matrix Level | Fast Track Group-B, FPL-6 |
+| प्रारंभिक मूल वेतन (Initial Basic Pay) | ₹ 35,400/- प्रति माह |
+| वेतनमान (Pay Scale) | ₹ 35,400 - ₹ 1,12,400/- |
+| महंगाई भत्ता (DA) | हरियाणा सरकार के वर्तमान नियमों के अनुसार |
+| मकान किराया भत्ता (HRA) | शहर के वर्गीकरण के अनुसार (8%, 16%, 24%) |
+| अन्य भत्ते | यात्रा भत्ता, चिकित्सीय प्रतिपूर्ति एवं नियमानुसार देय अन्य सुविधाएं |
 
 [⬆️ Back to top](#)
 
 ---
 
-## 📊 Previous Year Cutoff Marks
+## 🎯 Selection Process & Exam Pattern
 
-Candidates को सलाह दी जाती है कि वे अपने Mock Tests में सुरक्षित स्कोर का लक्ष्य रखकर तैयारी करें:
+HPSC द्वारा निर्धारित चयन प्रक्रिया के मुख्य चरण निम्नलिखित हैं:
 
-| Category | Expected Cutoff Range | Status |
-| :--- | :---: | :--: |
-| General (UR) | 70 - 75% | Safe Score |
-| OBC / EWS | 65 - 72% | Safe Score |
-| SC / ST | 55 - 65% | Safe Score |
+1. **Screening Test (यदि आवेदकों की संख्या अधिक हो):** वस्तुनिष्ठ बहुविकल्पीय प्रश्न (MCQs) आधारित परीक्षा.
+2. **Subject Knowledge Test (SKT):** मुख्य विषय ज्ञान पर आधारित वर्णनात्मक/लिखित परीक्षा.
+3. **Interview / Viva-Voce:** साक्षात्कार (व्यक्तित्व एवं विषय ज्ञान मूल्यांकन).
+4. **Document Verification:** मूल शैक्षणिक एवं श्रेणी प्रमाण पत्रों का सत्यापन.
+5. **Medical Examination:** निर्धारित शारीरिक एवं स्वास्थ्य मानकों की जांच.
 
-*नोट: आधिकारिक कटऑफ अंक परीक्षा संपन्न होने के पश्चात बोर्ड द्वारा जारी किए जाने पर यहाँ अपडेट किए जाएंगे ⚠️।*
-
-[⬆️ Back to top](#)
-
----
-
-## 🎯 Preparation Tips
-
-* **Understand Exam Pattern:** Syllabus और Exam Pattern का गहन अध्ययन करें।
-* **Practice Previous Papers:** पिछले 5 वर्षों के प्रश्न पत्रों का निरंतर अभ्यास करें।
-* **Time Management:** Mock Tests देते समय समय प्रबंधन पर विशेष ध्यान दें।
-* **Daily Revision:** General Knowledge और Current Affairs का नियमित रिवीज़न करें।
+> **कटऑफ सूचना:** आधिकारिक कटऑफ अंक परीक्षा संपन्न होने के उपरांत आयोग (HPSC) द्वारा अपनी आधिकारिक वेबसाइट पर जारी किए जाएंगे। परीक्षा से पूर्व कोई भी अनधिकृत कटऑफ आधिकारिक नहीं है।
 
 [⬆️ Back to top](#)
 
@@ -161,23 +161,16 @@ Candidates को सलाह दी जाती है कि वे अप�
 
 ## 📝 Process / Form कैसे भरें
 
-1. **Official Portal पर जाएं:** https://esb.mp.gov.in/e_default.html या नीचे दिए गए Apply Online लिंक पर क्लिक करें।
-2. **Registration करें:** अपना Mobile Number और Email ID डालकर Registration करें।
-3. **Application Form भरें:** अपनी शैक्षणिक योग्यता एवं व्यक्तिगत विवरण सावधानीपूर्वक भरें।
-4. **Documents Upload करें:** निर्धारित साइज़ में फोटो, हस्ताक्षर और दस्तावेज़ अपलोड करें।
-5. **Fee Payment करें:** अपनी श्रेणी के अनुसार निर्धारित शुल्क का ऑनलाइन भुगतान करें।
-6. **Printout सुरक्षित रखें:** फाइनल सबमिशन के बाद फॉर्म का प्रिंटआउट निकालकर भविष्य के लिए सुरक्षित रख लें।
-
-[⬆️ Back to top](#)
-
----
-
-## 🧠 Skill Test — Exam Practice
-
-<InteractiveQuiz 
-  title="MPESB Subedar Steno, ASI Recruitment 2026 Mock Practice 2026"
-  subtitle="General Awareness & Subject Questions — Live Test"
-/>
+1. **आधिकारिक पोर्टल पर जाएं:** `https://regn.hpsc.gov.in/frontend/` अथवा HPSC की मुख्य वेबसाइट `https://hpsc.gov.in/` पर जाएं।
+2. **विज्ञापन चुनें:** "Advt No. 25/2026 - Food Safety Officer (Group-B)" के सम्मुख दिए गए 'Apply Online' लिंक पर क्लिक करें।
+3. **पंजीकरण (Registration):** अपना नाम, मोबाइल नंबर, ईमेल आईडी एवं व्यक्तिगत विवरण दर्ज करके पंजीकरण पूरा करें।
+4. **आवेदन पत्र भरें:** शैक्षणिक योग्यता, पता, श्रेणी एवं अन्य विवरण सावधानीपूर्वक भरें।
+5. **दस्तावेज़ अपलोड करें:** निर्धारित आकार एवं प्रारूप में फोटो, हस्ताक्षर एवं शैक्षणिक प्रमाण पत्र अपलोड करें।
+6. **आवेदन शुल्क का भुगतान करें:** नेट बैंकिंग, डेबिट/क्रेडिट कार्ड अथवा यूपीआई के माध्यम से निर्धारित श्रेणीवार शुल्क का भुगतान करें:
+   - General / Other State पुरुष उम्मीदवार: ₹ 1,000/-
+   - सभी महिला उम्मीदवार एवं हरियाणा के SC/BCA/BCB/ESM/EWS उम्मीदवार: ₹ 250/-
+   - हरियाणा के दिव्यांग (PwD) उम्मीदवार: निःशुल्क (₹ 0/-)
+7. **प्रिंटआउट सुरक्षित रखें:** फाइनल सबमिशन के उपरांत आवेदन पत्र की प्रति भविष्य के संदर्भ हेतु सुरक्षित रख लें।
 
 [⬆️ Back to top](#)
 
@@ -186,33 +179,33 @@ Candidates को सलाह दी जाती है कि वे अप�
 ## ❓ Frequently Asked Questions (FAQs)
 
 <details>
-<summary><strong>MPESB Subedar Steno, ASI Recruitment 2026 के लिए Online Apply करने की Last Date क्या है?</strong></summary>
-<p>आवेदन करने की अंतिम तिथि 08 October 2026 है।</p>
+<summary><strong>HPSC Food Safety Officer (FSO) 2026 के लिए ऑनलाइन आवेदन की अंतिम तिथि क्या है?</strong></summary>
+<p>ऑनलाइन आवेदन करने की अंतिम तिथि 19 अक्टूबर 2026 (रात्रि 11:55 बजे तक) है।</p>
 </details>
 
 <details>
-<summary><strong>कुल कितने रिक्त पदों पर भर्ती निकाली गई है?</strong></summary>
-<p>कुल 655 पदों पर भर्ती के लिए आधिकारिक अधिसूचना जारी की गई है।</p>
+<summary><strong>इस भर्ती के अंतर्गत कुल कितने रिक्त पदों पर अधिसूचना जारी की गई है?</strong></summary>
+<p>हरियाणा लोक सेवा आयोग (HPSC) ने विज्ञापन संख्या 25/2026 के अंतर्गत कुल 45 पदों पर भर्ती निकाली है।</p>
 </details>
 
 <details>
-<summary><strong>इस भर्ती के लिए न्यूनतम शैक्षणिक योग्यता क्या है?</strong></summary>
-<p>Candidates who have passed their 10+2 Level (Higher Secondary Level) of Examination from any recognized board will be considered for this recruitment. ITI / Diploma in Hindi Stenography with 100 WPM Hindi Typing Speed. MP CPCT Qualified. DOEACC Diploma / ITI COPA Certificate / Computer Diploma. आवश्यक है।</p>
+<summary><strong>Food Safety Officer पद हेतु क्या शैक्षणिक योग्यता निर्धारित है?</strong></summary>
+<p>उम्मीदवार के पास Food Technology, Dairy Technology, Biotechnology, Oil Technology, Agricultural Science, Veterinary Sciences, Biochemistry, Microbiology, Chemistry (Master's) अथवा Medicine में मान्यता प्राप्त डिग्री होनी चाहिए तथा 10वीं स्तर पर हिंदी या संस्कृत पढ़ी होनी चाहिए।</p>
 </details>
 
 <details>
-<summary><strong>उम्मीदवारों के लिए आयु सीमा क्या निर्धारित की गई है?</strong></summary>
-<p>न्यूनतम आयु 18 वर्ष और अधिकतम आयु 33 वर्ष निर्धारित की गई है (आरक्षित वर्गों को नियमानुसार छूट देय है)।</p>
+<summary><strong>उम्मीदवारों के लिए निर्धारित आयु सीमा क्या है?</strong></summary>
+<p>19 अक्टूबर 2026 को उम्मीदवार की न्यूनतम आयु 18 वर्ष तथा अधिकतम आयु 42 वर्ष होनी चाहिए। हरियाणा राज्य के आरक्षित वर्गों को नियमानुसार आयु सीमा में छूट देय है।</p>
 </details>
 
 <details>
-<summary><strong>Application Fee कितनी है और भुगतान कैसे करें?</strong></summary>
-<p>General/OBC हेतु ₹ 500/- तथा SC/ST हेतु ₹ 250/- लागू है। भुगतान ऑनलाइन माध्यम से किया जा सकता है।</p>
+<summary><strong>HPSC FSO भर्ती के लिए आवेदन शुल्क कितना है?</strong></summary>
+<p>सामान्य वर्ग (पुरुष) तथा अन्य राज्यों के सभी उम्मीदवारों के लिए ₹ 1,000/-, सभी महिला उम्मीदवारों तथा हरियाणा के SC/BCA/BCB/EWS उम्मीदवारों हेतु ₹ 250/- तथा हरियाणा के दिव्यांगजन हेतु शुल्क शून्य (निःशुल्क) है।</p>
 </details>
 
 <details>
 <summary><strong>Official Notification PDF कहाँ से डाउनलोड करें?</strong></summary>
-<p>नीचे दिए गए Important Links सेक्शन में 'Download Official Notification' पर क्लिक करके PDF डाउनलोड कर सकते हैं।</p>
+<p>नीचे दिए गए Important Links सेक्शन में 'Download Official Notification' लिंक पर क्लिक करके HPSC की आधिकारिक अधिसूचना PDF डाउनलोड की जा सकती है।</p>
 </details>
 
 [⬆️ Back to top](#)
@@ -221,11 +214,11 @@ Candidates को सलाह दी जाती है कि वे अप�
 
 ## 🔗 Important Links
 
-| Important Event / Portal | Direct Official Link |
+| महत्वपूर्ण लिंक (Important Link) | सीधा आधिकारिक लिंक (Direct Link) |
 | :--- | :--- |
-| 🟢 Apply Online Registration | [Click Here to Apply](https://esb.mp.gov.in/Rulebooks/RB_2026/Steno_ASI_2026_Rulebook_17092026.pdf) |
-| 📄 Download Official Notification PDF | [Download Notification PDF](https://esb.mp.gov.in/Rulebooks/RB_2026/Steno_ASI_2026_Rulebook_17092026.pdf) |
-| 🌐 Official Portal | [Visit Official Portal](https://esb.mp.gov.in/e_default.html) |
+| 🟢 Apply Online Registration | [Click Here to Apply](https://regn.hpsc.gov.in/frontend/) |
+| 📄 Download Official Notification PDF | [Download Advt 25/2026 PDF](https://hpsc.gov.in/Portals/0/Advt_25_2026_FSO_18_09_2026.pdf) |
+| 🌐 HPSC Official Website | [Visit hpsc.gov.in](https://hpsc.gov.in/en-us/) |
 | 💼 Latest Sarkari Jobs 2026 | [Browse All Jobs](/latest-jobs) |
 | 🎫 Latest Admit Cards 2026 | [Download Admit Cards](/admit-card) |
 | 🏆 Sarkari Results 2026 | [Check Sarkari Results](/results) |
@@ -236,6 +229,6 @@ Candidates को सलाह दी जाती है कि वे अप�
 
 ## 💡 Pro Tip
 
-> **Pro Tip for Aspirants:** ऑनलाइन आवेदन करने से पूर्व आधिकारिक अधिसूचना को ध्यानपूर्वक पढ़ें और अंतिम तिथि से कम से कम 3-4 दिन पहले अपना फॉर्म सबमिट कर लें ताकि अंतिम दिनों में वेबसाइट सर्वर डाउन होने की समस्या से बचा जा सके!
+> **Pro Tip for Aspirants:** HPSC पोर्टल पर ऑनलाइन आवेदन की अंतिम तिथि (19 अक्टूबर 2026) का इंतजार न करें। अंतिम समय में सर्वर पर लोड बढ़ने से बचने के लिए कम से कम 3-4 दिन पूर्व अपना आवेदन एवं शुल्क भुगतान पूर्ण कर लें।
 
 [⬆️ Back to top](#)

@@ -29,7 +29,7 @@ Union Public Service Commission (UPSC) ने Civil Services (Main) Examination 
 * [✅❌ Eligibility Checker](#eligibility-checker)
 * [📋 Documents Required Checklist](#documents-required-checklist)
 * [🛠️ Job Profile & Duty Hours](#job-profile-and-duty-hours)
-* [🏆 Competition Meter](#competition-meter)
+* [📊 Selection Overview](#selection-overview)
 * [💰 Salary Breakdown](#salary-breakdown)
 * [📊 Previous Year Cutoff Marks](#previous-year-cutoff-marks)
 * [🎯 Preparation Tips](#preparation-tips)
@@ -123,24 +123,13 @@ IFS अधिकारी देश के वनों, वन्यजीव�
 ---
 [⬆️ Back to top](#)
 
-## 🏆 Competition Meter
+## 📊 Selection Overview
 
-UPSC Civil Services और Indian Forest Service परीक्षाएं भारत में सबसे कठिन और प्रतिस्पर्धी परीक्षाओं में से एक हैं। हर साल लाखों उम्मीदवार इन प्रतिष्ठित पदों के लिए प्रतिस्पर्धा करते हैं, जिससे चयन प्रक्रिया अत्यंत चुनौतीपूर्ण हो जाती है। यह Competition Meter आपको प्रतिस्पर्धा के स्तर को समझने में मदद करेगा।
+UPSC Civil Services IFS Mains Exam Date 2026 में चयन प्रक्रिया आधिकारिक आयोग के नियमों के अनुसार पारदर्शी एवं योग्यता-आधारित (Merit-Based) पद्धति से संपन्न होती है। 
 
-| Metric               | Details                                                     |
-| :------------------- | :---------------------------------------------------------- |
-| **Total Vacancies**  | 1013 Posts                                                  |
-|   - IAS Vacancies    | 933 Posts                                                   |
-|   - IFS Vacancies    | 80 Posts                                                    |
-| **Estimated Applicants** | 10 - 12 लाख (Prelims के लिए अनुमानित)                      |
-| **Prelims Qualifying Rate** | लगभग 1.5 - 2% (लगभग 12,000 - 15,000 उम्मीदवार Mains के लिए योग्य होते हैं) |
-| **Mains to Interview Ratio** | लगभग 1:3 (प्रत्येक 3 Mains उम्मीदवारों में से 1 Interview के लिए चुना जाता है) |
-| **Overall Success Rate** | 0.08 - 0.1% (लगभग 1000 रिक्तियों के लिए)                   |
-| **Safe Target Score (Prelims)** | General Category के लिए 105-110 (GS Paper 1 में)        |
-| **Safe Target Score (Final)** | General Category के लिए 950+ (Mains + Interview)        |
-
-यह आंकड़े बताते हैं कि इस परीक्षा में सफलता प्राप्त करने के लिए असाधारण समर्पण, कठोर परिश्रम और एक सुविचारित रणनीति की आवश्यकता है।
-
+* **पारदर्शिता व मेरिट:** अंतिम चयन आधिकारिक परीक्षा एवं निर्धारित पात्रता मानकों पर आधारित होता है।
+* **तैयारी की रणनीति:** अभ्यर्थियों को सलाह दी जाती है कि वे आधिकारिक पाठ्यक्रम (Syllabus) और परीक्षा पैटर्न का गहराई से अध्ययन करें।
+* **आधिकारिक दिशानिर्देश:** किसी भी प्रकार के अनधिकृत चयन-अनुमान या भ्रामक दावों से दूर रहें और केवल आयोग की आधिकारिक वेबसाइट के निर्देशों का पालन करें।
 ---
 [⬆️ Back to top](#)
 
@@ -166,40 +155,13 @@ UPSC Civil Services (IAS) और Indian Forest Service (IFS) के अधिक
 ---
 [⬆️ Back to top](#)
 
-## 📊 Previous Year Cutoff Marks
+## 📊 Cutoff Marks & Merit Guidelines
 
-UPSC Civil Services Examination की तैयारी करने वाले उम्मीदवारों के लिए Previous Year Cutoff Marks को समझना बहुत महत्वपूर्ण है। यह आपको Prelims, Mains और Final Selection के लिए एक यथार्थवादी Target Score निर्धारित करने में मदद करता है। ध्यान दें कि Cutoff हर साल कई कारकों (जैसे रिक्तियों की संख्या, परीक्षा का कठिनाई स्तर, उम्मीदवारों का प्रदर्शन) के आधार पर बदलती रहती है। यहां पिछले कुछ वर्षों के आधार पर एक अनुमानित Cutoff Marks Table प्रस्तुत किया गया है:
+इस भर्ती परीक्षा के कटऑफ और मेरिट से संबंधित आधिकारिक निर्देश:
 
-**UPSC Civil Services Exam (Prelims - 2025/2024 अनुमानित) - (GS Paper 1)**
-
-| Category | Cutoff Marks (Out of 200) |
-| :------- | :------------------------ |
-| General  | 85 - 90                   |
-| EWS      | 80 - 85                   |
-| OBC      | 84 - 89                   |
-| SC       | 70 - 75                   |
-| ST       | 65 - 70                   |
-| PwBD-1   | 50 - 55                   |
-| PwBD-2   | 45 - 50                   |
-| PwBD-3   | 40 - 45                   |
-| PwBD-5   | 30 - 35                   |
-
-**UPSC Civil Services Exam (Mains + Interview - 2025/2024 अनुमानित) - (Total Out of 2025)**
-
-| Category | Cutoff Marks (Out of 2025) |
-| :------- | :------------------------- |
-| General  | 950 - 970                  |
-| EWS      | 900 - 920                  |
-| OBC      | 910 - 930                  |
-| SC       | 880 - 900                  |
-| ST       | 870 - 890                  |
-| PwBD-1   | 860 - 880                  |
-| PwBD-2   | 890 - 910                  |
-| PwBD-3   | 720 - 740                  |
-| PwBD-5   | 600 - 620                  |
-
-**Note:** उपर्युक्त Cutoff Marks केवल एक अनुमानित सीमा है जो पिछले वर्षों के रुझानों पर आधारित है। वास्तविक Cutoff मार्क्स आयोग द्वारा जारी किए जाएंगे। उम्मीदवारों को केवल Cutoff को पार करने का लक्ष्य नहीं रखना चाहिए, बल्कि अधिकतम अंक प्राप्त करने का प्रयास करना चाहिए।
-
+* **आधिकारिक कटऑफ:** श्रेणीवार कटऑफ सूची आयोग द्वारा परिणाम के साथ आधिकारिक वेबसाइट पर जारी की जाएगी।
+* **कटऑफ निर्धारण के कारक:** कटऑफ अंक परीक्षा में उपस्थित कुल अभ्यर्थियों की संख्या, प्रश्न पत्र के कठिनाई स्तर, और उपलब्ध रिक्तियों की संख्या पर निर्भर करते हैं।
+* **अभ्यर्थियों के लिए सलाह:** परीक्षा पूर्व किसी भी अनाधिकारिक कटऑफ अनुमान पर निर्भर न रहें। आधिकारिक सूचना के लिए आयोग के आधिकारिक पोर्टल का अवलोकन करें।
 ---
 [⬆️ Back to top](#)
 

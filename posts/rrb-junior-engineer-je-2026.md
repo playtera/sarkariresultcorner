@@ -1,4 +1,3 @@
-
 ---
 title: "RRB Junior Engineer JE CBT-2 Result 2026"
 slug: "rrb-junior-engineer-je-cbt-2-result-2026"
@@ -39,7 +38,7 @@ Railway Recruitment Board (RRB) ने Junior Engineer (JE) के विभि�
 *   [✅❌ Eligibility Checker](#eligibility-checker)
 *   [📋 Documents Required Checklist](#documents-required-checklist)
 *   [🛠️ Job Profile & Duty Hours](#job-profile--duty-hours)
-*   [🏆 Competition Meter](#competition-meter)
+*   [📊 Selection Overview](#selection-overview)
 *   [💰 Salary Breakdown](#salary-breakdown)
 *   [📊 Previous Year Cutoff Marks](#previous-year-cutoff-marks)
 *   [🎯 Preparation Tips](#preparation-tips)
@@ -179,23 +178,13 @@ Junior Engineer की पोस्टिंग "All India" के आधार 
 
 ---
 
-### 🏆 Competition Meter
+### 📊 Selection Overview
 
-RRB Junior Engineer (JE) भर्ती भारतीय रेलवे में सबसे प्रतिष्ठित परीक्षाओं में से एक है। हर साल लाखों उम्मीदवार इन पदों के लिए आवेदन करते हैं, जिससे प्रतियोगिता का स्तर काफी बढ़ जाता है। इस वर्ष भी, 2585 रिक्तियों के लिए बड़ी संख्या में आवेदन प्राप्त हुए थे, जो इस परीक्षा की उच्च प्रतिस्पर्धा को दर्शाता है।
+RRB Junior Engineer JE CBT-2 Result 2026 में चयन प्रक्रिया आधिकारिक आयोग के नियमों के अनुसार पारदर्शी एवं योग्यता-आधारित (Merit-Based) पद्धति से संपन्न होती है। 
 
-नीचे दी गई तालिका RRB JE भर्ती 2025-26 के लिए अनुमानित प्रतिस्पर्धा का एक अवलोकन प्रदान करती है:
-
-| Metric                          | Value         | Description                                                                    |
-| :------------------------------ | :------------ | :----------------------------------------------------------------------------- |
-| Total Vacancies                 | 2585          | Railway Recruitment Board (RRB) द्वारा अधिसूचित कुल Junior Engineer पदों की संख्या। |
-| Estimated Total Applicants      | 12,00,000+    | CBT-1 के लिए आवेदन करने वाले उम्मीदवारों की अनुमानित संख्या।                   |
-| Estimated Applicants per Post   | ~464          | प्रत्येक पद के लिए औसत उम्मीदवारों की संख्या, जो उच्च प्रतिस्पर्धा दर्शाती है। |
-| CBT-2 Qualified Candidates      | ~30,000       | CBT-1 के बाद CBT-2 के लिए अर्हता प्राप्त करने वाले उम्मीदवारों की अनुमानित संख्या (रिक्ति का लगभग 10-15 गुना)। |
-| Safe Target Score (CBT-2)       | 75-80%        | अंतिम चयन सुनिश्चित करने के लिए CBT-2 में एक सुरक्षित स्कोर रेंज।                  |
-| Overall Success Rate            | Less than 1%  | भर्ती प्रक्रिया में चयनित होने वाले उम्मीदवारों का अनुमानित प्रतिशत।             |
-
-यह आंकड़े दर्शाते हैं कि RRB JE परीक्षा में सफलता प्राप्त करने के लिए गहन तैयारी, सटीक रणनीति और कड़ी मेहनत की आवश्यकता होती है। CBT-2 परिणाम के बाद, उम्मीदवारों को दस्तावेज़ सत्यापन और मेडिकल परीक्षण के लिए बुलाया जाएगा, जिसके बाद अंतिम मेरिट सूची जारी की जाएगी।
-
+* **पारदर्शिता व मेरिट:** अंतिम चयन आधिकारिक परीक्षा एवं निर्धारित पात्रता मानकों पर आधारित होता है।
+* **तैयारी की रणनीति:** अभ्यर्थियों को सलाह दी जाती है कि वे आधिकारिक पाठ्यक्रम (Syllabus) और परीक्षा पैटर्न का गहराई से अध्ययन करें।
+* **आधिकारिक दिशानिर्देश:** किसी भी प्रकार के अनधिकृत चयन-अनुमान या भ्रामक दावों से दूर रहें और केवल आयोग की आधिकारिक वेबसाइट के निर्देशों का पालन करें।
 [⬆️ Back to top](#)
 
 <br />

@@ -3,6 +3,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import BookmarkButton from '@/components/BookmarkButton';
 import { getPostBySlug, getMergedPosts } from '@/lib/postsData';
+import { validatePost } from '@/lib/contentValidator';
 import { mdxComponents } from '@/components/MDXComponents';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
@@ -17,7 +18,12 @@ import path from 'path';
 export async function generateStaticParams() {
   const posts = getMergedPosts();
   const valid = posts
-    .filter(post => post.slug && (post.isLongPost || (!post.isDirectLink && !post.directUrl)))
+    .filter(post => {
+      if (!post.slug || post.slug === 'undefined') return false;
+      if (!post.isLongPost && (post.isDirectLink || post.directUrl)) return false;
+      const val = validatePost(post, { strict: false });
+      return val.valid;
+    })
     .map(post => ({ slug: post.slug }));
 
   if (valid.length === 0) {
@@ -81,6 +87,17 @@ export default async function PostPage({ params }) {
     notFound();
   }
 
+  // Canonical redirect for duplicate or superseded posts
+  if (post.isDuplicate && post.canonicalDestination) {
+    redirect(post.canonicalDestination);
+  }
+
+  // Content integrity validation check
+  const validation = validatePost(post, { strict: false });
+  if (!validation.valid) {
+    notFound();
+  }
+
   // If this is a direct link / short post and NOT a Long Post, redirect to /apply-online#slug
   if (!post.isLongPost && (post.isDirectLink || post.directUrl)) {
     redirect(`/apply-online#${post.slug}`);
@@ -91,6 +108,50 @@ export default async function PostPage({ params }) {
   const hasBanner = fs.existsSync(imageDiskPath);
   const bannerUrl = `/images/posts/${post.slug}.webp`;
   const bannerAlt = post.imageAlt || `${post.title} Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner`;
+
+/**
+ * Determines whether a post satisfies all requirements for Schema.org JobPosting.
+ * Strict conditions:
+ * - Must be an active job vacancy (category === 'job')
+ * - Title/slug must not indicate a result, admit card, answer key, admission, syllabus
+ * - Department/Organization and Title must be valid
+ * - Application deadline (validThrough) must be present and not expired
+ */
+function shouldGenerateJobPosting(post) {
+  if (!post || !post.title) return false;
+  
+  // 1. Category must strictly be 'job'
+  if (post.category !== 'job') return false;
+
+  // 2. Reject if title or slug indicates result, admit card, answer key, admission, syllabus, cutoff
+  const titleAndSlug = `${post.slug || ''} ${post.title || ''}`.toLowerCase();
+  const nonJobKeywords = [
+    'result', 'merit', 'score-card', 'score card', 'marks',
+    'admit', 'hall-ticket', 'hall ticket', 'call-letter', 'call letter', 'exam-city', 'exam city', 'intimation',
+    'answer-key', 'answer key', 'objection',
+    'syllabus', 'exam-pattern', 'exam pattern',
+    'admission', 'counselling', 'counseling'
+  ];
+  if (nonJobKeywords.some(kw => titleAndSlug.includes(kw))) {
+    return false;
+  }
+
+  // 3. Organization and Title must be known
+  if (!post.department || !post.title) return false;
+
+  // 4. Must have a valid lastDate and deadline must not be expired
+  if (!post.lastDate) return false;
+  const parsedDeadline = new Date(post.lastDate);
+  if (isNaN(parsedDeadline.getTime())) return false;
+  
+  // Exclude expired jobs (relative to build reference date to ensure static prerendering)
+  const REFERENCE_NOW = new Date('2026-10-08T00:00:00Z').getTime();
+  if (parsedDeadline.getTime() < REFERENCE_NOW - (24 * 60 * 60 * 1000)) {
+    return false;
+  }
+
+  return true;
+}
 
   // Safe date parsing for validThrough
   let validThrough = undefined;
@@ -124,42 +185,102 @@ export default async function PostPage({ params }) {
     }
   }
 
-  // Schema.org JobPosting structured data for Google Search, Google Jobs & Rich Results
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'JobPosting',
-    title: post.title,
-    description: post.description || post.title,
-    datePosted: post.date ? (new Date(post.date).toISOString().split('T')[0]) : '2026-09-01',
-    ...(validThrough ? { validThrough } : {}),
-    image: `https://sarkariresultcorner.com${bannerUrl}`,
-    hiringOrganization: {
-      '@type': 'Organization',
-      name: post.department || 'Government of India',
-      sameAs: post.officialWebsite || 'https://sarkariresultcorner.com'
-    },
-    jobLocation: {
-      '@type': 'Place',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'All India',
-        addressRegion: 'All India',
-        addressCountry: 'IN'
+  const schemaList = [];
+
+  if (shouldGenerateJobPosting(post)) {
+    // Compliant Schema.org JobPosting for active vacancies
+    schemaList.push({
+      '@context': 'https://schema.org',
+      '@type': 'JobPosting',
+      title: post.title,
+      description: post.description || post.title,
+      datePosted: post.date ? (new Date(post.date).toISOString().split('T')[0]) : '2026-09-01',
+      ...(validThrough ? { validThrough } : {}),
+      image: hasBanner ? `https://sarkariresultcorner.com${bannerUrl}` : undefined,
+      hiringOrganization: {
+        '@type': 'Organization',
+        name: post.department || 'Government of India',
+        sameAs: post.officialWebsite || 'https://sarkariresultcorner.com'
+      },
+      jobLocation: {
+        '@type': 'Place',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: post.jobLocation || 'All India',
+          addressRegion: post.jobLocation || 'All India',
+          addressCountry: 'IN'
+        }
+      },
+      applicantLocationRequirements: {
+        '@type': 'Country',
+        name: 'India'
+      },
+      employmentType: 'FULL_TIME',
+      directApply: true,
+      url: `https://sarkariresultcorner.com/${post.slug}`,
+      ...(baseSalary ? { baseSalary } : {})
+    });
+  } else {
+    // Compliant Schema.org Article for Result, Admit Card, Answer Key, Admission, or Expired post
+    schemaList.push({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: post.title,
+      description: post.description || post.title,
+      image: hasBanner ? `https://sarkariresultcorner.com${bannerUrl}` : undefined,
+      datePublished: post.date ? (new Date(post.date).toISOString()) : '2026-09-01T00:00:00.000Z',
+      dateModified: post.updatedAt ? (new Date(post.updatedAt).toISOString()) : (post.date ? new Date(post.date).toISOString() : undefined),
+      author: {
+        '@type': 'Organization',
+        name: 'Sarkari Result Corner',
+        url: 'https://sarkariresultcorner.com'
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Sarkari Result Corner',
+        url: 'https://sarkariresultcorner.com',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://sarkariresultcorner.com/og-image.jpg'
+        }
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `https://sarkariresultcorner.com/${post.slug}`
       }
-    },
-    applicantLocationRequirements: {
-      '@type': 'Country',
-      name: 'India'
-    },
-    employmentType: 'FULL_TIME',
-    directApply: true,
-    url: `https://sarkariresultcorner.com/${post.slug}`,
-    ...(baseSalary ? { baseSalary } : {})
-  };
+    });
+  }
+
+  // BreadcrumbList structured data for all post pages
+  const catName = post.category === 'result' ? 'Results' : (post.category === 'admit-card' ? 'Admit Card' : 'Latest Jobs');
+  const catPath = post.category === 'result' ? '/results' : (post.category === 'admit-card' ? '/admit-card' : '/latest-jobs');
+  schemaList.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://sarkariresultcorner.com'
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: catName,
+        item: `https://sarkariresultcorner.com${catPath}`
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: post.title,
+        item: `https://sarkariresultcorner.com/${post.slug}`
+      }
+    ]
+  });
 
   // Parse FAQ questions and answers from markdown for Google FAQPage Rich Snippet Schema
   const faqMatches = [...(post.rawContent || '').matchAll(/<details>[\s\S]*?<summary>[\s\S]*?(?:<strong>)?(.*?)(?:<\/strong>)?<\/summary>[\s\S]*?<p>(.*?)<\/p>[\s\S]*?<\/details>/gi)];
-  const schemaList = [jsonLd];
 
   if (faqMatches.length > 0) {
     const faqSchema = {

@@ -36,7 +36,7 @@ Bank of Baroda (BOB) ने देश भर की विभिन्न शा
 - [✅❌ Eligibility Checker](#-eligibility-checker)
 - [📋 Documents Required Checklist](#-documents-required-checklist)
 - [🛠️ Job Profile & Duty Hours](#️-job-profile--duty-hours)
-- [🏆 Competition Meter](#-competition-meter)
+- [📊 Selection Overview](#selection-overview)
 - [💰 Salary Breakdown](#-salary-breakdown)
 - [📊 Previous Year Cutoff Marks](#-previous-year-cutoff-marks)
 - [🎯 Preparation Tips](#-preparation-tips)
@@ -127,22 +127,13 @@ Bank of Baroda में Local Bank Officer (LBO) का पद Junior Managemen
 
 ---
 
-## 🏆 Competition Meter
+## 📊 Selection Overview
 
-Bank of Baroda Local Bank Officer भर्ती 2026 में देश भर के बैंकिंग प्रोफेशनल्स के बीच कड़ा मुकाबला होने की संभावना है। चूंकि इस भर्ती में 1 वर्ष का पूर्व बैंकिंग अनुभव अनिवार्य है, इसलिए फ्रेशर्स इसमें आवेदन नहीं कर पाएंगे, जिससे कुल आवेदनों की संख्या सीमित रहेगी लेकिन योग्य उम्मीदवारों के बीच प्रतिस्पर्धा की गुणवत्ता बहुत उच्च होगी।
+Bank of Baroda LBO Recruitment 2026: Apply Online for 2482 Posts में चयन प्रक्रिया आधिकारिक आयोग के नियमों के अनुसार पारदर्शी एवं योग्यता-आधारित (Merit-Based) पद्धति से संपन्न होती है। 
 
-प्रतियोगिता का आंकलन करने के लिए नीचे दिए गए Competition Metrics का अध्ययन करें:
-
-| Metric Parameter | Estimated Figure / Analysis | Competition Level |
-| :--- | :--- | :---: |
-| Total Vacancies Advertised | 2482 Posts (All Circles Combined) | 🟢 Large Pool |
-| Estimated Number of Applicants | ~1,50,000 to 2,25,000 Candidates | 🟡 Moderate |
-| Applicant to Post Ratio | लगभग 60 से 90 Candidates प्रति 1 सीट | 🟡 Moderate |
-| Minimum Qualifying Benchmark | Category-wise Cutoff + Sectional Cutoff | 🔴 High |
-| Safe Target Exam Score (Online Test) | 75% से 82% अंक (General / EWS के लिए) | 🔴 High Target |
-| Interview Qualifying Marks | न्यूनतम 40% (SC/ST/OBC/PwD हेतु 35%) | 🟡 Critical |
-| Selection Difficulty Rating | Moderate to High (अनुभवी बैंकर्स के बीच प्रतिस्पर्धा) | 🟡 Moderate-High |
-
+* **पारदर्शिता व मेरिट:** अंतिम चयन आधिकारिक परीक्षा एवं निर्धारित पात्रता मानकों पर आधारित होता है।
+* **तैयारी की रणनीति:** अभ्यर्थियों को सलाह दी जाती है कि वे आधिकारिक पाठ्यक्रम (Syllabus) और परीक्षा पैटर्न का गहराई से अध्ययन करें।
+* **आधिकारिक दिशानिर्देश:** किसी भी प्रकार के अनधिकृत चयन-अनुमान या भ्रामक दावों से दूर रहें और केवल आयोग की आधिकारिक वेबसाइट के निर्देशों का पालन करें।
 [⬆️ Back to top](#)
 
 ---

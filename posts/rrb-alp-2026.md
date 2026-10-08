@@ -32,7 +32,7 @@ Railway Recruitment Board (RRB) ने Assistant Loco Pilot (ALP) के 11,127 
 *   [✅❌ Eligibility Checker](#eligibility-checker)
 *   [📋 Documents Required Checklist](#documents-required-checklist)
 *   [🛠️ Job Profile & Duty Hours](#job-profile-&-duty-hours)
-*   [🏆 Competition Meter](#competition-meter)
+*   [📊 Selection Overview](#selection-overview)
 *   [💰 Salary Breakdown](#salary-breakdown)
 *   [📊 Previous Year Cutoff Marks](#previous-year-cutoff-marks)
 *   [🎯 Preparation Tips](#preparation-tips)
@@ -125,20 +125,13 @@ ALP की पोस्टिंग पूरे भारत में कि�
 
 <br />
 
-### 🏆 Competition Meter
+### 📊 Selection Overview
 
-Railway RRB ALP भर्ती भारतीय रेलवे में सबसे अधिक प्रतिस्पर्धी परीक्षाओं में से एक है। 11,127 Vacancies के लिए लाखों उम्मीदवार आवेदन करते हैं, जिससे Competition का स्तर बहुत उच्च हो जाता है। उम्मीदवारों को कड़ी मेहनत और रणनीतिक तैयारी के साथ इस परीक्षा में सफल होने के लिए तैयार रहना चाहिए।
+Railway RRB ALP Exam Date 2026 में चयन प्रक्रिया आधिकारिक आयोग के नियमों के अनुसार पारदर्शी एवं योग्यता-आधारित (Merit-Based) पद्धति से संपन्न होती है। 
 
-| Metric                      | Estimated Value         |
-| :-------------------------- | :---------------------- |
-| Total Vacancies             | 11,127                  |
-| Estimated Applicants        | 25-30 लाख (Lakh)        |
-| Applicant to Vacancy Ratio  | ~225-270 : 1            |
-| Safe Target Score (CBT-1)   | 70-75%                  |
-| Safe Target Score (CBT-2 Part A) | 75-80%                  |
-
-यह ध्यान रखना महत्वपूर्ण है कि Competition प्रत्येक वर्ष भिन्न हो सकता है और उपर्युक्त संख्याएँ अनुमानित हैं। एक उच्च सुरक्षित लक्ष्य स्कोर के लिए प्रयास करना आपको एक बेहतर स्थिति में रखेगा।
-
+* **पारदर्शिता व मेरिट:** अंतिम चयन आधिकारिक परीक्षा एवं निर्धारित पात्रता मानकों पर आधारित होता है।
+* **तैयारी की रणनीति:** अभ्यर्थियों को सलाह दी जाती है कि वे आधिकारिक पाठ्यक्रम (Syllabus) और परीक्षा पैटर्न का गहराई से अध्ययन करें।
+* **आधिकारिक दिशानिर्देश:** किसी भी प्रकार के अनधिकृत चयन-अनुमान या भ्रामक दावों से दूर रहें और केवल आयोग की आधिकारिक वेबसाइट के निर्देशों का पालन करें।
 [⬆️ Back to top](#)
 
 <br />

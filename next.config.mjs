@@ -8,6 +8,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/up-madhyamik-shiksha-vibhag-peon-2026',
+        destination: '/apply-online#up-etah-ecce-educator-2026',
+        permanent: true,
+      },
+      {
         source: '/jobs',
         destination: '/latest-jobs',
         permanent: true,

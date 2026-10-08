@@ -34,7 +34,7 @@ officialWebsite: "https://natboard.edu.in/"
 *   [✅❌ Eligibility Checker](#--eligibility-checker)
 *   [📋 Documents Required Checklist](#-documents-required-checklist)
 *   [🛠️ Postgraduate Medical Residency Profile & Responsibilities](#--postgraduate-medical-residency-profile--responsibilities)
-*   [🏆 Competition Meter](#-competition-meter)
+*   [📊 Selection Overview](#selection-overview)
 *   [💰 Residency Stipend Breakdown](#-residency-stipend-breakdown)
 *   [📊 Previous Year Cutoff Marks](#-previous-year-cutoff-marks)
 *   [🎯 Preparation Tips](#-preparation-tips)

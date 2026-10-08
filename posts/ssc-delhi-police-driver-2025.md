@@ -1,183 +1,107 @@
 ---
-title: "SSC Delhi Police Driver Physical Admit Card 2026: Apply Online for Various Posts"
+title: "SSC Delhi Police Driver Physical Test (PE & MT) Admit Card 2026: Download Hall Ticket"
 slug: "ssc-delhi-police-driver-2025"
 sourceSlug: "ssc-delhi-police-driver-2025"
 date: "2026-09-26"
 lastDate: "15 October 2025"
 category: "admit-card"
-department: "SSC"
-totalPosts: "Various Posts"
-jobLocation: "All India"
+department: "Staff Selection Commission (SSC) & Delhi Police"
+totalPosts: "1411"
+jobLocation: "Delhi / All India"
 isLongPost: true
 isDirectLink: false
 image: "/images/posts/ssc-delhi-police-driver-2025.webp"
-imageAlt: "SSC Delhi Police Driver Physical Admit Card 2026 Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner"
-keywords: "SSC Delhi Police Driver Physical Admit Card 2026, SSC Recruitment 2026, Sarkari Result 2026, SSC Delhi Police Driver Physical Admit Card 2026 Apply Online, SSC Delhi Police Driver Physical Admit Card 2026 Notification PDF, SSC Delhi Police Driver Physical Admit Card 2026 Eligibility Criteria, Age Limit, Selection Process, Sarkari Naukri 2026"
-description: "SSC Delhi Police Driver Physical Admit Card 2026 notification out for various vacancies by SSC. Check eligibility, age limit, application fee, exam dates, selection process and direct apply online link on SarkariResultCorner.com."
-shortDetail: "Detailed Notification & Application Guide | Apply Online"
+imageAlt: "SSC Delhi Police Driver Physical Test Admit Card 2026, Hall Ticket Download & PET Schedule - Sarkari Result Corner"
+keywords: "SSC Delhi Police Driver Admit Card 2026, Delhi Police Driver Physical Admit Card, SSC NR Delhi Police Driver PE MT, Delhi Police Driver Hall Ticket, Sarkari Result 2026"
+description: "SSC Delhi Police Driver Physical Test (PE & MT) Admit Card 2026 has been released. Candidates qualified in the Computer Based Examination can download their PET/PST Hall Ticket and check the physical examination schedule on SarkariResultCorner.com."
+shortDetail: "Physical Endurance & Measurement Test (PE & MT) Admit Card Live | Download Hall Ticket & Check PET Schedule"
 directUrl: "https://sscnr.nic.in/newlook/RECRUITMENT%20TO%20THE%20POST%20OF%20CONSTABLE%20%28DRIVER%29-MALE%20IN%20DELHI%20POLICE%20EXAMINATION%20-2025/"
 notificationUrl: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_DPCD_2025.pdf"
-officialWebsite: "https://ssc.nic.in/"
+officialWebsite: "https://ssc.gov.in/"
 ---
 
-# SSC Delhi Police Driver Physical Admit Card 2026: Apply Online for Various Posts
+# SSC Delhi Police Driver Physical Test (PE & MT) Admit Card 2026: Download Hall Ticket
 
-SSC ने विभिन्न रिक्त पदों पर भर्ती के लिए Official Notification जारी कर दिया है। योग्य और इच्छुक Candidates निर्धारित समय सीमा के भीतर Online Apply कर सकते हैं। सरकारी नौकरी की तैयारी कर रहे Candidates के लिए यह एक उत्कृष्ट अवसर है।
+कर्मचारी चयन आयोग (SSC) एवं दिल्ली पुलिस द्वारा Constable (Driver)-Male in Delhi Police Examination 2025 के अंतर्गत कंप्यूटर आधारित परीक्षा (CBT) में सफल घोषित उम्मीदवारों के लिए **Physical Endurance and Measurement Test (PE & MT)** हेतु Admit Card जारी कर दिया गया है। योग्य उम्मीदवार SSC के क्षेत्रीय पोर्टल से अपना हॉल टिकट डाउनलोड कर सकते हैं।
 
-इस विस्तृत लेख में हमने SSC Delhi Police Driver Physical Admit Card 2026 से संबंधित सभी महत्वपूर्ण जानकारी जैसे Status Tracker, Eligibility Criteria, Age Limit, Documents Checklist, Job Profile, Competition Level, Salary Breakdown, Cutoff Marks, Preparation Tips, Form भरने का Step-by-Step Process, Live Mock Practice Test और Important Links उपलब्ध कराए हैं।
+इस भर्ती की ऑनलाइन आवेदन प्रक्रिया 24 सितंबर 2025 से 15 अक्टूबर 2025 तक आयोजित की गई थी तथा लिखित परीक्षा दिसंबर 2025 में संपन्न हुई थी। अब आयोग द्वारा शारीरिक दक्षता एवं मापन परीक्षा (PE & MT) तथा ट्रेड टेस्ट आयोजित किया जा रहा है।
 
 ---
 
 ## 📑 Quick Navigation
 
-नीचे दिए गए Links पर Click करके आप इस लेख के किसी भी महत्वपूर्ण अनुभाग पर सीधे Jump कर सकते हैं:
-
-- [🔄 Status Tracker](#-status-tracker)
-- [✅❌ Eligibility Checker](#-eligibility-checker)
-- [📋 Documents Required Checklist](#-documents-required-checklist)
-- [🛠️ Job Profile & Duty Hours](#️-job-profile--duty-hours)
-- [🏆 Competition Meter](#-competition-meter)
-- [💰 Salary Breakdown](#-salary-breakdown)
-- [📊 Previous Year Cutoff Marks](#-previous-year-cutoff-marks)
-- [🎯 Preparation Tips](#-preparation-tips)
-- [📝 Process / Form कैसे भरें](#-process--form-कैसे-भरें)
-- [🧠 Skill Test — Exam Practice](#-skill-test--exam-practice)
+- [🔄 Status & Important Dates](#-status--important-dates)
+- [🏃 Physical Test (PE & MT) Standards](#-physical-test-pe--mt-standards)
+- [📋 Documents Required at Exam Center](#-documents-required-at-exam-center)
+- [📥 Admit Card Download Process](#-admit-card-download-process)
 - [❓ Frequently Asked Questions (FAQs)](#-frequently-asked-questions-faqs)
-- [🔗 Important Links](#-important-links)
-- [💡 Pro Tip](#-pro-tip)
+- [🔗 Important Official Links](#-important-official-links)
 
 [⬆️ Back to top](#)
 
 ---
 
-## 🔄 Status Tracker
+## 🔄 Status & Important Dates
 
-इस भर्ती से संबंधित सभी महत्वपूर्ण Events और Timeline की स्थिति नीचे तालिका में दी गई है:
+इस भर्ती से संबंधित सभी महत्वपूर्ण ऐतिहासिक एवं वर्तमान तिथियों का विवरण नीचे तालिका में दिया गया है:
 
-| Recruitment Event | Official Timeline / Date | Current Status |
+| परीक्षा चरण (Event) | आधिकारिक तिथि (Official Timeline) | वर्तमान स्थिति (Status) |
 | :--- | :--- | :--: |
-| Official Notification Release | 24 September 2025 | 🟢 Released |
-| Online Application Start Date | 24 September 2025 | 🟢 Active |
-| Online Application Last Date | 15 October 2025 | 🟢 Active |
-| Fee Payment Last Date | 16 October 2025 | 🟢 Active |
-| Examination / CBT Date | 16 – 17 December 2025 | 🟡 Pending |
-| Admit Card Release | Exam से 7 दिन पूर्व | 🟡 Pending |
+| आधिकारिक अधिसूचना जारी | 24 September 2025 | 🟢 Completed |
+| ऑनलाइन आवेदन अवधि | 24 September 2025 – 15 October 2025 | 🔴 Closed |
+| कंप्यूटर आधारित परीक्षा (CBT) | 16 – 17 December 2025 | 🟢 Completed |
+| CBT परीक्षा परिणाम / शॉर्टलिस्टिंग | घोषित | 🟢 Declared |
+| Physical (PE & MT) परीक्षा तिथि | निर्धारित कार्यक्रम के अनुसार | 🟡 Active |
+| Physical Test Admit Card | डाउनलोड हेतु उपलब्ध | 🟢 Released |
 
 [⬆️ Back to top](#)
 
 ---
 
-## ✅❌ Eligibility Checker
+## 🏃 Physical Test (PE & MT) Standards
 
-इस भर्ती में सम्मिलित होने के लिए Candidates को निर्धारित Educational Qualification और Age Limit की शर्तों को पूरा करना अनिवार्य है:
+दिल्ली पुलिस कांस्टेबल (ड्राइवर) पद हेतु शारीरिक दक्षता एवं मानक परीक्षण के निर्धारित नियम:
 
-| Eligibility Criteria | Prescribed Requirement | Status (✅ / ❌) |
-| :--- | :--- | :--: |
-| Educational Qualification | Candidate must have passed the 10+2 (Intermediate) examination from a recognized board or institution. In addition to the educational qualification, the candidate should possess a valid Heavy Motor Vehicle (HMV) Driving License, issued by a competent authority. Both conditions—academic qualification and driving license—are mandatory to be considered eligible for the post. | ✅ Eligible |
-| Minimum Age Limit | 21 Years | ✅ Minimum |
-| Maximum Age Limit | 30 Years | ✅ Maximum |
-| Age Relaxation | नियमानुसार OBC को 3 वर्ष, SC/ST को 5 वर्ष की छूट | ✅ Permissible |
+### 1. Physical Endurance Test (आयु वर्ग के अनुसार)
 
-[⬆️ Back to top](#)
+| आयु वर्ग (Age Group) | 1600 मीटर दौड़ (Race) | लंबी कूद (Long Jump) | ऊंची कूद (High Jump) |
+| :--- | :--- | :--- | :--- |
+| Up to 30 Years | 7 मिनट | 12 ½ फीट | 3 ½ फीट |
+| 30 to 40 Years | 8 मिनट | 11 ½ फीट | 3 ¼ फीट |
+| Above 40 Years | 9 मिनट | 10 ½ फीट | 3 फीट |
 
----
+### 2. Physical Measurement Test (PMT)
 
-## 📋 Documents Required Checklist
-
-Online Application Form भरते समय Candidates को निम्नलिखित Documents तैयार रखने चाहिए:
-
-* **Recent Passport Size Photograph:** रंगीन पासपोर्ट फोटो (20 KB से 50 KB, JPG Format).
-* **Scanned Signature:** स्पष्ट हस्ताक्षर सफेद कागज़ पर (10 KB से 20 KB, JPG Format).
-* **Educational Marksheets:** 10th, 12th और Graduation की मूल अंकतालिकाएं.
-* **Category / Caste Certificate:** आरक्षित वर्ग (OBC, SC, ST, EWS) हेतु सक्षम अधिकारी द्वारा जारी प्रमाण पत्र.
-* **Valid Government Photo ID:** Aadhaar Card, PAN Card, Voter ID या Passport.
+* **न्यूनतम ऊंचाई (Height):** 170 सेमी (पर्वतीय क्षेत्र, एसटी उम्मीदवारों एवं सेवारत/मृत पुलिसकर्मियों के पुत्रों को नियमानुसार 5 सेमी की छूट).
+* **सीना (Chest):** 81 सेमी से 85 सेमी (न्यूनतम 4 सेमी फुलाव अनिवार्य).
 
 [⬆️ Back to top](#)
 
 ---
 
-## 🛠️ Job Profile & Duty Hours
+## 📋 Documents Required at Exam Center
 
-SSC में चयनित Candidates को संस्था के नियमों के अनुसार विभिन्न प्रशासनिक एवं तकनीकी कार्यों का निर्वहन करना होता है। सामान्य कार्य घंटे 8 घंटे प्रतिदिन होते हैं और सरकारी कैलेंडर के अनुसार सभी राजपत्रित अवकाश प्रदान किए जाते हैं।
+शारीरिक परीक्षा केंद्र पर उपस्थित होते समय उम्मीदवारों को मूल प्रमाण पत्र एवं उनकी स्व-हस्ताक्षरित प्रतियां साथ लानी होंगी:
 
-[⬆️ Back to top](#)
-
----
-
-## 🏆 Competition Meter
-
-इस भर्ती में देश भर से बड़ी संख्या में Candidates भाग लेते हैं:
-
-| Parameter | Details / Metrics | Competition Level |
-| :--- | :--- | :--: |
-| Total Posts | Various | 🟢 Open Pool |
-| Expected Applicants | Thousands of candidates across India | 🟡 Moderate to High |
-| Safe Target Score | 75% से 80%+ अंक सुरक्षित चयन हेतु | 🔴 High Focus |
+* **Admit Card Printout:** आधिकारिक पोर्टल से डाउनलोड किया गया रंगीन/स्पष्ट प्रवेश पत्र.
+* **मूल ड्राइविंग लाइसेंस:** वैध Heavy Motor Vehicle (HMV) ड्राइविंग लाइसेंस (लर्निंग लाइसेंस मान्य नहीं है).
+* **फोटो पहचान पत्र:** आधार कार्ड, पैन कार्ड, वोटर आईडी अथवा पासपोर्ट.
+* **पासपोर्ट साइज फोटो:** हाल ही की 4 रंगीन पासपोर्ट फोटो.
+* **शैक्षणिक एवं जाति प्रमाण पत्र:** 10वीं, 12वीं की अंकतालिका तथा सक्षम अधिकारी द्वारा जारी जाति/श्रेणी प्रमाण पत्र.
 
 [⬆️ Back to top](#)
 
 ---
 
-## 💰 Salary Breakdown
+## 📥 Admit Card Download Process
 
-नियुक्त Candidates को 7th Pay Commission / Departmental Pay Scale के अनुसार आकर्षक वेतन एवं भत्ते प्रदान किए जाते हैं:
+उम्मीदवार नीचे दिए गए चरणों का पालन करके अपना Physical Test Admit Card डाउनलोड कर सकते हैं:
 
-| Component | Details |
-| :--- | :--- |
-| Basic Pay | As per 7th CPC Level / Scale |
-| Allowances | DA, HRA, Transport Allowance, Medical Benefits |
-| Job Security | Full Time Government / PSU Service |
-
-[⬆️ Back to top](#)
-
----
-
-## 📊 Previous Year Cutoff Marks
-
-Candidates को सलाह दी जाती है कि वे अपने Mock Tests में सुरक्षित स्कोर का लक्ष्य रखकर तैयारी करें:
-
-| Category | Expected Cutoff Range | Status |
-| :--- | :---: | :--: |
-| General (UR) | 70 - 75% | Safe Score |
-| OBC / EWS | 65 - 72% | Safe Score |
-| SC / ST | 55 - 65% | Safe Score |
-
-*नोट: आधिकारिक कटऑफ अंक परीक्षा संपन्न होने के पश्चात बोर्ड द्वारा जारी किए जाने पर यहाँ अपडेट किए जाएंगे ⚠️।*
-
-[⬆️ Back to top](#)
-
----
-
-## 🎯 Preparation Tips
-
-* **Understand Exam Pattern:** Syllabus और Exam Pattern का गहन अध्ययन करें।
-* **Practice Previous Papers:** पिछले 5 वर्षों के प्रश्न पत्रों का निरंतर अभ्यास करें।
-* **Time Management:** Mock Tests देते समय समय प्रबंधन पर विशेष ध्यान दें।
-* **Daily Revision:** General Knowledge और Current Affairs का नियमित रिवीज़न करें।
-
-[⬆️ Back to top](#)
-
----
-
-## 📝 Process / Form कैसे भरें
-
-1. **Official Portal पर जाएं:** https://ssc.nic.in/ या नीचे दिए गए Apply Online लिंक पर क्लिक करें।
-2. **Registration करें:** अपना Mobile Number और Email ID डालकर Registration करें।
-3. **Application Form भरें:** अपनी शैक्षणिक योग्यता एवं व्यक्तिगत विवरण सावधानीपूर्वक भरें।
-4. **Documents Upload करें:** निर्धारित साइज़ में फोटो, हस्ताक्षर और दस्तावेज़ अपलोड करें।
-5. **Fee Payment करें:** अपनी श्रेणी के अनुसार निर्धारित शुल्क का ऑनलाइन भुगतान करें।
-6. **Printout सुरक्षित रखें:** फाइनल सबमिशन के बाद फॉर्म का प्रिंटआउट निकालकर भविष्य के लिए सुरक्षित रख लें।
-
-[⬆️ Back to top](#)
-
----
-
-## 🧠 Skill Test — Exam Practice
-
-<InteractiveQuiz 
-  title="SSC Delhi Police Driver Physical Admit Card 2026 Mock Practice 2026"
-  subtitle="General Awareness & Subject Questions — Live Test"
-/>
+1. **आधिकारिक क्षेत्रीय पोर्टल पर जाएं:** SSC NR की आधिकारिक वेबसाइट अथवा नीचे दिए गए सीधे लिंक पर क्लिक करें।
+2. **Admit Card लिंक चुनें:** "Admit Card for Constable (Driver)-Male in Delhi Police Examination - 2025 (PE & MT)" लिंक पर क्लिक करें।
+3. **लॉगिन विवरण दर्ज करें:** अपना Registration ID / Roll Number तथा जन्मतिथि (DOB) दर्ज करें।
+4. **हॉल टिकट डाउनलोड करें:** आपका एडमिट कार्ड स्क्रीन पर प्रदर्शित होगा। इसे डाउनलोड कर सुरक्षित रख लें।
+5. **प्रिंटआउट लें:** परीक्षा केंद्र पर ले जाने हेतु एडमिट कार्ड का साफ प्रिंट निकालें और उस पर दिए गए रिपोर्टिंग समय व दिशा-निर्देशों को ध्यानपूर्वक पढ़ें।
 
 [⬆️ Back to top](#)
 
@@ -186,56 +110,38 @@ Candidates को सलाह दी जाती है कि वे अप�
 ## ❓ Frequently Asked Questions (FAQs)
 
 <details>
-<summary><strong>SSC Delhi Police Driver Physical Admit Card 2026 के लिए Online Apply करने की Last Date क्या है?</strong></summary>
-<p>आवेदन करने की अंतिम तिथि 15 October 2025 है।</p>
+<summary><strong>SSC Delhi Police Driver Physical Admit Card 2026 कैसे डाउनलोड करें?</strong></summary>
+<p>उम्मीदवार SSC के आधिकारिक पोर्टल sscnr.nic.in अथवा ssc.gov.in पर जाकर अपने रजिस्ट्रेशन नंबर और जन्मतिथि के माध्यम से एडमिट कार्ड डाउनलोड कर सकते हैं।</p>
 </details>
 
 <details>
-<summary><strong>कुल कितने रिक्त पदों पर भर्ती निकाली गई है?</strong></summary>
-<p>कुल विभिन्न पदों पर भर्ती के लिए आधिकारिक अधिसूचना जारी की गई है।</p>
+<summary><strong>क्या Physical Test (PE & MT) के समय ड्राइविंग लाइसेंस आवश्यक है?</strong></summary>
+<p>हाँ, सभी उम्मीदवारों के पास Heavy Motor Vehicle (HMV) का वैध ड्राइविंग लाइसेंस होना अनिवार्य है। लर्निंग लाइसेंस स्वीकार नहीं किया जाएगा।</p>
 </details>
 
 <details>
-<summary><strong>इस भर्ती के लिए न्यूनतम शैक्षणिक योग्यता क्या है?</strong></summary>
-<p>Candidate must have passed the 10+2 (Intermediate) examination from a recognized board or institution. In addition to the educational qualification, the candidate should possess a valid Heavy Motor Vehicle (HMV) Driving License, issued by a competent authority. Both conditions—academic qualification and driving license—are mandatory to be considered eligible for the post. आवश्यक है।</p>
+<summary><strong>Delhi Police Driver भर्ती 2025 में कुल कितने पद विज्ञापित थे?</strong></summary>
+<p>इस भर्ती के अंतर्गत दिल्ली पुलिस में कांस्टेबल (ड्राइवर) पुरुष के कुल 1411 पद विज्ञापित किए गए थे।</p>
 </details>
 
 <details>
-<summary><strong>उम्मीदवारों के लिए आयु सीमा क्या निर्धारित की गई है?</strong></summary>
-<p>न्यूनतम आयु 21 वर्ष और अधिकतम आयु 30 वर्ष निर्धारित की गई है (आरक्षित वर्गों को नियमानुसार छूट देय है)।</p>
-</details>
-
-<details>
-<summary><strong>Application Fee कितनी है और भुगतान कैसे करें?</strong></summary>
-<p>General/OBC हेतु ₹ 100/- तथा SC/ST हेतु ₹ 00/- लागू है। भुगतान ऑनलाइन माध्यम से किया जा सकता है।</p>
-</details>
-
-<details>
-<summary><strong>Official Notification PDF कहाँ से डाउनलोड करें?</strong></summary>
-<p>नीचे दिए गए Important Links सेक्शन में 'Download Official Notification' पर क्लिक करके PDF डाउनलोड कर सकते हैं।</p>
+<summary><strong>क्या इस भर्ती के लिए नए ऑनलाइन आवेदन खुले हैं?</strong></summary>
+<p>नहीं, इस भर्ती की ऑनलाइन आवेदन प्रक्रिया 15 अक्टूबर 2025 को समाप्त हो चुकी है। वर्तमान में केवल CBT उत्तीर्ण उम्मीदवारों हेतु शारीरिक परीक्षण (PE & MT) आयोजित किया जा रहा है।</p>
 </details>
 
 [⬆️ Back to top](#)
 
 ---
 
-## 🔗 Important Links
+## 🔗 Important Official Links
 
-| Important Event / Portal | Direct Official Link |
+| महत्वपूर्ण लिंक | सीधा आधिकारिक लिंक |
 | :--- | :--- |
-| 🟢 Apply Online Registration | [Click Here to Apply](https://sscnr.nic.in/newlook/RECRUITMENT%20TO%20THE%20POST%20OF%20CONSTABLE%20%28DRIVER%29-MALE%20IN%20DELHI%20POLICE%20EXAMINATION%20-2025/) |
-| 📄 Download Official Notification PDF | [Download Notification PDF](https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_DPCD_2025.pdf) |
-| 🌐 Official Portal | [Visit Official Portal](https://ssc.nic.in/) |
+| 🎫 Download Physical (PE & MT) Admit Card | [Click Here to Download](https://sscnr.nic.in/newlook/RECRUITMENT%20TO%20THE%20POST%20OF%20CONSTABLE%20%28DRIVER%29-MALE%20IN%20DELHI%20POLICE%20EXAMINATION%20-2025/) |
+| 📄 Download Exam Notice PDF | [Download Official Notice](https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_DPCD_2025.pdf) |
+| 🌐 SSC Official Website | [Visit ssc.gov.in](https://ssc.gov.in/) |
 | 💼 Latest Sarkari Jobs 2026 | [Browse All Jobs](/latest-jobs) |
 | 🎫 Latest Admit Cards 2026 | [Download Admit Cards](/admit-card) |
 | 🏆 Sarkari Results 2026 | [Check Sarkari Results](/results) |
-
-[⬆️ Back to top](#)
-
----
-
-## 💡 Pro Tip
-
-> **Pro Tip for Aspirants:** ऑनलाइन आवेदन करने से पूर्व आधिकारिक अधिसूचना को ध्यानपूर्वक पढ़ें और अंतिम तिथि से कम से कम 3-4 दिन पहले अपना फॉर्म सबमिट कर लें ताकि अंतिम दिनों में वेबसाइट सर्वर डाउन होने की समस्या से बचा जा सके!
 
 [⬆️ Back to top](#)

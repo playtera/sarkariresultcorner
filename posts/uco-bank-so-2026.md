@@ -36,7 +36,7 @@ UCO Bank ने 20 रिक्त पदों पर भर्ती के �
 - [✅❌ Eligibility Checker](#-eligibility-checker)
 - [📋 Documents Required Checklist](#-documents-required-checklist)
 - [🛠️ Job Profile & Duty Hours](#️-job-profile--duty-hours)
-- [🏆 Competition Meter](#-competition-meter)
+- [📊 Selection Overview](#selection-overview)
 - [💰 Salary Breakdown](#-salary-breakdown)
 - [📊 Previous Year Cutoff Marks](#-previous-year-cutoff-marks)
 - [🎯 Preparation Tips](#-preparation-tips)
@@ -104,16 +104,13 @@ UCO Bank में चयनित Candidates को संस्था के �
 
 ---
 
-## 🏆 Competition Meter
+## 📊 Selection Overview
 
-इस भर्ती में देश भर से बड़ी संख्या में Candidates भाग लेते हैं:
+UCO Bank SO Recruitment 2026: Apply Online for 20 Posts में चयन प्रक्रिया आधिकारिक आयोग के नियमों के अनुसार पारदर्शी एवं योग्यता-आधारित (Merit-Based) पद्धति से संपन्न होती है। 
 
-| Parameter | Details / Metrics | Competition Level |
-| :--- | :--- | :--: |
-| Total Posts | 20 | 🟢 Open Pool |
-| Expected Applicants | Thousands of candidates across India | 🟡 Moderate to High |
-| Safe Target Score | 75% से 80%+ अंक सुरक्षित चयन हेतु | 🔴 High Focus |
-
+* **पारदर्शिता व मेरिट:** अंतिम चयन आधिकारिक परीक्षा एवं निर्धारित पात्रता मानकों पर आधारित होता है।
+* **तैयारी की रणनीति:** अभ्यर्थियों को सलाह दी जाती है कि वे आधिकारिक पाठ्यक्रम (Syllabus) और परीक्षा पैटर्न का गहराई से अध्ययन करें।
+* **आधिकारिक दिशानिर्देश:** किसी भी प्रकार के अनधिकृत चयन-अनुमान या भ्रामक दावों से दूर रहें और केवल आयोग की आधिकारिक वेबसाइट के निर्देशों का पालन करें।
 [⬆️ Back to top](#)
 
 ---

@@ -15,6 +15,7 @@ import path from 'path';
 import * as cheerio from 'cheerio';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { generateJobBanner } from '../lib/bannerGenerator.js';
+import { validatePost } from '../lib/contentValidator.js';
 
 // 1. Setup paths & environment
 const cwd = process.cwd();
@@ -858,9 +859,9 @@ CRITICAL POST_WRITER_PROMPT RULES (MUST FOLLOW STRICTLY):
    5. ✅❌ Eligibility Checker (Paragraph pehle + Qualification & Age Table with ✅ / ❌)
    6. 📋 Documents Required Checklist (Para + Bullets with photo/sign size 20KB-50KB, marksheets, etc.)
    7. 🛠️ Job Profile & Duty Hours (Para + Roles, daily responsibilities, working hours, leave policy, posting location)
-   8. 🏆 Competition Meter (Para + Metrics Table with estimated applicants, safe target score)
-   9. 💰 Salary Breakdown (Para + In-hand/Pay Scale Table with explicit numerical currency values like ₹ 48,480 - ₹ 85,920/- for Google baseSalary compliance)
-   10. 📊 Previous Year Cutoff Marks (Intro + Category-wise Cutoff Table)
+   8. 📊 Category-Wise Vacancy Distribution (Para + Category-wise Seats Table e.g. UR, OBC, EWS, SC, ST from official notification)
+   9. 💰 Salary Breakdown (Para + In-hand/Pay Scale Table with official Pay Level & Scale like ₹ 35,400 - ₹ 1,12,400/- for Google baseSalary compliance)
+   10. 📊 Cutoff Marks & Official Criteria (Official qualifying criteria and clear statement: "Official cutoff marks will be declared along with results by the commission. Never rely on unofficial guesswork or estimates.")
    11. 🎯 Preparation Tips (Para + Bullets)
    12. 📝 Process / Form कैसे भरें (Para + Numbered steps 1. 2. 3.)
    13. 🧠 Skill Test — Exam Practice:
@@ -1561,6 +1562,11 @@ async function main() {
 
     // 2. Generate Long Post Markdown Content
     const longMd = await generateLongPillarPost({ ...postData, slug: targetSlug }, { cleanText: fileContent }, bannerMeta);
+    const validation = validatePost({ ...postData, slug: targetSlug, rawContent: longMd }, { strict: true });
+    if (!validation.valid) {
+      console.error(`   ❌ Content validation FAILED for ${targetSlug}:`, validation.errors);
+      return;
+    }
     fs.writeFileSync(filePath, sanitizeMdx(longMd), 'utf8');
     console.log(`   ✅ Successfully updated posts/${targetSlug}.md to Long Pillar Post!`);
 
@@ -1738,6 +1744,11 @@ async function main() {
           continue;
         }
 
+        const validation = validatePost({ ...extractedData, slug: postSlug, rawContent: content }, { strict: false });
+        if (!validation.valid) {
+          console.error(`   ❌ Content validation FAILED for ${postSlug}:`, validation.errors);
+          continue;
+        }
         fs.writeFileSync(targetFile, sanitizeMdx(content), 'utf8');
         console.log(`   ✅ ${isUpdate ? 'Updated' : 'Created'}: posts/${postSlug}.md (Category: ${extractedData.category})`);
 
@@ -1825,6 +1836,14 @@ async function main() {
 
         // 3. Save Long Post into posts/<slug>.md
         const targetLongFile = path.join(postsDir, `${topWinner.slug}.md`);
+        const validation = validatePost(
+          { ...(topWinner.extractedData || {}), ...topWinner, slug: topWinner.slug, rawContent: longPostMd },
+          { strict: true }
+        );
+        if (!validation.valid) {
+          console.error(`   ❌ Promotion validation FAILED for ${topWinner.slug}:`, validation.errors);
+          continue;
+        }
         fs.writeFileSync(targetLongFile, sanitizeMdx(longPostMd), 'utf8');
         console.log(`   ✅ Successfully promoted posts/${topWinner.slug}.md to Long Pillar Post!`);
 

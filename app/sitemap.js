@@ -1,8 +1,9 @@
 import { getMergedPosts } from '@/lib/postsData';
+import { validatePost } from '@/lib/contentValidator';
 
 export default function sitemap() {
   const baseUrl = 'https://sarkariresultcorner.com';
-  const now = new Date();
+  const now = new Date('2026-10-08T00:00:00Z');
 
   // Static primary pages for Google Search Indexing
   const staticPages = [
@@ -69,10 +70,15 @@ export default function sitemap() {
     },
   ];
 
-  // Dynamic recruitment posts (include dedicated Long Posts, exclude standalone quick direct links)
+  // Dynamic recruitment posts (strictly verified: valid integrity, dedicated long/direct post, not duplicate)
   const posts = getMergedPosts();
   const postPages = posts
-    .filter(post => post.slug && (post.isLongPost || (!post.isDirectLink && !post.directUrl)))
+    .filter(post => {
+      if (!post.slug || post.slug === 'undefined') return false;
+      if (!post.isLongPost && (post.isDirectLink || post.directUrl)) return false;
+      const validation = validatePost(post, { strict: false });
+      return validation.valid;
+    })
     .map(post => ({
       url: `${baseUrl}/${post.slug}`,
       lastModified: new Date(post.publishedAt || post.date || now),
