@@ -1,11 +1,11 @@
 ---
-title: "UP PGT Teacher Recruitment 2026"
+title: "UP PGT Teacher Correction / Edit Form 2026"
 category: "job"
 slug: "up-pgt-teacher-2026"
 sourceSlug: "up-pgt-teacher-2026"
-date: "2026-09-23"
-sourceLastMod: "2026-09-23T04:51:42+00:00"
-updatedAt: "2026-09-23"
+date: "2026-10-21"
+sourceLastMod: "2026-10-21T04:39:20+00:00"
+updatedAt: "2026-10-21"
 startDate: "18 September 2026"
 lastDate: "17 October 2026"
 feeLastDate: "17 October 2026"
@@ -24,19 +24,19 @@ fees:
   general: "₹ 1500/-"
   sc_st: "₹ 750/-"
   paymentMode: "Online"
-  rawText: "General, EWS, OBC : ₹ 1500/-, SC, ST : ₹ 750/-, PH : ₹ 500/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "Application Fee For General, EWS, OBC : ₹ 1500/-, For SC, ST : ₹ 750/-, For PH : ₹ 500/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "21"
   max: "62"
   asOn: "01 July 2026"
-  relaxation: "As per UPESSC regulations"
-  rawText: "Minimum Age: 21 Years, Maximum Age: 62 Years as on 01 July 2026. UPESSC provides age relaxation for the UP PGT Teacher position as per their regulations."
+  relaxation: "As per regulations"
+  rawText: "Minimum Age : 21 Years, Maximum Age : 62 Years as on 01 July 2026. UPESSC provides age relaxation for the UP PGT Teacher position as per their regulations."
 vacancies:
   - postName: "PGT Teacher"
     total: "2607"
-    eligibility: "Master’s Degree in the Relevant Subject. For subject-specific eligibility details, please Check Official Notification."
+    eligibility: "Master’s Degree in the Relevant Subject"
 importantLinks:
-  - label: "Apply Online"
+  - label: "Online Correction Link"
     url: "https://apply.upessc.org/"
   - label: "Check Official Notification"
     url: "https://www.upessc.up.gov.in/Notice/b9ce-e9ff-48c3-10f9-4b52.pdf"
@@ -44,13 +44,13 @@ importantLinks:
     url: "https://www.upessc.up.gov.in/Home/Syllabus_all"
   - label: "UPESSC Official Website"
     url: "https://upessc.up.gov.in/"
-shortDetail: "2607 Posts | Master’s Degree Required | Age 21-62 Years | Apply Online"
+shortDetail: "2607 PGT Teacher Posts | Master’s Degree | Age 21-62 | Apply Online"
 isDirectLink: true
 ---
 
-# UP PGT Teacher Recruitment 2026
+# UP PGT Teacher Correction / Edit Form 2026
 
-> **Summary:** 2607 Posts | Master’s Degree Required | Age 21-62 Years | Apply Online
+> **Summary:** 2607 PGT Teacher Posts | Master’s Degree | Age 21-62 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -73,17 +73,17 @@ isDirectLink: true
 | Minimum Age | 21 Years |
 | Maximum Age | 62 Years |
 | Calculate Age As On | 01 July 2026 |
-| Age Relaxation | As per UPESSC regulations |
+| Age Relaxation | As per regulations |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| PGT Teacher | 2607 | Master’s Degree in the Relevant Subject. For subject-specific eligibility details, please Check Official Notification. |
+| PGT Teacher | 2607 | Master’s Degree in the Relevant Subject |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online | [Click Here to Access](https://apply.upessc.org/) |
+| Online Correction Link | [Click Here to Access](https://apply.upessc.org/) |
 | Check Official Notification | [Click Here to Access](https://www.upessc.up.gov.in/Notice/b9ce-e9ff-48c3-10f9-4b52.pdf) |
 | Check Syllabus & Exam Pattern | [Click Here to Access](https://www.upessc.up.gov.in/Home/Syllabus_all) |
 | UPESSC Official Website | [Click Here to Access](https://upessc.up.gov.in/) |

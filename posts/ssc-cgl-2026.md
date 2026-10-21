@@ -3,33 +3,33 @@ title: "SSC CGL Tier-I Admit Card 2026"
 category: "admit-card"
 slug: "ssc-cgl-2026"
 sourceSlug: "ssc-cgl-2026"
-date: "2026-10-07"
-sourceLastMod: "2026-10-07T04:51:09+00:00"
-updatedAt: "2026-10-07"
+date: "2026-10-21"
+sourceLastMod: "2026-10-20T03:48:10+00:00"
+updatedAt: "2026-10-21"
 startDate: "21 May 2026"
 lastDate: "25 June 2026"
 feeLastDate: "26 June 2026"
 examDate: "30 September 2026 to 30 October 2026"
-department: "Staff Selection Commission (SSC)"
+department: "SSC"
 totalPosts: "12,256"
 directUrl: "https://ssc.gov.in/"
 officialWebsite: "https://ssc.gov.in/"
 feeGeneral: "₹ 100/-"
-feeScSt: "Exempted"
+feeScSt: "₹ 100/-"
 minAge: "18"
 maxAge: "32"
 ageAsOn: "01 August 2026"
 fees:
   general: "₹ 100/-"
-  sc_st: "Exempted"
+  sc_st: "₹ 100/-"
   paymentMode: "Online mode"
-  rawText: "For General/ OBC/ EWS : ₹ 100/-, For Category Female Candidates : ₹ 0/-, For PH Candidates : ₹ 0/-, Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet"
+  rawText: "For General/ OBC/ EWS : ₹ 100/-, For Category Female Candidates : ₹ 0/-, For PH Candidates : ₹ 0/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "32"
   asOn: "01 August 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years, Maximum Age : 32 Years, as on 01 August 2026. Age relaxation as per SSC regulations."
+  rawText: "Minimum Age : 18 Years, Maximum Age : 32 Years as on 01 August 2026. Age Relaxation Extra as per Rules."
 vacancies:
   - postName: "Assistant Audit Officer (Central Cadre)"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
@@ -66,7 +66,7 @@ vacancies:
   - postName: "Sub-Inspector/ Junior Intelligence Officer"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Junior Statistical Officer"
-    eligibility: "Candidates must have a Bachelor’s degree in any stream with at least 60% marks in Mathematics at the 12th standard level, or they should have a Bachelor’s degree with Statistics as one of the subjects."
+    eligibility: "Candidates must have a Bachelor’s degree in any stream with at least 60% marks in Mathematics at the 12th standard level, or they should have a Bachelor’s degree with Statistics as one of the subjects. Read Official Notification Before Applying."
   - postName: "Statistical Investigator Grade-II"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Office Superintendent"
@@ -88,7 +88,7 @@ vacancies:
   - postName: "Tax Assistant"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
 importantLinks:
-  - label: "Download Tier-I Admit Card"
+  - label: "Download Tier-I Admit Card (Login)"
     url: "https://ssc.gov.in/"
 shortDetail: "12,256 Posts | Graduation Required | Age 18-32 | Admit Card Released"
 isDirectLink: true
@@ -111,7 +111,7 @@ isDirectLink: true
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 100/- |
-| SC / ST / PH | Exempted |
+| SC / ST / PH | ₹ 100/- |
 | Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
@@ -142,7 +142,7 @@ isDirectLink: true
 | Research Assistant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Divisional Accountant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Sub-Inspector/ Junior Intelligence Officer | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
-| Junior Statistical Officer | - | Candidates must have a Bachelor’s degree in any stream with at least 60% marks in Mathematics at the 12th standard level, or they should have a Bachelor’s degree with Statistics as one of the subjects. |
+| Junior Statistical Officer | - | Candidates must have a Bachelor’s degree in any stream with at least 60% marks in Mathematics at the 12th standard level, or they should have a Bachelor’s degree with Statistics as one of the subjects. Read Official Notification Before Applying. |
 | Statistical Investigator Grade-II | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Office Superintendent | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Section Head | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
@@ -157,5 +157,5 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Download Tier-I Admit Card | [Click Here to Access](https://ssc.gov.in/) |
+| Download Tier-I Admit Card (Login) | [Click Here to Access](https://ssc.gov.in/) |
 
