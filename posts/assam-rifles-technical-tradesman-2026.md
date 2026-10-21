@@ -3,9 +3,9 @@ title: "Assam Rifles Technical / Tradesman Recruitment 2026"
 category: "job"
 slug: "assam-rifles-technical-tradesman-2026"
 sourceSlug: "assam-rifles-technical-tradesman-2026"
-date: "2026-10-05"
-sourceLastMod: "2026-10-05T05:05:51+00:00"
-updatedAt: "2026-10-05"
+date: "2026-10-21"
+sourceLastMod: "2026-10-19T04:42:12+00:00"
+updatedAt: "2026-10-21"
 startDate: "28 September 2026"
 lastDate: "28 October 2026"
 feeLastDate: "28 October 2026"
@@ -14,15 +14,14 @@ totalPosts: "354"
 directUrl: "https://www.assamrifles.gov.in/onlineapp/Default.aspx"
 officialWebsite: "https://www.assamrifles.gov.in/"
 feeGeneral: "₹ 100/-"
-feeScSt: "₹ 100/-"
 minAge: "18"
 maxAge: "30"
 ageAsOn: "01 July 2026"
 fees:
   general: "₹ 100/-"
-  sc_st: "₹ 100/-"
+  sc_st: "Exempted"
   paymentMode: "Online mode"
-  rawText: "Application Fee For All Candidates: ₹ 100/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "Candidates : ₹ 100/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
 ageLimit:
   min: "18"
   max: "30"
@@ -59,7 +58,7 @@ vacancies:
     eligibility: "Candidates must have passed Class 10th, qualify the required Trade Test, and provide a self-certification/undertaking confirming at least 1 year of work experience in the relevant trade."
   - postName: "Rifleman (Electrical Fitter Signal)"
     total: "32"
-    eligibility: "Candidates must have passed Class 10th with 2 years of technical training from ITI. Alternatively, candidates can have a 2 or 3-year Diploma in Electrical Engineering, Electrician Power Distribution, Electrician, Instrumentation Technology, Instrument Mechanic, Technician Power Electronic System, Technician Electronic System Design & Repair, Fibre to Home Technician, or OFC Technician."
+    eligibility: "Candidates must have passed Class 10th with 2 years of technical training from ITI. Alternatively, candidates can have a 2 or 3-year Diploma in Electrical Engineering, Electrician Power Distribution, Electrician, Instrumentation Technology, Instrument Mechanic, Technician Power Electronic System, or Technician Electronic System Design & Repair."
   - postName: "Rifleman (Armorer)"
     total: "29"
     eligibility: "Candidates must have passed Class 10th and hold an ITI certificate in the Welding trade from a recognized institution."
@@ -84,7 +83,7 @@ vacancies:
 importantLinks:
   - label: "Apply Online"
     url: "https://www.assamrifles.gov.in/onlineapp/Default.aspx"
-  - label: "Official Website"
+  - label: "Assam Rifles Official Website"
     url: "https://www.assamrifles.gov.in/"
 shortDetail: "354 Posts | Class 10th / 12th / ITI / Diploma Required | Age 18-30 | Apply Online"
 isDirectLink: true
@@ -105,7 +104,7 @@ isDirectLink: true
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 100/- |
-| SC / ST / PH | ₹ 100/- |
+| SC / ST / PH | Exempted |
 | Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
@@ -128,7 +127,7 @@ isDirectLink: true
 | Rifleman (Welder) | 02 | Candidates must have passed Class 10th with 2 years of technical training from ITI. Alternatively, candidates can have a Diploma in Welder or Metallurgy from a recognized institution. |
 | Warrant Officer (Operation Theatre Technician) | 01 | Candidates must have passed Class 12th and hold a minimum 2-year Diploma in Operation Theatre Technician. |
 | Rifleman (Mason) | 29 | Candidates must have passed Class 10th, qualify the required Trade Test, and provide a self-certification/undertaking confirming at least 1 year of work experience in the relevant trade. |
-| Rifleman (Electrical Fitter Signal) | 32 | Candidates must have passed Class 10th with 2 years of technical training from ITI. Alternatively, candidates can have a 2 or 3-year Diploma in Electrical Engineering, Electrician Power Distribution, Electrician, Instrumentation Technology, Instrument Mechanic, Technician Power Electronic System, Technician Electronic System Design & Repair, Fibre to Home Technician, or OFC Technician. |
+| Rifleman (Electrical Fitter Signal) | 32 | Candidates must have passed Class 10th with 2 years of technical training from ITI. Alternatively, candidates can have a 2 or 3-year Diploma in Electrical Engineering, Electrician Power Distribution, Electrician, Instrumentation Technology, Instrument Mechanic, Technician Power Electronic System, or Technician Electronic System Design & Repair. |
 | Rifleman (Armorer) | 29 | Candidates must have passed Class 10th and hold an ITI certificate in the Welding trade from a recognized institution. |
 | Rifleman (Recovery Vehicle Mechanic) | 13 | Candidates must have passed Class 10th and hold a 2-year ITI certificate in Recovery Vehicle Mechanic, along with a valid Heavy Motor Vehicle (HMV)/Transport Vehicle Driving License. Alternatively, candidates with Class 10th pass and a valid HMV/Transport Vehicle Driving License are also eligible. |
 | Havildar (Instrument Mechanic) | 06 | Candidates must have passed Class 10th with 2 years of technical training from ITI. Alternatively, candidates can have a 2 or 3-year Diploma in Instrument Mechanic, Instrument Technology, Electronic Mechanic, or Electronic Technology from a recognized institution. |
@@ -141,5 +140,5 @@ isDirectLink: true
 | Important Link | Direct Official Access |
 | :--- | :--- |
 | Apply Online | [Click Here to Access](https://www.assamrifles.gov.in/onlineapp/Default.aspx) |
-| Official Website | [Click Here to Access](https://www.assamrifles.gov.in/) |
+| Assam Rifles Official Website | [Click Here to Access](https://www.assamrifles.gov.in/) |
 
