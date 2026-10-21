@@ -1842,25 +1842,25 @@ async function main() {
         );
         if (!validation.valid) {
           console.error(`   ❌ Promotion validation FAILED for ${topWinner.slug}:`, validation.errors);
-          continue;
-        }
-        fs.writeFileSync(targetLongFile, sanitizeMdx(longPostMd), 'utf8');
-        console.log(`   ✅ Successfully promoted posts/${topWinner.slug}.md to Long Pillar Post!`);
+        } else {
+          fs.writeFileSync(targetLongFile, sanitizeMdx(longPostMd), 'utf8');
+          console.log(`   ✅ Successfully promoted posts/${topWinner.slug}.md to Long Pillar Post!`);
 
         // Mark as long post in existingMap
-        if (existingMap.has(topWinner.slug)) {
-          existingMap.get(topWinner.slug).isLongPost = true;
-        }
+          if (existingMap.has(topWinner.slug)) {
+            existingMap.get(topWinner.slug).isLongPost = true;
+          }
 
         // 4. Ping Google Search Console for dynamic sitemap
-        await pingGoogleSitemap();
+          await pingGoogleSitemap();
 
         // 5. Send Telegram Pillar Post Alert
-        await sendLongPostTelegramAlert(
-          topWinner,
-          bannerMeta?.theme?.name || 'Standard Dark',
-          bannerMeta?.relativeWebpUrl || ''
-        );
+          await sendLongPostTelegramAlert(
+            topWinner,
+            bannerMeta?.theme?.name || 'Standard Dark',
+            bannerMeta?.relativeWebpUrl || ''
+          );
+        }
       }
     } catch (promoErr) {
       console.warn('⚠️ Error during Long Pillar promotion:', promoErr.message);
