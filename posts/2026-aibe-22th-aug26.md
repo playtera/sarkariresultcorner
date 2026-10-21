@@ -1,10 +1,11 @@
 ---
 title: "AIBE 22th Online Form 2026"
 category: "job"
-slug: "aibe-22th-online-form-2026"
+slug: "2026-aibe-22th-aug26"
 sourceSlug: "2026-aibe-22th-aug26"
-date: "2026-09-29"
-sourceLastMod: "2026-09-29T08:00:28+00:00"
+date: "2026-10-21"
+sourceLastMod: "2026-10-19T04:46:45+00:00"
+updatedAt: "2026-10-21"
 startDate: "19 August 2026"
 lastDate: "27 October 2026"
 feeLastDate: "28 October 2026"
@@ -19,7 +20,7 @@ fees:
   general: "₹ 3500/-"
   sc_st: "₹ 2500/-"
   paymentMode: "Online mode"
-  rawText: "For General, EWS, OBC : ₹ 3500/-; For SC, ST, PwBD : ₹ 2500/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General, EWS, OBC : ₹ 3500/- For SC, ST, PwBD : ₹ 2500/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
 ageLimit:
   min: ""
   max: ""
@@ -40,13 +41,13 @@ importantLinks:
     url: "https://www.allindiabarexamination.com/img/Syllabus%20for%20All%20India%20Bar%20Exam-XXI.pdf#toolbar=0&navpanes=0&scrollbar=0"
   - label: "AIBE 22th XXI Official Website"
     url: "https://www.allindiabarexamination.com/"
-shortDetail: "No Age Limit | LLB Degree Required | Exam on 29 November 2026 | Apply Online"
+shortDetail: "Degree Required | No Age Limit | Apply Online"
 isDirectLink: true
 ---
 
 # AIBE 22th Online Form 2026
 
-> **Summary:** No Age Limit | LLB Degree Required | Exam on 29 November 2026 | Apply Online
+> **Summary:** Degree Required | No Age Limit | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
