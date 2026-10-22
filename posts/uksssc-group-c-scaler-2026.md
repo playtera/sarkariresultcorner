@@ -1,17 +1,18 @@
 ---
 title: "UKSSSC Group C Scaler Recruitment 2026"
 category: "job"
-slug: "uksssc-group-c-scaler-recruitment-2026"
+slug: "uksssc-group-c-scaler-2026"
 sourceSlug: "uksssc-group-c-scaler-2026"
-date: "2026-09-16"
-sourceLastMod: "2026-09-16T10:57:58+00:00"
+date: "2026-10-22"
+sourceLastMod: "2026-10-22T05:00:27+00:00"
+updatedAt: "2026-10-22"
 startDate: "22 September 2026"
 lastDate: "22 October 2026"
 feeLastDate: "22 October 2026"
 examDate: "19 November 2026"
-department: "Uttarakhand Subordinate Service Selection Commission (UKSSSC)"
+department: "UKSSSC"
 totalPosts: "200"
-directUrl: "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/09/202609151072597881.pdf"
+directUrl: "https://ukssscrecruitment.in/UKSSSC_PAGES/Instructions.aspx"
 notificationUrl: "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/09/202609151072597881.pdf"
 officialWebsite: "https://sssc.uk.gov.in/"
 feeGeneral: "₹ 300/-"
@@ -29,23 +30,25 @@ ageLimit:
   max: "28"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years, Maximum Age : 28 Years as on 01 July 2026. Age relaxation applicable as per rules."
+  rawText: "Minimum age 18 Years & Maximum Age 28 Years as on 01 July 2026. Age relaxation applicable as per rules."
 vacancies:
   - postName: "UKSSSC Group C Scaler"
     total: "200"
     eligibility: "Candidates must have a Intermediate (10+2) passed from any recognized Board in India."
 importantLinks:
+  - label: "Apply Online Link"
+    url: "https://ukssscrecruitment.in/UKSSSC_PAGES/Instructions.aspx"
   - label: "Download Official Notification"
     url: "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/09/202609151072597881.pdf"
   - label: "UKSSSC Official Website"
     url: "https://sssc.uk.gov.in/"
-shortDetail: "200 Posts | Intermediate (10+2) Required | Age 18-28 | Apply Online from 22 September 2026"
+shortDetail: "200 Posts | Intermediate (10+2) Required | Age 18-28 | Apply Online"
 isDirectLink: true
 ---
 
 # UKSSSC Group C Scaler Recruitment 2026
 
-> **Summary:** 200 Posts | Intermediate (10+2) Required | Age 18-28 | Apply Online from 22 September 2026
+> **Summary:** 200 Posts | Intermediate (10+2) Required | Age 18-28 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -79,6 +82,7 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Apply Online Link | [Click Here to Access](https://ukssscrecruitment.in/UKSSSC_PAGES/Instructions.aspx) |
 | Download Official Notification | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/09/202609151072597881.pdf) |
 | UKSSSC Official Website | [Click Here to Access](https://sssc.uk.gov.in/) |
 
