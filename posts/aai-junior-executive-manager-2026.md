@@ -1,34 +1,34 @@
 ---
-title: "AAI Junior Executive & Manager Exam Date 2026"
+title: "AAI Junior Executive & Manager Admit Card 2026"
 category: "result"
 slug: "aai-junior-executive-manager-2026"
 sourceSlug: "aai-junior-executive-manager-2026"
-date: "2026-09-23"
-sourceLastMod: "2026-09-23T11:19:38+00:00"
-updatedAt: "2026-09-23"
+date: "2026-10-22"
+sourceLastMod: "2026-10-14T08:12:01+00:00"
+updatedAt: "2026-10-22"
 startDate: "08 August 2026"
 lastDate: "07 September 2026"
 feeLastDate: "07 September 2026"
 examDate: "21 & 26 October 2026"
 department: "Airports Authority of India (AAI)"
 totalPosts: "389"
-directUrl: "https://www.aai.aero/en/careers/recruitment"
+directUrl: "https://sarkariresult.com.cm/aai-junior-executive-manager-2026/"
 officialWebsite: "https://www.aai.aero/en/careers/recruitment"
 feeGeneral: "₹ 1000/-"
 feeScSt: "₹ 00/-"
-maxAge: "27 Years (Junior Executive), 32 Years (Manager)"
+maxAge: "32"
 ageAsOn: "07 September 2026"
 fees:
   general: "₹ 1000/-"
   sc_st: "₹ 00/-"
-  paymentMode: "Online Mode"
-  rawText: "For General / OBC / EWS : ₹ 1000/-, For SC / ST / PwBD : ₹ 00/-, For All Female Candidate : ₹ 00/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  paymentMode: "Online mode"
+  rawText: "For General / OBC / EWS: ₹ 1000/-. For SC / ST / PwBD and All Female Candidates: ₹ 00/-. Payment accepted via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: ""
-  max: "27 Years (Junior Executive), 32 Years (Manager)"
+  max: "32"
   asOn: "07 September 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : N/A, Maximum Age : 27 Years (For Junior Executive), Maximum Age : 32 Years (For Manager). AAI provides age relaxation as per their regulations."
+  rawText: "Maximum Age: 27 Years for Junior Executive posts, 32 Years for Manager posts. Age relaxation applicable as per AAI regulations."
 vacancies:
   - postName: "Manager (Civil Engineer)"
     total: "145"
@@ -76,17 +76,17 @@ vacancies:
     total: "08"
     eligibility: "Candidates must have a B.E./B.Tech in Civil Engineering or an M.Sc. in Geography, Remote Sensing & GIS, Geo-informatics, or Geomatics."
 importantLinks:
-  - label: "Download Exam Date Notice"
+  - label: "Official Website"
     url: "https://www.aai.aero/en/careers/recruitment"
   - label: "Sarkari Result Updates"
     url: "https://sarkariresult.com.cm/aai-junior-executive-manager-2026/"
-shortDetail: "389 Posts | Degree / MBA / CA / B.Tech Required | Age Max 27-32 | Apply Online"
+shortDetail: "389 Posts | Various Degrees/Experience | Age Max 27-32 | Admit Card Available"
 isDirectLink: true
 ---
 
-# AAI Junior Executive & Manager Exam Date 2026
+# AAI Junior Executive & Manager Admit Card 2026
 
-> **Summary:** 389 Posts | Degree / MBA / CA / B.Tech Required | Age Max 27-32 | Apply Online
+> **Summary:** 389 Posts | Various Degrees/Experience | Age Max 27-32 | Admit Card Available
 
 ## 📅 Important Dates
 | Event | Date |
@@ -95,19 +95,19 @@ isDirectLink: true
 | Registration Last Date | **07 September 2026** |
 | Fee Payment Last Date | 07 September 2026 |
 | Exam Date | 21 & 26 October 2026 |
-| Admit Card Available | Available Soon |
+| Admit Card Available | 14 October 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 1000/- |
 | SC / ST / PH | ₹ 00/- |
-| Payment Mode | Online Mode |
+| Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
 | :--- | :--- |
-| Maximum Age | 27 Years (Junior Executive), 32 Years (Manager) Years |
+| Maximum Age | 32 Years |
 | Calculate Age As On | 07 September 2026 |
 | Age Relaxation | Age Relaxation Extra as per Rules |
 
@@ -133,6 +133,6 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Download Exam Date Notice | [Click Here to Access](https://www.aai.aero/en/careers/recruitment) |
+| Official Website | [Click Here to Access](https://www.aai.aero/en/careers/recruitment) |
 | Sarkari Result Updates | [Click Here to Access](https://sarkariresult.com.cm/aai-junior-executive-manager-2026/) |
 

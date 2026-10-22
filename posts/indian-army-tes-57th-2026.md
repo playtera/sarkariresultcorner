@@ -1,16 +1,18 @@
 ---
 title: "Indian Army TES 57th Recruitment 2026"
-category: "job"
-slug: "indian-army-tes-57th-recruitment-2026"
+category: "result"
+slug: "indian-army-tes-57th-2026"
 sourceSlug: "indian-army-tes-57th-2026"
-date: "2026-10-06"
-sourceLastMod: "2026-10-06T12:32:56+00:00"
+date: "2026-10-22"
+sourceLastMod: "2026-10-15T05:16:28+00:00"
+updatedAt: "2026-10-22"
 startDate: "14 October 2026"
 lastDate: "12 November 2026"
 feeLastDate: "12 November 2026"
-department: "Join Indian Army"
+department: "Indian Army"
 totalPosts: "90"
-directUrl: "http://joinindianarmy.nic.in/"
+directUrl: "https://www.joinindianarmy.nic.in/login.htm"
+notificationUrl: "https://www.joinindianarmy.nic.in/writereaddata/Portal/NotificationPDF/NOTIFICATION_OF_TES-57.pdf"
 officialWebsite: "http://joinindianarmy.nic.in/"
 feeGeneral: "Exempted"
 feeScSt: "Exempted"
@@ -33,17 +35,21 @@ vacancies:
     total: "90"
     eligibility: "For the Indian Army TES 57th Course, candidates must have appeared in JEE Mains 2026, as it is now mandatory. They should also have passed 10+2 (Intermediate) with a minimum of 60% aggregate marks in Physics, Chemistry, and Mathematics (PCM stream) from a recognized board."
 importantLinks:
-  - label: "Check Sarkari Result"
-    url: "https://sarkariresult.com.cm/indian-army-tes-57th-2026/"
+  - label: "Apply Online Link"
+    url: "https://www.joinindianarmy.nic.in/login.htm"
+  - label: "Check Official Notification"
+    url: "https://www.joinindianarmy.nic.in/writereaddata/Portal/NotificationPDF/NOTIFICATION_OF_TES-57.pdf"
   - label: "Indian Army Official Website"
     url: "http://joinindianarmy.nic.in/"
-shortDetail: "90 Posts | 10+2 (PCM) & JEE Mains | Age 16.5-19.5 Yrs | Apply Online"
+  - label: "Check Sarkari Result"
+    url: "https://sarkariresult.com.cm/indian-army-tes-57th-2026/"
+shortDetail: "90 Posts | 10+2 (PCM) & JEE Mains 2026 Required | Age 16.5-19.5 Years | Apply Online"
 isDirectLink: true
 ---
 
 # Indian Army TES 57th Recruitment 2026
 
-> **Summary:** 90 Posts | 10+2 (PCM) & JEE Mains | Age 16.5-19.5 Yrs | Apply Online
+> **Summary:** 90 Posts | 10+2 (PCM) & JEE Mains 2026 Required | Age 16.5-19.5 Years | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -75,6 +81,8 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Check Sarkari Result | [Click Here to Access](https://sarkariresult.com.cm/indian-army-tes-57th-2026/) |
+| Apply Online Link | [Click Here to Access](https://www.joinindianarmy.nic.in/login.htm) |
+| Check Official Notification | [Click Here to Access](https://www.joinindianarmy.nic.in/writereaddata/Portal/NotificationPDF/NOTIFICATION_OF_TES-57.pdf) |
 | Indian Army Official Website | [Click Here to Access](http://joinindianarmy.nic.in/) |
+| Check Sarkari Result | [Click Here to Access](https://sarkariresult.com.cm/indian-army-tes-57th-2026/) |
 
