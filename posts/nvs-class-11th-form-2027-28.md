@@ -3,9 +3,9 @@ title: "NVS Class 11th Admission Form 2027-28"
 category: "admission"
 slug: "nvs-class-11th-form-2027-28"
 sourceSlug: "nvs-class-11th-form-2027-28"
-date: "2026-10-01"
-sourceLastMod: "2026-10-01T04:53:53+00:00"
-updatedAt: "2026-10-01"
+date: "2026-10-22"
+sourceLastMod: "2026-10-16T04:51:20+00:00"
+updatedAt: "2026-10-22"
 startDate: "02 September 2026"
 lastDate: "15 October 2026"
 examDate: "10 April 2027"
@@ -25,8 +25,8 @@ ageLimit:
   min: ""
   max: ""
   asOn: "NVS Rules"
-  relaxation: "As per their regulations"
-  rawText: "Candidates must be born between 01 June 2010 and 31 July 2012"
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "Candidates must be born between 01 June 2010 and 31 July 2012. NVS provides age relaxation for the Class XI as per their regulations."
 importantLinks:
   - label: "Apply Online"
     url: "https://cbseitms.nic.in/2026/nvsxi_11"
@@ -34,13 +34,13 @@ importantLinks:
     url: "https://cbseitms.nic.in/2026/nvsxi_11/assets/pdf/FINAL_CLASS_XI_PROSPECTUS_2027.pdf"
   - label: "NVS Official Website"
     url: "https://cbseitms.rcil.gov.in/nvs/"
-shortDetail: "NVS Class 11th Admission Form 2027-28 | Apply Online 02 September - 15 October 2026 | Eligibility: Passed 10th Grade"
+shortDetail: "Class 11th Admission | 10th Pass Required | Apply Online"
 isDirectLink: true
 ---
 
 # NVS Class 11th Admission Form 2027-28
 
-> **Summary:** NVS Class 11th Admission Form 2027-28 | Apply Online 02 September - 15 October 2026 | Eligibility: Passed 10th Grade
+> **Summary:** Class 11th Admission | 10th Pass Required | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |

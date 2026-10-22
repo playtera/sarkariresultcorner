@@ -1,16 +1,18 @@
 ---
-title: "IBPS SO XVI Pre Admit Card 2026"
-category: "admit-card"
-slug: "ibps-so-xvi-pre-admit-card-2026"
+title: "IBPS SO XVI Mains Admit Card 2026"
+category: "result"
+slug: "ibps-so-xvi-2026"
 sourceSlug: "ibps-so-xvi-2026"
-date: "2026-09-22"
-sourceLastMod: "2026-09-22T11:11:32+00:00"
+date: "2026-10-22"
+sourceLastMod: "2026-10-22T10:34:50+00:00"
+updatedAt: "2026-10-22"
 startDate: "01 July 2026"
 lastDate: "26 July 2026"
 feeLastDate: "26 July 2026"
-examDate: "August 2026"
-department: "IBPS"
-directUrl: "https://ibpsreg.ibps.in/crpspxvimy26/oecla_aug26/login.php?appid=b4efe9284e9d84a16019c7ca6ca9547b"
+examDate: "01 November 2026"
+department: "Institute of Banking Personnel Selection (IBPS)"
+totalPosts: "1405"
+directUrl: "https://ibpsreg.ibps.in/crpspxvimy26/oecla_oct26/login.php?appid=dfac30f9e85bd1986fb4190e0ef49a00"
 notificationUrl: "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf"
 officialWebsite: "https://www.ibps.in/"
 feeGeneral: "₹ 850/-"
@@ -22,13 +24,13 @@ fees:
   general: "₹ 850/-"
   sc_st: "₹ 175/-"
   paymentMode: "Online mode"
-  rawText: "Application Fee For General, OBC, EWS : Rs 850/- For SC, ST, PH : Rs 175/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
+  rawText: "For General, OBC, EWS: Rs 850/-. For SC, ST, PH: Rs 175/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "20"
   max: "30"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "The Minimum age required is 20 & The Maximum Age Is 30 Years (Post Wise) as on 01 July 2026. IBPS provides age relaxation for the SO XVI Recruitment position as per their regulations."
+  rawText: "Minimum Age: 20 Years, Maximum Age: 30 Years as on 01 July 2026. Age relaxation is applicable as per IBPS regulations."
 vacancies:
   - postName: "IT Officer (Scale-I)"
     total: "301"
@@ -49,13 +51,17 @@ vacancies:
     total: "00"
     eligibility: "Candidates must have a Graduation degree along with a full-time 2-year MMS (Marketing), MBA (Marketing), or PGDBA/PGDBM/PGPM/PGDM with specialization in Marketing from a recognized university or institution."
 importantLinks:
+  - label: "Download Mains Admit Card"
+    url: "https://ibpsreg.ibps.in/crpspxvimy26/oecla_oct26/login.php?appid=dfac30f9e85bd1986fb4190e0ef49a00"
+  - label: "Download Pre Score Card"
+    url: "https://ibpsreg.ibps.in/crpspxvimy26/lscda_oct26/login.php?appid=e7af49a3266e94e74537ed705fb4c8b9"
+  - label: "Download Pre Result"
+    url: "https://ibpsreg.ibps.in/crpspxvimy26/presta_oct26/login.php?appid=f8a5692529ba20a12e158903a42a917c"
   - label: "Check Revised Vacancy Notice"
     url: "https://www.ibps.in/wp-content/uploads/SPL_Annexure-I_Updated_As-on-25.08.2026.pdf"
   - label: "Download Pre Admit Card"
     url: "https://ibpsreg.ibps.in/crpspxvimy26/oecla_aug26/login.php?appid=b4efe9284e9d84a16019c7ca6ca9547b"
   - label: "Online Correction Link"
-    url: "https://ibpsreg.ibps.in/crpspxvimy26/"
-  - label: "Apply Online"
     url: "https://ibpsreg.ibps.in/crpspxvimy26/"
   - label: "Check Date Extend Notice"
     url: "https://www.ibps.in/wp-content/uploads/Corrigendum-for-extension_CRP-XVI.pdf"
@@ -65,13 +71,13 @@ importantLinks:
     url: "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf"
   - label: "IBPS SO Official Website"
     url: "https://www.ibps.in/"
-shortDetail: "Pre Admit Card Available | Degree / PG Required | Age 20-30"
+shortDetail: "1405 Posts | Degree Required | Age 20-30 | Download Mains Admit Card"
 isDirectLink: true
 ---
 
-# IBPS SO XVI Pre Admit Card 2026
+# IBPS SO XVI Mains Admit Card 2026
 
-> **Summary:** Pre Admit Card Available | Degree / PG Required | Age 20-30
+> **Summary:** 1405 Posts | Degree Required | Age 20-30 | Download Mains Admit Card
 
 ## 📅 Important Dates
 | Event | Date |
@@ -79,8 +85,8 @@ isDirectLink: true
 | Application Start Date | 01 July 2026 |
 | Registration Last Date | **26 July 2026** |
 | Fee Payment Last Date | 26 July 2026 |
-| Exam Date | August 2026 |
-| Admit Card Available | 20 August 2026 |
+| Exam Date | 01 November 2026 |
+| Admit Card Available | 22 October 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -110,10 +116,12 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Download Mains Admit Card | [Click Here to Access](https://ibpsreg.ibps.in/crpspxvimy26/oecla_oct26/login.php?appid=dfac30f9e85bd1986fb4190e0ef49a00) |
+| Download Pre Score Card | [Click Here to Access](https://ibpsreg.ibps.in/crpspxvimy26/lscda_oct26/login.php?appid=e7af49a3266e94e74537ed705fb4c8b9) |
+| Download Pre Result | [Click Here to Access](https://ibpsreg.ibps.in/crpspxvimy26/presta_oct26/login.php?appid=f8a5692529ba20a12e158903a42a917c) |
 | Check Revised Vacancy Notice | [Click Here to Access](https://www.ibps.in/wp-content/uploads/SPL_Annexure-I_Updated_As-on-25.08.2026.pdf) |
 | Download Pre Admit Card | [Click Here to Access](https://ibpsreg.ibps.in/crpspxvimy26/oecla_aug26/login.php?appid=b4efe9284e9d84a16019c7ca6ca9547b) |
 | Online Correction Link | [Click Here to Access](https://ibpsreg.ibps.in/crpspxvimy26/) |
-| Apply Online | [Click Here to Access](https://ibpsreg.ibps.in/crpspxvimy26/) |
 | Check Date Extend Notice | [Click Here to Access](https://www.ibps.in/wp-content/uploads/Corrigendum-for-extension_CRP-XVI.pdf) |
 | Check Vacancy Increased Notice | [Click Here to Access](https://www.ibps.in/wp-content/uploads/Annexure-I_Updated_As-on-20.07.2026.pdf) |
 | Check IBPS Notification | [Click Here to Access](https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf) |

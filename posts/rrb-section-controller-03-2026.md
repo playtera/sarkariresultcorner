@@ -1,17 +1,16 @@
 ---
-title: "RRB Section Controller Exam City Details 2026"
-category: "admit-card"
+title: "RRB Section Controller Answer Key 2026"
+category: "answer-key"
 slug: "rrb-section-controller-03-2026"
 sourceSlug: "rrb-section-controller-03-2026"
-date: "2026-10-04"
-sourceLastMod: "2026-10-04T05:43:39+00:00"
-updatedAt: "2026-10-04"
+date: "2026-10-22"
+sourceLastMod: "2026-10-16T10:36:48+00:00"
+updatedAt: "2026-10-22"
 startDate: "15 July 2026"
 lastDate: "14 August 2026"
 feeLastDate: "16 August 2026"
 examDate: "12 – 13 October 2026"
 department: "Railway Recruitment Board (RRB)"
-totalPosts: "119"
 directUrl: "https://sarkariresult.com.cm/rrb-section-controller-03-2026/"
 officialWebsite: "https://indianrailways.gov.in/"
 feeGeneral: "₹ 500/-"
@@ -23,13 +22,13 @@ fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online mode"
-  rawText: "For General / OBC / EWS : ₹ 500/-; For SC / ST / EBC / All Category female : ₹ 250/-. Fee refund available after CBT-I Exam."
+  rawText: "For General / OBC / EWS : ₹ 500/-, For SC / ST / EBC / All Category female : ₹ 250/-. After CBT-I Exam, UR / OBC / EWS Fee Refund : Rs. 400/-, SC / ST / PH & Female Refund : Rs. 250/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "20"
   max: "33"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum 20 Years, Maximum 33 Years as on 01 July 2026. Age relaxation as per rules."
+  rawText: "Minimum Age : 20 Years, Maximum Age : 33 Years as on 01 July 2026. Age relaxation applicable as per RRB rules."
 vacancies:
   - postName: "Section Controller"
     total: "119"
@@ -37,13 +36,13 @@ vacancies:
 importantLinks:
   - label: "Official Website"
     url: "https://indianrailways.gov.in/"
-shortDetail: "119 Posts | Graduate Required | Age 20-33 | Exam City Details Available"
+shortDetail: "119 Posts | Graduate Required | Age 20-33 | Answer Key Available"
 isDirectLink: true
 ---
 
-# RRB Section Controller Exam City Details 2026
+# RRB Section Controller Answer Key 2026
 
-> **Summary:** 119 Posts | Graduate Required | Age 20-33 | Exam City Details Available
+> **Summary:** 119 Posts | Graduate Required | Age 20-33 | Answer Key Available
 
 ## 📅 Important Dates
 | Event | Date |
@@ -52,7 +51,7 @@ isDirectLink: true
 | Registration Last Date | **14 August 2026** |
 | Fee Payment Last Date | 16 August 2026 |
 | Exam Date | 12 – 13 October 2026 |
-| Admit Card Available | 02 October 2026 |
+| Admit Card Available | 08 October 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
