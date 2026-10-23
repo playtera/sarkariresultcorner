@@ -1,16 +1,16 @@
 ---
-title: "UPCISB UP Cooperative Bank Various Post Exam Date 2026"
+title: "UPCISB UP Cooperative Bank Various Post Admit Card 2026"
 category: "admit-card"
 slug: "upcisb-cooperative-bank-2026"
 sourceSlug: "upcisb-cooperative-bank-2026"
-date: "2026-10-02"
-sourceLastMod: "2026-10-01T15:34:01+00:00"
-updatedAt: "2026-10-02"
+date: "2026-10-23"
+sourceLastMod: "2026-10-12T07:32:30+00:00"
+updatedAt: "2026-10-23"
 startDate: "25 April 2026"
 lastDate: "15 May 2026"
 feeLastDate: "15 May 2026"
 examDate: "14 – 26 October 2026"
-department: "UPCISB"
+department: "Uttar Pradesh Co-operative Institutional Service Board (UPCISB)"
 totalPosts: "2085"
 directUrl: "https://ibpsreg.ibps.in/upcisbapr26/oecla_aug26/login.php?appid=be96f03d489b0cc2d67802ae5dcc7b35"
 officialWebsite: "https://upcisb.upsdc.gov.in/"
@@ -23,13 +23,13 @@ fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online mode"
-  rawText: "For General, OBC : ₹ 500/-, For SC / ST : ₹ 250/-, For PH Candidates : ₹ 00/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "Application Fee For General, OBC : ₹ 500/- For SC / ST : ₹ 250/- For PH Candidates : ₹ 00/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
 ageLimit:
   min: "21"
   max: "40"
   asOn: "01 January 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 21 Years, Maximum Age : 40 Years. Age Relaxation Extra as per UPCISB Examination 2026, as on 01 January 2026."
+  relaxation: "Age Relaxation Extra as per UPCISB Examination 2026"
+  rawText: "Minimum Age : 21 Years Maximum Age : 40 Years. Age Relaxation Extra as per UPCISB Examination 2026"
 vacancies:
   - postName: "Manager"
     total: "65"
@@ -55,29 +55,29 @@ vacancies:
     total: "24"
     eligibility: "Candidates must have a B.Com degree or a Postgraduate Diploma in Accountancy from a recognized institution, along with an O Level Computer certificate."
   - postName: "Assistant Accountant"
-    total: "8"
+    total: "08"
     eligibility: "Candidates must have a B.Com degree with at least 50% marks from a recognized university and should also possess a CCC (Course on Computer Concepts) certificate."
   - postName: "Assistant Accountant"
     total: "16"
     eligibility: "Candidates must have a B.Com degree with at least 50% marks from a recognized university and should have a CCC (Course on Computer Concepts) certificate, O Level certificate, or a BCA degree."
   - postName: "Assistant Accountant"
-    total: "8"
+    total: "08"
     eligibility: "Candidates must have a B.Com degree or a Postgraduate Diploma in Accountancy from a recognized institution, along with an O Level certificate."
   - postName: "Assistant Accountant"
-    total: "2"
+    total: "02"
   - postName: "Accounting Clerk"
-    total: "2"
+    total: "02"
     eligibility: "Candidates must have a B.Com degree with at least 50% marks from a recognized university and should have basic knowledge of computers."
   - postName: "Assistant /Stenographer"
-    total: "4"
+    total: "04"
     eligibility: "Candidates must be graduates from a recognized university and should have proficiency in Hindi or English stenography along with a CCC (Course on Computer Concepts) certificate."
   - postName: "Assistant /Stenographer"
     total: "14"
   - postName: "Stenographer"
-    total: "4"
+    total: "04"
     eligibility: "Candidates must be graduates from a recognized university and should have the required stenography speed along with a CCC (Course on Computer Concepts) certificate."
   - postName: "Stenographer"
-    total: "1"
+    total: "01"
     eligibility: "Candidates must be graduates from a recognized university and should have a CCC (Course on Computer Concepts) or O Level certificate, along with the required stenography speed."
   - postName: "Junior Assistant"
     total: "12"
@@ -101,7 +101,7 @@ vacancies:
   - postName: "Assistant Engineer (Civil)"
     total: "12"
   - postName: "Assistant Engineer (Electrical)"
-    total: "2"
+    total: "02"
     eligibility: "Candidates must have a Bachelor’s degree in Electrical Engineering from a recognized university."
   - postName: "Junior Engineer (Civil)"
     total: "131"
@@ -109,22 +109,22 @@ vacancies:
   - postName: "Junior Engineer (Civil)"
     total: "80"
   - postName: "Junior Engineer (Electrical)"
-    total: "7"
+    total: "07"
     eligibility: "Candidates must have a Diploma or Bachelor’s degree in Electrical Engineering from a recognized institution."
 importantLinks:
-  - label: "Apply Online"
-    url: "https://ibpsreg.ibps.in/upcisbapr26/"
   - label: "Download Admit Card"
     url: "https://ibpsreg.ibps.in/upcisbapr26/oecla_aug26/login.php?appid=be96f03d489b0cc2d67802ae5dcc7b35"
+  - label: "Apply Online"
+    url: "https://ibpsreg.ibps.in/upcisbapr26/"
   - label: "UPCISB Official Website"
     url: "https://upcisb.upsdc.gov.in/"
-shortDetail: "2085 Posts | Graduates / Degree / Diploma Required | Age 21-40 | Download Admit Card"
+shortDetail: "2085 Posts | Degree Required | Age 21-40 | Download Admit Card"
 isDirectLink: true
 ---
 
-# UPCISB UP Cooperative Bank Various Post Exam Date 2026
+# UPCISB UP Cooperative Bank Various Post Admit Card 2026
 
-> **Summary:** 2085 Posts | Graduates / Degree / Diploma Required | Age 21-40 | Download Admit Card
+> **Summary:** 2085 Posts | Degree Required | Age 21-40 | Download Admit Card
 
 ## 📅 Important Dates
 | Event | Date |
@@ -133,7 +133,7 @@ isDirectLink: true
 | Registration Last Date | **15 May 2026** |
 | Fee Payment Last Date | 15 May 2026 |
 | Exam Date | 14 – 26 October 2026 |
-| Admit Card Available | 15 September 2026 |
+| Admit Card Available | 12 October 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -148,7 +148,7 @@ isDirectLink: true
 | Minimum Age | 21 Years |
 | Maximum Age | 40 Years |
 | Calculate Age As On | 01 January 2026 |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Age Relaxation | Age Relaxation Extra as per UPCISB Examination 2026 |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
@@ -161,15 +161,15 @@ isDirectLink: true
 | Assistant /Cashier | 66 | Candidates must be graduates with at least 55% marks from a recognized university and must possess a CCC (Course on Computer Concepts) certificate. |
 | Assistant Manager (General) | 78 | Candidates must have a Graduate degree or B.Tech in any stream from a recognized university. Preference will be given to candidates who have relevant work experience or an MBA degree. |
 | Accountant | 24 | Candidates must have a B.Com degree or a Postgraduate Diploma in Accountancy from a recognized institution, along with an O Level Computer certificate. |
-| Assistant Accountant | 8 | Candidates must have a B.Com degree with at least 50% marks from a recognized university and should also possess a CCC (Course on Computer Concepts) certificate. |
+| Assistant Accountant | 08 | Candidates must have a B.Com degree with at least 50% marks from a recognized university and should also possess a CCC (Course on Computer Concepts) certificate. |
 | Assistant Accountant | 16 | Candidates must have a B.Com degree with at least 50% marks from a recognized university and should have a CCC (Course on Computer Concepts) certificate, O Level certificate, or a BCA degree. |
-| Assistant Accountant | 8 | Candidates must have a B.Com degree or a Postgraduate Diploma in Accountancy from a recognized institution, along with an O Level certificate. |
-| Assistant Accountant | 2 | Check Notification |
-| Accounting Clerk | 2 | Candidates must have a B.Com degree with at least 50% marks from a recognized university and should have basic knowledge of computers. |
-| Assistant /Stenographer | 4 | Candidates must be graduates from a recognized university and should have proficiency in Hindi or English stenography along with a CCC (Course on Computer Concepts) certificate. |
+| Assistant Accountant | 08 | Candidates must have a B.Com degree or a Postgraduate Diploma in Accountancy from a recognized institution, along with an O Level certificate. |
+| Assistant Accountant | 02 | Check Notification |
+| Accounting Clerk | 02 | Candidates must have a B.Com degree with at least 50% marks from a recognized university and should have basic knowledge of computers. |
+| Assistant /Stenographer | 04 | Candidates must be graduates from a recognized university and should have proficiency in Hindi or English stenography along with a CCC (Course on Computer Concepts) certificate. |
 | Assistant /Stenographer | 14 | Check Notification |
-| Stenographer | 4 | Candidates must be graduates from a recognized university and should have the required stenography speed along with a CCC (Course on Computer Concepts) certificate. |
-| Stenographer | 1 | Candidates must be graduates from a recognized university and should have a CCC (Course on Computer Concepts) or O Level certificate, along with the required stenography speed. |
+| Stenographer | 04 | Candidates must be graduates from a recognized university and should have the required stenography speed along with a CCC (Course on Computer Concepts) certificate. |
+| Stenographer | 01 | Candidates must be graduates from a recognized university and should have a CCC (Course on Computer Concepts) or O Level certificate, along with the required stenography speed. |
 | Junior Assistant | 12 | Candidates must be graduates from a recognized university and should have a typing speed of 30 words per minute in Hindi or 40 words per minute in English. |
 | Junior Assistant | 16 | Candidates must be graduates from a recognized university and should have an O Level Computer certificate along with typing skills. |
 | Junior Assistant | 17 | Check Notification |
@@ -178,15 +178,15 @@ isDirectLink: true
 | Clerk/Typist | 20 | Candidates must be graduates from a recognized university and should have typing skills along with a CCC (Course on Computer Concepts) or O Level certificate. |
 | Assistant Engineer (Civil) | 20 | Candidates must have a Bachelor’s degree in Civil Engineering from a recognized university. |
 | Assistant Engineer (Civil) | 12 | Check Notification |
-| Assistant Engineer (Electrical) | 2 | Candidates must have a Bachelor’s degree in Electrical Engineering from a recognized university. |
+| Assistant Engineer (Electrical) | 02 | Candidates must have a Bachelor’s degree in Electrical Engineering from a recognized university. |
 | Junior Engineer (Civil) | 131 | Candidates must have a Diploma or Bachelor’s degree in Civil Engineering from a recognized institution. |
 | Junior Engineer (Civil) | 80 | Check Notification |
-| Junior Engineer (Electrical) | 7 | Candidates must have a Diploma or Bachelor’s degree in Electrical Engineering from a recognized institution. |
+| Junior Engineer (Electrical) | 07 | Candidates must have a Diploma or Bachelor’s degree in Electrical Engineering from a recognized institution. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online | [Click Here to Access](https://ibpsreg.ibps.in/upcisbapr26/) |
 | Download Admit Card | [Click Here to Access](https://ibpsreg.ibps.in/upcisbapr26/oecla_aug26/login.php?appid=be96f03d489b0cc2d67802ae5dcc7b35) |
+| Apply Online | [Click Here to Access](https://ibpsreg.ibps.in/upcisbapr26/) |
 | UPCISB Official Website | [Click Here to Access](https://upcisb.upsdc.gov.in/) |
 

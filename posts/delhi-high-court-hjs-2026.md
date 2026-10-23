@@ -3,14 +3,15 @@ title: "Delhi High Court Higher Judicial Service HJS Mains Admit Card 2026"
 category: "result"
 slug: "delhi-high-court-hjs-2026"
 sourceSlug: "delhi-high-court-hjs-2026"
-date: "2026-10-05"
-sourceLastMod: "2026-10-05T07:25:38+00:00"
-updatedAt: "2026-10-05"
+date: "2026-10-23"
+sourceLastMod: "2026-10-12T04:48:31+00:00"
+updatedAt: "2026-10-23"
 startDate: "01 July 2026"
 lastDate: "15 July 2026"
 feeLastDate: "15 July 2026"
 examDate: "10 – 11 October 2026"
-department: "Delhi High Court"
+department: "High Court of Delhi"
+totalPosts: "27"
 directUrl: "https://applycareer.co.in/dhc/highcourt2026dhjse/DHJSE2026_AdmitMain.aspx"
 notificationUrl: "https://delhihighcourt.nic.in/files/2026-07/recuritment/adv-eng_dhjs-2026.pdf"
 officialWebsite: "https://delhihighcourt.nic.in/recruitment/job_opening/current"
@@ -23,17 +24,21 @@ fees:
   general: "₹ 2000/-"
   sc_st: "₹ 500/-"
   paymentMode: "Online mode"
-  rawText: "For General, OBC, EWS : ₹ 2000/-; For SC / ST, PwD : ₹ 500/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "General, OBC, EWS : ₹ 2000/-; SC / ST, PwD : ₹ 500/-; Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "35"
   max: "45"
   asOn: "15 July 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 35 Years, Maximum Age : 45 Years as on 15 July 2026. Age relaxation as per rules."
+  relaxation: "As per their regulations"
+  rawText: "As On 15 July 2026 Minimum Age : 35 Years Maximum Age : 45 Years. Age relaxation as per rules."
 vacancies:
   - postName: "Delhi Higher Judicial Service (HJS) Examination 2026"
-    total: "27"
-    eligibility: "The candidate must have a law degree (LLB) from a recognized university and must be enrolled as an advocate with any Bar Council in India. Candidates must have been practicing as an Advocate for not less than 7 years as of the last date of application submission."
+    total: "17"
+    eligibility: "A law degree (LLB) from a recognized university and enrolled as an advocate with any Bar Council in India. Must have been practicing as an Advocate for not less than 7 years as of the last date of application submission."
+  - postName: "SC Vacancies"
+    total: "5"
+  - postName: "ST Vacancies"
+    total: "5"
 importantLinks:
   - label: "Download Mains Admit Card"
     url: "https://applycareer.co.in/dhc/highcourt2026dhjse/DHJSE2026_AdmitMain.aspx"
@@ -61,13 +66,13 @@ importantLinks:
     url: "https://delhihighcourt.nic.in/files/2026-07/recuritment/important_instructions_dhjs-2026_0.pdf"
   - label: "Official Website"
     url: "https://delhihighcourt.nic.in/recruitment/job_opening/current"
-shortDetail: "27 Posts | Law Degree + 7 Years Advocate Experience Required | Age 35-45 | Mains Admit Card Available"
+shortDetail: "27 Posts | Law Degree & 7 Years Practice | Age 35-45 Years | Apply Online"
 isDirectLink: true
 ---
 
 # Delhi High Court Higher Judicial Service HJS Mains Admit Card 2026
 
-> **Summary:** 27 Posts | Law Degree + 7 Years Advocate Experience Required | Age 35-45 | Mains Admit Card Available
+> **Summary:** 27 Posts | Law Degree & 7 Years Practice | Age 35-45 Years | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -91,12 +96,14 @@ isDirectLink: true
 | Minimum Age | 35 Years |
 | Maximum Age | 45 Years |
 | Calculate Age As On | 15 July 2026 |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Age Relaxation | As per their regulations |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Delhi Higher Judicial Service (HJS) Examination 2026 | 27 | The candidate must have a law degree (LLB) from a recognized university and must be enrolled as an advocate with any Bar Council in India. Candidates must have been practicing as an Advocate for not less than 7 years as of the last date of application submission. |
+| Delhi Higher Judicial Service (HJS) Examination 2026 | 17 | A law degree (LLB) from a recognized university and enrolled as an advocate with any Bar Council in India. Must have been practicing as an Advocate for not less than 7 years as of the last date of application submission. |
+| SC Vacancies | 5 | Check Notification |
+| ST Vacancies | 5 | Check Notification |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |

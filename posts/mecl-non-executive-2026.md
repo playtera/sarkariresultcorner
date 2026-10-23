@@ -1,10 +1,11 @@
 ---
 title: "MECL Non-Executive Recruitment 2026"
 category: "job"
-slug: "mecl-non-executive-recruitment-2026"
+slug: "mecl-non-executive-2026"
 sourceSlug: "mecl-non-executive-2026"
-date: "2026-09-21"
-sourceLastMod: "2026-09-21T09:35:37+00:00"
+date: "2026-10-23"
+sourceLastMod: "2026-10-12T04:32:50+00:00"
+updatedAt: "2026-10-23"
 startDate: "12 September 2026"
 lastDate: "11 October 2026"
 feeLastDate: "11 October 2026"
@@ -22,13 +23,13 @@ fees:
   general: "₹ 500/-"
   sc_st: "₹ 00/-"
   paymentMode: "Online mode"
-  rawText: "For General / OBC / EWS : ₹ 500/-, For SC / ST / PH : ₹ 00/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General / OBC / EWS : ₹ 500/-, For SC / ST : ₹ 00/-, For PH : ₹ 00/-. Payment Mode: Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: ""
   max: "30"
   asOn: "01 September 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Maximum Age : 30 Years as on 01 September 2026. Age Relaxation Extra as per Rules."
+  relaxation: "As per their regulations"
+  rawText: "Maximum Age: 30 Years. MECL provides age relaxation for the Non-Executive Various position as per their regulations."
 vacancies:
   - postName: "Mechanic-cum-Operator (Drilling)"
     total: "30"
@@ -85,13 +86,13 @@ importantLinks:
     url: "https://mecl.co.in/writereaddata/meclpdf/Final_Advt_03R26.pdf"
   - label: "MECL Official Website"
     url: "https://www.mecl.co.in/"
-shortDetail: "122 Posts | ITI / Diploma / Degree Required | Age Max 30 | Apply Online"
+shortDetail: "122 Posts | Various Qualifications | Age Max 30 Years | Apply Online from 12 Sep to 11 Oct 2026"
 isDirectLink: true
 ---
 
 # MECL Non-Executive Recruitment 2026
 
-> **Summary:** 122 Posts | ITI / Diploma / Degree Required | Age Max 30 | Apply Online
+> **Summary:** 122 Posts | Various Qualifications | Age Max 30 Years | Apply Online from 12 Sep to 11 Oct 2026
 
 ## 📅 Important Dates
 | Event | Date |
@@ -114,7 +115,7 @@ isDirectLink: true
 | :--- | :--- |
 | Maximum Age | 30 Years |
 | Calculate Age As On | 01 September 2026 |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Age Relaxation | As per their regulations |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |

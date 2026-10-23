@@ -1,15 +1,16 @@
 ---
 title: "IIT JAM Admission Form 2026"
-category: "admission"
-slug: "iit-jam-admission-form-2026"
+category: "result"
+slug: "iit-jam-2027"
 sourceSlug: "iit-jam-2027"
-date: "2026-09-15"
-sourceLastMod: "2026-09-15T06:30:24+00:00"
+date: "2026-10-23"
+sourceLastMod: "2026-10-13T05:28:59+00:00"
+updatedAt: "2026-10-23"
 startDate: "12 September 2026"
 lastDate: "12 October 2026"
 feeLastDate: "12 October 2026"
 examDate: "14 February 2027"
-department: "Indian Institute of Technology (IIT) JAM"
+department: "IIT JAM"
 directUrl: "https://joaps.iitkgp.ac.in/"
 notificationUrl: "https://jam.iitkgp.ac.in/docs/Info_Brochure_v2.pdf"
 officialWebsite: "https://jam.iitkgp.ac.in/"
@@ -19,28 +20,32 @@ fees:
   general: "₹ 2000/-"
   sc_st: "₹ 1000/-"
   paymentMode: "Online mode"
-  rawText: "Single Paper: General/OBC/EWS Candidates ₹ 2000/-, SC/ST/PH/Female Candidates ₹ 1000/-. Double Paper: General/OBC/EWS Candidates ₹ 2700/-, SC/ST/PH/Female Candidates ₹ 1350/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "Single Paper: General/ OBC/ EWS Candidates ₹ 2000/-, SC/ ST/ PH/ Female Candidates ₹ 1000/-. Double Paper: General/ OBC/ EWS Candidates ₹ 2700/-, SC/ ST/ PH/ Female Candidates ₹ 1350/-."
 ageLimit:
   min: ""
   max: ""
   asOn: ""
-  relaxation: "As per IIT Rules"
-  rawText: "Age limits as per IIT Rules. Candidates are advised to check the official website for details."
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "As per IIT Rules."
 vacancies:
-  - postName: "Admission (IIT JAM 2027)"
+  - postName: "IIT JAM Examination 2027"
     eligibility: "Bachelor Degree in any Stream From Recognized University in India."
 importantLinks:
-  - label: "Apply Online"
+  - label: "Apply Online Link"
     url: "https://joaps.iitkgp.ac.in/"
-  - label: "Download Notification"
+  - label: "Check Official Notification"
     url: "https://jam.iitkgp.ac.in/docs/Info_Brochure_v2.pdf"
-shortDetail: "Admission to IIT JAM 2027 | Bachelor Degree Required | Apply Online | Last Date 12 October 2026"
+  - label: "Check Sarkari Result"
+    url: "https://sarkariresult.com.cm/iit-jam-2027/"
+  - label: "IIT JAM Official Website"
+    url: "https://jam.iitkgp.ac.in/"
+shortDetail: "Admission | Bachelor Degree Required | Apply by 12 October 2026"
 isDirectLink: true
 ---
 
 # IIT JAM Admission Form 2026
 
-> **Summary:** Admission to IIT JAM 2027 | Bachelor Degree Required | Apply Online | Last Date 12 October 2026
+> **Summary:** Admission | Bachelor Degree Required | Apply by 12 October 2026
 
 ## 📅 Important Dates
 | Event | Date |
@@ -61,11 +66,13 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Admission (IIT JAM 2027) | - | Bachelor Degree in any Stream From Recognized University in India. |
+| IIT JAM Examination 2027 | - | Bachelor Degree in any Stream From Recognized University in India. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online | [Click Here to Access](https://joaps.iitkgp.ac.in/) |
-| Download Notification | [Click Here to Access](https://jam.iitkgp.ac.in/docs/Info_Brochure_v2.pdf) |
+| Apply Online Link | [Click Here to Access](https://joaps.iitkgp.ac.in/) |
+| Check Official Notification | [Click Here to Access](https://jam.iitkgp.ac.in/docs/Info_Brochure_v2.pdf) |
+| Check Sarkari Result | [Click Here to Access](https://sarkariresult.com.cm/iit-jam-2027/) |
+| IIT JAM Official Website | [Click Here to Access](https://jam.iitkgp.ac.in/) |
 
