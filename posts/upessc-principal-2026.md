@@ -1,40 +1,44 @@
 ---
-title: "UPESSC Principal Answer Key 2026"
-category: "admit-card"
+title: "UPESSC Principal Result 2026"
+category: "result"
 slug: "upessc-principal-2026"
 sourceSlug: "upessc-principal-2026"
-date: "2026-09-26"
-sourceLastMod: "2026-09-26T10:53:28+00:00"
-updatedAt: "2026-09-26"
+date: "2026-10-23"
+sourceLastMod: "2026-10-13T10:42:52+00:00"
+updatedAt: "2026-10-23"
 startDate: "21 July 2026"
 lastDate: "20 August 2026"
 feeLastDate: "20 August 2026"
 examDate: "24 September 2026"
 department: "Uttar Pradesh Education Service Selection Commission UPESSC"
 totalPosts: "111"
-directUrl: "https://www.upessc.net/UPESSCPrincipalQC/Login.aspx"
+directUrl: "https://www.upessc.up.gov.in/Notice/2d4f-d0f9-41e1-41ea-24d2.pdf"
 notificationUrl: "https://upessc.up.gov.in/Notice/3e23-9b4f-4145-8397-89fe.pdf"
 officialWebsite: "https://upessc.up.gov.in/"
 feeGeneral: "₹ 3000/-"
 feeScSt: "₹ 3000/-"
-maxAge: "62 Years"
+maxAge: "62"
 ageAsOn: "01 July 2026"
 fees:
   general: "₹ 3000/-"
   sc_st: "₹ 3000/-"
   paymentMode: "Online mode"
-  rawText: "For General, EWS, OBC : ₹ 3000/-, For SC, ST, PH : ₹ 3000/-, Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet"
+  rawText: "For General, EWS, OBC : ₹ 3000/-. For SC, ST, PH : ₹ 3000/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: ""
-  max: "62 Years"
+  max: "62"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Maximum Age : 62 Years as on 01 July 2026. Age relaxation as per rules."
+  rawText: "Maximum Age : 62 Years as on 01 July 2026. Age relaxation extra as per UPESSC rules."
 vacancies:
   - postName: "UPESSC Principal"
     total: "111"
     eligibility: "Candidates must have a Ph.D. Degree with 15 years experience. Check the official notification for full details."
 importantLinks:
+  - label: "Download Result"
+    url: "https://www.upessc.up.gov.in/Notice/2d4f-d0f9-41e1-41ea-24d2.pdf"
+  - label: "Check Result Notice"
+    url: "https://www.upessc.up.gov.in/Notice/3903-d5fc-41cf-eb33-6d2d.pdf"
   - label: "Download Answer Key"
     url: "https://www.upessc.net/UPESSCPrincipalQC/Login.aspx"
   - label: "Check Answer Key Notice"
@@ -49,13 +53,13 @@ importantLinks:
     url: "https://upessc.up.gov.in/Notice/3e23-9b4f-4145-8397-89fe.pdf"
   - label: "UPESSC Official Website"
     url: "https://upessc.up.gov.in/"
-shortDetail: "111 Posts | Ph.D. Degree with 15 years experience | Age Max 62 | Answer Key Out"
+shortDetail: "111 Posts | Ph.D. Degree with 15 years experience Required | Age Max 62 | Result Released"
 isDirectLink: true
 ---
 
-# UPESSC Principal Answer Key 2026
+# UPESSC Principal Result 2026
 
-> **Summary:** 111 Posts | Ph.D. Degree with 15 years experience | Age Max 62 | Answer Key Out
+> **Summary:** 111 Posts | Ph.D. Degree with 15 years experience Required | Age Max 62 | Result Released
 
 ## 📅 Important Dates
 | Event | Date |
@@ -76,7 +80,7 @@ isDirectLink: true
 ## 👤 Age Limit Criteria
 | Criteria | Details |
 | :--- | :--- |
-| Maximum Age | 62 Years Years |
+| Maximum Age | 62 Years |
 | Calculate Age As On | 01 July 2026 |
 | Age Relaxation | Age Relaxation Extra as per Rules |
 
@@ -88,6 +92,8 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Download Result | [Click Here to Access](https://www.upessc.up.gov.in/Notice/2d4f-d0f9-41e1-41ea-24d2.pdf) |
+| Check Result Notice | [Click Here to Access](https://www.upessc.up.gov.in/Notice/3903-d5fc-41cf-eb33-6d2d.pdf) |
 | Download Answer Key | [Click Here to Access](https://www.upessc.net/UPESSCPrincipalQC/Login.aspx) |
 | Check Answer Key Notice | [Click Here to Access](https://www.upessc.up.gov.in/Notice/6d11-84f1-45db-c3a5-6f3c.pdf) |
 | Download Exam City / Admit Card | [Click Here to Access](https://admitcards.upessc.org/login) |
