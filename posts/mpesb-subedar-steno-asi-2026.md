@@ -1,15 +1,16 @@
 ---
 title: "MPESB Subedar Steno, ASI Recruitment 2026"
 category: "job"
-slug: "mpesb-subedar-steno-asi-recruitment-2026"
+slug: "mpesb-subedar-steno-asi-2026"
 sourceSlug: "mpesb-subedar-steno-asi-2026"
-date: "2026-09-18"
-sourceLastMod: "2026-09-18T11:38:05+00:00"
+date: "2026-10-24"
+sourceLastMod: "2026-10-09T04:40:17+00:00"
+updatedAt: "2026-10-24"
 startDate: "24 September 2026"
 lastDate: "08 October 2026"
 feeLastDate: "08 October 2026"
 examDate: "Notify Later"
-department: "MPESB"
+department: "MPESB (Madhya Pradesh Employees Selection Board)"
 totalPosts: "655"
 directUrl: "https://esb.mp.gov.in/Rulebooks/RB_2026/Steno_ASI_2026_Rulebook_17092026.pdf"
 notificationUrl: "https://esb.mp.gov.in/Rulebooks/RB_2026/Steno_ASI_2026_Rulebook_17092026.pdf"
@@ -22,13 +23,13 @@ fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online mode"
-  rawText: "For General / Other State: Rs. 500/-, For SC / ST/ OBC: Rs. 250/-. Portal Charge Extra: Rs. 60/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "Application Fee For General / Other State: ₹ 500/-, For SC / ST/ OBC: ₹ 250/-. Portal Charge Extra: ₹ 60/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: ""
   max: "33"
   asOn: "01 January 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age N/A, Maximum age 33 Years as on 01 January 2026. Age relaxation as per MPESB rules."
+  rawText: "Minimum Age: N/A, Maximum Age: 33 Years as on 01 January 2026. Age Relaxation Extra as per Rules."
 vacancies:
   - postName: "Subedar (Ministerial) Stenographer"
     total: "135"
@@ -41,13 +42,13 @@ importantLinks:
     url: "https://esb.mp.gov.in/Rulebooks/RB_2026/Steno_ASI_2026_Rulebook_17092026.pdf"
   - label: "MPESB Official Website"
     url: "https://esb.mp.gov.in/e_default.html"
-shortDetail: "655 Posts | 10+2 Level with Stenography/CPCT/Computer Diploma | Age Max 33 | Apply Online from 24 September 2026"
+shortDetail: "655 Posts | 10+2 with Stenography/Typing/Computer Diploma | Age Max 33 | Apply Online"
 isDirectLink: true
 ---
 
 # MPESB Subedar Steno, ASI Recruitment 2026
 
-> **Summary:** 655 Posts | 10+2 Level with Stenography/CPCT/Computer Diploma | Age Max 33 | Apply Online from 24 September 2026
+> **Summary:** 655 Posts | 10+2 with Stenography/Typing/Computer Diploma | Age Max 33 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |

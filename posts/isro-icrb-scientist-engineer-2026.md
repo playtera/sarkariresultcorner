@@ -1,11 +1,11 @@
 ---
 title: "ISRO ICRB Scientist / Engineer Exam Date 2026"
-category: "admit-card"
+category: "recruitment"
 slug: "isro-icrb-scientist-engineer-2026"
 sourceSlug: "isro-icrb-scientist-engineer-2026"
-date: "2026-10-05"
-sourceLastMod: "2026-10-05T13:01:59+00:00"
-updatedAt: "2026-10-05"
+date: "2026-10-24"
+sourceLastMod: "2026-10-08T11:22:28+00:00"
+updatedAt: "2026-10-24"
 startDate: "27 August 2026"
 lastDate: "16 September 2026"
 feeLastDate: "16 September 2026"
@@ -24,13 +24,13 @@ fees:
   general: "₹ 250/-"
   sc_st: "₹ 0/-"
   paymentMode: "Online mode"
-  rawText: "Initial fee of ₹ 750/- for all categories. Final fee after refund: ₹ 250/- for UR/EWS/OBC, ₹ 0/- for SC/ST/PH/Women/ExSM. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "Initial application fee is ₹750/- for all candidates. A refund of ₹750/- is provided to SC/ST/PwBD/Women/ExSM candidates, and ₹500/- to others. This makes the net fee for SC/ST/PwBD/Women/ExSM ₹0/- and for others ₹250/-."
 ageLimit:
   min: "18"
   max: "28"
   asOn: "16 September 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Year, Maximum Age : 28 Year as on 16 September 2026. Age relaxation as per rules."
+  rawText: "Minimum Age: 18 Years, Maximum Age: 28 Years. Age calculated as on 16 September 2026. Age relaxation applicable as per rules."
 vacancies:
   - postName: "Scientist/Engineer ‘SC'(Electronics)"
     total: "100"
@@ -50,13 +50,13 @@ importantLinks:
     url: "https://g03.tcsion.com//per/g03/pub/726/EForms/image/ImageDocUpload/71161/6/8901101799.pdf"
   - label: "ISRO Official Website"
     url: "https://www.isro.gov.in/Careers.html"
-shortDetail: "175 Posts | BE/B.Tech Required | Age 18-28 | Apply Online"
+shortDetail: "175 Posts | BE/B.Tech Degree Required | Age 18-28 | Apply Online"
 isDirectLink: true
 ---
 
 # ISRO ICRB Scientist / Engineer Exam Date 2026
 
-> **Summary:** 175 Posts | BE/B.Tech Required | Age 18-28 | Apply Online
+> **Summary:** 175 Posts | BE/B.Tech Degree Required | Age 18-28 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -65,6 +65,7 @@ isDirectLink: true
 | Registration Last Date | **16 September 2026** |
 | Fee Payment Last Date | 16 September 2026 |
 | Exam Date | 19 October 2026 |
+| Admit Card Available | Available Soon |
 
 ## 💳 Application Fee
 | Category | Fee |
