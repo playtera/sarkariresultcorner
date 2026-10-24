@@ -1,10 +1,11 @@
 ---
 title: "NIELIT CCC Online Form, Admit Card, Result 2026"
-category: "recruitment"
-slug: "nielit-ccc-online-form-admit-card-result-2026"
+category: "result"
+slug: "nielit-ccc-exam-2026"
 sourceSlug: "nielit-ccc-exam-2026"
-date: "2026-09-23"
-sourceLastMod: "2026-09-23T11:37:46+00:00"
+date: "2026-10-24"
+sourceLastMod: "2026-10-09T10:44:02+00:00"
+updatedAt: "2026-10-24"
 startDate: "January 2026"
 lastDate: "December 2026"
 examDate: "Every Month"
@@ -13,18 +14,18 @@ directUrl: "https://student.nielit.gov.in/CAND/CertificateRegistration.aspx?qs=X
 officialWebsite: "https://student.nielit.gov.in/"
 feeGeneral: "₹ 500/-"
 feeScSt: "₹ 500/-"
-ageAsOn: "As per NIELIT Rules"
+ageAsOn: "As On NIELIT Rules."
 fees:
   general: "₹ 500/-"
   sc_st: "₹ 500/-"
   paymentMode: "Online mode"
-  rawText: "For General, OBC: ₹ 500/-. For SC/ ST: ₹ 500/-. Payment can be made via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General, OBC : ₹ 500/-. For SC/ ST : ₹ 500/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: ""
   max: ""
-  asOn: "As per NIELIT Rules"
+  asOn: "As On NIELIT Rules."
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "No Age Limit is required for any candidate. Age relaxation as per rules."
+  rawText: "No Age Limit is required for any candidate. Age calculated as per NIELIT Rules."
 importantLinks:
   - label: "Download Admit Card"
     url: "https://student.nielit.gov.in/WEB/DownloadAdmitCard.aspx?qs=TZ5h711O2yvsUka4UwJKUrMNmkDNSRCG/cNzAt4OIa+reKN9JjAGFg=="
@@ -40,13 +41,13 @@ importantLinks:
     url: "https://papers.sarkariexam.com/previous-paper/?exam=199&cat=CCC"
   - label: "CCC Official Website"
     url: "https://student.nielit.gov.in/"
-shortDetail: "Eligibility: Class 12th Pass | No Age Limit | Exam Every Month | Apply Online"
+shortDetail: "Monthly Exam | 12th Pass | No Age Limit | Apply Online"
 isDirectLink: true
 ---
 
 # NIELIT CCC Online Form, Admit Card, Result 2026
 
-> **Summary:** Eligibility: Class 12th Pass | No Age Limit | Exam Every Month | Apply Online
+> **Summary:** Monthly Exam | 12th Pass | No Age Limit | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
