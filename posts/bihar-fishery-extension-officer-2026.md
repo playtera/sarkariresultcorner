@@ -3,12 +3,13 @@ title: "Bihar BTSC Fishery Extension Officer Recruitment 2026"
 category: "job"
 slug: "bihar-fishery-extension-officer-2026"
 sourceSlug: "bihar-fishery-extension-officer-2026"
-date: "2026-10-23"
-sourceLastMod: "2026-10-23T04:39:37+00:00"
-updatedAt: "2026-10-23"
-startDate: "24/09/2026"
-lastDate: "23/10/2026"
-feeLastDate: "23/10/2026"
+date: "2026-10-24"
+sourceLastMod: "2026-10-24T05:14:37+00:00"
+updatedAt: "2026-10-24"
+startDate: "24 September 2026"
+lastDate: "23 October 2026"
+feeLastDate: "23 October 2026"
+examDate: "Notify Soon"
 department: "Bihar Technical Service Commission (BTSC)"
 totalPosts: "231"
 directUrl: "https://btsc.pariksha.nic.in/Agencies.aspx?KZhCrm9B4QPkl0gO2rAMuw=="
@@ -18,22 +19,22 @@ feeGeneral: "₹ 100/-"
 feeScSt: "₹ 100/-"
 minAge: "21"
 maxAge: "42"
-ageAsOn: "01/08/2026"
+ageAsOn: "01 August 2026"
 fees:
   general: "₹ 100/-"
   sc_st: "₹ 100/-"
   paymentMode: "Online mode"
-  rawText: "All Candidates : Rs. 100/-. Pay online through Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "All Candidates : Rs. 100/-"
 ageLimit:
   min: "21"
   max: "42"
-  asOn: "01/08/2026"
+  asOn: "01 August 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum 21 Years. Maximum 37 Years (UR Male), 40 Years (UR Female & BC/EBC), 42 Years (SC/ST). Age as on 01/08/2026."
+  rawText: "Minimum 21 Years, Maximum 37-42 Years (Category Wise) as on 01/08/2026"
 vacancies:
   - postName: "Fishery Extension Officer"
     total: "231"
-    eligibility: "4 Years Bachelor’s degree in Fisheries Science / B.F.Sc. or related fields from a College under an Agricultural University recognized by ICAR New Delhi."
+    eligibility: "Candidates must have 4 Years Bachelor’s degree in Fisheries Science / B.F.Sc. or related fields from a College under an Agricultural University recognized by ICAR New Delhi."
 importantLinks:
   - label: "Apply Online"
     url: "https://btsc.pariksha.nic.in/Agencies.aspx?KZhCrm9B4QPkl0gO2rAMuw=="
@@ -41,20 +42,22 @@ importantLinks:
     url: "https://btsc.bihar.gov.in/sites/default/files/Advertisement/28_2026.pdf"
   - label: "BTSC Official Website"
     url: "https://btsc.bihar.gov.in/"
-shortDetail: "231 Posts | B.F.Sc. / Bachelor Degree in Fisheries Science | Age 21-42 | Apply Online"
+shortDetail: "231 Posts | 4 Years B.F.Sc. Degree Required | Age 21-42 | Apply Online"
 isDirectLink: true
 ---
 
 # Bihar BTSC Fishery Extension Officer Recruitment 2026
 
-> **Summary:** 231 Posts | B.F.Sc. / Bachelor Degree in Fisheries Science | Age 21-42 | Apply Online
+> **Summary:** 231 Posts | 4 Years B.F.Sc. Degree Required | Age 21-42 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 24/09/2026 |
-| Registration Last Date | **23/10/2026** |
-| Fee Payment Last Date | 23/10/2026 |
+| Application Start Date | 24 September 2026 |
+| Registration Last Date | **23 October 2026** |
+| Fee Payment Last Date | 23 October 2026 |
+| Exam Date | Notify Soon |
+| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -68,13 +71,13 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 21 Years |
 | Maximum Age | 42 Years |
-| Calculate Age As On | 01/08/2026 |
+| Calculate Age As On | 01 August 2026 |
 | Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Fishery Extension Officer | 231 | 4 Years Bachelor’s degree in Fisheries Science / B.F.Sc. or related fields from a College under an Agricultural University recognized by ICAR New Delhi. |
+| Fishery Extension Officer | 231 | Candidates must have 4 Years Bachelor’s degree in Fisheries Science / B.F.Sc. or related fields from a College under an Agricultural University recognized by ICAR New Delhi. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
