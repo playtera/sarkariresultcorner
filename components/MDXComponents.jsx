@@ -5,6 +5,74 @@ import AgeCalculator from './AgeCalculator';
 import ImageResizer from './ImageResizer';
 import BookmarkButton from './BookmarkButton';
 
+// Helper to recursively extract pure text from React nodes / children
+function getNodeText(node) {
+  if (node == null) return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(getNodeText).join('');
+  if (node && node.props && node.props.children) return getNodeText(node.props.children);
+  return '';
+}
+
+// Generates primary ID and alias anchor IDs for Markdown headings
+function getHeadingSlugs(children) {
+  const text = getNodeText(children).replace(/\r/g, '').trim();
+  if (!text) return { primaryId: '', aliases: [] };
+
+  const slugs = new Set();
+
+  const addVariants = (s) => {
+    if (!s) return;
+    const clean = s.replace(/^-+|-+$/g, '');
+    if (clean) {
+      slugs.add(clean);
+      slugs.add(`-${clean}`);
+      slugs.add(`--${clean}`);
+      slugs.add(`\uFE0F-${clean}`);
+      slugs.add(`\uFE0F--${clean}`);
+    }
+    slugs.add(s);
+  };
+
+  const textWithDashes = text
+    .replace(/[\u2013\u2014]/g, '--')
+    .replace(/\s*&\s*/g, '--');
+
+  const gfm = text
+    .toLowerCase()
+    .replace(/[\uFE00-\uFE0F]/g, '')
+    .replace(/[^\w\s\u0900-\u097F-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+  addVariants(gfm);
+
+  const dashExpanded = textWithDashes
+    .toLowerCase()
+    .replace(/[\uFE00-\uFE0F]/g, '')
+    .replace(/[^\w\s\u0900-\u097F-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-{3,}/g, '--');
+  addVariants(dashExpanded);
+
+  if (text.includes('\uFE0F')) {
+    const withFe0f = textWithDashes
+      .toLowerCase()
+      .replace(/[^\w\s\u0900-\u097F\uFE0F-]/g, '')
+      .trim()
+      .replace(/\s+/g, '-')
+      .replace(/-{3,}/g, '--');
+    addVariants(withFe0f);
+  }
+
+  const allSlugs = Array.from(slugs).filter(Boolean);
+  const primaryId = gfm.replace(/^-+|-+$/g, '') || allSlugs[0] || '';
+  const aliases = allSlugs.filter(s => s !== primaryId);
+
+  return { primaryId, aliases };
+}
+
 export const mdxComponents = {
   // Custom Interactive Widgets
   InteractiveQuiz,
@@ -54,26 +122,48 @@ export const mdxComponents = {
     );
   },
 
-  // Minimal Clean Headings
+  // Minimal Clean Headings with exact slug anchors
   h1: ({ children, ...props }) => (
-    <h1 className="text-2xl sm:text-3xl font-extrabold my-6 text-foreground font-outfit" {...props}>
+    <h1 className="scroll-mt-28 text-2xl sm:text-3xl font-extrabold my-6 text-foreground font-outfit" {...props}>
       {children}
     </h1>
   ),
   h2: ({ children, ...props }) => {
-    const text = typeof children === 'string' ? children : '';
-    const slug = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const { primaryId, aliases } = getHeadingSlugs(children);
     return (
-      <h2 id={slug} className="text-xl sm:text-2xl font-bold mt-8 mb-3 text-foreground flex items-center gap-2 font-outfit" {...props}>
+      <h2
+        id={primaryId || undefined}
+        className="scroll-mt-28 text-xl sm:text-2xl font-bold mt-8 mb-3 text-foreground flex items-center gap-2 font-outfit relative"
+        {...props}
+      >
+        {aliases.map((alias) => (
+          <span
+            key={alias}
+            id={alias}
+            className="absolute -top-28 pointer-events-none invisible"
+            aria-hidden="true"
+          />
+        ))}
         {children}
       </h2>
     );
   },
   h3: ({ children, ...props }) => {
-    const text = typeof children === 'string' ? children : '';
-    const slug = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const { primaryId, aliases } = getHeadingSlugs(children);
     return (
-      <h3 id={slug} className="text-lg font-semibold mt-6 mb-2 text-primary font-outfit" {...props}>
+      <h3
+        id={primaryId || undefined}
+        className="scroll-mt-28 text-lg font-semibold mt-6 mb-2 text-primary font-outfit relative"
+        {...props}
+      >
+        {aliases.map((alias) => (
+          <span
+            key={alias}
+            id={alias}
+            className="absolute -top-28 pointer-events-none invisible"
+            aria-hidden="true"
+          />
+        ))}
         {children}
       </h3>
     );
@@ -122,8 +212,17 @@ export const mdxComponents = {
       );
     }
 
-    const isInternal = href.startsWith('/') || href.startsWith('#');
-    if (isInternal) {
+    // In-page hash anchors: use native <a> with smooth scroll, NOT Next.js Link
+    if (href.startsWith('#')) {
+      return (
+        <a href={href} className="text-primary font-medium hover:underline cursor-pointer" {...props}>
+          {children}
+        </a>
+      );
+    }
+
+    // Internal site page route: use Next.js Link
+    if (href.startsWith('/')) {
       return (
         <Link href={href} className="text-primary font-medium hover:underline" {...props}>
           {children}

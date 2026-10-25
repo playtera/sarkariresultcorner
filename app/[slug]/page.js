@@ -2,6 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import BookmarkButton from '@/components/BookmarkButton';
+import PostScrollManager from '@/components/PostScrollManager';
 import { getPostBySlug, getMergedPosts } from '@/lib/postsData';
 import { validatePost } from '@/lib/contentValidator';
 import { mdxComponents } from '@/components/MDXComponents';
@@ -341,6 +342,7 @@ function shouldGenerateJobPosting(post) {
             </div>
           )}
 
+          <PostScrollManager />
           <article className="sarkari-content-area prose max-w-none text-foreground-muted">
             {post.rawContent ? (
               <MDXRemote 

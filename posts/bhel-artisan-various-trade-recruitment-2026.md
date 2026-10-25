@@ -40,7 +40,7 @@ officialWebsite: "https://careers.bhel.in/"
 - [💰 Application Fee](#-application-fee)
 - [🎂 Age Limit & Relaxation](#-age-limit--relaxation)
 - [✅❌ Eligibility Checker](#-eligibility-checker)
-- [🛠️ Job Profile & PSU Work Culture](#️-job-profile--psu-work-culture)
+- [🛠️ Job Profile & PSU Work Culture](#-job-profile--psu-work-culture)
 - [📊 Selection Process & CBT Exam Pattern](#-selection-process--cbt-exam-pattern)
 - [💰 Salary Breakdown (Artisan Grade-IV)](#-salary-breakdown-artisan-grade-iv)
 - [📊 Previous Year Cutoff Analysis](#-previous-year-cutoff-analysis)
