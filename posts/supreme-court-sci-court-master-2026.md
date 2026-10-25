@@ -4,7 +4,7 @@ category: "job"
 slug: "supreme-court-sci-court-master-2026"
 sourceSlug: "supreme-court-sci-court-master-2026"
 date: "2026-10-25"
-sourceLastMod: "2026-10-25T05:05:38+00:00"
+sourceLastMod: "2026-10-25T06:52:13+00:00"
 updatedAt: "2026-10-25"
 startDate: "25 October 2026"
 lastDate: "15 November 2026"
@@ -24,13 +24,13 @@ fees:
   general: "₹ 1500/-"
   sc_st: "₹ 750/-"
   paymentMode: "Online mode"
-  rawText: "Application Fee for General/Unreserved : ₹ 1500/-, For SC, ST, OBC – NCL, PwBD Candidates : ₹ 750/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "General/Unreserved ₹ 1500/-, SC, ST, OBC – NCL, PwBD Candidates ₹ 750/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "30"
   max: "45"
   asOn: "01 October 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age is 30 Years and maximum age is 45 years as on 01 October 2026. Age relaxation extra as per rules."
+  rawText: "Minimum Age: 30 Years, Maximum Age: 45 Years as on 01 October 2026. Age relaxation applicable as per rules."
 vacancies:
   - postName: "Supreme Court SCI Court Master"
     total: "20"
@@ -42,13 +42,13 @@ importantLinks:
     url: "https://cdnbbsr.s3waas.gov.in/s3ec0490f1f4972d133619a60c30f3559e/uploads/2026/10/2026101664.pdf"
   - label: "Supreme Court Of India Official Website"
     url: "https://www.sci.gov.in/recruitments/"
-shortDetail: "20 Posts | Bachelor Degree in Law Required | Age 30-45 | Apply Online"
+shortDetail: "20 Posts | Bachelor Degree in Law, 120 WPM English Shorthand, 40 WPM Typing, 5 Yrs Exp. Required | Age 30-45 | Apply Online"
 isDirectLink: true
 ---
 
 # Supreme Court SCI Court Master Recruitment 2026
 
-> **Summary:** 20 Posts | Bachelor Degree in Law Required | Age 30-45 | Apply Online
+> **Summary:** 20 Posts | Bachelor Degree in Law, 120 WPM English Shorthand, 40 WPM Typing, 5 Yrs Exp. Required | Age 30-45 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
