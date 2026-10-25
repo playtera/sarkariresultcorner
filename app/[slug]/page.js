@@ -168,7 +168,7 @@ function shouldGenerateJobPosting(post) {
 
   // Extract salary range for Schema.org baseSalary
   let baseSalary = undefined;
-  const salaryMatch = (post.rawContent || '').match(/₹\s*([0-9,]{4,7})\s*(?:-|to)\s*₹?\s*([0-9,]{4,7})/i);
+  const salaryMatch = (post.rawContent || '').match(/₹\s*([0-9,]{4,12})\s*(?:-|to)\s*₹?\s*([0-9,]{4,12})/i);
   if (salaryMatch) {
     const minVal = parseInt(salaryMatch[1].replace(/,/g, ''), 10);
     const maxVal = parseInt(salaryMatch[2].replace(/,/g, ''), 10);

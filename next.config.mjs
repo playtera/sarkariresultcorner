@@ -57,6 +57,37 @@ const nextConfig = {
         destination: '/terms-and-conditions',
         permanent: true,
       },
+      // Legacy WordPress & Taxonomy Redirects (prevents 404 crawl waste)
+      {
+        source: '/post-sitemap.xml',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
+      {
+        source: '/page-sitemap.xml',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
+      {
+        source: '/sitemap_index.xml',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
+      {
+        source: '/tag/:slug*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/category/:slug*',
+        destination: '/latest-jobs',
+        permanent: true,
+      },
+      {
+        source: '/author/:slug*',
+        destination: '/about-us',
+        permanent: true,
+      },
     ];
   },
 };
