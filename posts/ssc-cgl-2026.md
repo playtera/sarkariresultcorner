@@ -4,16 +4,18 @@ category: "admit-card"
 slug: "ssc-cgl-2026"
 sourceSlug: "ssc-cgl-2026"
 date: "2026-10-26"
-sourceLastMod: "2026-10-26T04:58:21+00:00"
+sourceLastMod: "2026-10-26T12:06:52+00:00"
 updatedAt: "2026-10-26"
 startDate: "21 May 2026"
 lastDate: "25 June 2026"
 feeLastDate: "26 June 2026"
 examDate: "30 September 2026 to 30 October 2026"
 department: "Staff Selection Commission (SSC)"
+totalPosts: "12,256"
 directUrl: "https://sarkariresult.com.cm/ssc-cgl-2026/"
 officialWebsite: "https://ssc.gov.in/"
 feeGeneral: "₹ 100/-"
+feeScSt: "Exempted"
 minAge: "18"
 maxAge: "32"
 ageAsOn: "01 August 2026"
@@ -27,7 +29,7 @@ ageLimit:
   max: "32"
   asOn: "01 August 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum 18 years, Maximum 32 years as on 01 August 2026. Age relaxation applicable as per rules."
+  rawText: "Minimum 18 Years, Maximum 32 Years as on 01 August 2026. Age Relaxation Extra as per Rules."
 vacancies:
   - postName: "Assistant Audit Officer (Central Cadre)"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
@@ -86,15 +88,15 @@ vacancies:
   - postName: "Tax Assistant"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
 importantLinks:
-  - label: "Download Tier-I Admit Card"
+  - label: "Official Website"
     url: "https://ssc.gov.in/"
-shortDetail: "Degree Required | Age 18-32 | Admit Card Available"
+shortDetail: "12256 Posts | Graduation Required | Age 18-32 | Admit Card Available"
 isDirectLink: true
 ---
 
 # SSC CGL Tier-I Admit Card 2026
 
-> **Summary:** Degree Required | Age 18-32 | Admit Card Available
+> **Summary:** 12256 Posts | Graduation Required | Age 18-32 | Admit Card Available
 
 ## 📅 Important Dates
 | Event | Date |
@@ -155,5 +157,5 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Download Tier-I Admit Card | [Click Here to Access](https://ssc.gov.in/) |
+| Official Website | [Click Here to Access](https://ssc.gov.in/) |
 
