@@ -3,15 +3,15 @@ title: "UPESSC UP TGT Recruitment 2026"
 category: "job"
 slug: "upessc-up-tgt-2026"
 sourceSlug: "upessc-up-tgt-2026"
-date: "2026-10-25"
-sourceLastMod: "2026-10-25T06:55:08+00:00"
-updatedAt: "2026-10-25"
+date: "2026-10-26"
+sourceLastMod: "2026-10-26T05:04:19+00:00"
+updatedAt: "2026-10-26"
 startDate: "24 October 2026"
 lastDate: "23 November 2026"
 feeLastDate: "23 November 2026"
 examDate: "23 – 24 December 2026"
-department: "Uttar Pradesh Education Service Selection Commission UPESSC"
-totalPosts: "17735"
+department: "UPESSC"
+totalPosts: "17,735"
 directUrl: "https://apply.upessc.org/"
 notificationUrl: "https://www.upessc.up.gov.in/Notice/5520-7034-4820-d1bb-554c.pdf"
 officialWebsite: "https://upessc.up.gov.in/"
@@ -24,31 +24,31 @@ fees:
   general: "₹ 1000/-"
   sc_st: "₹ 500/-"
   paymentMode: "Online mode"
-  rawText: "Application Fee For General, EWS, OBC : ₹ 1000/- For SC, ST : ₹ 500/- For PH : ₹ 300/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
+  rawText: "Application Fee For General, EWS, OBC : ₹ 1000/-, For SC, ST : ₹ 500/-, For PH : ₹ 300/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "21"
   max: "62"
   asOn: "01 July 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age is 21 Years & The Maximum Age Is 62 Years as on 01 July 2026. UPESSC provides age relaxation for the UP TGT Assistant Teacher position as per their regulations."
+  rawText: "Minimum age 21 Years, Maximum age 62 Years as on 01 July 2026. Age relaxation as per UPESSC regulations."
 vacancies:
   - postName: "Assistant Teacher (UP TGT)"
-    total: "17735"
+    total: "17,735"
     eligibility: "Candidates must have a bachelor’s degree with at least 50% marks, or a qualifying postgraduate degree under the stated conditions, along with a B.Ed. degree from an NCTE-recognized programme. Candidates must also have passed the Teacher Eligibility Test (TET) upper-primary level (Classes 6–8) conducted by the State Government or Government of India."
 importantLinks:
-  - label: "Apply Online Link"
+  - label: "Apply Online"
     url: "https://apply.upessc.org/"
-  - label: "Check Official Notification"
+  - label: "Download Notification"
     url: "https://www.upessc.up.gov.in/Notice/5520-7034-4820-d1bb-554c.pdf"
-  - label: "UPESSC Official Website"
+  - label: "Official Website"
     url: "https://upessc.up.gov.in/"
-shortDetail: "17735 Posts | Bachelor's Degree with B.Ed. & TET Required | Age 21-62 | Apply Online"
+shortDetail: "17735 Posts | Bachelor’s Degree with 50% Marks & B.Ed. & TET Required | Age 21-62 | Apply Online"
 isDirectLink: true
 ---
 
 # UPESSC UP TGT Recruitment 2026
 
-> **Summary:** 17735 Posts | Bachelor's Degree with B.Ed. & TET Required | Age 21-62 | Apply Online
+> **Summary:** 17735 Posts | Bachelor’s Degree with 50% Marks & B.Ed. & TET Required | Age 21-62 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -77,12 +77,12 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Assistant Teacher (UP TGT) | 17735 | Candidates must have a bachelor’s degree with at least 50% marks, or a qualifying postgraduate degree under the stated conditions, along with a B.Ed. degree from an NCTE-recognized programme. Candidates must also have passed the Teacher Eligibility Test (TET) upper-primary level (Classes 6–8) conducted by the State Government or Government of India. |
+| Assistant Teacher (UP TGT) | 17,735 | Candidates must have a bachelor’s degree with at least 50% marks, or a qualifying postgraduate degree under the stated conditions, along with a B.Ed. degree from an NCTE-recognized programme. Candidates must also have passed the Teacher Eligibility Test (TET) upper-primary level (Classes 6–8) conducted by the State Government or Government of India. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online Link | [Click Here to Access](https://apply.upessc.org/) |
-| Check Official Notification | [Click Here to Access](https://www.upessc.up.gov.in/Notice/5520-7034-4820-d1bb-554c.pdf) |
-| UPESSC Official Website | [Click Here to Access](https://upessc.up.gov.in/) |
+| Apply Online | [Click Here to Access](https://apply.upessc.org/) |
+| Download Notification | [Click Here to Access](https://www.upessc.up.gov.in/Notice/5520-7034-4820-d1bb-554c.pdf) |
+| Official Website | [Click Here to Access](https://upessc.up.gov.in/) |
 
