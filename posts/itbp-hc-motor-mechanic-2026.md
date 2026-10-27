@@ -3,14 +3,14 @@ title: "ITBP HC (Motor Mechanic) Recruitment 2026"
 category: "job"
 slug: "itbp-hc-motor-mechanic-2026"
 sourceSlug: "itbp-hc-motor-mechanic-2026"
-date: "2026-09-28"
-sourceLastMod: "2026-09-28T08:31:12+00:00"
-updatedAt: "2026-09-28"
+date: "2026-10-27"
+sourceLastMod: "2026-10-27T04:39:42+00:00"
+updatedAt: "2026-10-27"
 startDate: "28 September 2026"
 lastDate: "27 October 2026"
 feeLastDate: "27 October 2026"
 examDate: "Notify Later"
-department: "ITBP"
+department: "Indo Tibetan Border Police Force (ITBP)"
 totalPosts: "21"
 directUrl: "https://recruitment.itbpolice.nic.in/"
 officialWebsite: "https://recruitment.itbpolice.nic.in/"
@@ -23,27 +23,27 @@ fees:
   general: "₹ 100/-"
   sc_st: "₹ 0/-"
   paymentMode: "Online mode"
-  rawText: "For General, OBC, EWS : Rs. 100/-, For SC, ST / Female Candidates : Rs. 0/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "Application Fee For General, OBC, EWS : Rs. 100/- For SC, ST / Female Candidates : Rs. 0/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
 ageLimit:
   min: "18"
   max: "25"
   asOn: "27 October 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years, Maximum Age : 25 Years as on 27 October 2026. Age relaxation applicable as per rules."
+  rawText: "The Minimum age is 18 Years & The Maximum Age Is 25 Years as on 27 October 2026. ITBP provides age relaxation for the Head Constable (Motor Mechanic) position as per their regulations."
 vacancies:
   - postName: "Head Constable (Motor Mechanic)"
     total: "21"
-    eligibility: "Candidates must have passed 12th Class In any recognized university/college. Candidates Must Have ITI Certificate with 3 years Diploma In Automobile Engineering. Eligible candidates can apply for this recruitment."
+    eligibility: "Candidates must have passed 12th Class In any recognized university/college. Candidates Must Have ITI Certificate with 3 years Diploma In Automobile Engineering."
 importantLinks:
   - label: "Apply Online"
     url: "https://recruitment.itbpolice.nic.in/"
-shortDetail: "21 Posts | 12th Pass with ITI/Diploma in Automobile Engg. Required | Age 18-25 | Apply Online"
+shortDetail: "21 Posts | 12th Pass + ITI / Diploma Required | Age 18-25 | Apply Online"
 isDirectLink: true
 ---
 
 # ITBP HC (Motor Mechanic) Recruitment 2026
 
-> **Summary:** 21 Posts | 12th Pass with ITI/Diploma in Automobile Engg. Required | Age 18-25 | Apply Online
+> **Summary:** 21 Posts | 12th Pass + ITI / Diploma Required | Age 18-25 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -72,7 +72,7 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Head Constable (Motor Mechanic) | 21 | Candidates must have passed 12th Class In any recognized university/college. Candidates Must Have ITI Certificate with 3 years Diploma In Automobile Engineering. Eligible candidates can apply for this recruitment. |
+| Head Constable (Motor Mechanic) | 21 | Candidates must have passed 12th Class In any recognized university/college. Candidates Must Have ITI Certificate with 3 years Diploma In Automobile Engineering. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
