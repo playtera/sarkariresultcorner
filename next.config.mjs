@@ -88,6 +88,17 @@ const nextConfig = {
         destination: '/about-us',
         permanent: true,
       },
+      // BHEL duplicate slug canonical redirects
+      {
+        source: '/bhel-artisan-various-trade-post-2026',
+        destination: '/bhel-artisan-various-trade-recruitment-2026',
+        permanent: true,
+      },
+      {
+        source: '/bhel-artisan-various-trade-post-recruitment-2026',
+        destination: '/bhel-artisan-various-trade-recruitment-2026',
+        permanent: true,
+      },
     ];
   },
 };

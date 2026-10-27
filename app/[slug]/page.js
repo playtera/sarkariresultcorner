@@ -110,6 +110,11 @@ export default async function PostPage({ params }) {
   const bannerUrl = `/images/posts/${post.slug}.webp`;
   const bannerAlt = post.imageAlt || `${post.title} Notification, Online Form, Eligibility & Exam Date - Sarkari Result Corner`;
 
+  // Fetch latest long posts for contextual internal linking (SEO crawl graph)
+  const recentPosts = getMergedPosts()
+    .filter(p => p.slug !== post.slug && p.isLongPost)
+    .slice(0, 4);
+
 /**
  * Determines whether a post satisfies all requirements for Schema.org JobPosting.
  * Strict conditions:
@@ -359,6 +364,31 @@ function shouldGenerateJobPosting(post) {
             )}
           </article>
         </div>
+
+        {/* Internal Linking: Related & Latest Recruitments (SEO Crawl Connectivity) */}
+        {recentPosts.length > 0 && (
+          <section className="bg-card rounded-2xl border border-border shadow-sm p-6 my-6">
+            <h3 className="text-base font-bold text-foreground mb-4 flex items-center gap-2">
+              <span className="text-primary font-black">🔥</span> Latest Government Recruitments 2026
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {recentPosts.map(rp => (
+                <Link
+                  key={rp.slug}
+                  href={`/${rp.slug}`}
+                  className="p-3.5 rounded-xl border border-border/60 hover:border-primary/40 bg-card-light hover:bg-card transition-all flex flex-col justify-between group"
+                >
+                  <span className="text-xs font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                    {rp.title}
+                  </span>
+                  <span className="text-[10px] text-primary font-semibold mt-2 uppercase tracking-wider">
+                    {rp.category} • Read Details →
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
       </main>
 

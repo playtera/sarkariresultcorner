@@ -2,7 +2,7 @@
 title: "BHEL Artisan Various Trade Recruitment 2026: Apply Online for 660 Posts"
 slug: "bhel-artisan-various-trade-recruitment-2026"
 sourceSlug: "2026-bhel-artisan-various-trade-oct26"
-date: "2026-10-21"
+date: "2026-10-27"
 startDate: "2026-10-21"
 lastDate: "2026-11-18"
 category: "job"

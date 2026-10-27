@@ -3,6 +3,8 @@ title: "BHEL Artisan Various Trade Post Recruitment 2026"
 category: "job"
 slug: "bhel-artisan-various-trade-post-recruitment-2026"
 sourceSlug: "bhel-artisan-various-trade-post-2026"
+isDuplicate: true
+canonicalDestination: "/bhel-artisan-various-trade-recruitment-2026"
 date: "2026-10-22"
 sourceLastMod: "2026-10-22T06:48:48+00:00"
 startDate: "21 October 2026"
