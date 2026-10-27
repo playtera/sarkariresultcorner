@@ -2,6 +2,8 @@
 title: "UPPSC RO / ARO Recruitment 2026"
 slug: "uppsc-ro-aro-2026-2"
 sourceSlug: "uppsc-ro-aro-2026-2"
+isDuplicate: true
+canonicalDestination: "/uppsc-ro-aro-oct26"
 date: 2026-10-25
 lastDate: 2026-11-26
 category: "job"

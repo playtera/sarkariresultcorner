@@ -99,6 +99,12 @@ const nextConfig = {
         destination: '/bhel-artisan-various-trade-recruitment-2026',
         permanent: true,
       },
+      // UPPSC RO/ARO duplicate slug canonical redirect
+      {
+        source: '/uppsc-ro-aro-2026-2',
+        destination: '/uppsc-ro-aro-oct26',
+        permanent: true,
+      },
     ];
   },
 };
