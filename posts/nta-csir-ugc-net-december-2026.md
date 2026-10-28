@@ -1,10 +1,11 @@
 ---
 title: "NTA CSIR UGC NET December Online Form 2026"
 category: "job"
-slug: "nta-csir-ugc-net-december-online-form-2026"
+slug: "nta-csir-ugc-net-december-2026"
 sourceSlug: "nta-csir-ugc-net-december-2026"
-date: "2026-10-24"
-sourceLastMod: "2026-10-10T05:11:09+00:00"
+date: "2026-10-28"
+sourceLastMod: "2026-10-28T10:11:05+00:00"
+updatedAt: "2026-10-28"
 startDate: "07 October 2026"
 lastDate: "05 November 2026"
 feeLastDate: "05 November 2026"
@@ -20,18 +21,18 @@ fees:
   general: "₹ 1150/-"
   sc_st: "₹ 325/-"
   paymentMode: "Online mode"
-  rawText: "General: ₹ 1150/-, OBC/EWS: ₹ 600/-, SC/ST: ₹ 325/-, Late Fees: ₹ 500/-"
+  rawText: "Application Fee For General : ₹ 1150/- For OBC , EWS, NCL : ₹ 600/- For SC/ ST : ₹ 325/- For Late Fees : ₹ 500/- Payment Mode (Online): Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
 ageLimit:
   min: ""
   max: "30"
   asOn: ""
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Maximum Age: 30 Years (JRF), Relaxation as per NTA CSIR UGC NET Rules"
+  rawText: "As NTA Rules. Maximum Age : 30 Years (JRF) NTA provides age relaxation for the UGC NET position as per their regulations."
 vacancies:
   - postName: "NTA CSIR UGC NET December"
     eligibility: "Candidates must have passed or appeared in a Master’s Degree examination in the relevant subject with a minimum of 55% marks from a recognized university or institution."
 importantLinks:
-  - label: "Apply Online"
+  - label: "Apply Online Link"
     url: "https://examinationservices.nic.in/ExamSys27/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFTqGsyg38PlGNCGSuvSzsiU0N2QIZeKq/cbFBgqeJZQh"
   - label: "Download Bulletin"
     url: "https://cdnbbsr.s3waas.gov.in/s3efdf562ce2fb0ad460fd8e9d33e57f57/uploads/2026/10/202610071407707951.pdf"
@@ -39,13 +40,13 @@ importantLinks:
     url: "https://cdnbbsr.s3waas.gov.in/s3efdf562ce2fb0ad460fd8e9d33e57f57/uploads/2026/10/20261007908428552.pdf"
   - label: "NTA Official Website"
     url: "https://csirnet.nta.nic.in/"
-shortDetail: "NTA CSIR UGC NET December 2026 | Master’s Degree with 55% Marks | Max Age 30 (JRF) | Apply Online"
+shortDetail: "Master’s Degree Required | Max Age 30 (JRF) | Apply Online"
 isDirectLink: true
 ---
 
 # NTA CSIR UGC NET December Online Form 2026
 
-> **Summary:** NTA CSIR UGC NET December 2026 | Master’s Degree with 55% Marks | Max Age 30 (JRF) | Apply Online
+> **Summary:** Master’s Degree Required | Max Age 30 (JRF) | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -77,7 +78,7 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online | [Click Here to Access](https://examinationservices.nic.in/ExamSys27/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFTqGsyg38PlGNCGSuvSzsiU0N2QIZeKq/cbFBgqeJZQh) |
+| Apply Online Link | [Click Here to Access](https://examinationservices.nic.in/ExamSys27/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFTqGsyg38PlGNCGSuvSzsiU0N2QIZeKq/cbFBgqeJZQh) |
 | Download Bulletin | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s3efdf562ce2fb0ad460fd8e9d33e57f57/uploads/2026/10/202610071407707951.pdf) |
 | NTA Official Notification | [Click Here to Access](https://cdnbbsr.s3waas.gov.in/s3efdf562ce2fb0ad460fd8e9d33e57f57/uploads/2026/10/20261007908428552.pdf) |
 | NTA Official Website | [Click Here to Access](https://csirnet.nta.nic.in/) |
