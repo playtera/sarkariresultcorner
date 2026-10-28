@@ -3,9 +3,9 @@ title: "ITBP HC (Motor Mechanic) Recruitment 2026"
 category: "job"
 slug: "itbp-hc-motor-mechanic-2026"
 sourceSlug: "itbp-hc-motor-mechanic-2026"
-date: "2026-10-27"
-sourceLastMod: "2026-10-27T04:39:42+00:00"
-updatedAt: "2026-10-27"
+date: "2026-10-28"
+sourceLastMod: "2026-10-28T04:39:23+00:00"
+updatedAt: "2026-10-28"
 startDate: "28 September 2026"
 lastDate: "27 October 2026"
 feeLastDate: "27 October 2026"
@@ -23,13 +23,13 @@ fees:
   general: "₹ 100/-"
   sc_st: "₹ 0/-"
   paymentMode: "Online mode"
-  rawText: "Application Fee For General, OBC, EWS : Rs. 100/- For SC, ST / Female Candidates : Rs. 0/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
+  rawText: "For General, OBC, EWS: ₹ 100/-; For SC, ST / Female Candidates: ₹ 0/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "25"
   asOn: "27 October 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "The Minimum age is 18 Years & The Maximum Age Is 25 Years as on 27 October 2026. ITBP provides age relaxation for the Head Constable (Motor Mechanic) position as per their regulations."
+  rawText: "Minimum 18 Years, Maximum 25 Years as on 27 October 2026. Age relaxation as per ITBP regulations."
 vacancies:
   - postName: "Head Constable (Motor Mechanic)"
     total: "21"
@@ -37,13 +37,13 @@ vacancies:
 importantLinks:
   - label: "Apply Online"
     url: "https://recruitment.itbpolice.nic.in/"
-shortDetail: "21 Posts | 12th Pass + ITI / Diploma Required | Age 18-25 | Apply Online"
+shortDetail: "21 Posts | 12th Pass & ITI / Diploma Required | Age 18-25 | Apply Online"
 isDirectLink: true
 ---
 
 # ITBP HC (Motor Mechanic) Recruitment 2026
 
-> **Summary:** 21 Posts | 12th Pass + ITI / Diploma Required | Age 18-25 | Apply Online
+> **Summary:** 21 Posts | 12th Pass & ITI / Diploma Required | Age 18-25 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |

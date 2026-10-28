@@ -3,9 +3,9 @@ title: "ITBP Head Constable (Education & Stress Counsellor) Recruitment 2026"
 category: "job"
 slug: "itbp-hc-education-stress-counsellor-2026"
 sourceSlug: "itbp-hc-education-stress-counsellor-2026"
-date: "2026-10-27"
-sourceLastMod: "2026-10-27T04:40:01+00:00"
-updatedAt: "2026-10-27"
+date: "2026-10-28"
+sourceLastMod: "2026-10-28T04:39:01+00:00"
+updatedAt: "2026-10-28"
 startDate: "28 September 2026"
 lastDate: "27 October 2026"
 feeLastDate: "27 October 2026"
@@ -23,13 +23,13 @@ fees:
   general: "₹ 100/-"
   sc_st: "₹ 0/-"
   paymentMode: "Online mode"
-  rawText: "For General, OBC, EWS: ₹ 100/-, For SC, ST / Female Candidates: ₹ 0/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "General, OBC, EWS: Rs. 100/-; SC, ST, Female: Rs. 0/-"
 ageLimit:
   min: "20"
   max: "25"
   asOn: "27 October 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age: 20 Years, Maximum Age: 25 Years as on 27 October 2026. Age relaxation applicable as per rules."
+  rawText: "Minimum Age: 20 Years, Maximum Age: 25 Years as on 27/10/2026"
 vacancies:
   - postName: "Head Constable (Education & Stress Counsellor)"
     total: "16"
@@ -37,13 +37,13 @@ vacancies:
 importantLinks:
   - label: "Apply Online"
     url: "https://recruitment.itbpolice.nic.in/"
-shortDetail: "16 Posts | Degree Required | Age 20-25 | Apply Online"
+shortDetail: "16 Posts | Degree / B.Ed Required | Age 20-25 | Apply Online"
 isDirectLink: true
 ---
 
 # ITBP Head Constable (Education & Stress Counsellor) Recruitment 2026
 
-> **Summary:** 16 Posts | Degree Required | Age 20-25 | Apply Online
+> **Summary:** 16 Posts | Degree / B.Ed Required | Age 20-25 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |

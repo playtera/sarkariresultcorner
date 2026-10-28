@@ -3,9 +3,9 @@ title: "Railway RRB Station Master Recruitment 2026"
 category: "job"
 slug: "railway-rrb-station-master-2026"
 sourceSlug: "railway-rrb-station-master-2026"
-date: "2026-10-27"
-sourceLastMod: "2026-10-27T10:04:04+00:00"
-updatedAt: "2026-10-27"
+date: "2026-10-28"
+sourceLastMod: "2026-10-28T05:23:24+00:00"
+updatedAt: "2026-10-28"
 startDate: "27 October 2026"
 lastDate: "25 November 2026"
 feeLastDate: "27 November 2026"
@@ -24,19 +24,19 @@ fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online mode"
-  rawText: "For General / OBC / EWS : ₹ 500/-. For SC / ST / EBC / All Category female : ₹ 250/-. General / OBC : ₹ 400/- will be refunded and Other candidates : ₹ 250/- will be refunded to the bank account after appearing in Stage I Exam. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General / OBC / EWS : ₹ 500/-, For SC / ST / EBC : ₹ 250/-, For All Category female : ₹ 250/-. Fee Refund: General / OBC : Rs. 400/- will be refunded and Other candidates : Rs. 250/- will be refunded to the bank account after appearing in Stage I Exam."
 ageLimit:
   min: "20"
   max: "33"
   asOn: "01 January 2027"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 20 Years, Maximum Age : 33 Years as on 01 January 2027. Age relaxation as per Railway RRB regulations."
+  rawText: "Minimum Age : 20 Years, Maximum Age : 33 Years as on 01 January 2027. Age Relaxation Extra as per Rules."
 vacancies:
   - postName: "Railway RRB Station Master"
     total: "1265"
     eligibility: "Candidates who have Bachelor Degree in any stream from any recognized University in India will be eligible for this recruitment."
 importantLinks:
-  - label: "Apply Online"
+  - label: "Apply Online Link"
     url: "https://www.rrbapply.gov.in/#/auth/landing"
   - label: "Check Official Notification"
     url: "https://rrb.indianrailways.gov.in/-/image/1793016771817CEN_08_2026_StationMaster.pdf/examsDocuments"
@@ -82,7 +82,7 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online | [Click Here to Access](https://www.rrbapply.gov.in/#/auth/landing) |
+| Apply Online Link | [Click Here to Access](https://www.rrbapply.gov.in/#/auth/landing) |
 | Check Official Notification | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1793016771817CEN_08_2026_StationMaster.pdf/examsDocuments) |
 | RRB Official Website | [Click Here to Access](https://rrb.indianrailways.gov.in/) |
 
