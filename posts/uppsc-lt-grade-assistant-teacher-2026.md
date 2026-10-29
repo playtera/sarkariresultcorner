@@ -3,16 +3,16 @@ title: "UPPSC LT Grade Assistant Teacher Mains Result 2026"
 category: "result"
 slug: "uppsc-lt-grade-assistant-teacher-2026"
 sourceSlug: "uppsc-lt-grade-assistant-teacher-2026"
-date: "2026-10-07"
-sourceLastMod: "2026-10-07T14:08:53+00:00"
-updatedAt: "2026-10-07"
-startDate: "02 April 2026"
-lastDate: "17 April 2026"
+date: "2026-10-29"
+sourceLastMod: "2026-10-29T05:42:40+00:00"
+updatedAt: "2026-10-29"
+startDate: "23 June 2026"
+lastDate: "07 July 2026"
+feeLastDate: "28 August 2025"
 examDate: "11 July 2026"
 department: "Uttar Pradesh Public Service Commission (UPPSC)"
 totalPosts: "7466"
 directUrl: "https://sarkariresult.com.cm/uppsc-lt-grade-assistant-teacher-2026/"
-officialWebsite: "http://uppsc.up.nic.in/"
 feeGeneral: "₹ 125/-"
 feeScSt: "₹ 65/-"
 minAge: "21"
@@ -22,13 +22,13 @@ fees:
   general: "₹ 125/-"
   sc_st: "₹ 65/-"
   paymentMode: "Online mode"
-  rawText: "Application Fee For General / EWS/ OBC : ₹ 125/- SC/ ST Candidates : ₹ 65/- EX-Service Candidates : ₹ 65/- PH Candidates: ₹ 25/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
+  rawText: "Application Fee For General / EWS/ OBC : ₹ 125/-, SC/ ST Candidates : ₹ 65/-, EX-Service Candidates : ₹ 65/-, PH Candidates: ₹ 25/-. Payment Mode (Online): Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "21"
   max: "40"
   asOn: "01 July 2025"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "UPPSC LT Grade Assistant Teacher Recruitment 2025 : Age Limits As On 01 July 2025 Minimum Age : 21 Years Maximum Age : 40 Years UPPSC provides age relaxation for the LT Grade Assistant Teacher position as per their regulations."
+  rawText: "Minimum Age : 21 Years, Maximum Age : 40 Years As On 01 July 2025. Age Relaxation Extra as per Rules."
 vacancies:
   - postName: "Assistant Teacher (Male-Female) Hindi"
     eligibility: "Candidates must have a graduation degree with Hindi as a subject and must have studied Sanskrit at the intermediate level or passed the Uttar Madhyama exam from UP Sanskrit Shiksha Parishad. They must also have a B.Ed. degree from an institute recognized by NCTE in India."
@@ -67,21 +67,22 @@ importantLinks:
     url: "http://uppsc.up.nic.in/"
   - label: "Official Website"
     url: "https://uppsc.up.nic.in"
-shortDetail: "7466 Posts | Graduation with B.Ed. Required | Age 21-40 | Mains Result Declared"
+shortDetail: "7466 Posts | Graduation with B.Ed. Required | Age 21-40 | Mains Result Released"
 isDirectLink: true
 ---
 
 # UPPSC LT Grade Assistant Teacher Mains Result 2026
 
-> **Summary:** 7466 Posts | Graduation with B.Ed. Required | Age 21-40 | Mains Result Declared
+> **Summary:** 7466 Posts | Graduation with B.Ed. Required | Age 21-40 | Mains Result Released
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 02 April 2026 |
-| Registration Last Date | **17 April 2026** |
+| Application Start Date | 23 June 2026 |
+| Registration Last Date | **07 July 2026** |
+| Fee Payment Last Date | 28 August 2025 |
 | Exam Date | 11 July 2026 |
-| Admit Card Available | 07 July 2026 |
+| Admit Card Available | 11 August 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |

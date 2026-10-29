@@ -3,14 +3,14 @@ title: "SSC CGL Tier-I Admit Card 2026"
 category: "admit-card"
 slug: "ssc-cgl-2026"
 sourceSlug: "ssc-cgl-2026"
-date: "2026-10-28"
-sourceLastMod: "2026-10-28T11:23:38+00:00"
-updatedAt: "2026-10-28"
+date: "2026-10-29"
+sourceLastMod: "2026-10-29T05:17:11+00:00"
+updatedAt: "2026-10-29"
 startDate: "21 May 2026"
 lastDate: "25 June 2026"
 feeLastDate: "26 June 2026"
 examDate: "30 September 2026 to 30 October 2026"
-department: "Staff Selection Commission (SSC)"
+department: "SSC"
 totalPosts: "12,256"
 directUrl: "https://ssc.gov.in/"
 officialWebsite: "https://ssc.gov.in/"
@@ -23,13 +23,13 @@ fees:
   general: "₹ 100/-"
   sc_st: "Exempted"
   paymentMode: "Online mode"
-  rawText: "For General/ OBC/ EWS : ₹ 100/-. For Category Female Candidates : ₹ 0/-. For PH Candidates : ₹ 0/-."
+  rawText: "For General/ OBC/ EWS : ₹ 100/-, For Category Female Candidates : ₹ 0/-, For PH Candidates : ₹ 0/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "32"
   asOn: "01 August 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years, Maximum Age : 32 Years as on 01 August 2026. Age relaxation as per rules."
+  rawText: "Minimum Age : 18 Years, Maximum Age : 32 Years as on 01 August 2026. Age relaxation as per SSC regulations."
 vacancies:
   - postName: "Assistant Audit Officer (Central Cadre)"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
@@ -88,15 +88,15 @@ vacancies:
   - postName: "Tax Assistant"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
 importantLinks:
-  - label: "Download Tier I Admit Card"
+  - label: "Download Tier-I Admit Card / City Intimation Slip"
     url: "https://ssc.gov.in/"
-shortDetail: "12,256 Posts | Graduation Required | Age 18-32 | Admit Card Released"
+shortDetail: "12256 Posts | Graduation Required | Age 18-32 | Admit Card Available"
 isDirectLink: true
 ---
 
 # SSC CGL Tier-I Admit Card 2026
 
-> **Summary:** 12,256 Posts | Graduation Required | Age 18-32 | Admit Card Released
+> **Summary:** 12256 Posts | Graduation Required | Age 18-32 | Admit Card Available
 
 ## 📅 Important Dates
 | Event | Date |
@@ -157,5 +157,5 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Download Tier I Admit Card | [Click Here to Access](https://ssc.gov.in/) |
+| Download Tier-I Admit Card / City Intimation Slip | [Click Here to Access](https://ssc.gov.in/) |
 

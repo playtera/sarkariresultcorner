@@ -3,9 +3,9 @@ title: "Supreme Court of India Junior Court Assistant Recruitment 2026"
 category: "job"
 slug: "supreme-court-junior-court-assistant-2026"
 sourceSlug: "supreme-court-junior-court-assistant-2026"
-date: "2026-10-28"
-sourceLastMod: "2026-10-28T04:49:38+00:00"
-updatedAt: "2026-10-28"
+date: "2026-10-29"
+sourceLastMod: "2026-10-29T05:08:16+00:00"
+updatedAt: "2026-10-29"
 startDate: "07 October 2026"
 lastDate: "28 October 2026"
 feeLastDate: "28 October 2026"
@@ -24,13 +24,13 @@ fees:
   general: "₹ 1500/-"
   sc_st: "₹ 750/-"
   paymentMode: "Online mode"
-  rawText: "Application Fee For General/Unreserved : ₹ 1500/-, For SC, ST, OBC – NCL, PwBD Candidates : ₹ 750/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General/Unreserved : ₹ 1500/- For SC, ST, OBC – NCL, PwBD Candidates : ₹ 750/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "30"
   asOn: "01 September 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age: 18 years, Maximum age: 30 years as on 01 September 2026. Age relaxation applicable as per rules."
+  rawText: "Minimum Age : 18 Years, Maximum Age : 30 Years as on 01 September 2026. Age relaxation applicable as per rules."
 vacancies:
   - postName: "Junior Court Assistant"
     total: "250"
@@ -42,13 +42,13 @@ importantLinks:
     url: "https://cdnbbsr.s3waas.gov.in/s3ec0490f1f4972d133619a60c30f3559e/uploads/2026/09/2026093036.pdf"
   - label: "Supreme Court Of India Official Website"
     url: "https://www.sci.gov.in/recruitments/"
-shortDetail: "250 Posts | Bachelor’s degree & Computer Typing Required | Age 18-30 | Apply Online"
+shortDetail: "250 Posts | Bachelor’s Degree & Computer Typing Required | Age 18-30 | Apply Online"
 isDirectLink: true
 ---
 
 # Supreme Court of India Junior Court Assistant Recruitment 2026
 
-> **Summary:** 250 Posts | Bachelor’s degree & Computer Typing Required | Age 18-30 | Apply Online
+> **Summary:** 250 Posts | Bachelor’s Degree & Computer Typing Required | Age 18-30 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
