@@ -57,6 +57,10 @@ const TELEGRAM_BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const TELEGRAM_CHANNEL_ID = (process.env.TELEGRAM_CHANNEL_ID || '-1003985356532').trim();
 const TELEGRAM_PERSONAL_CHAT_ID = (process.env.TELEGRAM_CHAT_ID || '6379930799').replace(/#.*$/, '').trim();
 
+// Facebook Page credentials
+const FACEBOOK_PAGE_ID = (process.env.FACEBOOK_PAGE_ID || '').trim();
+const FACEBOOK_PAGE_ACCESS_TOKEN = (process.env.FACEBOOK_PAGE_ACCESS_TOKEN || '').trim();
+
 // Helper: Sanitize markdown for 100% Next.js MDX / Acorn safety
 function sanitizeMdx(content) {
   if (!content) return '';
@@ -1190,6 +1194,91 @@ async function sendLongPostTelegramAlert(longPostData, themeName = 'Standard Dar
   console.log(`   📨 Telegram Pillar Alert sent to channel & @ganeshmrxx for: ${longPostData.slug}`);
 }
 
+// 7.9 Auto-Publish Long Pillar Post to Facebook Page
+async function publishLongPostToFacebook(longPostData, bannerMeta) {
+  if (!FACEBOOK_PAGE_ID || !FACEBOOK_PAGE_ACCESS_TOKEN) {
+    console.log('ℹ️ Facebook Auto-Post: FACEBOOK_PAGE_ID or FACEBOOK_PAGE_ACCESS_TOKEN not set.');
+    return null;
+  }
+
+  const slug = longPostData.slug;
+  const postUrl = `https://sarkariresultcorner.com/${slug}`;
+  const relativeBanner = bannerMeta?.relativeWebpUrl || `/images/posts/${slug}.webp`;
+  const localBannerPath = path.join(cwd, 'public', relativeBanner.replace(/^\//, ''));
+
+  const title = longPostData.title || slug;
+  const dept = longPostData.department || 'Government of India';
+  const totalPosts = longPostData.totalPosts || longPostData.totalVacancies || 'Check Notification';
+  const lastDate = longPostData.dates?.lastDate || longPostData.lastDate || 'Check Notification';
+  const qualification = longPostData.vacancies?.[0]?.eligibility || longPostData.qualification || 'Check Notification';
+
+  let caption = `📢 New Government Job Notification Released!\n\n`;
+  caption += `💼 ${title}\n\n`;
+  caption += `🏛️ Department: ${dept}\n`;
+  caption += `👥 Total Posts: ${totalPosts}\n`;
+  caption += `🎓 Qualification: ${qualification}\n`;
+  caption += `⏳ Last Date to Apply: ${lastDate}\n\n`;
+  caption += `🔗 Apply Online & Download Official Notification PDF:\n`;
+  caption += `${postUrl}\n\n`;
+  caption += `#SarkariJob #GovtJob #SarkariResult #JobAlert #Career`;
+
+  try {
+    console.log(`\n📘 Publishing Long Pillar Post to Facebook Page (${FACEBOOK_PAGE_ID})...`);
+
+    let pageToken = FACEBOOK_PAGE_ACCESS_TOKEN;
+    try {
+      const pageInfoRes = await fetch(`https://graph.facebook.com/v20.0/${FACEBOOK_PAGE_ID}?fields=access_token&access_token=${FACEBOOK_PAGE_ACCESS_TOKEN}`);
+      const pageInfo = await pageInfoRes.json();
+      if (pageInfo.access_token) {
+        pageToken = pageInfo.access_token;
+      }
+    } catch (tokenErr) {
+      console.warn('   ⚠️ Could not fetch separate page token, using root token:', tokenErr.message);
+    }
+
+    if (fs.existsSync(localBannerPath)) {
+      const fileBytes = fs.readFileSync(localBannerPath);
+      const blob = new Blob([fileBytes], { type: 'image/webp' });
+      const form = new FormData();
+      form.append('source', blob, `${slug}.webp`);
+      form.append('caption', caption);
+      form.append('access_token', pageToken);
+
+      const res = await fetch(`https://graph.facebook.com/v20.0/${FACEBOOK_PAGE_ID}/photos`, {
+        method: 'POST',
+        body: form
+      });
+      const data = await res.json();
+      if (data.id) {
+        console.log(`   ✅ Facebook Photo Post published successfully! Photo/Post ID: ${data.id}`);
+        return data.id;
+      } else {
+        console.warn('   ⚠️ Facebook Photo API response:', data);
+      }
+    } else {
+      const res = await fetch(`https://graph.facebook.com/v20.0/${FACEBOOK_PAGE_ID}/feed`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: caption,
+          link: postUrl,
+          access_token: pageToken
+        })
+      });
+      const data = await res.json();
+      if (data.id) {
+        console.log(`   ✅ Facebook Feed Link Post published successfully! Post ID: ${data.id}`);
+        return data.id;
+      } else {
+        console.warn('   ⚠️ Facebook Feed API response:', data);
+      }
+    }
+  } catch (fbErr) {
+    console.error('   ❌ Failed to publish to Facebook:', fbErr.message);
+  }
+  return null;
+}
+
 // 8. Personal Alert to Admin (@ganeshmrxx) for Long Post Updates
 async function sendPersonalAlertToAdmin({ postTitle, slug, loc, lastmod, currentCategory, detectedUpdates }) {
   if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_PERSONAL_CHAT_ID) {
@@ -1318,7 +1407,7 @@ async function sendAdminSyncReport({ type, newCount = 0, updatedCount = 0, prote
   }
 }
 
-// 9. Telegram Broadcast Helper
+// 9. Telegram Consolidated Digest Broadcast (Single Message per Batch)
 async function broadcastToTelegram(newPosts = [], updatedPosts = []) {
   if ((!newPosts || newPosts.length === 0) && (!updatedPosts || updatedPosts.length === 0)) return;
   if (!TELEGRAM_BOT_TOKEN) {
@@ -1350,7 +1439,7 @@ async function broadcastToTelegram(newPosts = [], updatedPosts = []) {
         chat_id: TELEGRAM_CHANNEL_ID,
         text: htmlText,
         parse_mode: 'HTML',
-        disable_web_page_preview: false
+        disable_web_page_preview: true
       })
     });
     const data = await res.json();
@@ -1360,92 +1449,87 @@ async function broadcastToTelegram(newPosts = [], updatedPosts = []) {
     return data;
   };
 
-  // Broadcast Updated Posts
-  if (updatedPosts && updatedPosts.length > 0) {
-    console.log(`\n📢 Sending Telegram alert for ${updatedPosts.length} updated post(s) to channel: ${TELEGRAM_CHANNEL_ID}...`);
-    for (const p of updatedPosts) {
-      const emoji = categoryEmojiMap[p.category] || '⚡';
-      const catLabel = (p.category || 'Update').toUpperCase();
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true });
+  const dateStr = now.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric' });
+
+  const totalCount = (newPosts?.length || 0) + (updatedPosts?.length || 0);
+  console.log(`\n📢 Sending 1 consolidated Telegram digest for ${totalCount} items to channel: ${TELEGRAM_CHANNEL_ID}...`);
+
+  // Build a single clean message combining New Posts and Updates
+  let msg = `📢 <b>Sarkari Result Corner — Recruitment Updates</b>\n`;
+  msg += `🕒 <i>${timeStr}, ${dateStr} IST</i>\n\n`;
+
+  // Section 1: New Job Vacancies
+  if (newPosts && newPosts.length > 0) {
+    msg += `✨ <b>New Job Notifications (${newPosts.length}):</b>\n`;
+    for (let i = 0; i < newPosts.length; i++) {
+      const p = newPosts[i];
+      const emoji = categoryEmojiMap[p.category] || '📌';
       const jobUrl = `https://sarkariresultcorner.com/apply-online#${p.slug}`;
+      const cat = (p.category || 'JOB').toUpperCase();
 
-      let msg = `⚡ <b>Recruitment Update / New Link Available!</b>\n\n`;
-      msg += `${emoji} <b>${escapeHtml(p.title)}</b>\n\n`;
-      msg += `🏷️ <b>Category:</b> ${catLabel}\n`;
-      if (p.updateDetail) msg += `📢 <b>Update:</b> ${escapeHtml(p.updateDetail)}\n`;
-      if (p.lastDate) msg += `⏳ <b>Last Date:</b> ${escapeHtml(p.lastDate)}\n`;
-      msg += `\n🔗 <b>Check Updated Details & Official Links:</b>\n`;
-      msg += `${jobUrl}`;
-
-      try {
-        await sendSingleTelegramMessage(msg);
-        console.log(`   ✅ Telegram update broadcast sent for: ${p.title}`);
-        await new Promise(r => setTimeout(r, 1200));
-      } catch (err) {
-        console.error(`   ❌ Failed to send Telegram update alert:`, err.message);
+      msg += `${i + 1}️⃣ ${emoji} <b>${escapeHtml(p.title)}</b>\n`;
+      if (p.totalVacancies && p.totalVacancies !== 'Various') {
+        msg += `   👥 <b>Vacancies:</b> ${escapeHtml(p.totalVacancies)} | 🏷️ ${cat}\n`;
+      } else {
+        msg += `   🏷️ <b>Category:</b> ${cat}\n`;
       }
+      if (p.lastDate) {
+        msg += `   ⏳ <b>Last Date:</b> ${escapeHtml(p.lastDate)}\n`;
+      }
+      msg += `   🔗 <a href="${jobUrl}">Check Details &amp; Apply</a>\n\n`;
     }
   }
 
-  // Broadcast New Posts
-  if (newPosts && newPosts.length > 0) {
-    console.log(`\n📢 Sending Telegram alert for ${newPosts.length} new post(s) to channel: ${TELEGRAM_CHANNEL_ID}...`);
-    try {
-      if (newPosts.length === 1) {
-        // Single post detailed card
-        const p = newPosts[0];
-        const emoji = categoryEmojiMap[p.category] || '📌';
-        const catLabel = (p.category || 'Job').toUpperCase();
-        const jobUrl = `https://sarkariresultcorner.com/apply-online#${p.slug}`;
+  // Section 2: Updates (Admit Card / Result / Answer Key / Extended Dates)
+  if (updatedPosts && updatedPosts.length > 0) {
+    msg += `⚡ <b>Latest Updates / Admit Card / Result (${updatedPosts.length}):</b>\n`;
+    for (let j = 0; j < updatedPosts.length; j++) {
+      const p = updatedPosts[j];
+      const emoji = categoryEmojiMap[p.category] || '⚡';
+      const jobUrl = `https://sarkariresultcorner.com/apply-online#${p.slug}`;
 
-        let msg = `📢 <b>New Update Published!</b>\n\n`;
-        msg += `${emoji} <b>${escapeHtml(p.title)}</b>\n\n`;
-        msg += `🏷️ <b>Category:</b> ${catLabel}\n`;
-        if (p.totalVacancies) msg += `👥 <b>Total Posts:</b> ${escapeHtml(p.totalVacancies)}\n`;
-        if (p.lastDate) msg += `⏳ <b>Last Date:</b> ${escapeHtml(p.lastDate)}\n`;
-        msg += `\n🔗 <b>Check Full Details & Official Links:</b>\n`;
-        msg += `${jobUrl}`;
-
-        await sendSingleTelegramMessage(msg);
-        console.log(`   ✅ Telegram alert sent successfully for: ${p.title}`);
-      } else {
-        // Grouped digest for multiple posts
-        let msg = `📢 <b>New Recruitment Updates (${newPosts.length})</b>\n\n`;
-        const chunks = [];
-
-        for (let i = 0; i < newPosts.length; i++) {
-          const p = newPosts[i];
-          const emoji = categoryEmojiMap[p.category] || '📌';
-          const jobUrl = `https://sarkariresultcorner.com/apply-online#${p.slug}`;
-
-          let itemText = `${i + 1}️⃣ ${emoji} <b>${escapeHtml(p.title)}</b>\n`;
-          if (p.totalVacancies && p.totalVacancies !== 'Various') {
-            itemText += `   👥 ${escapeHtml(p.totalVacancies)} | `;
-          } else {
-            itemText += `   🏷️ ${(p.category || 'Job').toUpperCase()} | `;
-          }
-          itemText += `⏳ Last Date: ${escapeHtml(p.lastDate || 'Check Details')}\n`;
-          itemText += `   🔗 ${jobUrl}\n\n`;
-
-          if ((msg + itemText).length > 3800) {
-            chunks.push(msg);
-            msg = `📢 <b>New Updates (Continued)</b>\n\n` + itemText;
-          } else {
-            msg += itemText;
-          }
-        }
-        chunks.push(msg);
-
-        for (let c = 0; c < chunks.length; c++) {
-          await sendSingleTelegramMessage(chunks[c]);
-          if (c < chunks.length - 1) {
-            await new Promise(r => setTimeout(r, 1200));
-          }
-        }
-        console.log(`   ✅ Telegram digest sent successfully (${newPosts.length} posts).`);
+      msg += `• ${emoji} <b>${escapeHtml(p.title)}</b>\n`;
+      if (p.updateDetail) {
+        msg += `  ↳ <i>${escapeHtml(p.updateDetail)}</i>\n`;
       }
-    } catch (err) {
-      console.error('   ❌ Failed to send Telegram alert:', err.message);
+      msg += `  🔗 <a href="${jobUrl}">Check Updated Links</a>\n\n`;
     }
+  }
+
+  msg += `🌐 <b>Official Portal:</b> https://sarkariresultcorner.com/apply-online`;
+
+  // Telegram limit is 4096 characters. Split only if message exceeds 4000 characters.
+  try {
+    if (msg.length <= 4000) {
+      await sendSingleTelegramMessage(msg);
+      console.log(`   ✅ Telegram consolidated single digest sent successfully (${totalCount} items).`);
+    } else {
+      // Chunk gracefully if abnormally large batch
+      const parts = [];
+      let currentPart = '';
+      const lines = msg.split('\n');
+      for (const line of lines) {
+        if ((currentPart + line + '\n').length > 3800) {
+          parts.push(currentPart);
+          currentPart = line + '\n';
+        } else {
+          currentPart += line + '\n';
+        }
+      }
+      if (currentPart.trim()) parts.push(currentPart);
+
+      for (let pIdx = 0; pIdx < parts.length; pIdx++) {
+        await sendSingleTelegramMessage(parts[pIdx]);
+        if (pIdx < parts.length - 1) {
+          await new Promise(r => setTimeout(r, 1200));
+        }
+      }
+      console.log(`   ✅ Telegram digest sent in ${parts.length} part(s).`);
+    }
+  } catch (err) {
+    console.error('   ❌ Failed to send Telegram alert:', err.message);
   }
 }
 
@@ -1457,6 +1541,7 @@ async function main() {
   console.log(`⚙️ Mode: ${isDryRun ? 'DRY-RUN (No file writes)' : 'LIVE'}`);
   console.log(`🔑 Gemini AI: ${genAI ? 'ENABLED (gemini-3.1-flash-lite / 500 RPD)' : 'DISABLED (Using Cheerio Fallback)'}`);
   console.log(`✈️ Telegram: ${TELEGRAM_BOT_TOKEN ? 'ENABLED (' + TELEGRAM_CHANNEL_ID + ')' : 'DISABLED'}`);
+  console.log(`📘 Facebook: ${FACEBOOK_PAGE_ID && FACEBOOK_PAGE_ACCESS_TOKEN ? 'ENABLED (Page: ' + FACEBOOK_PAGE_ID + ')' : 'DISABLED'}`);
   console.log(`👤 Personal Alert: ${TELEGRAM_PERSONAL_CHAT_ID ? 'ENABLED (@ganeshmrxx / ' + TELEGRAM_PERSONAL_CHAT_ID + ')' : 'DISABLED'}`);
   console.log(`📦 Max Batch Limit: ${BATCH_LIMIT}`);
   console.log('==================================================\n');
