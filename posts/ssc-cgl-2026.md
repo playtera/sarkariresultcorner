@@ -3,16 +3,16 @@ title: "SSC CGL Tier-I Admit Card 2026"
 category: "admit-card"
 slug: "ssc-cgl-2026"
 sourceSlug: "ssc-cgl-2026"
-date: "2026-10-29"
-sourceLastMod: "2026-10-29T05:17:11+00:00"
-updatedAt: "2026-10-29"
+date: "2026-10-30"
+sourceLastMod: "2026-10-30T04:56:19+00:00"
+updatedAt: "2026-10-30"
 startDate: "21 May 2026"
 lastDate: "25 June 2026"
 feeLastDate: "26 June 2026"
 examDate: "30 September 2026 to 30 October 2026"
-department: "SSC"
+department: "Staff Selection Commission (SSC)"
 totalPosts: "12,256"
-directUrl: "https://ssc.gov.in/"
+directUrl: "https://sarkariresult.com.cm/ssc-cgl-2026/"
 officialWebsite: "https://ssc.gov.in/"
 feeGeneral: "₹ 100/-"
 feeScSt: "Exempted"
@@ -66,7 +66,7 @@ vacancies:
   - postName: "Sub-Inspector/ Junior Intelligence Officer"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Junior Statistical Officer"
-    eligibility: "Candidates must have a Bachelor’s degree in any stream with at least 60% marks in Mathematics at the 12th standard level, or they should have a Bachelor’s degree with Statistics as one of the subjects. Read Official Notification Before Applying."
+    eligibility: "Candidates must have a Bachelor’s degree in any stream with at least 60% marks in Mathematics at the 12th standard level, or they should have a Bachelor’s degree with Statistics as one of the subjects."
   - postName: "Statistical Investigator Grade-II"
     eligibility: "Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026."
   - postName: "Office Superintendent"
@@ -90,13 +90,13 @@ vacancies:
 importantLinks:
   - label: "Download Tier-I Admit Card / City Intimation Slip"
     url: "https://ssc.gov.in/"
-shortDetail: "12256 Posts | Graduation Required | Age 18-32 | Admit Card Available"
+shortDetail: "12,256 Posts | Graduation Required | Age 18-32 | Admit Card Released"
 isDirectLink: true
 ---
 
 # SSC CGL Tier-I Admit Card 2026
 
-> **Summary:** 12256 Posts | Graduation Required | Age 18-32 | Admit Card Available
+> **Summary:** 12,256 Posts | Graduation Required | Age 18-32 | Admit Card Released
 
 ## 📅 Important Dates
 | Event | Date |
@@ -142,7 +142,7 @@ isDirectLink: true
 | Research Assistant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Divisional Accountant | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Sub-Inspector/ Junior Intelligence Officer | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
-| Junior Statistical Officer | - | Candidates must have a Bachelor’s degree in any stream with at least 60% marks in Mathematics at the 12th standard level, or they should have a Bachelor’s degree with Statistics as one of the subjects. Read Official Notification Before Applying. |
+| Junior Statistical Officer | - | Candidates must have a Bachelor’s degree in any stream with at least 60% marks in Mathematics at the 12th standard level, or they should have a Bachelor’s degree with Statistics as one of the subjects. |
 | Statistical Investigator Grade-II | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Office Superintendent | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |
 | Section Head | - | Candidates must have completed their Graduation in any stream from a recognized university will be eligible for the CGL Examination, 2026. |

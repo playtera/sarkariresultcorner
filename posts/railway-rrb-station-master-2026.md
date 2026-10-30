@@ -3,14 +3,13 @@ title: "Railway RRB Station Master Recruitment 2026"
 category: "job"
 slug: "railway-rrb-station-master-2026"
 sourceSlug: "railway-rrb-station-master-2026"
-date: "2026-10-29"
-sourceLastMod: "2026-10-29T05:50:08+00:00"
-updatedAt: "2026-10-29"
+date: "2026-10-30"
+sourceLastMod: "2026-10-30T04:53:39+00:00"
+updatedAt: "2026-10-30"
 startDate: "27 October 2026"
 lastDate: "25 November 2026"
 feeLastDate: "27 November 2026"
-examDate: "Notify Later"
-department: "RRB"
+department: "Railway Recruitment Board (RRB)"
 totalPosts: "1265"
 directUrl: "https://www.rrbapply.gov.in/#/auth/landing"
 notificationUrl: "https://rrb.indianrailways.gov.in/-/image/1793016771817CEN_08_2026_StationMaster.pdf/examsDocuments"
@@ -24,13 +23,13 @@ fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
   paymentMode: "Online mode"
-  rawText: "For General / OBC / EWS : ₹ 500/-, For SC / ST / EBC : ₹ 250/-, For All Category female : ₹ 250/-. Fee Refund: General / OBC : Rs. 400/- and Other candidates : Rs. 250/- will be refunded to bank account after appearing in Stage I Exam."
+  rawText: "For General / OBC / EWS: ₹ 500/-, For SC / ST / EBC / All Category Female: ₹ 250/-. General / OBC candidates get ₹ 400/- refund, and other candidates get ₹ 250/- refund to the bank account after appearing in Stage I Exam. Payment can be made via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "20"
   max: "33"
   asOn: "01 January 2027"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 20 Years, Maximum Age : 33 Years as on 01 January 2027. Age relaxation as per rules."
+  rawText: "Minimum Age: 20 Years, Maximum Age: 33 Years as on 01 January 2027. Age relaxation is provided as per Railway RRB regulations."
 vacancies:
   - postName: "Railway RRB Station Master"
     total: "1265"
@@ -38,9 +37,9 @@ vacancies:
 importantLinks:
   - label: "Apply Online"
     url: "https://www.rrbapply.gov.in/#/auth/landing"
-  - label: "Download Notification"
+  - label: "Check Official Notification"
     url: "https://rrb.indianrailways.gov.in/-/image/1793016771817CEN_08_2026_StationMaster.pdf/examsDocuments"
-  - label: "Official Website"
+  - label: "RRB Official Website"
     url: "https://rrb.indianrailways.gov.in/"
 shortDetail: "1265 Posts | Bachelor Degree Required | Age 20-33 | Apply Online"
 isDirectLink: true
@@ -56,8 +55,6 @@ isDirectLink: true
 | Application Start Date | 27 October 2026 |
 | Registration Last Date | **25 November 2026** |
 | Fee Payment Last Date | 27 November 2026 |
-| Exam Date | Notify Later |
-| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -83,6 +80,6 @@ isDirectLink: true
 | Important Link | Direct Official Access |
 | :--- | :--- |
 | Apply Online | [Click Here to Access](https://www.rrbapply.gov.in/#/auth/landing) |
-| Download Notification | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1793016771817CEN_08_2026_StationMaster.pdf/examsDocuments) |
-| Official Website | [Click Here to Access](https://rrb.indianrailways.gov.in/) |
+| Check Official Notification | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1793016771817CEN_08_2026_StationMaster.pdf/examsDocuments) |
+| RRB Official Website | [Click Here to Access](https://rrb.indianrailways.gov.in/) |
 
