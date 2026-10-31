@@ -3,32 +3,33 @@ title: "Assam Rifles Technical / Tradesman Recruitment 2026"
 category: "job"
 slug: "assam-rifles-technical-tradesman-2026"
 sourceSlug: "assam-rifles-technical-tradesman-2026"
-date: "2026-10-28"
-sourceLastMod: "2026-10-28T04:50:17+00:00"
-updatedAt: "2026-10-28"
+date: "2026-10-31"
+sourceLastMod: "2026-10-29T05:07:37+00:00"
+updatedAt: "2026-10-31"
 startDate: "28 September 2026"
 lastDate: "28 October 2026"
 feeLastDate: "28 October 2026"
+examDate: "Notify Later"
 department: "Assam Rifles"
 totalPosts: "354"
 directUrl: "https://www.assamrifles.gov.in/onlineapp/Default.aspx"
 officialWebsite: "https://www.assamrifles.gov.in/"
 feeGeneral: "₹ 100/-"
-feeScSt: "Exempted"
+feeScSt: "₹ 100/-"
 minAge: "18"
 maxAge: "30"
 ageAsOn: "01 July 2026"
 fees:
   general: "₹ 100/-"
-  sc_st: "Exempted"
+  sc_st: "₹ 100/-"
   paymentMode: "Online mode"
-  rawText: "Application Fee For All Candidates Candidates : ₹ 100/- Payment Mode (Online): You can make the payment using the following methods: Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet"
+  rawText: "Application Fee For All Candidates: ₹ 100/-. Payment Mode (Online) includes Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "18"
   max: "30"
   asOn: "01 July 2026"
-  relaxation: "Read Post Wise Age Limit & Relaxation On Assam Rifles Technical / Tradesman Official Website."
-  rawText: "The minimum age is 18 Years & the maximum age is 30 years as on 01 July 2026."
+  relaxation: "Age Relaxation Extra as per Rules"
+  rawText: "Minimum Age : 18 Years Maximum Age : 30 Years as on 01 July 2026. Age relaxation as per Assam Rifles Rules."
 vacancies:
   - postName: "Warrant Officer (Cipher)"
     total: "124"
@@ -86,13 +87,13 @@ importantLinks:
     url: "https://www.assamrifles.gov.in/onlineapp/Default.aspx"
   - label: "Official Website"
     url: "https://www.assamrifles.gov.in/"
-shortDetail: "354 Posts | 10th, 12th, ITI, Diploma, Degree Required | Age 18-30 Yrs | Last Date : 28 October 2026"
+shortDetail: "354 Posts | 10th/12th Pass with ITI/Diploma | Age 18-30 | Apply Online"
 isDirectLink: true
 ---
 
 # Assam Rifles Technical / Tradesman Recruitment 2026
 
-> **Summary:** 354 Posts | 10th, 12th, ITI, Diploma, Degree Required | Age 18-30 Yrs | Last Date : 28 October 2026
+> **Summary:** 354 Posts | 10th/12th Pass with ITI/Diploma | Age 18-30 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -100,12 +101,14 @@ isDirectLink: true
 | Application Start Date | 28 September 2026 |
 | Registration Last Date | **28 October 2026** |
 | Fee Payment Last Date | 28 October 2026 |
+| Exam Date | Notify Later |
+| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 100/- |
-| SC / ST / PH | Exempted |
+| SC / ST / PH | ₹ 100/- |
 | Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
@@ -114,7 +117,7 @@ isDirectLink: true
 | Minimum Age | 18 Years |
 | Maximum Age | 30 Years |
 | Calculate Age As On | 01 July 2026 |
-| Age Relaxation | Read Post Wise Age Limit & Relaxation On Assam Rifles Technical / Tradesman Official Website. |
+| Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |

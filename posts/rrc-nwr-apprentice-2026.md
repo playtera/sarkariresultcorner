@@ -3,44 +3,43 @@ title: "Railway RRC NWR Apprentice Recruitment 2026"
 category: "job"
 slug: "rrc-nwr-apprentice-2026"
 sourceSlug: "rrc-nwr-apprentice-2026"
-date: "2026-10-23"
-sourceLastMod: "2026-10-23T10:30:37+00:00"
-updatedAt: "2026-10-23"
+date: "2026-10-31"
+sourceLastMod: "2026-10-28T10:01:08+00:00"
+updatedAt: "2026-10-31"
 startDate: "23 October 2026"
 lastDate: "22 November 2026"
 feeLastDate: "22 November 2026"
-examDate: "Notify Later"
 department: "Railway Recruitment Cell (RRC-NWR-Jaipur)"
 totalPosts: "2008"
 directUrl: "https://rrcactapp.in/"
 notificationUrl: "https://rrcjaipur.in/storeWebFiles/1008_11718187.PDF"
 officialWebsite: "https://www.rrcjaipur.in/"
 feeGeneral: "₹ 100/-"
-feeScSt: "₹ 00/-"
+feeScSt: "₹ 0/-"
 minAge: "15"
 maxAge: "24"
-ageAsOn: "06 November 2026"
+ageAsOn: "22 November 2026"
 fees:
   general: "₹ 100/-"
-  sc_st: "₹ 00/-"
+  sc_st: "₹ 0/-"
   paymentMode: "Online mode"
-  rawText: "Application Fee for General/OBC/EWS is ₹ 100/-. For SC/ST/PH it's ₹ 00/-. Payment can be made online via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  rawText: "For General/ OBC/ EWS : ₹ 100/-, For SC/ ST/ PH : ₹ 00/-. Payment via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "15"
   max: "24"
-  asOn: "06 November 2026"
+  asOn: "22 November 2026"
   relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age is 15 Years and Maximum age is 24 Years as on 06 November 2026. Age relaxation is applicable as per Railway rules."
+  rawText: "Minimum age is 15 Years & The Maximum Age required Is 24 Years as on 22 November 2026. Railway provides age relaxation as per their regulations."
 vacancies:
   - postName: "RRC NWR Jaipur Apprentice"
     total: "2008"
     eligibility: "Candidates must have passed Class 10th (High School) with at least 50% marks and hold an ITI certificate in the relevant trade."
 importantLinks:
-  - label: "Apply Online Link"
+  - label: "Apply Online"
     url: "https://rrcactapp.in/"
-  - label: "Check Official Notification"
+  - label: "Download Notification"
     url: "https://rrcjaipur.in/storeWebFiles/1008_11718187.PDF"
-  - label: "Railway RRC NWR Official Website"
+  - label: "Official Website"
     url: "https://www.rrcjaipur.in/"
   - label: "Download Notification"
     url: "https://rrcjaipur.in/storeWebFiles/1005_12061494.PDF"
@@ -58,13 +57,12 @@ isDirectLink: true
 | Application Start Date | 23 October 2026 |
 | Registration Last Date | **22 November 2026** |
 | Fee Payment Last Date | 22 November 2026 |
-| Exam Date | Notify Later |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 100/- |
-| SC / ST / PH | ₹ 00/- |
+| SC / ST / PH | ₹ 0/- |
 | Payment Mode | Online mode |
 
 ## 👤 Age Limit Criteria
@@ -72,7 +70,7 @@ isDirectLink: true
 | :--- | :--- |
 | Minimum Age | 15 Years |
 | Maximum Age | 24 Years |
-| Calculate Age As On | 06 November 2026 |
+| Calculate Age As On | 22 November 2026 |
 | Age Relaxation | Age Relaxation Extra as per Rules |
 
 ## 📊 Vacancy Details & Eligibility
@@ -83,8 +81,8 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online Link | [Click Here to Access](https://rrcactapp.in/) |
-| Check Official Notification | [Click Here to Access](https://rrcjaipur.in/storeWebFiles/1008_11718187.PDF) |
-| Railway RRC NWR Official Website | [Click Here to Access](https://www.rrcjaipur.in/) |
+| Apply Online | [Click Here to Access](https://rrcactapp.in/) |
+| Download Notification | [Click Here to Access](https://rrcjaipur.in/storeWebFiles/1008_11718187.PDF) |
+| Official Website | [Click Here to Access](https://www.rrcjaipur.in/) |
 | Download Notification | [Click Here to Access](https://rrcjaipur.in/storeWebFiles/1005_12061494.PDF) |
 
