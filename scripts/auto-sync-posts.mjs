@@ -1658,9 +1658,10 @@ async function main() {
     // 3. Ping Google Search Console for sitemap
     await pingGoogleSitemap();
 
-    // 4. Send Telegram Alert
+        // 4. Send Telegram Alert & Facebook Page Post
     if (!isDryRun) {
       await sendLongPostTelegramAlert(postData, bannerMeta?.theme?.name || 'Standard Dark', bannerMeta?.relativeWebpUrl || '');
+      await publishLongPostToFacebook(postData, bannerMeta);
     }
     return;
   }
@@ -1939,12 +1940,13 @@ async function main() {
         // 4. Ping Google Search Console for dynamic sitemap
           await pingGoogleSitemap();
 
-        // 5. Send Telegram Pillar Post Alert
+                // 5. Send Telegram Pillar Post Alert & Facebook Page Post
           await sendLongPostTelegramAlert(
             topWinner,
             bannerMeta?.theme?.name || 'Standard Dark',
             bannerMeta?.relativeWebpUrl || ''
           );
+          await publishLongPostToFacebook(topWinner, bannerMeta);
         }
       }
     } catch (promoErr) {
