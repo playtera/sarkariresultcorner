@@ -594,7 +594,7 @@ CONTENT TEXT:
 ${cleanText.slice(0, 3500)}
 `;
 
-  const candidateModels = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-3.5-flash'];
+  const candidateModels = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
   let lastError = null;
 
   for (const modelName of candidateModels) {
@@ -830,10 +830,10 @@ async function generateLongPillarPost(extractedData, scrapedRaw = null, bannerMe
     }
   } catch (e) {}
 
-  // 1. Try generating with Gemini 2.5 Flash following POST_WRITER_PROMPT.md
+  // 1. Try generating with Gemini 3.1 Flash Lite (500 RPD Free Tier) following POST_WRITER_PROMPT.md
   if (genAI && scrapedRaw?.cleanText) {
     try {
-      const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+      const model = genAI.getGenerativeModel({ model: 'gemini-3.1-flash-lite' });
       const prompt = `
 You are an expert Sarkari Result exam content writer.
 Generate a complete, high-quality, 1,200 to 1,500 words Long Pillar Article in Markdown (.md) for:
@@ -1083,7 +1083,7 @@ async function selectTopTrendingPost(candidates = []) {
   if (genAI) {
     try {
       const model = genAI.getGenerativeModel({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.1-flash-lite',
         generationConfig: { responseMimeType: 'application/json' }
       });
       const prompt = `
