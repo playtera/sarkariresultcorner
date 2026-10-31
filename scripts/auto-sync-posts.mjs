@@ -1533,6 +1533,107 @@ async function broadcastToTelegram(newPosts = [], updatedPosts = []) {
   }
 }
 
+
+// 9.5 Auto-Publish Batch Digest to Facebook Page as a Feed Post
+async function publishDigestToFacebook(newPosts = [], updatedPosts = []) {
+  if ((!newPosts || newPosts.length === 0) && (!updatedPosts || updatedPosts.length === 0)) return;
+  if (!FACEBOOK_PAGE_ID || !FACEBOOK_PAGE_ACCESS_TOKEN) {
+    return;
+  }
+
+  const categoryEmojiMap = {
+    'job': '💼',
+    'admit-card': '🎫',
+    'result': '🏆',
+    'answer-key': '🔑',
+    'syllabus': '📚',
+    'admission': '🎓'
+  };
+
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true });
+  const dateStr = now.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric' });
+
+  let msg = `📢 Sarkari Result Corner — Recruitment Updates\n`;
+  msg += `🕒 ${timeStr}, ${dateStr} IST\n\n`;
+
+  // 1. New Posts
+  if (newPosts && newPosts.length > 0) {
+    msg += `✨ New Job Notifications (${newPosts.length}):\n`;
+    for (let i = 0; i < newPosts.length; i++) {
+      const p = newPosts[i];
+      const emoji = categoryEmojiMap[p.category] || '📌';
+      const cat = (p.category || 'JOB').toUpperCase();
+      const jobUrl = `https://sarkariresultcorner.com/apply-online#${p.slug}`;
+
+      msg += `${i + 1}️⃣ ${emoji} ${p.title}\n`;
+      if (p.totalVacancies && p.totalVacancies !== 'Various') {
+        msg += `   👥 Vacancies: ${p.totalVacancies} | 🏷️ ${cat}\n`;
+      } else {
+        msg += `   🏷️ Category: ${cat}\n`;
+      }
+      if (p.lastDate) {
+        msg += `   ⏳ Last Date: ${p.lastDate}\n`;
+      }
+      msg += `   🔗 Check Details: ${jobUrl}\n\n`;
+    }
+  }
+
+  // 2. Updated Posts
+  if (updatedPosts && updatedPosts.length > 0) {
+    msg += `⚡ Latest Updates / Admit Card / Result (${updatedPosts.length}):\n`;
+    for (let j = 0; j < updatedPosts.length; j++) {
+      const p = updatedPosts[j];
+      const emoji = categoryEmojiMap[p.category] || '⚡';
+      const jobUrl = `https://sarkariresultcorner.com/apply-online#${p.slug}`;
+
+      msg += `• ${emoji} ${p.title}\n`;
+      if (p.updateDetail) {
+        msg += `  ↳ ${p.updateDetail}\n`;
+      }
+      msg += `  🔗 Updated Link: ${jobUrl}\n\n`;
+    }
+  }
+
+  msg += `🌐 Official Portal: https://sarkariresultcorner.com/apply-online\n\n`;
+  msg += `#SarkariResult #SarkariJob #GovtJobs #JobAlert #IndiaGovtJobs`;
+
+  try {
+    console.log(`\n📘 Publishing Batch Digest to Facebook Page (${FACEBOOK_PAGE_ID})...`);
+
+    let pageToken = FACEBOOK_PAGE_ACCESS_TOKEN;
+    try {
+      const pageInfoRes = await fetch(`https://graph.facebook.com/v20.0/${FACEBOOK_PAGE_ID}?fields=access_token&access_token=${FACEBOOK_PAGE_ACCESS_TOKEN}`);
+      const pageInfo = await pageInfoRes.json();
+      if (pageInfo.access_token) {
+        pageToken = pageInfo.access_token;
+      }
+    } catch (tokenErr) {
+      console.warn('   ⚠️ Could not fetch separate page token, using root token:', tokenErr.message);
+    }
+
+    const res = await fetch(`https://graph.facebook.com/v20.0/${FACEBOOK_PAGE_ID}/feed`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: msg,
+        link: 'https://sarkariresultcorner.com/apply-online',
+        access_token: pageToken
+      })
+    });
+    const data = await res.json();
+    if (data.id) {
+      console.log(`   ✅ Facebook Batch Digest post published successfully! Feed ID: ${data.id}`);
+      return data.id;
+    } else {
+      console.warn('   ⚠️ Facebook Feed API response:', data);
+    }
+  } catch (err) {
+    console.error('   ❌ Failed to publish digest to Facebook:', err.message);
+  }
+  return null;
+}
+
 // 10. Main Automation Runner
 async function main() {
   console.log('==================================================');
@@ -1968,9 +2069,10 @@ async function main() {
     console.warn('⚠️ Could not update REFERENCE_TIME in postsData.js:', err.message);
   }
 
-  // Broadcast newly published and updated posts to Telegram
+    // Broadcast newly published and updated posts to Telegram & Facebook
   if (!isDryRun && (publishedPostsList.length > 0 || updatedPostsList.length > 0)) {
     await broadcastToTelegram(publishedPostsList, updatedPostsList);
+    await publishDigestToFacebook(publishedPostsList, updatedPostsList);
   }
 
   // Send Personal Execution / Status Report to @ganeshmrxx
