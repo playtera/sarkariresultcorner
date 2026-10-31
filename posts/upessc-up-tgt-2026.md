@@ -3,14 +3,14 @@ title: "UPESSC UP TGT Recruitment 2026"
 category: "job"
 slug: "upessc-up-tgt-2026"
 sourceSlug: "upessc-up-tgt-2026"
-date: "2026-10-30"
-sourceLastMod: "2026-10-30T04:52:54+00:00"
-updatedAt: "2026-10-30"
+date: "2026-10-31"
+sourceLastMod: "2026-10-31T06:55:04+00:00"
+updatedAt: "2026-10-31"
 startDate: "24 October 2026"
 lastDate: "23 November 2026"
 feeLastDate: "23 November 2026"
 examDate: "23 – 24 December 2026"
-department: "Uttar Pradesh Education Service Selection Commission UPESSC"
+department: "UPESSC"
 totalPosts: "17735"
 directUrl: "https://apply.upessc.org/"
 notificationUrl: "https://www.upessc.up.gov.in/Notice/5520-7034-4820-d1bb-554c.pdf"
@@ -23,8 +23,8 @@ ageAsOn: "01 July 2026"
 fees:
   general: "₹ 1000/-"
   sc_st: "₹ 500/-"
-  paymentMode: "Online mode"
-  rawText: "Application Fee For General, EWS, OBC : ₹ 1000/-, For SC, ST : ₹ 500/-, For PH : ₹ 300/-. Payment Mode (Online): Debit Card Credit Card Internet Banking IMPS Cash Card / Mobile Wallet."
+  paymentMode: "Online"
+  rawText: "For General, EWS, OBC : ₹ 1000/-, For SC, ST : ₹ 500/-, For PH : ₹ 300/-. Payment Mode: Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
 ageLimit:
   min: "21"
   max: "62"
@@ -36,19 +36,19 @@ vacancies:
     total: "17735"
     eligibility: "Candidates must have a bachelor’s degree with at least 50% marks, or a qualifying postgraduate degree under the stated conditions, along with a B.Ed. degree from an NCTE-recognized programme. Candidates must also have passed the Teacher Eligibility Test (TET) upper-primary level (Classes 6–8) conducted by the State Government or Government of India."
 importantLinks:
-  - label: "Apply Online Link"
+  - label: "Apply Online"
     url: "https://apply.upessc.org/"
-  - label: "Check Official Notification"
+  - label: "Download Notification"
     url: "https://www.upessc.up.gov.in/Notice/5520-7034-4820-d1bb-554c.pdf"
   - label: "UPESSC Official Website"
     url: "https://upessc.up.gov.in/"
-shortDetail: "17735 Posts | Bachelor's Degree with 50% Marks & B.Ed & TET Upper Primary Level Required | Age 21-62 | Apply Online"
+shortDetail: "17735 Posts | Bachelor’s Degree with 50% + B.Ed. + TET | Age 21-62 | Apply Online"
 isDirectLink: true
 ---
 
 # UPESSC UP TGT Recruitment 2026
 
-> **Summary:** 17735 Posts | Bachelor's Degree with 50% Marks & B.Ed & TET Upper Primary Level Required | Age 21-62 | Apply Online
+> **Summary:** 17735 Posts | Bachelor’s Degree with 50% + B.Ed. + TET | Age 21-62 | Apply Online
 
 ## 📅 Important Dates
 | Event | Date |
@@ -64,7 +64,7 @@ isDirectLink: true
 | :--- | :--- |
 | General / OBC / EWS | ₹ 1000/- |
 | SC / ST / PH | ₹ 500/- |
-| Payment Mode | Online mode |
+| Payment Mode | Online |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
@@ -82,7 +82,7 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Apply Online Link | [Click Here to Access](https://apply.upessc.org/) |
-| Check Official Notification | [Click Here to Access](https://www.upessc.up.gov.in/Notice/5520-7034-4820-d1bb-554c.pdf) |
+| Apply Online | [Click Here to Access](https://apply.upessc.org/) |
+| Download Notification | [Click Here to Access](https://www.upessc.up.gov.in/Notice/5520-7034-4820-d1bb-554c.pdf) |
 | UPESSC Official Website | [Click Here to Access](https://upessc.up.gov.in/) |
 
