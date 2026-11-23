@@ -1,0 +1,28 @@
+# Cloudflare Pages Redirects (_redirects)
+# Format: /source /destination [status]
+
+/up-madhyamik-shiksha-vibhag-peon-2026 /apply-online#up-etah-ecce-educator-2026 301
+/jobs /latest-jobs 301
+/viewjobs /apply-online 301
+/viewjob /apply-online 301
+/admit-cards /admit-card 301
+/result /results 301
+/about /about-us 301
+/contact /contact-us 301
+/privacy /privacy-policy 301
+/terms /terms-and-conditions 301
+
+# Legacy WordPress & Taxonomy Redirects (prevents 404 crawl waste)
+/post-sitemap.xml /sitemap.xml 301
+/page-sitemap.xml /sitemap.xml 301
+/sitemap_index.xml /sitemap.xml 301
+/tag/* / 301
+/category/* /latest-jobs 301
+/author/* /about-us 301
+
+# BHEL duplicate slug canonical redirects
+/bhel-artisan-various-trade-post-2026 /bhel-artisan-various-trade-recruitment-2026 301
+/bhel-artisan-various-trade-post-recruitment-2026 /bhel-artisan-various-trade-recruitment-2026 301
+
+# UPPSC RO/ARO duplicate slug canonical redirect
+/uppsc-ro-aro-2026-2 /uppsc-ro-aro-oct26 301
