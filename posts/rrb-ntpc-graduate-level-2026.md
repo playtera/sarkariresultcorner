@@ -1,19 +1,17 @@
 ---
-title: "RRB NTPC Graduate Level CBTST Admit Card 2026"
-category: "admit-card"
-slug: "rrb-ntpc-graduate-level-cbtst-admit-card-2026"
+title: "RRB NTPC Graduate Level Final Result 2026"
+category: "result"
+slug: "rrb-ntpc-graduate-level-2026"
 sourceSlug: "rrb-ntpc-graduate-level-2026"
-date: "2026-09-21"
-sourceLastMod: "2026-09-20T17:36:01+00:00"
-startDate: "21 October 2025"
+date: "2026-12-28"
+sourceLastMod: "2026-12-28T07:08:46+00:00"
+updatedAt: "2026-12-28"
 lastDate: "27 November 2025"
-feeLastDate: "27 November 2025"
-examDate: "24 September 2026"
-department: "Railway Recruitment Board (RRB)"
+examDate: "10 July 2026"
+department: "Go to the official website of theRailway Recruitment Board"
 totalPosts: "5810"
-directUrl: "https://rrb.digialm.com//EForms/loginAction.do?subAction=ViewLoginPage&formId=98228&orgId=33128"
-notificationUrl: "https://www.rrbchennai.gov.in/downloads/Final-CEN-06-2025-21-10-2025-Publish.pdf"
-officialWebsite: "https://www.rrbapply.gov.in/#/auth/landing"
+directUrl: "https://rrb.indianrailways.gov.in/-/image/1797920786490NTPC_G_06_2025_DV_SHORTLISTED_RESULT__CUT_OFF.pdf/examsDocuments"
+notificationUrl: "https://rrbajmer.gov.in/Upload_PDF/Notice_CEN_06_2025_CBT-II%20English%20&amp;%20Hindi-639169376810245421.pdf"
 feeGeneral: "₹ 500/-"
 feeScSt: "₹ 250/-"
 minAge: "18"
@@ -22,34 +20,40 @@ ageAsOn: "01 January 2026"
 fees:
   general: "₹ 500/-"
   sc_st: "₹ 250/-"
-  paymentMode: "Online mode"
-  rawText: "For General / OBC / EWS : ₹ 500/-, For SC / ST / EBC / All Category female : ₹ 250/-. Fee refund for candidates appearing in CBT-I."
+  paymentMode: "Online Payment (Debit/Credit, Net Banking, UPI)"
+  rawText: "General/OBC: ₹ 500/- | SC/ST: ₹ 250/-"
 ageLimit:
   min: "18"
   max: "33"
   asOn: "01 January 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum Age : 18 Years, Maximum Age : 33 Years as on 01 January 2026. Age Relaxation Extra as per Rules."
+  relaxation: "Age Relaxation Extra as per Recruitment Rules"
+  rawText: "Min: 18 Yrs | Max: 33 Yrs (As on 01 January 2026)"
 vacancies:
-  - postName: "Chief Commercial-cum-Ticket Supervisor"
-    total: "161"
-    eligibility: "Candidates must have a Degree from a recognized University or its equivalent in India."
+  - postName: "NTPC Graduate Level"
+    eligibility: "5810"
   - postName: "Station Master (SM)"
-    total: "615"
-    eligibility: "Candidates must have a Degree from a recognized University or its equivalent in India."
+    eligibility: "615"
   - postName: "Goods Train Manager"
-    total: "3416"
-    eligibility: "Candidates must have a Degree from a recognized University or its equivalent in India."
+    eligibility: "3416"
   - postName: "Junior Accounts Assistant Cum Typist"
     total: "921"
     eligibility: "Candidates must have a Degree from a recognized University or its equivalent and typing proficiency in English or Hindi on a computer is essential."
   - postName: "Senior Clerk Cum Typist"
-    total: "638"
-    eligibility: "Candidates must have a Degree from a recognized University or its equivalent and typing proficiency in English or Hindi on a computer is essential."
+    eligibility: "638"
   - postName: "Traffic Assistant"
     total: "59"
     eligibility: "Candidates must have a Degree from a recognized University or its equivalent in India."
 importantLinks:
+  - label: "RRB Mumbai (Result)"
+    url: "https://rrb.indianrailways.gov.in/-/image/1797920786490NTPC_G_06_2025_DV_SHORTLISTED_RESULT__CUT_OFF.pdf/examsDocuments"
+  - label: "RRB Ranchi (Result)"
+    url: "https://rrb.indianrailways.gov.in/-/image/1797921521425Result_06_2025.pdf/examsDocuments"
+  - label: "RRB Ranchi (Cutoff)"
+    url: "http://rrb.indianrailways.gov.in/-/image/1797921651040Cut_off_06_2025.pdf/examsDocuments"
+  - label: "RRB Patna (Result)"
+    url: "https://rrb.indianrailways.gov.in/-/image/1798117518614dv_result_06_2025.pdf/examsDocuments"
+  - label: "RRB Patna (Cutoff)"
+    url: "https://rrb.indianrailways.gov.in/-/image/1798117694013dv_cutoff_06_2025.pdf/examsDocuments"
   - label: "Check CBTST Admit Card / Download CBT-II Score Card"
     url: "https://rrb.digialm.com//EForms/loginAction.do?subAction=ViewLoginPage&formId=98228&orgId=33128"
   - label: "Check CBTST Date Notice"
@@ -74,8 +78,6 @@ importantLinks:
     url: "https://www.rrbchennai.gov.in/downloads/Final-CEN-06-2025-21-10-2025-Publish.pdf"
   - label: "Download Official Notification (Hindi)"
     url: "https://www.rrbchennai.gov.in/downloads/Final-CEN-6-2025-%20Hindi-%2021-10-2025-Publish.pdf"
-  - label: "RRB Official Website"
-    url: "https://www.rrbapply.gov.in/#/auth/landing"
   - label: "RRB Mumbai Result"
     url: "https://rrb.indianrailways.gov.in/-/image/1787812485736RESULT_&_CUT_OFF_27.08.2026.pdf/examsDocuments"
   - label: "RRB Ranchi Result"
@@ -144,29 +146,26 @@ importantLinks:
     url: "https://rrb.indianrailways.gov.in/-/image/1787813693530rollnumbes_shortlisted_for_cbat_and_cbtst.pdf/examsDocuments"
   - label: "RRB Chennai Cutoff"
     url: "https://rrb.indianrailways.gov.in/-/image/1787813808184cutoff_marks_shortlisted_for_cbat_and_cbtst.pdf/examsDocuments"
-shortDetail: "5810 Posts | Degree Required | Age 18-33 | Download CBTST Admit Card"
+shortDetail: "5810 Posts | Age 18-33 | RESULT"
 isDirectLink: true
 ---
 
-# RRB NTPC Graduate Level CBTST Admit Card 2026
+# RRB NTPC Graduate Level Final Result 2026
 
-> **Summary:** 5810 Posts | Degree Required | Age 18-33 | Download CBTST Admit Card
+> **Summary:** 5810 Posts | Age 18-33 | RESULT
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 21 October 2025 |
 | Registration Last Date | **27 November 2025** |
-| Fee Payment Last Date | 27 November 2025 |
-| Exam Date | 24 September 2026 |
-| Admit Card Available | 20 September 2026 |
+| Exam Date | 10 July 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 500/- |
 | SC / ST / PH | ₹ 250/- |
-| Payment Mode | Online mode |
+| Payment Mode | Online Payment (Debit/Credit, Net Banking, UPI) |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
@@ -174,21 +173,26 @@ isDirectLink: true
 | Minimum Age | 18 Years |
 | Maximum Age | 33 Years |
 | Calculate Age As On | 01 January 2026 |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Age Relaxation | Age Relaxation Extra as per Recruitment Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Chief Commercial-cum-Ticket Supervisor | 161 | Candidates must have a Degree from a recognized University or its equivalent in India. |
-| Station Master (SM) | 615 | Candidates must have a Degree from a recognized University or its equivalent in India. |
-| Goods Train Manager | 3416 | Candidates must have a Degree from a recognized University or its equivalent in India. |
+| NTPC Graduate Level | - | 5810 |
+| Station Master (SM) | - | 615 |
+| Goods Train Manager | - | 3416 |
 | Junior Accounts Assistant Cum Typist | 921 | Candidates must have a Degree from a recognized University or its equivalent and typing proficiency in English or Hindi on a computer is essential. |
-| Senior Clerk Cum Typist | 638 | Candidates must have a Degree from a recognized University or its equivalent and typing proficiency in English or Hindi on a computer is essential. |
+| Senior Clerk Cum Typist | - | 638 |
 | Traffic Assistant | 59 | Candidates must have a Degree from a recognized University or its equivalent in India. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| RRB Mumbai (Result) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1797920786490NTPC_G_06_2025_DV_SHORTLISTED_RESULT__CUT_OFF.pdf/examsDocuments) |
+| RRB Ranchi (Result) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1797921521425Result_06_2025.pdf/examsDocuments) |
+| RRB Ranchi (Cutoff) | [Click Here to Access](http://rrb.indianrailways.gov.in/-/image/1797921651040Cut_off_06_2025.pdf/examsDocuments) |
+| RRB Patna (Result) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1798117518614dv_result_06_2025.pdf/examsDocuments) |
+| RRB Patna (Cutoff) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1798117694013dv_cutoff_06_2025.pdf/examsDocuments) |
 | Check CBTST Admit Card / Download CBT-II Score Card | [Click Here to Access](https://rrb.digialm.com//EForms/loginAction.do?subAction=ViewLoginPage&formId=98228&orgId=33128) |
 | Check CBTST Date Notice | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1787835072337CBTST_Exam_Notice_CEN_06-2025.pdf/examsDocuments) |
 | Check CBT-II Answer Key Notice | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1784102962082Objection-tracker-CBT_2_NTPC_(G)-CEN-06-2025_English_&_Hindi.pdf/examsDocuments) |
@@ -201,7 +205,6 @@ isDirectLink: true
 | Check Application Status Notice (English) | [Click Here to Access](https://rrbsecunderabad.gov.in/wp-content/uploads/2026/01/CEN-No-06-NTPCG-Application-Status-English.pdf) |
 | Download Official Notification (English) | [Click Here to Access](https://www.rrbchennai.gov.in/downloads/Final-CEN-06-2025-21-10-2025-Publish.pdf) |
 | Download Official Notification (Hindi) | [Click Here to Access](https://www.rrbchennai.gov.in/downloads/Final-CEN-6-2025-%20Hindi-%2021-10-2025-Publish.pdf) |
-| RRB Official Website | [Click Here to Access](https://www.rrbapply.gov.in/#/auth/landing) |
 | RRB Mumbai Result | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1787812485736RESULT_&_CUT_OFF_27.08.2026.pdf/examsDocuments) |
 | RRB Ranchi Result | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1787814035908Result_06_2025_Final.pdf/examsDocuments) |
 | RRB Ranchi Cutoff | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1787814091119Cut_off_06_2025.pdf/examsDocuments) |
