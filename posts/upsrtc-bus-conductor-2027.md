@@ -1,10 +1,10 @@
 ---
 title: "UPSRTC Bus Conductor Recruitment 2027"
 category: "job"
-slug: "upsrtc-bus-conductor-recruitment-2027"
+slug: "upsrtc-bus-conductor-2027"
 sourceSlug: "upsrtc-bus-conductor-2027"
-date: "2026-12-26"
-sourceLastMod: "2026-12-26T07:52:52+00:00"
+date: "2026-12-28"
+sourceLastMod: "2026-12-28T11:35:01+00:00"
 lastDate: "08 January 2027"
 feeLastDate: "08 January 2027"
 department: "Uttar Pradesh State Road Transport Corporation"

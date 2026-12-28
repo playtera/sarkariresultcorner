@@ -4,7 +4,7 @@ category: "job"
 slug: "up-cm-kamal-yojana-2026"
 sourceSlug: "up-cm-kamal-yojana-2026"
 date: "2026-12-28"
-sourceLastMod: "2026-12-28T05:21:18+00:00"
+sourceLastMod: "2026-12-28T11:35:18+00:00"
 updatedAt: "2026-12-28"
 directUrl: "https://cmkamal.up.gov.in/Apply/Aavedan.aspx"
 officialWebsite: "https://cmkamal.up.gov.in/"
@@ -29,6 +29,8 @@ importantLinks:
     url: "https://cmkamal.up.gov.in/Apply/Aavedan.aspx"
   - label: "Apply Online Other Person"
     url: "https://cmkamal.up.gov.in/Apply/Aavedan.aspx?mode=anya"
+  - label: "Check Application Status"
+    url: "https://cmkamal.up.gov.in/Status.aspx"
   - label: "Check Official Announcement"
     url: "https://x.com/UPGovt/status/2131306441449538014"
   - label: "CM Kamal Yojana Official Website"
@@ -61,6 +63,7 @@ isDirectLink: true
 | :--- | :--- |
 | Apply Online (Self) | [Click Here to Access](https://cmkamal.up.gov.in/Apply/Aavedan.aspx) |
 | Apply Online Other Person | [Click Here to Access](https://cmkamal.up.gov.in/Apply/Aavedan.aspx?mode=anya) |
+| Check Application Status | [Click Here to Access](https://cmkamal.up.gov.in/Status.aspx) |
 | Check Official Announcement | [Click Here to Access](https://x.com/UPGovt/status/2131306441449538014) |
 | CM Kamal Yojana Official Website | [Click Here to Access](https://cmkamal.up.gov.in/) |
 

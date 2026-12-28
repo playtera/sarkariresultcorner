@@ -1,99 +1,87 @@
 ---
-title: "ISRO URSC Various Post Recruitment 2026"
-category: "job"
-slug: "isro-ursc-various-post-recruitment-2026"
+title: "ISRO URSC Various Post Admit Card 2026"
+category: "admit-card"
+slug: "isro-ursc-various-post-2026"
 sourceSlug: "isro-ursc-various-post-2026"
-date: "2026-10-26"
-sourceLastMod: "2026-10-26T08:27:01+00:00"
-startDate: "24 October 2026"
-lastDate: "13 November 2026"
-feeLastDate: "13 November 2026"
-examDate: "Notify Later"
-department: "ISRO"
+date: "2026-12-28"
+sourceLastMod: "2026-12-28T11:42:30+00:00"
+updatedAt: "2026-12-28"
+lastDate: "20 November 2026"
+examDate: "31 December 2026"
 totalPosts: "61"
-directUrl: "https://cdn.digialm.com/EForms/configuredHtml/1258/102567/istcBOtjGQvBFFaOvU/Index.html"
-notificationUrl: "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Oct/URSClAdvt2410_24102026.pdf"
-officialWebsite: "https://apps.shar.gov.in/"
+directUrl: "https://cdn.digialm.com/EForms/configuredHtml/1258/102567/istcBOtjGQvBFFaOvU/login.html"
+notificationUrl: "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Dec/NoticeforCBT_17122026.pdf"
+officialWebsite: "https://www.isro.gov.in/Careers.html"
 feeGeneral: "₹ 400/-"
-feeScSt: "Exempted"
+feeScSt: "Check Notification"
 minAge: "18"
 maxAge: "35"
 ageAsOn: "13 November 2026"
 fees:
   general: "₹ 400/-"
-  sc_st: "Exempted"
-  paymentMode: "Online mode"
-  rawText: "All Category Candidate : Rs. 500/- Fees Refund After Appear CBT Exam General, OBC, EWS : Rs. 400/- SC, ST, PH, Women : Full Refund"
+  sc_st: "Check Notification"
+  paymentMode: "Online Payment (Debit/Credit, Net Banking, UPI)"
+  rawText: "General/OBC: ₹ 400/- | SC/ST: Exempted"
 ageLimit:
   min: "18"
   max: "35"
   asOn: "13 November 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "As On 13 November 2026 Minimum Age : 18 Years Maximum Age : 35 Years ISRO provides age relaxation for the URSC Various Post position as per their regulations."
+  relaxation: "Age Relaxation Extra as per Recruitment Rules"
+  rawText: "Min: 18 Yrs | Max: 35 Yrs (As on 13 November 2026)"
 vacancies:
   - postName: "Technician (Electronics Mechanic)"
-    total: "24"
-    eligibility: "Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade."
+    eligibility: "24"
   - postName: "Technician (Electrician)"
-    total: "04"
-    eligibility: "Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade."
+    eligibility: "04"
   - postName: "Technician (Refrigeration & Air Conditioning)"
-    total: "05"
-    eligibility: "Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade."
+    eligibility: "05"
   - postName: "Technician (Machinist)"
-    total: "02"
-    eligibility: "Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade."
+    eligibility: "02"
   - postName: "Staff Car Driver-A"
-    total: "02"
-    eligibility: "Candidates must have Passed Class 10th and Valid LMV Licensee with 03 Years Experience."
+    eligibility: "02"
   - postName: "Heavy Vehicle Driver-A"
-    total: "10"
-    eligibility: "Candidates must have Passed Class 10th & Valid HVD License with 05 Years Experience (3 Years as HVD)."
+    eligibility: "10"
   - postName: "Technician (Fitter)"
-    total: "08"
-    eligibility: "Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade."
+    eligibility: "08"
   - postName: "Technician (Turner)"
-    total: "01"
-    eligibility: "Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade."
+    eligibility: "01"
   - postName: "Technician (Motor Vehicle Mechanic)"
-    total: "01"
-    eligibility: "Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade."
+    eligibility: "01"
   - postName: "Technician (Electroplater)"
-    total: "01"
-    eligibility: "Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade."
-  - postName: "Light Vehicle Driver ‘A’"
-    total: "03"
-    eligibility: "Candidates must have Passed Class 10th & Valid LVD License with 03 Years Experience."
+    eligibility: "01"
 importantLinks:
+  - label: "Download Admit Card"
+    url: "https://cdn.digialm.com/EForms/configuredHtml/1258/102567/istcBOtjGQvBFFaOvU/login.html"
+  - label: "Check Exam Date Notice"
+    url: "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Dec/NoticeforCBT_17122026.pdf"
   - label: "Apply Online Link"
     url: "https://cdn.digialm.com/EForms/configuredHtml/1258/102567/istcBOtjGQvBFFaOvU/Index.html"
+  - label: "Check Date Extend Notice"
+    url: "https://www.isro.gov.in/URSCRecruitment13.html"
   - label: "Check Official Notification"
     url: "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Oct/URSClAdvt2410_24102026.pdf"
   - label: "ISRO Official Website"
     url: "https://apps.shar.gov.in/"
-shortDetail: "61 Posts | Class 10th with ITI/License Required | Age 18-35 | Apply Online"
+shortDetail: "61 Posts | Age 18-35 | ADMIT-CARD"
 isDirectLink: true
 ---
 
-# ISRO URSC Various Post Recruitment 2026
+# ISRO URSC Various Post Admit Card 2026
 
-> **Summary:** 61 Posts | Class 10th with ITI/License Required | Age 18-35 | Apply Online
+> **Summary:** 61 Posts | Age 18-35 | ADMIT-CARD
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 24 October 2026 |
-| Registration Last Date | **13 November 2026** |
-| Fee Payment Last Date | 13 November 2026 |
-| Exam Date | Notify Later |
-| Admit Card Available | Before Exam |
+| Registration Last Date | **20 November 2026** |
+| Exam Date | 31 December 2026 |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 400/- |
-| SC / ST / PH | Exempted |
-| Payment Mode | Online mode |
+| SC / ST / PH | Check Notification |
+| Payment Mode | Online Payment (Debit/Credit, Net Banking, UPI) |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
@@ -101,27 +89,29 @@ isDirectLink: true
 | Minimum Age | 18 Years |
 | Maximum Age | 35 Years |
 | Calculate Age As On | 13 November 2026 |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Age Relaxation | Age Relaxation Extra as per Recruitment Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Technician (Electronics Mechanic) | 24 | Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade. |
-| Technician (Electrician) | 04 | Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade. |
-| Technician (Refrigeration & Air Conditioning) | 05 | Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade. |
-| Technician (Machinist) | 02 | Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade. |
-| Staff Car Driver-A | 02 | Candidates must have Passed Class 10th and Valid LMV Licensee with 03 Years Experience. |
-| Heavy Vehicle Driver-A | 10 | Candidates must have Passed Class 10th & Valid HVD License with 05 Years Experience (3 Years as HVD). |
-| Technician (Fitter) | 08 | Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade. |
-| Technician (Turner) | 01 | Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade. |
-| Technician (Motor Vehicle Mechanic) | 01 | Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade. |
-| Technician (Electroplater) | 01 | Candidates must have Passed Class 10th with ITI / NTC / NAC in Relevant Trade. |
-| Light Vehicle Driver ‘A’ | 03 | Candidates must have Passed Class 10th & Valid LVD License with 03 Years Experience. |
+| Technician (Electronics Mechanic) | - | 24 |
+| Technician (Electrician) | - | 04 |
+| Technician (Refrigeration & Air Conditioning) | - | 05 |
+| Technician (Machinist) | - | 02 |
+| Staff Car Driver-A | - | 02 |
+| Heavy Vehicle Driver-A | - | 10 |
+| Technician (Fitter) | - | 08 |
+| Technician (Turner) | - | 01 |
+| Technician (Motor Vehicle Mechanic) | - | 01 |
+| Technician (Electroplater) | - | 01 |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Download Admit Card | [Click Here to Access](https://cdn.digialm.com/EForms/configuredHtml/1258/102567/istcBOtjGQvBFFaOvU/login.html) |
+| Check Exam Date Notice | [Click Here to Access](https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Dec/NoticeforCBT_17122026.pdf) |
 | Apply Online Link | [Click Here to Access](https://cdn.digialm.com/EForms/configuredHtml/1258/102567/istcBOtjGQvBFFaOvU/Index.html) |
+| Check Date Extend Notice | [Click Here to Access](https://www.isro.gov.in/URSCRecruitment13.html) |
 | Check Official Notification | [Click Here to Access](https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Oct/URSClAdvt2410_24102026.pdf) |
 | ISRO Official Website | [Click Here to Access](https://apps.shar.gov.in/) |
 

@@ -1,93 +1,86 @@
 ---
-title: "RRVUNL JE, Junior Assistant Recruitment 2026"
-category: "job"
-slug: "rrvunl-je-junior-assistant-recruitment-2026"
+title: "RRVUNL Junior Engineer JE Result 2026"
+category: "result"
+slug: "rrvunl-je-junior-assistant-2026"
 sourceSlug: "rrvunl-je-junior-assistant-2026"
-date: "2026-09-13"
-sourceLastMod: "2026-09-01T04:33:14+00:00"
-startDate: "05 August 2026"
+date: "2026-12-28"
+sourceLastMod: "2026-12-28T10:45:53+00:00"
+updatedAt: "2026-12-28"
 lastDate: "31 August 2026"
-feeLastDate: "31 August 2026"
-examDate: "Notify Later"
-department: "Rajasthan Rajya Vidyut Utpadan Nigam Ltd. (RVUNL)"
+department: "Rajasthan Rajya Vidyut Utpadan Nigam Ltd"
 totalPosts: "2005"
-directUrl: "https://energy.rajasthan.gov.in/rrvun/#/pages/sm/department-page/373376/2700"
-officialWebsite: "https://energy.rajasthan.gov.in/rrvun/#/pages/sm/department-page/373376/2700"
+directUrl: "https://sarkariresult.com.cm/rrvunl-je-junior-assistant-2026/"
 feeGeneral: "₹ 1000/-"
 feeScSt: "₹ 500/-"
-minAge: "18"
-maxAge: "40"
 ageAsOn: "01 January 2027"
 fees:
   general: "₹ 1000/-"
   sc_st: "₹ 500/-"
-  paymentMode: "Online mode"
-  rawText: "General: ₹ 1000/-, MBC/BC/EWS: ₹ 500/-, SC/ST/PH: ₹ 500/-"
+  paymentMode: "Online Payment (Debit/Credit, Net Banking, UPI)"
+  rawText: "General/OBC: ₹ 1000/- | SC/ST: ₹ 500/-"
 ageLimit:
-  min: "18"
-  max: "40"
+  min: ""
+  max: ""
   asOn: "01 January 2027"
-  relaxation: "As per RRVUNL rules"
-  rawText: "Junior Accountant & Junior Assistant: 18-40 Years, Junior Engineer: 21-40 Years"
+  relaxation: "Age Relaxation Extra as per Recruitment Rules"
+  rawText: "As per Rules"
 vacancies:
   - postName: "JEN-I (Electrical)"
-    total: "727"
-    eligibility: "Full Time 4-year Graduation Degree in Engineering or AMIE in Electrical/Electrical & Electronics/Electrical, Instrumentation & Control/Power Systems & High Voltage/Power Electronics/Power Engineering"
+    eligibility: "727"
   - postName: "JEN-I (Mechanical)"
-    total: "110"
-    eligibility: "Full Time 4-year Graduation Degree in Engineering or AMIE in Mechanical/Production/Industrial Engineering/Production & Industrial/Thermal/Mechanical & Automation/Power Engineering"
+    eligibility: "110"
   - postName: "JEN-I (Civil)"
-    total: "32"
-    eligibility: "Full Time 4-year Graduation Degree in Engineering or AMIE in Structural/Civil Construction/Civil Engineering"
+    eligibility: "32"
   - postName: "Junior Accountant"
-    total: "371"
-    eligibility: "Graduation degree in Commerce or Business Administration, Intermediate (CA/ICWA), MBA, or M.Com. with valid computer qualification (CCC/O Level/RSCIT/etc)"
+    eligibility: "371"
   - postName: "Junior Assistant/ Commercial Assistant-II"
-    total: "765"
-    eligibility: "10+2 Senior Secondary Examination with valid computer qualification (CCC/O Level/RSCIT/etc)"
+    eligibility: "765"
+  - postName: "JEN-I (Electrical)"
+    eligibility: "The candidate must hold Full Time four years’ Graduation Degree in Engineering as a regular student or AMIE in Electrical/ Electrical & Electronics/ Electrical, Instrumentation & Control/ Power Systems & High Voltage/Power Electronics/ Power Engineering or equivalent from a University/Institution established by Law in India and recognized equivalent to full time Graduation Degree in Engineering by AICTE, New Delhi"
+  - postName: "JEN-I (Mechanical)"
+    eligibility: "The candidate must hold Full Time four years’ Graduation Degree in Engineering as a regular student or AMIE in Mechanical/ Production/ Industrial Engineering/ Production & Industrial/ Thermal/ Mechanical & Automation/ Power Engineering or equivalent from a University/Institution established by Law in India and recognized equivalent to full time Graduation Degree in Engineering by AICTE, New Delhi."
+  - postName: "JEN-I (Civil)"
+    eligibility: "The candidate must hold Full Time four years’ Graduation Degree in Engineering as a regular student or AMIE in Structural/Civil Construction/Civil Engineering or equivalent from a University/Institution established by Law in India and recognized equivalent to full time Graduation Degree in Engineering by AICTE, New Delhi."
+  - postName: "Junior Accountant"
+    eligibility: "Candidates must have a Graduation degree in Commerce or Business Administration, Intermediate (CA/ICWA), MBA, or M.Com. from a recognized university. Candidates must also possess a valid computer qualification such as DOEACC ‘O’ Level or higher, NIELIT CCC, COPA/DPCS, Degree/Diploma/Certificate in Computer Science/Computer Applications, RSCIT, or any other equivalent computer qualification recognized by the Government."
+  - postName: "Junior Assistant/ Commercial Assistant-II"
+    eligibility: "Candidates must have passed the Senior Secondary (10+2) Examination from a recognized board or equivalent and possess a valid computer qualification such as DOEACC ‘O’ Level or higher, NIELIT CCC, COPA/DPCS, Degree/Diploma/Certificate in Computer Science/Computer Applications, RSCIT, or any other equivalent computer qualification recognized by the Government."
 importantLinks:
   - label: "Official Website"
     url: "https://energy.rajasthan.gov.in/rrvun/#/pages/sm/department-page/373376/2700"
-shortDetail: "2005 Posts | Engineering/Graduate/10+2 Required | Age 18-40 | Apply Online"
+shortDetail: "2005 Posts | RESULT"
 isDirectLink: true
 ---
 
-# RRVUNL JE, Junior Assistant Recruitment 2026
+# RRVUNL Junior Engineer JE Result 2026
 
-> **Summary:** 2005 Posts | Engineering/Graduate/10+2 Required | Age 18-40 | Apply Online
+> **Summary:** 2005 Posts | RESULT
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 05 August 2026 |
 | Registration Last Date | **31 August 2026** |
-| Fee Payment Last Date | 31 August 2026 |
-| Exam Date | Notify Later |
-| Admit Card Available | Before Exam |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 1000/- |
 | SC / ST / PH | ₹ 500/- |
-| Payment Mode | Online mode |
-
-## 👤 Age Limit Criteria
-| Criteria | Details |
-| :--- | :--- |
-| Minimum Age | 18 Years |
-| Maximum Age | 40 Years |
-| Calculate Age As On | 01 January 2027 |
-| Age Relaxation | As per RRVUNL rules |
+| Payment Mode | Online Payment (Debit/Credit, Net Banking, UPI) |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| JEN-I (Electrical) | 727 | Full Time 4-year Graduation Degree in Engineering or AMIE in Electrical/Electrical & Electronics/Electrical, Instrumentation & Control/Power Systems & High Voltage/Power Electronics/Power Engineering |
-| JEN-I (Mechanical) | 110 | Full Time 4-year Graduation Degree in Engineering or AMIE in Mechanical/Production/Industrial Engineering/Production & Industrial/Thermal/Mechanical & Automation/Power Engineering |
-| JEN-I (Civil) | 32 | Full Time 4-year Graduation Degree in Engineering or AMIE in Structural/Civil Construction/Civil Engineering |
-| Junior Accountant | 371 | Graduation degree in Commerce or Business Administration, Intermediate (CA/ICWA), MBA, or M.Com. with valid computer qualification (CCC/O Level/RSCIT/etc) |
-| Junior Assistant/ Commercial Assistant-II | 765 | 10+2 Senior Secondary Examination with valid computer qualification (CCC/O Level/RSCIT/etc) |
+| JEN-I (Electrical) | - | 727 |
+| JEN-I (Mechanical) | - | 110 |
+| JEN-I (Civil) | - | 32 |
+| Junior Accountant | - | 371 |
+| Junior Assistant/ Commercial Assistant-II | - | 765 |
+| JEN-I (Electrical) | - | The candidate must hold Full Time four years’ Graduation Degree in Engineering as a regular student or AMIE in Electrical/ Electrical & Electronics/ Electrical, Instrumentation & Control/ Power Systems & High Voltage/Power Electronics/ Power Engineering or equivalent from a University/Institution established by Law in India and recognized equivalent to full time Graduation Degree in Engineering by AICTE, New Delhi |
+| JEN-I (Mechanical) | - | The candidate must hold Full Time four years’ Graduation Degree in Engineering as a regular student or AMIE in Mechanical/ Production/ Industrial Engineering/ Production & Industrial/ Thermal/ Mechanical & Automation/ Power Engineering or equivalent from a University/Institution established by Law in India and recognized equivalent to full time Graduation Degree in Engineering by AICTE, New Delhi. |
+| JEN-I (Civil) | - | The candidate must hold Full Time four years’ Graduation Degree in Engineering as a regular student or AMIE in Structural/Civil Construction/Civil Engineering or equivalent from a University/Institution established by Law in India and recognized equivalent to full time Graduation Degree in Engineering by AICTE, New Delhi. |
+| Junior Accountant | - | Candidates must have a Graduation degree in Commerce or Business Administration, Intermediate (CA/ICWA), MBA, or M.Com. from a recognized university. Candidates must also possess a valid computer qualification such as DOEACC ‘O’ Level or higher, NIELIT CCC, COPA/DPCS, Degree/Diploma/Certificate in Computer Science/Computer Applications, RSCIT, or any other equivalent computer qualification recognized by the Government. |
+| Junior Assistant/ Commercial Assistant-II | - | Candidates must have passed the Senior Secondary (10+2) Examination from a recognized board or equivalent and possess a valid computer qualification such as DOEACC ‘O’ Level or higher, NIELIT CCC, COPA/DPCS, Degree/Diploma/Certificate in Computer Science/Computer Applications, RSCIT, or any other equivalent computer qualification recognized by the Government. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
