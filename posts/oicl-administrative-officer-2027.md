@@ -1,14 +1,17 @@
 ---
 title: "OICL Administrative Officer Recruitment 2027"
 category: "job"
-slug: "oicl-administrative-officer-recruitment-2027"
+slug: "oicl-administrative-officer-2027"
 sourceSlug: "oicl-administrative-officer-2027"
-date: "2026-12-28"
-sourceLastMod: "2026-12-28T11:33:19+00:00"
+date: "2026-12-29"
+sourceLastMod: "2026-12-29T12:55:09+00:00"
+updatedAt: "2026-12-29"
 lastDate: "12 January 2027"
+examDate: "25 January 2027"
 department: "Oriental Insurance Company Limited"
 totalPosts: "596"
-directUrl: "https://orientalinsurance.org.in/en/web/guest/careers"
+directUrl: "https://ibpsreg.ibps.in/oiclaoapr26/"
+notificationUrl: "https://oicl-cms-media.s3.ap-south-1.amazonaws.com/ADVERTISEMENT_DR_AO_EXERCISE_2026_GENERALIST_and_SPECIALIST_fdadabfddd.pdf"
 officialWebsite: "https://orientalinsurance.org.in/en/web/guest/careers"
 feeGeneral: "₹ 1000/-"
 feeScSt: "₹ 250/-"
@@ -28,10 +31,14 @@ ageLimit:
   rawText: "Min: 21 Yrs | Max: 30 Yrs (As on 31 December 2026)"
 vacancies:
   - postName: "Administrative Officer (Generalist)"
-    eligibility: "Candidate must have a Graduation Degree in any stream from a recognized university."
-  - postName: "Administrative Officer (Hindi Officer)"
-    eligibility: "Candidate must have a Postgraduate (PG) degree in Hindi or in a related subject from a recognized university."
+    eligibility: "Candidate must have a Graduate/Post Graduate in any stream from a recognized university."
+  - postName: "Administrative Officer (Specialist)"
+    eligibility: "Candidate must have a Graduate/Post Graduate in a related subject from a recognized university."
 importantLinks:
+  - label: "Apply Online"
+    url: "https://ibpsreg.ibps.in/oiclaoapr26/"
+  - label: "Check Official Notification"
+    url: "https://oicl-cms-media.s3.ap-south-1.amazonaws.com/ADVERTISEMENT_DR_AO_EXERCISE_2026_GENERALIST_and_SPECIALIST_fdadabfddd.pdf"
   - label: "OICL Official Website"
     url: "https://orientalinsurance.org.in/en/web/guest/careers"
 shortDetail: "596 Posts | Age 21-30 | JOB"
@@ -46,6 +53,7 @@ isDirectLink: true
 | Event | Date |
 | :--- | :--- |
 | Registration Last Date | **12 January 2027** |
+| Exam Date | 25 January 2027 |
 
 ## 💳 Application Fee
 | Category | Fee |
@@ -65,11 +73,13 @@ isDirectLink: true
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Administrative Officer (Generalist) | - | Candidate must have a Graduation Degree in any stream from a recognized university. |
-| Administrative Officer (Hindi Officer) | - | Candidate must have a Postgraduate (PG) degree in Hindi or in a related subject from a recognized university. |
+| Administrative Officer (Generalist) | - | Candidate must have a Graduate/Post Graduate in any stream from a recognized university. |
+| Administrative Officer (Specialist) | - | Candidate must have a Graduate/Post Graduate in a related subject from a recognized university. |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Apply Online | [Click Here to Access](https://ibpsreg.ibps.in/oiclaoapr26/) |
+| Check Official Notification | [Click Here to Access](https://oicl-cms-media.s3.ap-south-1.amazonaws.com/ADVERTISEMENT_DR_AO_EXERCISE_2026_GENERALIST_and_SPECIALIST_fdadabfddd.pdf) |
 | OICL Official Website | [Click Here to Access](https://orientalinsurance.org.in/en/web/guest/careers) |
 

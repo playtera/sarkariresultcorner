@@ -4,7 +4,7 @@ category: "job"
 slug: "up-cm-kamal-yojana-2026"
 sourceSlug: "up-cm-kamal-yojana-2026"
 date: "2026-12-29"
-sourceLastMod: "2026-12-29T06:10:57+00:00"
+sourceLastMod: "2026-12-29T14:42:30+00:00"
 updatedAt: "2026-12-29"
 department: "Direct Bank"
 directUrl: "https://cmkamal.up.gov.in/Apply/Aavedan.aspx"
@@ -34,6 +34,8 @@ importantLinks:
     url: "https://cmkamal.up.gov.in/Apply/Aavedan.aspx?mode=anya"
   - label: "Check Application Status"
     url: "https://cmkamal.up.gov.in/Status.aspx"
+  - label: "How To Fill Form (Watch Video)"
+    url: "https://youtu.be/7fz6NcruTWM"
   - label: "Check Official Announcement"
     url: "https://x.com/UPGovt/status/2131306441449538014"
 shortDetail: "Age 18-60 | JOB"
@@ -66,5 +68,6 @@ isDirectLink: true
 | Apply Online (Self) | [Click Here to Access](https://cmkamal.up.gov.in/Apply/Aavedan.aspx) |
 | Apply Online Other Person | [Click Here to Access](https://cmkamal.up.gov.in/Apply/Aavedan.aspx?mode=anya) |
 | Check Application Status | [Click Here to Access](https://cmkamal.up.gov.in/Status.aspx) |
+| How To Fill Form (Watch Video) | [Click Here to Access](https://youtu.be/7fz6NcruTWM) |
 | Check Official Announcement | [Click Here to Access](https://x.com/UPGovt/status/2131306441449538014) |
 

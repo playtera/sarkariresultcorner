@@ -3,13 +3,13 @@ title: "Railway RRB Technician Gr-I Result 2026"
 category: "result"
 slug: "rrb-technician-2026"
 sourceSlug: "rrb-technician-2026"
-date: "2026-12-28"
-sourceLastMod: "2026-12-28T10:46:44+00:00"
-updatedAt: "2026-12-28"
+date: "2026-12-29"
+sourceLastMod: "2026-12-29T12:37:19+00:00"
+updatedAt: "2026-12-29"
 lastDate: "29 July 2026"
 department: "Railway Recruitment Board"
 totalPosts: "6557"
-directUrl: "https://rrb.indianrailways.gov.in/-/image/1798436066763Result_Tech_1.pdf/examsDocuments"
+directUrl: "https://rrb.indianrailways.gov.in/-/image/1798456445544DV_TECHNICIAN_GRADE_1.pdf/examsDocuments"
 notificationUrl: "https://www.rrbthiruvananthapuram.gov.in/assets/pdf/Detailed_CEN_02_20262.pdf"
 officialWebsite: "https://indianrailways.gov.in/"
 feeGeneral: "₹ 500/-"
@@ -33,10 +33,16 @@ vacancies:
     total: "6557"
     eligibility: "Candidates must have a BE/B.Tech, Engineering Diploma, or B.Sc. in Engineering. For Technician Gr-III (Open Line, Workshop & PUs), candidates must have passed Class 10th with an ITI certificate in the relevant trade or Class 12th with PCM subjects."
 importantLinks:
+  - label: "RRB Mumbai (Result)"
+    url: "https://rrb.indianrailways.gov.in/-/image/1798456445544DV_TECHNICIAN_GRADE_1.pdf/examsDocuments"
   - label: "RRB Ranchi (Result)"
     url: "https://rrb.indianrailways.gov.in/-/image/1798436066763Result_Tech_1.pdf/examsDocuments"
   - label: "RRB Ranchi (Cutoff)"
     url: "https://rrb.indianrailways.gov.in/-/image/1798436138196Cut_off_Tech_1.pdf/examsDocuments"
+  - label: "RRB Patna (Result)"
+    url: "https://rrb.indianrailways.gov.in/-/image/1798446047504dvres_tech-I_02_2026.pdf/examsDocuments"
+  - label: "RRB Patna (Cutoff)"
+    url: "https://rrb.indianrailways.gov.in/-/image/1798446123573dvcutoff_tech-I_02_2026.pdf/examsDocuments"
   - label: "RRB Muzaffarpur (Result)"
     url: "https://rrb.indianrailways.gov.in/-/image/1798440824571Tech_1_result_2026.pdf/examsDocuments"
   - label: "RRB Muzaffarpur (Cutoff)"
@@ -105,8 +111,11 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| RRB Mumbai (Result) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1798456445544DV_TECHNICIAN_GRADE_1.pdf/examsDocuments) |
 | RRB Ranchi (Result) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1798436066763Result_Tech_1.pdf/examsDocuments) |
 | RRB Ranchi (Cutoff) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1798436138196Cut_off_Tech_1.pdf/examsDocuments) |
+| RRB Patna (Result) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1798446047504dvres_tech-I_02_2026.pdf/examsDocuments) |
+| RRB Patna (Cutoff) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1798446123573dvcutoff_tech-I_02_2026.pdf/examsDocuments) |
 | RRB Muzaffarpur (Result) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1798440824571Tech_1_result_2026.pdf/examsDocuments) |
 | RRB Muzaffarpur (Cutoff) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1798440943829Tech_1_cut_off.pdf/examsDocuments) |
 | RRB Allahabad (Result) | [Click Here to Access](https://rrb.indianrailways.gov.in/-/image/1798440173364CEN_02_2026_Tech-I_result_and_cut-off.pdf/examsDocuments) |

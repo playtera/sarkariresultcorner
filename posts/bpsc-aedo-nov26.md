@@ -1,10 +1,11 @@
 ---
 title: "BPSC AEDO Recruitment 2026"
 category: "job"
-slug: "bpsc-aedo-recruitment-2026"
+slug: "bpsc-aedo-nov26"
 sourceSlug: "bpsc-aedo-nov26"
 date: "2026-12-29"
-sourceLastMod: "2026-12-29T04:56:47+00:00"
+sourceLastMod: "2026-12-29T13:31:26+00:00"
+updatedAt: "2026-12-29"
 lastDate: "31 December 2026"
 department: "Bihar Public Service Commission"
 totalPosts: "935"
