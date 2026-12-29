@@ -1,16 +1,16 @@
 ---
-title: "CISF ASI Paramedical Staff Admit Card 2026"
+title: "CISF ASI Paramedical Staff Answer Key 2026"
 category: "admit-card"
 slug: "cisf-asi-paramedical-staff-2026"
 sourceSlug: "cisf-asi-paramedical-staff-2026"
-date: "2026-12-27"
-sourceLastMod: "2026-12-25T04:56:11+00:00"
-updatedAt: "2026-12-27"
+date: "2026-12-29"
+sourceLastMod: "2026-12-29T06:27:09+00:00"
+updatedAt: "2026-12-29"
 lastDate: "07 July 2026"
 examDate: "26 December 2026"
 department: "Science from a recognized Board"
 totalPosts: "24"
-directUrl: "https://cdn.digialm.com//EForms/configuredHtml/1258/103754/Jl4uak86Bzlhg8POR0/login.html"
+directUrl: "https://cisfrectt.cisf.gov.in/index.php"
 notificationUrl: "https://www.cisf.gov.in/assets/pdfs/2026/08/rectt_imp_not_pmsr_hindi.pdf"
 officialWebsite: "https://cisfrectt.cisf.gov.in/"
 feeGeneral: "₹ 100/-"
@@ -43,6 +43,8 @@ vacancies:
   - postName: "ASI (Lab Technician)"
     eligibility: "Candidates must have passed 10+2 with Science from a recognized Board/University and possess a 2-year Diploma in Medical Laboratory Technology (DMLT) from a recognized institution."
 importantLinks:
+  - label: "Download Answer Key"
+    url: "https://cdn.digialm.com/EForms/configuredHtml/1258/103754/Jl4uak86Bzlhg8POR0/login.html"
   - label: "Download Admit Card"
     url: "https://cdn.digialm.com//EForms/configuredHtml/1258/103754/Jl4uak86Bzlhg8POR0/login.html"
   - label: "Check Admit Card Notice"
@@ -63,13 +65,13 @@ importantLinks:
     url: "https://cisfrectt.cisf.gov.in/file_open.php?fnm=OPhQsPabpsc1xTM151agQzCAWp1DsCYwjfz8ya5RCYk3SxylHV9AkIOtT-lPET5h6t34Xr7Eky3fV3-n4mJ5H6hMOvV3YVfmfWvN_eI5wro"
   - label: "CISF Official Website"
     url: "https://cisfrectt.cisf.gov.in/"
-shortDetail: "24 Posts | Age 18-28 | ADMIT-CARD"
+shortDetail: "24 Posts | Age 18-28 | ANSWER-KEY"
 isDirectLink: true
 ---
 
-# CISF ASI Paramedical Staff Admit Card 2026
+# CISF ASI Paramedical Staff Answer Key 2026
 
-> **Summary:** 24 Posts | Age 18-28 | ADMIT-CARD
+> **Summary:** 24 Posts | Age 18-28 | ANSWER-KEY
 
 ## 📅 Important Dates
 | Event | Date |
@@ -105,6 +107,7 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Download Answer Key | [Click Here to Access](https://cdn.digialm.com/EForms/configuredHtml/1258/103754/Jl4uak86Bzlhg8POR0/login.html) |
 | Download Admit Card | [Click Here to Access](https://cdn.digialm.com//EForms/configuredHtml/1258/103754/Jl4uak86Bzlhg8POR0/login.html) |
 | Check Admit Card Notice | [Click Here to Access](https://cisfrectt.cisf.gov.in/file_open.php?fnm=5NY6_YaXBjez3LFO9cyd4qM04hWhuJs79WbXPryQ-zGkmt7rPYzEsiRYqw9GiINHgBweWAv0tcHpFwmvC_V13zrbRbeRVgLqCr03xsbhY4s) |
 | Check Exam City Notice | [Click Here to Access](https://cisfrectt.cisf.gov.in/file_open.php?fnm=ymrchecHGpfHeZBsgNT2FH7-92X6uOioWRbSx_NqIBNxu4XEAs4Nkr5trxQDPwdTik6Jzcu3S2xmz5Wr0NzwXG_K0aBcsDWjgv2li0O-aps) |
