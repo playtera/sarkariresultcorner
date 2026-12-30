@@ -1,10 +1,11 @@
 ---
 title: "UKSSSC Constable Various Post Recruitment 2026"
 category: "job"
-slug: "uksssc-constable-various-post-recruitment-2026"
+slug: "uksssc-police-constable-2026"
 sourceSlug: "uksssc-police-constable-2026"
 date: "2026-12-30"
-sourceLastMod: "2026-12-30T05:45:34+00:00"
+sourceLastMod: "2026-12-30T11:19:45+00:00"
+updatedAt: "2026-12-30"
 lastDate: "30 December 2026"
 feeLastDate: "30 December 2026"
 department: "Uttarakhand Subordinate Service Selection Commission"
