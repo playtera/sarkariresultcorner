@@ -1,11 +1,11 @@
 ---
-title: "Railway RRB Technician Gr-I Result 2026"
+title: "Railway RRB Technician Grade-III Result 2026"
 category: "result"
 slug: "rrb-technician-2026"
 sourceSlug: "rrb-technician-2026"
-date: "2026-12-29"
-sourceLastMod: "2026-12-29T12:37:19+00:00"
-updatedAt: "2026-12-29"
+date: "2026-12-30"
+sourceLastMod: "2026-12-30T08:22:56+00:00"
+updatedAt: "2026-12-30"
 lastDate: "29 July 2026"
 department: "Railway Recruitment Board"
 totalPosts: "6557"
@@ -79,7 +79,7 @@ shortDetail: "6557 Posts | Age 18-30 | RESULT"
 isDirectLink: true
 ---
 
-# Railway RRB Technician Gr-I Result 2026
+# Railway RRB Technician Grade-III Result 2026
 
 > **Summary:** 6557 Posts | Age 18-30 | RESULT
 
