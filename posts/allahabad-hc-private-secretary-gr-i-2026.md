@@ -1,16 +1,16 @@
 ---
-title: "Allahabad HC Private Secretary Gr-I Stage-II Exam City Details 2026"
+title: "Allahabad HC Private Secretary Gr-I Stage-II Admit Card 2026"
 category: "result"
 slug: "allahabad-hc-private-secretary-gr-i-2026"
 sourceSlug: "allahabad-hc-private-secretary-gr-i-2026"
-date: "2026-12-28"
-sourceLastMod: "2026-12-28T05:23:03+00:00"
-updatedAt: "2026-12-28"
+date: "2026-12-31"
+sourceLastMod: "2026-12-31T06:42:54+00:00"
+updatedAt: "2026-12-31"
 lastDate: "01 April 2026"
 examDate: "17 November 2026"
 totalPosts: "195"
 directUrl: "https://cdn.digialm.com/EForms/configuredHtml/970/103300/0y8mziEd1Eo3Ftg5pK/login.html"
-notificationUrl: "https://www.allahabadhighcourt.in/event/event_28023_24-12-2026.pdf"
+notificationUrl: "https://www.allahabadhighcourt.in/event/event_28046_31-12-2026.pdf"
 officialWebsite: "https://www.allahabadhighcourt.in/calendar/itemWiseList.jsp?group=7"
 feeGeneral: "₹ 1900/-"
 feeScSt: "₹ 1700/-"
@@ -34,8 +34,10 @@ vacancies:
   - postName: "Private Secretary Grade-I"
     eligibility: "Candidates must have a Bachelor’s Degree from a recognized university in India or an equivalent qualification recognized by the Government of India. Applicants should also have good knowledge of English shorthand and typing with a minimum speed of 100 words per minute in shorthand and 40 words per minute in English typing, along with basic knowledge of computer applications such as data entry, word processing, and computer operations."
 importantLinks:
-  - label: "Download Stage-II Exam City Details"
+  - label: "Download Stage-II Admit Card"
     url: "https://cdn.digialm.com/EForms/configuredHtml/970/103300/0y8mziEd1Eo3Ftg5pK/login.html"
+  - label: "Check Stage-II Admit Card Notice"
+    url: "https://www.allahabadhighcourt.in/event/event_28046_31-12-2026.pdf"
   - label: "Check Stage-II Exam City Notice"
     url: "https://www.allahabadhighcourt.in/event/event_28023_24-12-2026.pdf"
   - label: "Download Result"
@@ -48,7 +50,7 @@ shortDetail: "195 Posts | Age 21-35 | ADMIT-CARD"
 isDirectLink: true
 ---
 
-# Allahabad HC Private Secretary Gr-I Stage-II Exam City Details 2026
+# Allahabad HC Private Secretary Gr-I Stage-II Admit Card 2026
 
 > **Summary:** 195 Posts | Age 21-35 | ADMIT-CARD
 
@@ -82,7 +84,8 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
-| Download Stage-II Exam City Details | [Click Here to Access](https://cdn.digialm.com/EForms/configuredHtml/970/103300/0y8mziEd1Eo3Ftg5pK/login.html) |
+| Download Stage-II Admit Card | [Click Here to Access](https://cdn.digialm.com/EForms/configuredHtml/970/103300/0y8mziEd1Eo3Ftg5pK/login.html) |
+| Check Stage-II Admit Card Notice | [Click Here to Access](https://www.allahabadhighcourt.in/event/event_28046_31-12-2026.pdf) |
 | Check Stage-II Exam City Notice | [Click Here to Access](https://www.allahabadhighcourt.in/event/event_28023_24-12-2026.pdf) |
 | Download Result | [Click Here to Access](https://www.allahabadhighcourt.in/event/ps_shortlisted_candidates_2026-12-22.pdf) |
 | Check Result Notice | [Click Here to Access](https://www.allahabadhighcourt.in/event/event_27982_22-12-2026.pdf) |

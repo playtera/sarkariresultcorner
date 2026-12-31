@@ -1,11 +1,11 @@
 ---
-title: "CM Kamal Yojana 2026"
+title: "CM Kamal Yojana 2027"
 category: "job"
 slug: "up-cm-kamal-yojana-2026"
 sourceSlug: "up-cm-kamal-yojana-2026"
-date: "2026-12-30"
-sourceLastMod: "2026-12-30T11:49:24+00:00"
-updatedAt: "2026-12-30"
+date: "2026-12-31"
+sourceLastMod: "2026-12-31T05:10:15+00:00"
+updatedAt: "2026-12-31"
 department: "Direct Bank"
 directUrl: "https://cmkamal.up.gov.in/"
 officialWebsite: "https://cmkamal.up.gov.in/"
@@ -42,7 +42,7 @@ shortDetail: "Age 18-60 | JOB"
 isDirectLink: true
 ---
 
-# CM Kamal Yojana 2026
+# CM Kamal Yojana 2027
 
 > **Summary:** Age 18-60 | JOB
 
