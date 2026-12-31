@@ -3,14 +3,14 @@ title: "BPSC AEDO Recruitment 2026"
 category: "job"
 slug: "bpsc-aedo-nov26"
 sourceSlug: "bpsc-aedo-nov26"
-date: "2026-12-29"
-sourceLastMod: "2026-12-29T13:31:26+00:00"
-updatedAt: "2026-12-29"
+date: "2026-12-31"
+sourceLastMod: "2026-12-31T12:14:20+00:00"
+updatedAt: "2026-12-31"
 lastDate: "31 December 2026"
 department: "Bihar Public Service Commission"
 totalPosts: "935"
 directUrl: "https://bpsconline.bihar.gov.in/candidate/login"
-notificationUrl: "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-zjoft8.pdf"
+notificationUrl: "https://bpsc.bihar.gov.in/wp-content/uploads/2025/06/Calendar-AEDO-TRE_4.pdf"
 officialWebsite: "https://bpsc.bihar.gov.in/"
 feeGeneral: "Check Notification"
 feeScSt: "Check Notification"
@@ -36,6 +36,8 @@ vacancies:
 importantLinks:
   - label: "Apply Online"
     url: "https://bpsconline.bihar.gov.in/candidate/login"
+  - label: "Check Exam Date Notice"
+    url: "https://bpsc.bihar.gov.in/wp-content/uploads/2025/06/Calendar-AEDO-TRE_4.pdf"
   - label: "Check Short Notice"
     url: "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-zjoft8.pdf"
   - label: "Download Official Notification"
@@ -80,6 +82,7 @@ isDirectLink: true
 | Important Link | Direct Official Access |
 | :--- | :--- |
 | Apply Online | [Click Here to Access](https://bpsconline.bihar.gov.in/candidate/login) |
+| Check Exam Date Notice | [Click Here to Access](https://bpsc.bihar.gov.in/wp-content/uploads/2025/06/Calendar-AEDO-TRE_4.pdf) |
 | Check Short Notice | [Click Here to Access](https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice_BPSC-20261126-zjoft8.pdf) |
 | Download Official Notification | [Click Here to Access](https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf) |
 | Bihar BPSC Official Website | [Click Here to Access](https://bpsc.bihar.gov.in/) |
