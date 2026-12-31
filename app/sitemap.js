@@ -5,7 +5,7 @@ export const dynamic = 'force-static';
 
 export default function sitemap() {
   const baseUrl = 'https://sarkariresultcorner.com';
-  const now = new Date('2026-10-08T00:00:00Z');
+  const now = new Date();
 
   // Static primary pages for Google Search Indexing
   const staticPages = [

@@ -19,7 +19,7 @@ export const metadata = {
     siteName: 'SarkariResultCorner',
     images: [
       {
-        url: 'https://sarkariresultcorner.com/og-image.jpg',
+        url: 'https://sarkariresultcorner.com/og-image.png',
         width: 1200,
         height: 630,
         alt: 'SarkariResultCorner – India\'s Sarkari Result & Government Jobs Portal 2026',
@@ -32,7 +32,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Sarkari Result 2026 - SarkariResultCorner | Latest Govt Jobs, Admit Cards & Results',
     description: 'India\'s trusted portal for Sarkari Result 2026, Sarkari Naukri, Admit Card & Online Form for SSC, UPSC, RRB, IBPS, Bank & State PSC exams.',
-    images: ['https://sarkariresultcorner.com/og-image.jpg'],
+    images: ['https://sarkariresultcorner.com/og-image.png'],
     site: '@SarkariResultCorner',
     creator: '@SarkariResultCorner',
   },
