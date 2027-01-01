@@ -1,18 +1,16 @@
 ---
-title: "UPSSSC Senior Instructor Recruitment 2026"
-category: "job"
+title: "UPSSSC Senior Instructor Exam City Details 2026"
+category: "admit-card"
 slug: "upsssc-senior-instructor-21-2026"
 sourceSlug: "upsssc-senior-instructor-21-2026"
-date: "2026-10-06"
-sourceLastMod: "2026-10-06T04:51:40+00:00"
-updatedAt: "2026-10-06"
-startDate: "14 September 2026"
+date: "2027-01-01"
+sourceLastMod: "2027-01-01T13:09:07+00:00"
+updatedAt: "2027-01-01"
 lastDate: "05 October 2026"
-feeLastDate: "05 October 2026"
-examDate: "Notify Later"
-department: "UPSSSC (Uttar Pradesh Subordinate Services Selection Commission)"
+examDate: "10 Janaury 2027"
+department: "Uttar Pradesh Subordinate Services Selection Commission"
 totalPosts: "132"
-directUrl: "https://upsssc.gov.in/AllNotifications.aspx"
+directUrl: "https://upsssc.gov.in/upssscadvdistinti/AdmitCard_wc.aspx?ID=P&L=ac"
 notificationUrl: "https://upsssc.gov.in/ViewPdf.aspx?tNvBgZ+yjQmqFNjufVqIZyUYRzsOqzXGey/v8e79hqs="
 officialWebsite: "https://upsssc.gov.in/"
 feeGeneral: "₹ 25/-"
@@ -23,83 +21,66 @@ ageAsOn: "01 July 2026"
 fees:
   general: "₹ 25/-"
   sc_st: "₹ 25/-"
-  paymentMode: "Online mode"
-  rawText: "For General, OBC, EWS, SC, ST, PH Candidates: ₹ 25/-. Payment can be made via Debit Card, Credit Card, Internet Banking, IMPS, Cash Card / Mobile Wallet."
+  paymentMode: "Online Payment (Debit/Credit, Net Banking, UPI)"
+  rawText: "General/OBC: ₹ 25/- | SC/ST: ₹ 25/-"
 ageLimit:
   min: "21"
   max: "40"
   asOn: "01 July 2026"
-  relaxation: "Age Relaxation Extra as per Rules"
-  rawText: "Minimum age 21 years, Maximum age 40 years as on 01 July 2026. Age relaxation applicable as per rules."
+  relaxation: "Age Relaxation Extra as per Recruitment Rules"
+  rawText: "Min: 21 Yrs | Max: 40 Yrs (As on 01 July 2026)"
 vacancies:
   - postName: "Senior Instructor (Agricultural Engineering)"
-    total: "30"
-    eligibility: "Candidates must have a Bachelor’s Degree in Agricultural Engineering with at least 50% marks from a recognized institution."
+    eligibility: "30"
   - postName: "Senior Instructor (Plant Protection)"
-    total: "16"
-    eligibility: "Candidates must have a Bachelor’s Degree in Agriculture (B.Sc. Agriculture) with at least 50% marks from a recognized institution."
+    eligibility: "16"
   - postName: "Senior Instructor (Horticulture)"
-    total: "16"
+    eligibility: "16"
   - postName: "Senior Instructor (Animal Husbandry)"
-    total: "14"
-    eligibility: "Candidates must have a B.Sc. or M.Sc. Degree in Animal Husbandry with at least 50% marks from a recognized institution."
+    eligibility: "14"
   - postName: "Senior Instructor (Agronomy)"
-    total: "12"
-    eligibility: "Candidates must have a Bachelor’s Degree in Agriculture (B.Sc. Agriculture) with at least 50% marks from a recognized institution."
+    eligibility: "12"
   - postName: "Senior Instructor (Women Welfare)"
-    total: "09"
-    eligibility: "Candidates must have a B.Sc. Degree in Home Science, Home Economics, Nutrition, or Dietetics with at least 50% marks from a recognized institution."
+    eligibility: "09"
   - postName: "Senior Instructor (Production)"
-    total: "02"
-    eligibility: "Candidates must have a Degree in Agricultural Engineering, Mechanical Engineering, Electrical Engineering, or Civil Engineering from a recognized institution. Alternatively, candidates with a Diploma in Agricultural, Mechanical, Electrical, or Civil Engineering can also apply, provided they have at least 02 years of relevant work experience."
+    eligibility: "02"
   - postName: "Senior Instructor (Cooperation)"
-    total: "08"
-    eligibility: "Candidates must have a Master’s Degree in Economics, an M.Sc. in Agricultural Economics, or an M.Com Degree with at least 50% marks from a recognized institution."
+    eligibility: "08"
   - postName: "Senior Instructor (Panchayat)"
-    total: "08"
-    eligibility: "Candidates must have an M.A. Degree in Economics or Sociology, or an M.Sc. Degree in Agricultural Economics, with at least 50% marks from a recognized institution."
+    eligibility: "08"
   - postName: "Senior Instructor (Soil Science)"
-    total: "08"
-    eligibility: "Candidates must have a Bachelor’s Degree in Agriculture (B.Sc. Agriculture) with at least 50% marks from a recognized institution."
-  - postName: "Senior Instructor (Agriculture)"
-    total: "01"
-    eligibility: "Candidates must have a Postgraduate Degree in Agriculture with at least 55% marks from a university established by law in India."
-  - postName: "Senior Instructor (Agricultural Extension)"
-    total: "05"
-    eligibility: "Candidates must have a Bachelor’s Degree in Agriculture (B.Sc. Agriculture) with at least 50% marks from a recognized institution."
-  - postName: "Senior Instructor (Public Health)"
-    total: "03"
-    eligibility: "Candidates must have a Bachelor’s Degree (Graduation) from a recognized institution along with a Sanitary Inspector Examination Certificate recognized by the State Government."
+    eligibility: "08"
 importantLinks:
+  - label: "Download Exam City Details"
+    url: "https://upsssc.gov.in/upssscadvdistinti/AdmitCard_wc.aspx?ID=P&L=ac"
+  - label: "Check Exam City Notice"
+    url: "https://upsssc.gov.in/ViewPdf.aspx?fqzFouj/ZhcdgOL5s6o4dlb/yva+CA5SIphfUoPRw50="
   - label: "Apply Online"
     url: "https://upsssc.gov.in/AllNotifications.aspx"
-  - label: "Download Notification"
+  - label: "Check Official Notification"
     url: "https://upsssc.gov.in/ViewPdf.aspx?tNvBgZ+yjQmqFNjufVqIZyUYRzsOqzXGey/v8e79hqs="
   - label: "UPSSSC Official Website"
     url: "https://upsssc.gov.in/"
-shortDetail: "132 Posts | Degree Required | Age 21-40 | Apply Online"
+shortDetail: "132 Posts | Age 21-40 | ADMIT-CARD"
 isDirectLink: true
 ---
 
-# UPSSSC Senior Instructor Recruitment 2026
+# UPSSSC Senior Instructor Exam City Details 2026
 
-> **Summary:** 132 Posts | Degree Required | Age 21-40 | Apply Online
+> **Summary:** 132 Posts | Age 21-40 | ADMIT-CARD
 
 ## 📅 Important Dates
 | Event | Date |
 | :--- | :--- |
-| Application Start Date | 14 September 2026 |
 | Registration Last Date | **05 October 2026** |
-| Fee Payment Last Date | 05 October 2026 |
-| Exam Date | Notify Later |
-| Admit Card Available | Before Exam |
+| Exam Date | 10 Janaury 2027 |
 
 ## 💳 Application Fee
 | Category | Fee |
 | :--- | :--- |
 | General / OBC / EWS | ₹ 25/- |
 | SC / ST / PH | ₹ 25/- |
-| Payment Mode | Online mode |
+| Payment Mode | Online Payment (Debit/Credit, Net Banking, UPI) |
 
 ## 👤 Age Limit Criteria
 | Criteria | Details |
@@ -107,29 +88,28 @@ isDirectLink: true
 | Minimum Age | 21 Years |
 | Maximum Age | 40 Years |
 | Calculate Age As On | 01 July 2026 |
-| Age Relaxation | Age Relaxation Extra as per Rules |
+| Age Relaxation | Age Relaxation Extra as per Recruitment Rules |
 
 ## 📊 Vacancy Details & Eligibility
 | Post Name | Total Posts | Eligibility Criteria |
 | :--- | :--- | :--- |
-| Senior Instructor (Agricultural Engineering) | 30 | Candidates must have a Bachelor’s Degree in Agricultural Engineering with at least 50% marks from a recognized institution. |
-| Senior Instructor (Plant Protection) | 16 | Candidates must have a Bachelor’s Degree in Agriculture (B.Sc. Agriculture) with at least 50% marks from a recognized institution. |
-| Senior Instructor (Horticulture) | 16 | Check Notification |
-| Senior Instructor (Animal Husbandry) | 14 | Candidates must have a B.Sc. or M.Sc. Degree in Animal Husbandry with at least 50% marks from a recognized institution. |
-| Senior Instructor (Agronomy) | 12 | Candidates must have a Bachelor’s Degree in Agriculture (B.Sc. Agriculture) with at least 50% marks from a recognized institution. |
-| Senior Instructor (Women Welfare) | 09 | Candidates must have a B.Sc. Degree in Home Science, Home Economics, Nutrition, or Dietetics with at least 50% marks from a recognized institution. |
-| Senior Instructor (Production) | 02 | Candidates must have a Degree in Agricultural Engineering, Mechanical Engineering, Electrical Engineering, or Civil Engineering from a recognized institution. Alternatively, candidates with a Diploma in Agricultural, Mechanical, Electrical, or Civil Engineering can also apply, provided they have at least 02 years of relevant work experience. |
-| Senior Instructor (Cooperation) | 08 | Candidates must have a Master’s Degree in Economics, an M.Sc. in Agricultural Economics, or an M.Com Degree with at least 50% marks from a recognized institution. |
-| Senior Instructor (Panchayat) | 08 | Candidates must have an M.A. Degree in Economics or Sociology, or an M.Sc. Degree in Agricultural Economics, with at least 50% marks from a recognized institution. |
-| Senior Instructor (Soil Science) | 08 | Candidates must have a Bachelor’s Degree in Agriculture (B.Sc. Agriculture) with at least 50% marks from a recognized institution. |
-| Senior Instructor (Agriculture) | 01 | Candidates must have a Postgraduate Degree in Agriculture with at least 55% marks from a university established by law in India. |
-| Senior Instructor (Agricultural Extension) | 05 | Candidates must have a Bachelor’s Degree in Agriculture (B.Sc. Agriculture) with at least 50% marks from a recognized institution. |
-| Senior Instructor (Public Health) | 03 | Candidates must have a Bachelor’s Degree (Graduation) from a recognized institution along with a Sanitary Inspector Examination Certificate recognized by the State Government. |
+| Senior Instructor (Agricultural Engineering) | - | 30 |
+| Senior Instructor (Plant Protection) | - | 16 |
+| Senior Instructor (Horticulture) | - | 16 |
+| Senior Instructor (Animal Husbandry) | - | 14 |
+| Senior Instructor (Agronomy) | - | 12 |
+| Senior Instructor (Women Welfare) | - | 09 |
+| Senior Instructor (Production) | - | 02 |
+| Senior Instructor (Cooperation) | - | 08 |
+| Senior Instructor (Panchayat) | - | 08 |
+| Senior Instructor (Soil Science) | - | 08 |
 
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Download Exam City Details | [Click Here to Access](https://upsssc.gov.in/upssscadvdistinti/AdmitCard_wc.aspx?ID=P&L=ac) |
+| Check Exam City Notice | [Click Here to Access](https://upsssc.gov.in/ViewPdf.aspx?fqzFouj/ZhcdgOL5s6o4dlb/yva+CA5SIphfUoPRw50=) |
 | Apply Online | [Click Here to Access](https://upsssc.gov.in/AllNotifications.aspx) |
-| Download Notification | [Click Here to Access](https://upsssc.gov.in/ViewPdf.aspx?tNvBgZ+yjQmqFNjufVqIZyUYRzsOqzXGey/v8e79hqs=) |
+| Check Official Notification | [Click Here to Access](https://upsssc.gov.in/ViewPdf.aspx?tNvBgZ+yjQmqFNjufVqIZyUYRzsOqzXGey/v8e79hqs=) |
 | UPSSSC Official Website | [Click Here to Access](https://upsssc.gov.in/) |
 
