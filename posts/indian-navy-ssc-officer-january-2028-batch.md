@@ -1,13 +1,14 @@
 ---
 title: "Indian Navy SSC Officer January 2028 Batch Recruitment 2027"
 category: "job"
-slug: "indian-navy-ssc-officer-january-2028-batch-recruitment-2027"
+slug: "indian-navy-ssc-officer-january-2028-batch"
 sourceSlug: "indian-navy-ssc-officer-january-2028-batch"
-date: "2026-12-26"
-sourceLastMod: "2026-12-25T07:00:16+00:00"
+date: "2027-01-02"
+sourceLastMod: "2027-01-02T06:39:27+00:00"
+updatedAt: "2027-01-02"
 lastDate: "04 February 2027"
 totalPosts: "270"
-directUrl: "https://www.joinindiannavy.gov.in/files/SSC_Jan_28_Notification.pdf"
+directUrl: "https://www.joinindiannavy.gov.in/account/register"
 notificationUrl: "https://www.joinindiannavy.gov.in/files/SSC_Jan_28_Notification.pdf"
 officialWebsite: "https://www.joinindiannavy.gov.in/"
 feeGeneral: "₹ 80/-"
@@ -45,6 +46,10 @@ vacancies:
   - postName: "Naval Constructor"
     eligibility: "18"
 importantLinks:
+  - label: "Apply Online Link (Register)"
+    url: "https://www.joinindiannavy.gov.in/account/register"
+  - label: "Apply Online Link (Login)"
+    url: "https://www.joinindiannavy.gov.in/account/state"
   - label: "Check Official Notification"
     url: "https://www.joinindiannavy.gov.in/files/SSC_Jan_28_Notification.pdf"
   - label: "Indian Navy Official Website"
@@ -86,6 +91,8 @@ isDirectLink: true
 ## 🔗 Official Important Links
 | Important Link | Direct Official Access |
 | :--- | :--- |
+| Apply Online Link (Register) | [Click Here to Access](https://www.joinindiannavy.gov.in/account/register) |
+| Apply Online Link (Login) | [Click Here to Access](https://www.joinindiannavy.gov.in/account/state) |
 | Check Official Notification | [Click Here to Access](https://www.joinindiannavy.gov.in/files/SSC_Jan_28_Notification.pdf) |
 | Indian Navy Official Website | [Click Here to Access](https://www.joinindiannavy.gov.in/) |
 

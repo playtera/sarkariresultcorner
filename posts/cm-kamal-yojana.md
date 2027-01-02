@@ -1,0 +1,57 @@
+---
+title: "CM Kamal Yojana UP 2027 (2nd Installment - Rs 10,000)"
+category: "job"
+slug: "cm-kamal-yojana-up-2027-2nd-installment-rs-10-000"
+sourceSlug: "cm-kamal-yojana"
+date: "2027-01-02"
+sourceLastMod: "2027-01-02T06:42:05+00:00"
+department: "Direct Bank"
+directUrl: "https://cmkamal.up.gov.in/"
+officialWebsite: "https://cmkamal.up.gov.in/"
+feeGeneral: "₹ 0/- (No Fee)"
+feeScSt: "₹ 0/- (No Fee)"
+minAge: "18"
+maxAge: "60"
+ageAsOn: "01 January 2027"
+fees:
+  general: "₹ 0/- (No Fee)"
+  sc_st: "₹ 0/- (No Fee)"
+  paymentMode: "Online Payment (Debit/Credit, Net Banking, UPI)"
+  rawText: "General/OBC: ₹ 0/- (No Fee) | SC/ST: ₹ 0/- (No Fee)"
+ageLimit:
+  min: "18"
+  max: "60"
+  asOn: "01 January 2027"
+  relaxation: "Age Relaxation Extra as per Recruitment Rules"
+  rawText: "Min: 18 Yrs | Max: 60 Yrs (As on 01 January 2027)"
+importantLinks:
+  - label: "Official Website (cmkamal.up.gov.in)"
+    url: "https://cmkamal.up.gov.in/"
+shortDetail: "Age 18-60 | JOB"
+isDirectLink: true
+---
+
+# CM Kamal Yojana UP 2027 (2nd Installment - Rs 10,000)
+
+> **Summary:** Age 18-60 | JOB
+
+## 💳 Application Fee
+| Category | Fee |
+| :--- | :--- |
+| General / OBC / EWS | ₹ 0/- (No Fee) |
+| SC / ST / PH | ₹ 0/- (No Fee) |
+| Payment Mode | Online Payment (Debit/Credit, Net Banking, UPI) |
+
+## 👤 Age Limit Criteria
+| Criteria | Details |
+| :--- | :--- |
+| Minimum Age | 18 Years |
+| Maximum Age | 60 Years |
+| Calculate Age As On | 01 January 2027 |
+| Age Relaxation | Age Relaxation Extra as per Recruitment Rules |
+
+## 🔗 Official Important Links
+| Important Link | Direct Official Access |
+| :--- | :--- |
+| Official Website (cmkamal.up.gov.in) | [Click Here to Access](https://cmkamal.up.gov.in/) |
+
